@@ -1,8 +1,8 @@
-# core/declare-list
+# core/declare-list@2
 
 Declares a character list: a named, typed set of items that other rules add to and read (e.g. the skills a character has Assurance in). Declaring the same list again with the same type changes nothing.
 
-Effect `declare-list`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
+Effect `declare-list`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Inputs
 
@@ -11,19 +11,19 @@ Effect `declare-list`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 | `list` | `list-path` | yes |
 | `valueType` | `list-value-type` | yes |
 | `label` | `string` | no |
+| `display` | `list-display` | no |
 
 ## Usage in the archive
 
-Used by 6 rules.
+Used by 24 rules.
 
-Example, from `paizo-pathfinder-player-core/class/bard/features/muses.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/champion/feats/champion-dedication.yml`:
 
 ```yaml
-- effect: core/declare-list
+- effect: core/declare-list@2
   inputs:
-    label: Bard muses
-    list: $.bard.muses
-    valueType:
-      records: '@class.bard.muses'
-  key: muse-list
+    list: $.feats.champion-dedication.armor-options
+    valueType: core/string
+  key: options-armor
+  level: 2
 ```

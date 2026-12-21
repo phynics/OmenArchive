@@ -6,11 +6,11 @@ A list is named by a plain `$` path (`$.feats.assurance.skills`). A **question**
 
 ## Declaring a list
 
-`core/declare-list` declares a list: its name, what it holds and, optionally, a label for display and localization.
+`core/declare-list@2` declares a list by its name, the type of item it holds and an optional label for display and localization.
 
 ```yaml
 - key: assurance-list
-  effect: core/declare-list
+  effect: core/declare-list@2
   inputs:
     list: $.feats.assurance.skills     # a list path: no \$ escape
     valueType: core/skill
@@ -26,6 +26,8 @@ A list is named by a plain `$` path (`$.feats.assurance.skills`). A **question**
 | `{entry: {rank: core/int, spell: {records: '@spell'}}}` | an entry of named fields (each a value type or `{records: …}`). An entry's identity is all its fields together |
 
 Declaring the same list again with the same type changes nothing, so each copy of a repeatable record can declare it. A different type for the same name is an archive error. The archive check knows every declaration, so it types writers and readers statically.
+
+A labeled list can appear under Reference in Play. Set `display` to `items` to show a populated list and its sources, `count` to show the total with source details even when the total is zero, or `hidden` to keep the list available to rules only. Omitting `display` uses `items`. An unlabeled or engine list stays out of Reference.
 
 **Namespaces.** Only the feat `<feat>` declares names under `$.feats.<feat>`; any record may add to a list there or read it. The engine's built-in values under `$.feats.<feat>` (`class-dc`) stay reserved. Class and shared roots (`$.druid.*`, `$.deity.*`) are declared by the records that own them.
 

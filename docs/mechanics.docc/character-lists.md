@@ -8,7 +8,7 @@ A record declares a list with `declare-list`, naming it by its plain `$` path (n
 
 ```yaml
 - key: assurance-list
-  effect: core/declare-list
+  effect: core/declare-list@2
   inputs:
     list: $.feats.assurance.skills
     valueType: core/skill
@@ -22,6 +22,8 @@ A record declares a list with `declare-list`, naming it by its plain `$` path (n
 - `{entry: {rank: core/int, spell: {records: '@spell'}}}`: an entry of named fields. An entry's identity is all its fields together.
 
 Declaring the same list again with the same type changes nothing; a different type is an archive error. Only the feat `<feat>` declares names under `$.feats.<feat>`; any record may add to a list there or read it. A list the archive declares that a character doesn't have reads as empty. A name no record declares is an archive error.
+
+A labeled list can appear in Play. Optional `display` is `items` (the default for a populated list and its sources), `count` (a total with sources, including zero), or `hidden` (the rules can still read the list).
 
 ## Adding
 
@@ -77,3 +79,6 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 | `$.class.key-attribute-options` | `attribute` | `core` |
 | `$.skills.substitutions` | entries of `skill` (`skill`), `substitute` (`skill`) | `core` |
 | `$.crafting.formulas` | any record under `omen://item` | `core` |
+| `$.languages.picks` | `int` | `core` |
+| `$.languages.granted` | `language` | `core` |
+| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`) | `core` |

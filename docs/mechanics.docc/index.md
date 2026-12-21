@@ -58,6 +58,6 @@ Generated from the manifests in `mechanics/`. Describes the shape of each rule, 
 - <doc:core-add-weapon-critical-specialization>
 - <doc:core-add-weapon-die-step>
 - <doc:core-add-weapon-proficiency-3>
-- <doc:core-declare-list>
+- <doc:core-declare-list-2>
 - <doc:core-extend-class-key-attribute>
 - <doc:core-substitute-skill>

@@ -57,6 +57,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `int` | 1 | `{"kind":"integer"}` |
 | `item-id` | 1 | `{"kind":"string"}` |
 | `item-id-list` | 1 | `{"items":{"kind":"string"},"kind":"array"}` |
+| `list-display` | 1 | `{"kind":"enum","values":["items","count","hidden"]}` |
 | `list-entry` | 1 | `{"kind":"any"}` |
 | `list-item` | 1 | `{"kind":"any"}` |
 | `list-path` | 1 | `{"kind":"string"}` |
@@ -103,6 +104,6 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 - <doc:core-add-weapon-critical-specialization>
 - <doc:core-add-weapon-die-step>
 - <doc:core-add-weapon-proficiency-3>
-- <doc:core-declare-list>
+- <doc:core-declare-list-2>
 - <doc:core-extend-class-key-attribute>
 - <doc:core-substitute-skill>
