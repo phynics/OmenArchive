@@ -24,7 +24,11 @@ description: 'Through your heritage, you can replicate a hag''s magic. Choose on
 
   Sweet Hag [Charm](omen://spell/charm), [Honeyed Words](omen://spell/honeyed-words),
   [Outcast''s Curse](omen://spell/outcasts-curse)'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: A hag type's spells are offered only with the lineage feat that
+  names the type (Brine May, Callow May, Dream May or Slag May). Without one, your
+  mother's type is not asked, so its spells are not offered yet.
 foundryID: t6GBBIwX7hvvxYyV
 rules:
 - key: choice-feats-hag-magic-spell
@@ -36,6 +40,8 @@ rules:
       filter:
         all:
         - {type: spell}
+        - {rarity: common}
+        - {maxLevel: 4}
         - any:
           - {name: augury}
           - {name: charm}
@@ -53,39 +59,14 @@ rules:
             - {characterHasFeat: dream may}
             - {any: [{name: nightmare}]}
           - all:
-            - {characterHasFeat: veil may}
-            - {any: [{name: nightmare}]}
-          - all:
             - {characterHasFeat: slag may}
             - {any: [{name: earthbind}]}
-          - all:
-            - {characterHasFeat: snow may}
-            - {any: [{name: solid fog}]}
-          - all:
-            - {characterHasFeat: virga may}
-            - {any: [{name: hydraulic torrent}]}
-- key: choice-feats-hag-magic-other-spell
-  choice:
-    name: $.feats.hag-magic.other-spell
-    label: Other Coven Spell
-    type: spellcasting/spell-id
-    records: {filter: {all: [{type: spell}, {maxLevel: 4}, {rarity: common}]}}
 - key: chosen-innate-spell
   effect: spellcasting/grant-innate-spell@2
   inputs:
     source: hag-magic
     sourceName: Hag Magic
     spell: {choice: $.feats.hag-magic.spell}
-    tradition: occult
-    attribute: charisma
-    rankPolicy: {fixed: 4}
-    castFrequency: {perDay: 1}
-- key: chosen-other-innate-spell
-  effect: spellcasting/grant-innate-spell@2
-  inputs:
-    source: hag-magic
-    sourceName: Hag Magic
-    spell: {choice: $.feats.hag-magic.other-spell}
     tradition: occult
     attribute: charisma
     rankPolicy: {fixed: 4}
