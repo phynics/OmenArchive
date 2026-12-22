@@ -53,9 +53,9 @@ rules:
   inputs:
     source: witch-spellcasting
     spells: ['@spell.enfeeble']
-- key: choice-witch-patron-first-hex
+- key: choice-witch-first-hex
   choice:
-    name: $.witch.patron.first-hex
+    name: $.witch.first-hex
     label: First Hex
     type: spellcasting/spell-id
     records:
@@ -67,7 +67,7 @@ rules:
   effect: spellcasting/grant-focus-spell@2
   inputs:
     source: witch-focus-spells
-    spell: {choice: $.witch.patron.first-hex}
+    spell: {choice: $.witch.first-hex}
 - key: witch-spellcasting-source
   effect: spellcasting/configure-source
   inputs:

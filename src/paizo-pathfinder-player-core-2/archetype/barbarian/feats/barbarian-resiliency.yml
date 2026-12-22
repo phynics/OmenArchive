@@ -9,9 +9,7 @@ prerequisites:
 - text: Barbarian Dedication
   has: '@archetype.barbarian.feats.barbarian-dedication'
 - text: class granting no more Hit Points per level than 10 + your Constitution modifier
-  unsupported: Unsupported prerequisite for source HpT1GlcnkCBnDnVF "class granting
-    no more Hit Points per level than 10 + your Constitution modifier".
-  diagnostic: true
+  when: (lte $.class.hit-points 10)
 description: You gain 3 additional Hit Points for each barbarian archetype class feat
   you have. As you continue selecting barbarian archetype class feats, you continue
   to gain additional Hit Points in this way.

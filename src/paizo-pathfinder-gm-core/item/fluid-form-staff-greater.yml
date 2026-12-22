@@ -29,14 +29,16 @@ description: "A glass orb atop this metal staff contains fine sand. While wieldi
   to Fins](omen://spell/feet-to-fins?source=paizo-pathfinder-player-core), [Insect
   Form](omen://spell/insect-form?source=paizo-pathfinder-player-core)\n\t•\t4th [Aerial
   Form](omen://spell/aerial-form?source=paizo-pathfinder-player-core), [Animal Form](omen://spell/animal-form?source=paizo-pathfinder-player-core),
-  [Dinosaur Form](omen://spell/dinosaur-form?source=paizo-pathfinder-player-core)"
+  [Dinosaur Form](omen://spell/dinosaur-form?source=paizo-pathfinder-player-core)\nCraft
+  Requirements Supply one casting of all listed levels of all listed spells."
 mechanicsScope: builder
 foundryID: bQynfb23iexSu8zU
 rules:
-- key: perception-circumstance-bonus-identify-magic
+- key: perception-circumstance-bonus-identify-magic-morph
   effect: core/add-modifier@2
   inputs:
     target: perception
     amount: 2
     type: circumstance
-    when: Identify Magic
+    when: Identify Magic; the effect has the morph trait or the effect has the polymorph
+      trait

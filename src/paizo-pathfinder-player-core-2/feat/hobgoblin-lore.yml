@@ -26,7 +26,9 @@ rules:
   inputs:
     skill: crafting
     rank: trained
-- key: additional-lore-feat
+- key: additional-lore-hobgoblin-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: hobgoblin}

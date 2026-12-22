@@ -16,6 +16,10 @@ description: 'You summon the fury of a mighty dragon and manifest incredible abi
   do this, your Rage action gains the trait matching your dragon instinct''s tradition,
   as well as the trait matching the damage type where applicable.
 
+  Specialization Ability \(7th\) When you use draconic rage, you increase the additional
+  damage from Rage from 4 to 8. If you have greater weapon specialization, instead
+  increase the damage from Rage when using draconic rage from 8 to 16.
+
   Raging Resistance \(9th\) You resist piercing damage and the damage type of your
   instinct''s dragon breath.
 
@@ -327,9 +331,24 @@ description: 'You summon the fury of a mighty dragon and manifest incredible abi
 
   Cone of Cold'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its choice is
-  not offered yet. Its sense, resistance or immunity is not applied yet. Its notes
-  on rolls are in its text. Its change to another item's text is not applied. It holds
-  only bookkeeping the builder does not need.
+unsupportedCategory: choice
+unsupportedReason: Its choice is not offered yet. Its sense, resistance or immunity
+  is not applied yet. Its change to another item's text is not applied.
 foundryID: VDot7CDcXElxmkkz
+rules:
+- key: rage-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract (divide (add 4 (multiply 4 (gte $.level 7)) (multiply 8 (gte
+      $.level 15))) (add 1 (contains $.strike.traits agile))) (subtract 2 (contains
+      $.strike.traits agile)))
+    type: untyped
+    when: raging; draconic rage
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: Rage's additional damage changes its damage type to match that of your instinct's
+      dragon breath instead of the damage type for your weapon or unarmed attack.
+    when: raging; draconic rage

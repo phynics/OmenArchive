@@ -9,5 +9,17 @@ description: Thrown weapons become especially deadly in your fury. You apply the
   damage from [Rage](omen://action/rage) to your thrown weapon attacks. If you have
   the [Brutal Critical](omen://feat/brutal-critical) feat or the [Devastator](omen://class/barbarian/features/devastator)
   class feature, apply their benefits to thrown weapon attacks.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: 5pGMffGKkBTZKvjw
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You apply the additional damage from Rage to your thrown weapon attacks.
+      If you have the Brutal Critical feat or the Devastator class feature, apply
+      their benefits to thrown weapon attacks.
+    when: raging; thrown weapon

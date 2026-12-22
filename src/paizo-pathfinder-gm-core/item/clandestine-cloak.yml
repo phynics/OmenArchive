@@ -27,24 +27,24 @@ description: 'When you pull up the hood of this nondescript gray cloak \(an Inte
 mechanicsScope: mixed
 foundryID: hmmDa6LCS22dZT7P
 rules:
-- key: stealth-item-bonus-clandestine-cloak
+- key: stealth-item-bonus-hood-up
   effect: core/add-modifier@2
   inputs:
     target: stealth
     amount: 1
     type: item
-    when: clandestine cloak
-- key: deception-item-bonus-impersonate
+    when: the hood is up
+- key: deception-item-bonus-hood-up-impersonate
   effect: core/add-modifier@2
   inputs:
     target: deception
     amount: 1
     type: item
-    when: Impersonate
-- key: diplomacy-and-intimidation-item-penalty-clandestine
+    when: the hood is up; Impersonate
+- key: diplomacy-and-intimidation-item-penalty-hood-up
   effect: core/add-modifier@2
   inputs:
     target: [diplomacy, intimidation]
     amount: -1
     type: item
-    when: clandestine cloak
+    when: the hood is up

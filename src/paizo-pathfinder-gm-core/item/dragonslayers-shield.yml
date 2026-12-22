@@ -30,14 +30,16 @@ description: 'A dragonslayer''s shield is a steel shield covered with dragonhide
   of a diabolic dragon would grant resistance to fire\); this applies after reducing
   the damage for Hardness, so when you use Shield Block, the dragonslayer''s shield
   takes 18 less damage from attacks of that damage type. You can use Shield Block
-  against effects that deal damage of that type.'
+  against effects that deal damage of that type.
+
+  Craft Requirements The initial raw materials must include at least 30 gp of dragonhide.'
 mechanicsScope: builder
 foundryID: Q8BscHUFiM1a86PO
 rules:
-- key: will-circumstance-bonus-frightful-presence
+- key: will-circumstance-bonus-frightful-presence-dragon
   effect: core/add-modifier@2
   inputs:
     target: will
     amount: 2
     type: circumstance
-    when: Frightful Presence
+    when: Frightful Presence; the source has the dragon trait

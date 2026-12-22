@@ -15,6 +15,12 @@ description: 'The fury of a wild predator fills you when you Rage, granting you 
   the damage it deals, and its traits are listed in the Animal Instincts table. These
   attacks are in the brawling group. Your Rage action gains the morph and primal traits.
 
+  Specialization Ability \(7th\) Increase the damage die size for the unarmed attacks
+  granted by your chosen animal by one step, and increase the additional damage from
+  Rage from 2 to 5 for your chosen animal''s unarmed attacks. If you have greater
+  weapon specialization, increase the damage from Rage from 5 to 12 for your chosen
+  animal''s unarmed attacks.
+
   Raging Resistance \(9th\) You resist piercing and slashing damage.
 
   Animal Instincts
@@ -229,6 +235,8 @@ description: 'The fury of a wild predator fills you when you Rage, granting you 
 
   Web
 
+  Special\*
+
   Range increment 15 feet
 
   Tyrannosaurus
@@ -268,9 +276,27 @@ description: 'The fury of a wild predator fills you when you Rage, granting you 
   until they succeed at a check to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
   against your class DC.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to the character's Strikes is not applied yet. Its choice
-  is not offered yet. Its sense, resistance or immunity is not applied yet. Its unarmed
-  attack is not added yet. Its notes on rolls are in its text. Its change to another
-  item's text is not applied.
+unsupportedCategory: choice
+unsupportedReason: Its choice is not offered yet. Its sense, resistance or immunity
+  is not applied yet. Its unarmed attack is not added yet. Its change to another item's
+  text is not applied. Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: 0FtzFbUrN56KA67z
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  level: 7
+  inputs:
+    target: melee-strike-damage
+    text: Increase the additional damage from Rage from 2 to 5 for your chosen animal's
+      unarmed attacks, and increase the damage die size of those attacks by one step.
+    when: raging; your chosen animal's unarmed attacks
+    requires: (lt $.level 15)
+- key: strike-note-2
+  effect: core/add-note
+  level: 15
+  inputs:
+    target: melee-strike-damage
+    text: Increase the additional damage from Rage from 2 to 12 for your chosen animal's
+      unarmed attacks, and increase the damage die size of those attacks by one step.
+    when: raging; your chosen animal's unarmed attacks

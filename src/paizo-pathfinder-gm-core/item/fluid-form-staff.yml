@@ -25,14 +25,16 @@ description: "A glass orb atop this metal staff contains fine sand. While wieldi
   and polymorph magic.\nActivate Cast a Spell\nEffect You expend a number of charges
   from the staff to cast a spell from its list.\n\t•\t1st [Pest Form](omen://spell/pest-form?source=paizo-pathfinder-player-core)\n\t•\t2nd
   [Animal Form](omen://spell/animal-form?source=paizo-pathfinder-player-core), [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core),
-  [Shrink](omen://spell/shrink?source=paizo-pathfinder-player-core)"
+  [Shrink](omen://spell/shrink?source=paizo-pathfinder-player-core)\nCraft Requirements
+  Supply one casting of all listed levels of all listed spells."
 mechanicsScope: builder
 foundryID: B71BgdfFApkYmAjc
 rules:
-- key: perception-circumstance-bonus-identify-magic
+- key: perception-circumstance-bonus-identify-magic-morph
   effect: core/add-modifier@2
   inputs:
     target: perception
     amount: 2
     type: circumstance
-    when: Identify Magic
+    when: Identify Magic; the effect has the morph trait or the effect has the polymorph
+      trait

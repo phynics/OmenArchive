@@ -6,10 +6,16 @@ type: archetype
 traits:
 - archetype
 prerequisites:
-- text: Rogue Dedication or Swashbuckler Dedication
+- text: Rogue Dedication
   has: '@archetype.rogue.feats.rogue-dedication'
 - text: expert in Reflex saves
   hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
 description: Your proficiency rank for Reflex saves increases to master.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: VD446AflrQ3kO1al
+rules:
+- key: reflex-master
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: reflex
+    rank: master

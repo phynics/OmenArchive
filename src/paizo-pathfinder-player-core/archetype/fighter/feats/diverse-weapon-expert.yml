@@ -14,5 +14,21 @@ prerequisites:
   diagnostic: true
 description: Your proficiency ranks for simple weapons and martial weapons increase
   to expert, and your proficiency rank for advanced weapons increases to trained.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: pu1U9ZWVVG1Lc94t
+rules:
+- key: advanced-weapons-trained
+  effect: core/add-weapon-proficiency@3
+  inputs:
+    weapons: {category: advanced}
+    rank: trained
+- key: martial-weapons-expert
+  effect: core/add-weapon-proficiency@3
+  inputs:
+    weapons: {category: martial}
+    rank: expert
+- key: simple-weapons-expert
+  effect: core/add-weapon-proficiency@3
+  inputs:
+    weapons: {category: simple}
+    rank: expert

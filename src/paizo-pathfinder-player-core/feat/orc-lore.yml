@@ -27,7 +27,9 @@ rules:
   inputs:
     skill: survival
     rank: trained
-- key: additional-lore-feat
+- key: additional-lore-orc-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.additional-lore'
+    with:
+      $.feats.additional-lore.lore: {lore: orc}

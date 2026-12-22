@@ -5,9 +5,13 @@ rarity: common
 type: ancestry
 traits:
 - dwarf
-description: 'You also gain a +2 circumstance bonus to Perception checks to notice
-  unusual stonework. This bonus applies to checks to discover mechanical traps made
-  of stone or [Hidden](omen://condition/hidden) within stone.
+description: 'You understand the intricacies of stonework. You become trained in Crafting.
+  If you''re already trained in Crafting, you instead gain the [Specialty Crafting](omen://feat/specialty-crafting)
+  skill feat for stonemasonry.
+
+  You also gain a +2 circumstance bonus to Perception checks to notice unusual stonework.
+  This bonus applies to checks to discover mechanical traps made of stone or [Hidden](omen://condition/hidden)
+  within stone.
 
   If you aren''t using the [Seek](omen://action/seek) action or searching, the GM
   automatically rolls a secret check for you to notice unusual stonework anyway. This
@@ -20,13 +24,13 @@ rules:
   inputs:
     skill: crafting
     rank: trained
-- key: perception-circumstance-bonus-seek-terrain-unusual
+- key: perception-circumstance-bonus-seek-unusual-stonework
   effect: core/add-modifier@2
   inputs:
     target: perception
     amount: 2
     type: circumstance
-    when: Seek; terrain unusual stonework
+    when: Seek; unusual stonework
 - key: specialty-crafting-stonemasonry-feat
   effect: core/add-feat@3
   inputs:

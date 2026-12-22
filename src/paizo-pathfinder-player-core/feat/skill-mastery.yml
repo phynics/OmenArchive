@@ -6,7 +6,7 @@ type: archetype
 traits:
 - archetype
 prerequisites:
-- text: Rogue Dedication or Investigator Dedication
+- text: Rogue Dedication
   has: '@archetype.rogue.feats.rogue-dedication'
 - text: trained in at least one skill and expert in at least one skill
   allOf:
@@ -46,13 +46,9 @@ prerequisites:
     - hasSkillProficiency: {skill: thievery, rank: expert}
 repeatPolicy:
   maxCount: 5
-description: 'Rogue: Increase your proficiency rank in one of your skills from expert
-  to master and in another of your skills from trained to expert. You gain a skill
-  feat associated with one of the skills you chose; you must meet all its prerequisites.
-
-  Investigator: Increase your proficiency rank in one of your skills from expert to
-  master and in another of your skills from trained to expert. You gain a skill feat
-  associated with one of the skills you chose.'
+description: Increase your proficiency rank in one of your skills from expert to master
+  and in another of your skills from trained to expert. You gain a skill feat associated
+  with one of the skills you chose; you must meet all its prerequisites.
 specialText: You can select this feat up to five times.
 mechanicsScope: mixed
 unsupportedCategory: choice
@@ -751,6 +747,7 @@ rules:
   choice:
     name: $.feats.skill-mastery.skill-expert
     label: Skill Expert
+    distinct: $.feats.skill-mastery.skill-master
     optionsFrom: $.feats.skill-mastery.skill-expert-options
     type: core/skill
     cases:

@@ -15,11 +15,31 @@ description: 'Whether you are emotionally sensitive to the spirits around you; w
   makes it more effective against incorporeal creatures, and your [Rage](omen://action/rage)
   action gains the divine and spirit traits.
 
+  Specialization Ability \(7th\) When using spirit rage, increase the damage from
+  Rage from 3 to 7. If you have greater weapon specialization, instead increase the
+  damage when using spirit rage to 13.
+
   Raging Resistance \(9th\) You resist void damage, as well as damage dealt by the
   attacks and abilities of undead creatures, regardless of the damage type.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its change to
-  the character's Strikes is not applied yet. Its sense, resistance or immunity is
-  not applied yet. Its notes on rolls are in its text.
+unsupportedCategory: benefit
+unsupportedReason: Its sense, resistance or immunity is not applied yet.
 foundryID: TQqv9Q5mB4PW6LH9
+rules:
+- key: rage-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract (divide (add 3 (multiply 4 (gte $.level 7)) (multiply 6 (gte
+      $.level 15))) (add 1 (contains $.strike.traits agile))) (subtract 2 (contains
+      $.strike.traits agile)))
+    type: untyped
+    when: raging; spirit rage
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: Rage's additional damage is spirit damage instead of the damage type for
+      your weapon or unarmed attack, and your weapon or unarmed attack gains the effects
+      of the Ghost Touch property rune.
+    when: raging; spirit rage

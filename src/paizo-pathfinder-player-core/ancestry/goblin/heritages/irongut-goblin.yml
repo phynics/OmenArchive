@@ -14,10 +14,11 @@ description: 'You can subsist on food that most folks would consider spoiled. Yo
   you ingested.'
 mechanicsScope: mixed
 rules:
-- key: saving-throws-circumstance-bonus
+- key: saving-throws-circumstance-bonus-ingested-would-make
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 2
     type: circumstance
-    when: in some situations
+    when: the effect has the ingested trait; the effect would make you sickened or
+      the effect is an affliction

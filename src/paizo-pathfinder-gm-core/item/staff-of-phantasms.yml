@@ -29,14 +29,15 @@ description: "This ornate metal staff shines with precious inlays of gold. When 
   [Illusory Object](omen://spell/illusory-object?source=paizo-pathfinder-player-core)\n\t•\t2nd
   [Illusory Creature](omen://spell/illusory-creature?source=paizo-pathfinder-player-core),
   [Illusory Object](omen://spell/illusory-object?source=paizo-pathfinder-player-core),
-  [Item Facade](omen://spell/item-facade?source=paizo-pathfinder-player-core)"
+  [Item Facade](omen://spell/item-facade?source=paizo-pathfinder-player-core)\nCraft
+  Requirements Supply one casting of all listed ranks of all listed spells."
 mechanicsScope: builder
 foundryID: HVgolLqbXUeRHXVN
 rules:
-- key: perception-and-will-status-bonus
+- key: perception-and-will-status-bonus-illusion
   effect: core/add-modifier@2
   inputs:
     target: [perception, will]
     amount: 2
     type: status
-    when: in some situations
+    when: the effect has the illusion trait

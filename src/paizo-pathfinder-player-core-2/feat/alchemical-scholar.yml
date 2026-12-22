@@ -11,9 +11,36 @@ description: You gain the [Alchemical Crafting](omen://feat/alchemical-crafting?
   Add an additional common 1st-level alchemical formula to your formula book when
   you take this feat. Each time you gain a level beyond 1st, add one common alchemical
   formula of that level to your formula book.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The formulas it adds to your formula book are not applied yet.
 foundryID: nyNsIePvpovlDAws
 rules:
+- key: choice-feats-alchemical-scholar-feat
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: alchemist
+    - has: '@class.investigator.methodologies.alchemical-sciences-methodology'
+    - has: '@archetype.alchemist.feats.alchemist-dedication'
+    - has: '@archetype.herbalist.feats.herbalist-dedication'
+    - has: '@archetype.poisoner.feats.poisoner-dedication'
+  choice:
+    name: $.feats.alchemical-scholar.feat
+    label: Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        any:
+        - {id: '@feat.quick-repair?source=paizo-pathfinder-player-core'}
+        - {id: '@feat.specialty-crafting?source=paizo-pathfinder-player-core'}
+        - {id: '@feat.seasoned?source=paizo-pathfinder-player-core'}
+        - {id: '@feat.crafters-appraisal'}
+        - {id: '@feat.improvise-tool'}
+        - {id: '@feat.snare-crafting'}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.alchemical-scholar.feat}
 - key: alchemical-crafting-feat
   effect: core/add-feat@3
   inputs:

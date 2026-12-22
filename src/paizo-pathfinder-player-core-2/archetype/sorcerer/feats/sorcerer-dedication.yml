@@ -47,13 +47,13 @@ rules:
     label: Bloodline
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.sorcerer.bloodlines'}}
-- key: choice-sorcerer-bloodline-draconic
+- key: choice-sorcerer-draconic-tradition
   prerequisites:
   - hasChoice:
       name: $.sorcerer.bloodline
       equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
   choice:
-    name: $.sorcerer.bloodline.draconic
+    name: $.sorcerer.draconic-tradition
     label: Draconic tradition
     type: core/string
     cases: [arcane, divine, occult, primal]
@@ -69,7 +69,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: arcane}
   inputs:
     source: sorcerer-archetype-spells
@@ -93,7 +93,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: divine}
   inputs:
     source: sorcerer-archetype-spells
@@ -115,7 +115,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: occult}
   inputs:
     source: sorcerer-archetype-spells
@@ -137,7 +137,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: primal}
   inputs:
     source: sorcerer-archetype-spells
@@ -157,7 +157,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: arcane}
   inputs:
     skill: arcana
@@ -211,7 +211,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: primal}
   inputs:
     skill: nature
@@ -230,7 +230,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: occult}
   inputs:
     skill: occultism
@@ -251,7 +251,7 @@ rules:
           name: $.sorcerer.bloodline
           equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
       - hasChoice:
-          name: $.sorcerer.bloodline.draconic
+          name: $.sorcerer.draconic-tradition
           equals: {type: core/string, value: divine}
   inputs:
     skill: religion

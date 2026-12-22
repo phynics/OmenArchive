@@ -119,7 +119,12 @@ rules:
     type: core/weapon-reference
     additionalCases:
     - {value: fist}
-    records: {filter: {all: [{type: item}, {item.kind: weapon}]}}
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
 - key: deity-favored-weapon-proficiency
   effect: core/add-weapon-proficiency@3
   inputs:

@@ -34,14 +34,15 @@ description: "A glass orb atop this metal staff contains fine sand. While wieldi
   Form](omen://spell/insect-form?source=paizo-pathfinder-player-core)\n\t•\t6th [Cursed
   Metamorphosis](omen://spell/cursed-metamorphosis?source=paizo-pathfinder-player-core),
   [Dragon Form](omen://spell/dragon-form?source=paizo-pathfinder-player-core), Plant
-  Form"
+  Form\nCraft Requirements Supply one casting of all listed levels of all listed spells."
 mechanicsScope: builder
 foundryID: smrNvKVL976JNEab
 rules:
-- key: perception-circumstance-bonus-identify-magic
+- key: perception-circumstance-bonus-identify-magic-morph
   effect: core/add-modifier@2
   inputs:
     target: perception
     amount: 2
     type: circumstance
-    when: Identify Magic
+    when: Identify Magic; the effect has the morph trait or the effect has the polymorph
+      trait

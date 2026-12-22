@@ -15,10 +15,6 @@ description: 'You deeply understand your people''s cultural traditions and innat
 mechanicsScope: builder
 foundryID: i5W5aGWEiyo1vt2d
 rules:
-- key: additional-lore-feat
-  effect: core/add-feat@3
-  inputs:
-    feat: '@feat.additional-lore'
 - key: nature-trained
   effect: core/add-skill-increase@2
   inputs:
@@ -29,3 +25,9 @@ rules:
   inputs:
     skill: stealth
     rank: trained
+- key: additional-lore-leshy-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore'
+    with:
+      $.feats.additional-lore.lore: {lore: leshy}

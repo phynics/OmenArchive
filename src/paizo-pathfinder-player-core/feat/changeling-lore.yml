@@ -25,7 +25,9 @@ rules:
   inputs:
     skill: occultism
     rank: trained
-- key: additional-lore-feat
+- key: additional-lore-hag-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.additional-lore'
+    with:
+      $.feats.additional-lore.lore: {lore: hag}
