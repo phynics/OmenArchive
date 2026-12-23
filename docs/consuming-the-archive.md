@@ -2,27 +2,22 @@
 
 OmenArchive is designed to serve both as an authoring repository and as an open, structured database for third-party tools, character builders, virtual tabletops (VTTs), and reference websites.
 
-This guide explains the archive's versioning promise, data architecture, identity model, and how to consume the data in other environments (such as Python, Node.js, and SQLite) without needing Swift.
+This guide explains the archive's versioning promise, data architecture, identity model, and how to read the data in other environments (such as Python and Node.js) without needing Swift.
 
 ---
 
-## 1. Distribution Formats
+## 1. How to Get the Data
 
-OmenArchive provides three primary ways to access the data:
+The archive is this repository. Clone it, or download a snapshot of it from GitHub, and read:
 
-| Format | Access | Description | Best For |
-| :--- | :--- | :--- | :--- |
-| **Authored YAML** | Git clone (`src/`) | Compact, human-authored YAML files validated by JSON Schema. | Contributors, git-based workflows, diffing. |
-| **Release JSONL** | GitHub Release asset (`omen-archive.jsonl.gz`) | Decoded wire form, one complete JSON object per line. | Streaming pipelines, search indexing, document databases. |
-| **Release SQLite** | GitHub Release asset (`omen-archive.sqlite.gz`) | Single SQLite database with metadata, indexes, and views per family. | Desktop apps, local relational queries, Python/Node scripts. |
+| Path | What It Holds |
+| :--- | :--- |
+| `src/` | The records: one YAML file per record, in a folder per publication. |
+| `collections/` | Groups of publications that are used together. |
+| `schemas/` | A JSON Schema for each family, and the format version. |
+| `mechanics/` | The effects a rule can name, with their inputs. |
 
-You can also generate the wire exports locally using the `omen-archive` CLI tool:
-
-```bash
-omen-archive wire path/to/OmenArchive export-dir \
-  --jsonl export-dir/omen-archive.jsonl \
-  --sqlite export-dir/omen-archive.sqlite
-```
+There is no packaged database or export to download. Pin the commit you read, so that an update of the archive is a step you choose.
 
 ---
 
@@ -51,7 +46,7 @@ The archive is organized into two primary hierarchical concepts: **publications*
 ### Publications (`src/<publication-id>/`)
 
 Each top-level directory under `src/` represents a published book or source. Every publication has a `publication.yml` manifest declaring:
-* `id`: Unique publication slug (e.g. `paizo-pathfinder-player-core`, `paizo-pathfinder-player-core-2`).
+* `id`: Unique publication slug (`paizo-pathfinder-player-core`, `paizo-pathfinder-player-core-2` or `paizo-pathfinder-gm-core`).
 * `title`: Human-readable book title.
 * `publisher`: Publishing entity (e.g. `Paizo`).
 * `published`: Release date (ISO 8601 calendar date).
@@ -99,8 +94,8 @@ omen://<family>/<resource-path>?source=<publication-id>
 
 When records cross-reference other records:
 * **Fully-qualified URIs:** Unambiguously identify the target and its source publication (e.g. `omen://condition/frightened?source=paizo-pathfinder-player-core`).
-* **Relative slugs:** Inside an authored file, a bare slug (e.g. `fleet`) refers to the same family within the current publication. In the decoded wire format (JSONL and SQLite), references are fully resolved.
-* **Links in descriptions:** From format 6, an authored file leaves the file's own `?source=` out of a description's links, and an unqualified record path means the file's own publication. The decoded wire format keeps every link qualified (`[Trip](omen://action/trip?source=paizo-pathfinder-player-core)`), so a consumer of the JSONL or SQLite streams reads each link as written and needs no rule for the missing qualifier. A link to a collection (no single record) stays unqualified.
+* **Relative slugs:** Inside an authored file, a bare slug (e.g. `fleet`) refers to the same family within the current publication. Your reader resolves it.
+* **Links in descriptions:** From format 6, an authored file leaves the file's own `?source=` out of a description's links, and an unqualified record path means the file's own publication: read `[Trip](omen://action/trip)` in a Player Core file as `omen://action/trip?source=paizo-pathfinder-player-core`. A link to a collection (no single record) stays unqualified.
 
 For full identity details, see [Identities and References](reference/identities-and-references.md).
 
@@ -140,112 +135,54 @@ For detailed documentation on all available mechanics effects and their inputs, 
 
 ---
 
-## 6. Querying via SQLite
+## 6. Reading the Files
 
-The SQLite release asset (`omen-archive.sqlite`) contains a pre-built relational database with SQLite JSON functions enabled.
+An authored file is compact. These are the forms a reader has to expand:
 
-### Database Schema
+| Form | What to Do | Reference |
+| :--- | :--- | :--- |
+| A rule's level or input that holds its default | It is left out. Supply the default. | [Rules and Inputs](reference/rules-and-inputs.md) |
+| `@` references | Turn `@feat.fleet` into the record's `omen://` URI. | [Identities and References](reference/identities-and-references.md) |
+| A `spellcasting:` block | Read it as the class's table of slots and spell picks. | [Spellcasting Tables](reference/spellcasting.md) |
+| `rules` | Read each effect and input by the types in `mechanics/`. | [Rules and Inputs](reference/rules-and-inputs.md) |
 
-* **`archive_metadata` (`key TEXT PRIMARY KEY, value TEXT NOT NULL`):** Archive metadata (`epoch`, `version`, `record_count`, `exported_at`).
-* **`records` (`uri TEXT PRIMARY KEY, publication TEXT, family TEXT, slug TEXT, name TEXT, path TEXT, data JSON`):** All records in the archive.
-* **Views per family:** `actions`, `ancestries`, `archetypes`, `backgrounds`, `classes`, `companions`, `conditions`, `domains`, `feats`, `features`, `heritages`, `items`, `rules`, `spells`.
-
-### CLI Example
-
-```bash
-# Get archive version and count
-sqlite3 omen-archive.sqlite "SELECT * FROM archive_metadata;"
-
-# Find all 3rd-rank fire spells
-sqlite3 omen-archive.sqlite "
-  SELECT name, json_extract(data, '$.rank') AS rank
-  FROM spells
-  WHERE json_extract(data, '$.rank') = 3
-    AND json_extract(data, '$.traits') LIKE '%fire%'
-  ORDER BY name;
-"
-```
+A tool that shows names, descriptions and traits needs only the links in the descriptions.
 
 ### Python Example
 
 ```python
-import sqlite3
-import json
+from pathlib import Path
 
-conn = sqlite3.connect("omen-archive.sqlite")
-cursor = conn.cursor()
+import yaml  # pip install pyyaml
 
-# Query feats by level with structured JSON extraction
-cursor.execute("""
-    SELECT uri, name, data
-    FROM feats
-    WHERE publication = ? AND json_extract(data, '$.level') = 1
-    ORDER BY name
-""", ("paizo-pathfinder-player-core",))
+publication = Path("OmenArchive/src/paizo-pathfinder-player-core")
 
-for uri, name, raw_data in cursor.fetchall():
-    feat = json.loads(raw_data)
-    traits = ", ".join(feat.get("traits", []))
-    print(f"{feat['name'].title()} [{traits}] - {uri}")
-
-conn.close()
+# List the 1st-level feats that have a file of their own
+for path in sorted(publication.glob("feat/**/*.yml")):
+    feat = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if feat.get("level") == 1:
+        print(f"{feat['name'].title()} [{', '.join(feat.get('traits', []))}]")
 ```
 
 ### Node.js Example
 
 ```javascript
-import Database from 'better-sqlite3';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import YAML from 'yaml'; // npm install yaml
 
-const db = new Database('omen-archive.sqlite');
+const folder = 'OmenArchive/src/paizo-pathfinder-player-core/spell';
 
-const stmt = db.prepare(`
-  SELECT uri, name, data
-  FROM spells
-  WHERE json_extract(data, '$.rank') = ?
-`);
-
-const spells = stmt.all(9);
-for (const spell of spells) {
-  const data = JSON.parse(spell.data);
-  console.log(`${data.name} (Rank ${data.rank}) -> ${spell.uri}`);
+for (const file of readdirSync(folder, { recursive: true })) {
+  if (!file.endsWith('.yml')) continue;
+  const spell = YAML.parse(readFileSync(join(folder, file), 'utf8'));
+  if (spell.rank === 9) console.log(spell.name);
 }
 ```
 
 ---
 
-## 7. Querying via JSONL
-
-The JSONL release asset (`omen-archive.jsonl`) contains one record per line formatted as:
-
-```json
-{
-  "uri": "omen://feat/fleet?source=paizo-pathfinder-player-core",
-  "publication": "paizo-pathfinder-player-core",
-  "family": "feat",
-  "slug": "fleet",
-  "name": "fleet",
-  "path": "src/paizo-pathfinder-player-core/feat/fleet.yml",
-  "data": { ... }
-}
-```
-
-### Python Streaming Example
-
-```python
-import json
-import gzip
-
-# Stream directly without loading the whole dataset into memory
-with gzip.open("omen-archive.jsonl.gz", "rt", encoding="utf-8") as f:
-    for line in f:
-        record = json.loads(line)
-        if record["family"] == "condition":
-            print(f"Condition: {record['name']} -> {record['uri']}")
-```
-
----
-
-## 8. Licensing and Attribution Obligations
+## 7. Licensing and Attribution Obligations
 
 When redistributing or using data from OmenArchive in third-party software:
 

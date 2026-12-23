@@ -52,7 +52,7 @@ node scripts/check-schemas.mjs [path/to/file.yml]
 
 ## 3. Mechanics and Rule Errors
 
-Full mechanics validation runs locally with `./scripts/validate.sh` (see the full validation gate in `CONTRIBUTING.md`).
+The full validator reports these errors. `./scripts/validate.sh` runs it where it is available, and otherwise says that only the schemas were checked (see [CONTRIBUTING](../CONTRIBUTING.md#validation-tiers)).
 
 ### `mechanics [unknownEffect] Effect <name> is not registered`
 - **Cause**: The rule names an effect that does not exist in the referenced mechanics module.

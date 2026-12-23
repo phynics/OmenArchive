@@ -34,7 +34,7 @@ We recommend Visual Studio Code with the Red Hat YAML extension (`redhat.vscode-
 
 ### 3. Optional Pre-Commit Hook
 
-Install the local pre-commit hook to automatically validate changed files before committing:
+Install the local pre-commit hook to validate the archive before each commit. Without the full validator it checks only the schemas:
 
 ```bash
 ./scripts/install-pre-commit.sh
@@ -99,10 +99,11 @@ A book that isn't part of this archive is checked with `omen-archive validate --
 
 Whole-archive analyses (dependency cycles, reachability, rule ordering, termination) run in the maintainers' tooling, not in `omen-archive`.
 
-If you have `OmenArchiveKit` available:
 ```bash
 ./scripts/validate.sh
 ```
+
+The script runs the full validator when a Swift package with the `omen-archive` tool is in the folder that holds this repository, or at the path in `OMEN_ARCHIVE_PACKAGE`. In a clone of this repository alone it runs the Tier 1 schema check instead, and its last line says that only the schemas were checked. That is enough for a pull request: the maintainers run the rest.
 
 Maintainers run the full gate before they merge to `main`. No hosted CI runs on pull requests: run Tier 1 before you open one.
 

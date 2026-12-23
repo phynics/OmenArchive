@@ -18,7 +18,7 @@ Detailed technical specifications are divided into focused topic guides:
 | [**Filters**](docs/reference/filters.md) | Filtering syntax for dynamic choices (`all`, `any`, traits, levels, and prerequisites). |
 | [**Spellcasting Tables**](docs/reference/spellcasting.md) | Compact class spell tables (`spellcasting:` block), slot progression, and repertoires. |
 | [**Family Conventions**](docs/reference/family-conventions.md) | Structural schemas, directory locations, and examples for all 13 content families. |
-| [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties using release JSONL streams and SQLite databases without Swift. |
+| [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties reading the archive's YAML without Swift. |
 | [**Converter Ownership**](docs/converter-ownership.md) | Field ownership during upstream refreshes (`"x-omen-ownership": "archive"`). |
 | [**Moving From Format 5 to Format 6**](docs/migrations/format-6.md) | What a reader of format 5 must change, and what moved. |
 

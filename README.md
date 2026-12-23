@@ -11,6 +11,7 @@ The archive contains comprehensive game records curated from official Paizo Rema
 - **Publications**:
   - *Pathfinder Player Core* (`paizo-pathfinder-player-core`)
   - *Pathfinder Player Core 2* (`paizo-pathfinder-player-core-2`)
+  - *Pathfinder GM Core* (`paizo-pathfinder-gm-core`)
 - **13 Resource Families**:
   - `action`: Basic, skill, and specialized combat actions.
   - `ancestry`: Character ancestries, physical traits, features, and heritages.
@@ -32,12 +33,9 @@ The archive contains comprehensive game records curated from official Paizo Rema
 
 ## Consuming the Archive
 
-Building a character builder, virtual tabletop (VTT), or reference tool? OmenArchive releases attach pre-built, decoded distribution artifacts for third-party consumption:
+Building a character builder, virtual tabletop (VTT), or reference tool? Clone this repository and read the YAML files under `src/`. There is no packaged database or export to download.
 
-- **Release SQLite Database (`omen-archive.sqlite.gz`)**: Full relational database with typed JSON extraction, indexes, and views per family.
-- **Release JSONL Stream (`omen-archive.jsonl.gz`)**: One complete record per line, ideal for streaming ingest and search indexing.
-
-See the [Consuming the Archive](docs/consuming-the-archive.md) guide for details on versioning promises, schema extraction, Python/Node.js examples, and SQL queries.
+See the [Consuming the Archive](docs/consuming-the-archive.md) guide for the versioning promise, the shorthand a reader has to expand, and Python and Node.js examples.
 
 ---
 
@@ -57,7 +55,7 @@ For step-by-step instructions on setting up your environment, running validation
 
 | Guide | Description |
 | :--- | :--- |
-| [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties using the archive as a database (JSONL, SQLite, Python, Node.js). |
+| [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties reading the archive's YAML (Python, Node.js). |
 | [**CONTRIBUTING.md**](CONTRIBUTING.md) | Contributor workflows, editor setup, licensing rules, and validation. |
 | [**How-To Guides**](docs/how-to/) | Step-by-step guides for fixing typos, adding feats, spells, rules, and publications. |
 | [**Reference Manual**](docs/reference/) | In-depth specifications for layout, `@` references, rules, filters, and families. |

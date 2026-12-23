@@ -34,10 +34,12 @@ Run the schema check on the modified file:
 node scripts/check-schemas.mjs src/paizo-pathfinder-player-core/action/trip.yml
 ```
 
-If you have OmenArchiveKit available locally, run the full validation:
+If you have the full validator (see [CONTRIBUTING](../../CONTRIBUTING.md#validation-tiers)):
 ```bash
 ./scripts/validate.sh
 ```
+
+In a clone of this repository alone, the script checks only the schemas and says so on its last line. The maintainers run the full validation.
 
 ## 4. Commit and Submit
 

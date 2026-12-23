@@ -20,9 +20,8 @@ Three kinds of change make the bump:
 - **Closed schemas.** Every object in a record is closed. A new field in a schema raises the version
   from now on.
 
-The decoded wire form (`omen-archive wire`, the JSONL and SQLite streams) keeps the fully expanded
-form. A reader of the wire form has less to change than a reader of the authored YAML. Where the wire
-form differs, this note says so.
+The decoded wire form (`omen-archive wire`) keeps the fully expanded form. A reader of the wire form
+has less to change than a reader of the authored YAML. Where the wire form differs, this note says so.
 
 ## What a Format 5 Reader Must Change
 
@@ -121,7 +120,7 @@ The expression grammar gains a `word` token. See [Sheet Expressions](../referenc
 A link in a description to a record of the file's own publication is written without `?source=`:
 `[Trip](omen://action/trip)`. A link to another publication keeps `?source=`. A link to a
 collection stays unqualified. The decoded wire form still carries every link qualified, so a reader of
-the JSONL or SQLite streams needs no change. A reader of authored YAML must read an unqualified record
+the wire form needs no change. A reader of authored YAML must read an unqualified record
 path as the file's own publication.
 
 Structured `omen://` values, review notes and `externalRecords` keep their `?source=`.

@@ -15,7 +15,7 @@ Every property in our JSON schemas under `schemas/` declares an ownership model 
 | Ownership Value | Meaning | Examples |
 | :--- | :--- | :--- |
 | `"generated"` | Owned by the converter. Overwritten by refreshes when upstream text changes. | `description`, `foundryID`, `publication`, `traits`, `action`, `heightening` |
-| `"archive"` | Owned by OmenArchive. **Never** overwritten by automated refreshes. | `rules`, `mechanicsScope`, `unsupportedReason`, `curriculum` |
+| `"archive"` | Owned by OmenArchive. **Never** overwritten by automated refreshes. | `rules`, `spellcasting`, `mechanicsScope`, `unsupportedReason` |
 
 ### Rules and Mechanics Preservation
 
