@@ -22,20 +22,20 @@ details:
     group: club
 description: "This wooden staff is remarkably sturdy and unyielding. While wielding
   the staff, you gain a +1 circumstance bonus to your DC to avoid being shoved or
-  tripped.\nActivate Cast a Spell\nEffect You expend a number of charges from the
-  staff to cast a spell from its list.\n\t•\tCantrip [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)\n\t•\t1st
-  [Alarm](omen://spell/alarm?source=paizo-pathfinder-player-core), [Mystic Armor](omen://spell/mystic-armor?source=paizo-pathfinder-player-core)\n\t•\t2nd
+  tripped.\n**Activate** Cast a Spell\n**Effect** You expend a number of charges from
+  the staff to cast a spell from its list.\n\t•\t**Cantrip** [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Alarm](omen://spell/alarm?source=paizo-pathfinder-player-core), [Mystic Armor](omen://spell/mystic-armor?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
   [Dispel Magic](omen://spell/dispel-magic?source=paizo-pathfinder-player-core), [Environmental
   Endurance](omen://spell/environmental-endurance?source=paizo-pathfinder-player-core),
-  [Resist Energy](omen://spell/resist-energy?source=paizo-pathfinder-player-core)\nCraft
-  Requirements Supply one casting of all listed ranks of all listed spells."
+  [Resist Energy](omen://spell/resist-energy?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
 mechanicsScope: builder
 foundryID: 4O00N0HoPz5ywNyz
 rules:
-- key: reflex-and-fortitude-circumstance-bonus-trip
+- key: reflex-and-fortitude-circumstance-bonus-against-trip
   effect: core/add-modifier@2
   inputs:
     target: [reflex, fortitude]
     amount: 1
     type: circumstance
-    when: Trip or Shove
+    when: against Trip or Shove

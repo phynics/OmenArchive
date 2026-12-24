@@ -13,16 +13,16 @@ unsupportedCategory: text
 unsupportedReason: Its notes on rolls are in its text.
 foundryID: 1RygexXEjCKuR3Ps
 rules:
-- key: saving-throws-circumstance-bonus-emotion
+- key: saving-throws-circumstance-bonus-against-emotion
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: circumstance
-    when: emotion
-- key: saving-throws-emotion-success-note
+    when: against an emotion effect
+- key: saving-throws-against-emotion-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-    when: emotion
+    text: When you roll a success, the result is one degree better.
+    when: against an emotion effect

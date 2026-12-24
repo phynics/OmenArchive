@@ -12,16 +12,17 @@ description: You are easily able to ward off attempts to play on your fears and 
 mechanicsScope: mixed
 foundryID: cRMUYCnkkE9lSEhh
 rules:
-- key: saving-throws-emotion-success-note
+- key: saving-throws-against-emotion-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-    when: the effect has the emotion trait
-- key: saving-throws-emotion-gutsy-critical-failure-note
+    text: When you roll a success, the result is one degree better.
+    when: against an emotion effect
+- key: saving-throws-against-emotion-critical-failure-note
   effect: core/add-note
+  prerequisites:
+  - has: '@ancestry.halfling.heritages.gutsy-halfling'
   inputs:
     target: saving-throws
-    text: When you roll a critical failure on a saving throw, the result is one degree
-      better.
-    when: the effect has the emotion trait; you have the Gutsy Halfling heritage
+    text: When you roll a critical failure, the result is one degree better.
+    when: against an emotion effect

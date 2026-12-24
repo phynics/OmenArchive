@@ -9,11 +9,7 @@ description: You have made great progress in your personal studies of enlightenm
   When you roll a critical failure on the chosen type of save, you get a failure instead.
   When you roll a failure on the chosen type of save against an effect that deals
   damage, you take half damage.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: A note names a save in the record, and this feature's save is the
-  one chosen with the first or second Path to Perfection. Its notes on rolls are in
-  its text.
+mechanicsScope: builder
 foundryID: haoTkr2U5k7kaAKN
 rules:
 - key: choice-monk-third-path-to-perfection-path
@@ -38,3 +34,51 @@ rules:
         inputs:
           savingThrow: {choice: $.monk.second-path-to-perfection.save}
           rank: legendary
+- key: note-fortitude-degree-of-success
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: fortitude, rank: legendary}
+  inputs:
+    target: fortitude
+    text: When you roll a critical failure on a Fortitude save, the result is one
+      degree better.
+- key: note-fortitude-half-damage
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: fortitude, rank: legendary}
+  inputs:
+    target: fortitude
+    text: When you roll a failure, you take half damage.
+    when: against an effect that deals damage
+- key: note-reflex-degree-of-success
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: reflex, rank: legendary}
+  inputs:
+    target: reflex
+    text: When you roll a critical failure on a Reflex save, the result is one degree
+      better.
+- key: note-reflex-half-damage
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: reflex, rank: legendary}
+  inputs:
+    target: reflex
+    text: When you roll a failure, you take half damage.
+    when: against an effect that deals damage
+- key: note-will-degree-of-success
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: will, rank: legendary}
+  inputs:
+    target: will
+    text: When you roll a critical failure on a Will save, the result is one degree
+      better.
+- key: note-will-half-damage
+  effect: core/add-note
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: will, rank: legendary}
+  inputs:
+    target: will
+    text: When you roll a failure, you take half damage.
+    when: against an effect that deals damage

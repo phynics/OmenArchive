@@ -19,11 +19,11 @@ description: 'This tarnished necklace can be attuned only by someone who is holy
   a personal symbol if you don''t have a deity. You receive a +3 item bonus to Religion
   and a +1 circumstance bonus to saves against holy and unholy effects.
 
-  Activate—Presence 2 \(concentrate, manipulate\)
+  **Activate—Presence** 2 \(concentrate, manipulate\)
 
-  Frequency once per day
+  **Frequency** once per day
 
-  Effect The symbol casts 6th-rank [Bane](omen://spell/bane?source=paizo-pathfinder-player-core),
+  **Effect** The symbol casts 6th-rank [Bane](omen://spell/bane?source=paizo-pathfinder-player-core),
   [Bless](omen://spell/bless?source=paizo-pathfinder-player-core), [Divine Wrath](omen://spell/divine-wrath?source=paizo-pathfinder-player-core),
   or [Cleanse Affliction](omen://spell/cleanse-affliction?source=paizo-pathfinder-player-core).
   Add 6th-rank [Summon Celestial](omen://spell/summon-celestial?source=paizo-pathfinder-player-core)
@@ -32,7 +32,7 @@ description: 'This tarnished necklace can be attuned only by someone who is holy
 
   The counteract DC of these effects is 38, and the counteract modifier is +28.
 
-  Craft Requirements You must be holy or unholy.'
+  **Craft Requirements** You must be holy or unholy.'
 mechanicsScope: builder
 foundryID: C7FeT7eVuwRnLhJy
 rules:
@@ -42,10 +42,10 @@ rules:
     target: religion
     amount: 3
     type: item
-- key: saving-throws-circumstance-bonus-holy-or-unholy
+- key: saving-throws-circumstance-bonus-against-holy
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: circumstance
-    when: the effect has the holy trait or the effect has the unholy trait
+    when: against a holy or unholy effect

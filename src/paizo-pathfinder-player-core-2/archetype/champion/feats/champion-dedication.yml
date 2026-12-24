@@ -46,12 +46,7 @@ description: 'Choose a deity. You are bound by your deity''s anathema and gain t
   types granted to you by this feat. If you have a class feature that grants you expert
   proficiency in unarmored defense and you''re 13th level or higher, you also become
   an expert in the armor types granted to you by this feat.'
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'The 13th-level clause (expert in light, medium and heavy armor
-  for a character with expert unarmored defense) is only approximated: these ranks
-  rise with any armor rank the character gains, unarmored defense included, and are
-  not capped at expert.'
+mechanicsScope: builder
 foundryID: 0YjetnLVIUz9zQt5
 rules:
 - key: choice-deity-name
@@ -293,6 +288,36 @@ rules:
           armor: {category: heavy}
           rank: trained
           selfScaling: true
+- key: armor-expert-light
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.champion-dedication.armor
+      equals: {type: core/string, value: light-and-medium}
+  inputs:
+    armor: {category: light}
+    rank: expert
+- key: armor-expert-medium
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.champion-dedication.armor
+      equals: {type: core/string, value: light-and-medium}
+  inputs:
+    armor: {category: medium}
+    rank: expert
+- key: armor-expert-heavy
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.champion-dedication.armor
+      equals: {type: core/string, value: heavy}
+  inputs:
+    armor: {category: heavy}
+    rank: expert
 - key: grant-deity-benefits-champions-aura
   effect: core/add-feature@2
   inputs:

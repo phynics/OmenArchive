@@ -19,17 +19,17 @@ description: 'As kin to dragonkind, you project unflappable confidence \(that co
 mechanicsScope: mixed
 foundryID: SPyvwsiSghySIEw2
 rules:
-- key: intimidation-circumstance-bonus-demoralize-s-level
+- key: intimidation-circumstance-bonus-demoralize-level
   effect: core/add-modifier@2
   inputs:
     target: intimidation
     amount: 1
     type: circumstance
-    when: Demoralize; the target's level at most your level
-- key: saving-throws-fear-success-note
+    when: to Demoralize a target of your level or lower
+- key: saving-throws-against-fear-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-      When you roll a failure on a saving throw, the result is one degree worse.
-    when: the effect has the fear trait
+    text: When you roll a success, the result is one degree better. When you roll
+      a failure, the result is one degree worse.
+    when: against a fear effect

@@ -22,26 +22,27 @@ description: 'This high-grade silver buckler \(Hardness 6, HP 24, BT 12\) is pol
   to a mirrorlike sheen. The shield functions as a [Spellguard Shield](omen://item/spellguard-shield)
   that can also reflect spells.
 
-  Activate—Reflect Spell R \(concentrate\)
+  **Activate—Reflect Spell** R \(concentrate\)
 
-  Frequency once per day
+  **Frequency** once per day
 
-  Trigger You''re targeted by a spell
+  **Trigger** You''re targeted by a spell
 
-  Requirements The reflecting shield is raised
+  **Requirements** The reflecting shield is raised
 
-  Effect You attempt to reflect the spell on its caster. The shield attempts to counteract
-  the spell, with a counteract rank of 9th and a counteract modifier of +30. If the
-  spell is successfully counteracted, it''s turned back on its caster
+  **Effect** You attempt to reflect the spell on its caster. The shield attempts to
+  counteract the spell, with a counteract rank of 9th and a counteract modifier of
+  +30. If the spell is successfully counteracted, it''s turned back on its caster
 
-  Craft Requirements The initial raw materials must include at least 2,750 gp of silver.'
+  **Craft Requirements** The initial raw materials must include at least 2,750 gp
+  of silver.'
 mechanicsScope: mixed
 foundryID: La9qYc5NHsg423Jb
 rules:
-- key: saving-throws-circumstance-bonus-shield-raised-spell
+- key: saving-throws-circumstance-bonus-against-spell
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: circumstance
-    when: your shield is raised; the spell targets you; the effect is a spell
+    when: against a spell that targets you while your shield is raised

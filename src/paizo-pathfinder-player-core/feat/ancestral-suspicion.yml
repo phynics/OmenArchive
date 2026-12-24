@@ -16,24 +16,24 @@ description: Long-lived elves have seen civilizations rise and fall, often at th
 mechanicsScope: mixed
 foundryID: scNrNhnGTgPIzoj7
 rules:
-- key: saving-throws-circumstance-bonus-would-make
+- key: saving-throws-circumstance-bonus-against-would-make
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 2
     type: circumstance
-    when: the effect would make you controlled
+    when: against an effect that would make you controlled
 - key: perception-circumstance-bonus-sense-motive-ancestral
   effect: core/add-modifier@2
   inputs:
     target: perception
     amount: 2
     type: circumstance
-    when: Sense Motive; Ancestral Suspicion
-- key: saving-throws-would-make-controlled-success-note
+    when: to Sense Motive with Ancestral Suspicion
+- key: saving-throws-against-would-make-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
     text: When you roll a success on a saving throw against an effect that would make
       you controlled, you get a critical success instead.
-    when: the effect would make you controlled
+    when: against an effect that would make you controlled

@@ -13,16 +13,16 @@ description: You've spent more than your share of time in an alchemy lab. You ha
 mechanicsScope: mixed
 foundryID: QE8asCPqyrdenll0
 rules:
-- key: saving-throws-circumstance-bonus-disease-or-poison
+- key: saving-throws-circumstance-bonus-against-disease
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: circumstance
-    when: the effect has the disease trait or the effect has the poison trait
-- key: saving-throws-disease-or-poison-success-note
+    when: against a disease or poison effect
+- key: saving-throws-against-disease-or-poison-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-    when: the effect has the disease trait or the effect has the poison trait
+    text: When you roll a success, the result is one degree better.
+    when: against a disease or poison effect

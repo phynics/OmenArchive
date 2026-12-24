@@ -13,23 +13,23 @@ description: You've heard the Call, and by resisting it, you've developed a bulw
 mechanicsScope: mixed
 foundryID: 2vlQ09QIBli5u9Gz
 rules:
-- key: will-circumstance-bonus-mental
+- key: will-circumstance-bonus-against-mental
   effect: core/add-modifier@2
   inputs:
     target: will
     amount: 1
     type: circumstance
-    when: mental
-- key: saving-throws-mental-would-make-success-note
+    when: against a mental effect
+- key: saving-throws-against-mental-would-make-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
     text: When you roll a success on an saving throw against a mental effect that
       would make you controlled, you get a critical success instead.
-    when: mental; the effect would make you controlled
-- key: saving-throws-mental-would-make-success-note-2
+    when: against a mental effect that would make you controlled
+- key: saving-throws-against-mental-would-make-success-note-2
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-    when: mental; the effect would make you controlled
+    text: When you roll a success, the result is one degree better.
+    when: against a mental effect that would make you controlled

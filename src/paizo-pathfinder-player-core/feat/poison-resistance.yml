@@ -6,24 +6,24 @@ type: class
 traits:
 - alchemist
 - druid
-description: 'Alchemist Repeated exposure to toxic reagents has fortified your body
-  against poisons of all kinds.
+description: '**Alchemist** Repeated exposure to toxic reagents has fortified your
+  body against poisons of all kinds.
 
-  Druid Your affinity for the natural world grants you protection against some of
-  its dangers.
+  **Druid** Your affinity for the natural world grants you protection against some
+  of its dangers.
 
   You gain poison resistance equal to half your level, and you gain a +1 status bonus
   to saving throws against poisons.'
 mechanicsScope: mixed
 foundryID: 0lieFKdwgNVXep7u
 rules:
-- key: saving-throws-status-bonus-poison
+- key: saving-throws-status-bonus-against-poison
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: status
-    when: poison
+    when: against a poison effect
 - key: resistance-poison
   effect: core/add-resistance@3
   inputs:

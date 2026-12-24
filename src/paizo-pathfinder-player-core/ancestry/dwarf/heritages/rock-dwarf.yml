@@ -13,17 +13,17 @@ description: 'Your ancestors lived and worked among the ancient stones of the mo
   only half the distance.'
 mechanicsScope: builder
 rules:
-- key: fortitude-and-reflex-circumstance-bonus-shove
+- key: fortitude-and-reflex-circumstance-bonus-against
   effect: core/add-modifier@2
   inputs:
     target: [fortitude, reflex]
     amount: 2
     type: circumstance
-    when: Shove or Trip or Reposition
-- key: saving-throws-circumstance-bonus-would-move
+    when: against Shove, Trip or Reposition
+- key: saving-throws-circumstance-bonus-against-would-move
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 2
     type: circumstance
-    when: the effect would move you or the effect would knock you prone
+    when: against an effect that would move you or knock you prone

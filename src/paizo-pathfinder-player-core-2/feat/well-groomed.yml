@@ -14,16 +14,16 @@ description: You are fastidious about keeping clean. You gain a +2 circumstance 
 mechanicsScope: mixed
 foundryID: h11M3QrIHKLj2ezy
 rules:
-- key: saving-throws-circumstance-bonus-disease
+- key: saving-throws-circumstance-bonus-against-disease
   effect: core/add-modifier@2
   inputs:
     target: saving-throws
     amount: 1
     type: circumstance
-    when: the effect has the disease trait
-- key: saving-throws-disease-success-note
+    when: against a disease effect
+- key: saving-throws-against-disease-success-note
   effect: core/add-note
   inputs:
     target: saving-throws
-    text: When you roll a success on a saving throw, the result is one degree better.
-    when: the effect has the disease trait
+    text: When you roll a success, the result is one degree better.
+    when: against a disease effect

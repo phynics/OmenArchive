@@ -22,36 +22,26 @@ description: 'A glamorous buckler \(Hardness 3, HP 6, BT 3\) is lavishly decorat
   with gilding and inset gemstones that glitter in the light. While you have it raised,
   the glamorous buckler grants you a +1 item bonus to Deception checks to Feint.
 
-  Activate—Dazzling Feint f \(concentrate\)
+  **Activate—Dazzling Feint** f \(concentrate\)
 
-  Frequency once per day
+  **Frequency** once per day
 
-  Trigger You Feint
+  **Trigger** You Feint
 
-  Requirements You have the glamorous buckler raised
+  **Requirements** You have the glamorous buckler raised
 
-  Effect As you Feint, the glamorous buckler sparkles mightily. On a successful Feint,
-  the target is [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  **Effect** As you Feint, the glamorous buckler sparkles mightily. On a successful
+  Feint, the target is [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
   for 1 round.
 
-  Hardness
-
-  HP
-
-  BT
-
-  3
-
-  6
-
-  3'
+  Hardness 3, HP 6, BT 3'
 mechanicsScope: builder
 foundryID: IxuDS3POB6EH8TVN
 rules:
-- key: deception-item-bonus-feint-shield-raised
+- key: deception-item-bonus-feint-while-shield-raised
   effect: core/add-modifier@2
   inputs:
     target: deception
     amount: 1
     type: item
-    when: Feint; your shield is raised
+    when: to Feint while your shield is raised

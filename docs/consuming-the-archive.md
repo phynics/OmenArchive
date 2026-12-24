@@ -109,6 +109,7 @@ Records contain two categories of information:
 
 These fields represent standard tabletop RPG text and parameters intended for display, search, and manual reference:
 * `name`, `description`, `traits`, `source`
+  * `description` is inline Markdown: links to records (see section 4), and `**bold**` for a name that opens a paragraph or a list item (`**Heightened \(+1\)** The damage increases by 1d4.`). A table is written as lines: one line that names every cell for a table with one row (`Hardness 5, HP 20, BT 10`), else a line for each row that opens with its first cell (`Low-grade: Hardness 5, HP 20, BT 10`).
 * `level` (feats, items, ancestries), `rank` (spells)
 * `requirements`, `trigger`, `cost`, `prerequisites`
 * Outcome descriptions (`success`, `criticalSuccess`, `failure`, `criticalFailure`)

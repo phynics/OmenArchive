@@ -9,13 +9,64 @@ prerequisites:
 - text: Monk Dedication
   has: '@archetype.monk.feats.monk-dedication'
 - text: expert in at least one saving throw
-  unsupported: Unsupported prerequisite for source 1ZbLYY5m2YALrrgA "expert in at
-    least one saving throw".
-  diagnostic: true
+  anyOf:
+  - hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
+  - hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
+  - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
 description: Choose one saving throw \(Fortitude, Reflex, or Will\) in which you are
   an expert. Your proficiency rank in the chosen saving throw increases to master.
 mechanicsScope: mixed
 unsupportedCategory: choice
-unsupportedReason: 'Its choice of a saving throw you''re an expert in, which becomes
-  master, is not offered yet: no rule reads a saving throw''s rank.'
+unsupportedReason: 'Its list also offers a saving throw you''re already a master in,
+  which gains nothing: choose one you''re an expert in.'
 foundryID: 1ZbLYY5m2YALrrgA
+rules:
+- key: options-save
+  effect: core/declare-list@2
+  level: 12
+  inputs:
+    list: $.feats.perfections-path.save-options
+    valueType: core/saving-throw
+- key: allow-save-fortitude
+  effect: core/add-to-list
+  level: 12
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
+  inputs:
+    list: $.feats.perfections-path.save-options
+    value: {type: core/saving-throw, literal: fortitude}
+- key: allow-save-reflex
+  effect: core/add-to-list
+  level: 12
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
+  inputs:
+    list: $.feats.perfections-path.save-options
+    value: {type: core/saving-throw, literal: reflex}
+- key: allow-save-will
+  effect: core/add-to-list
+  level: 12
+  prerequisites:
+  - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
+  inputs:
+    list: $.feats.perfections-path.save-options
+    value: {type: core/saving-throw, literal: will}
+- key: choice-save
+  level: 12
+  prerequisites:
+  - anyOf:
+    - hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
+    - hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
+    - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
+  choice:
+    name: $.feats.perfections-path.save
+    label: Saving Throw
+    optionsFrom: $.feats.perfections-path.save-options
+    type: core/saving-throw
+    cases: [fortitude, reflex, will]
+- key: chosen-save-master
+  effect: core/add-saving-throw@2
+  level: 12
+  inputs:
+    savingThrow: {choice: $.feats.perfections-path.save}
+    rank: master

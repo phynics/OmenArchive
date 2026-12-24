@@ -91,7 +91,10 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   term, `all-damage` included); `add-defense {defense, type, value?, when?}` grants a weakness (with its `value`), an
   immunity, or `healing` by an energy other than vitality (`type: void`, void healing).
 - **Situations.** `when` on a sense, a resistance, a defense or a Speed other than land is the situation as the
-  player reads it (`when: raging`). The sheet shows the entry with it and toggles nothing.
+  player reads it (`when: while raging`). The sheet shows the entry with it and toggles nothing.
+- **Conditions are phrases.** Every `when` finishes the sentence of its rule, so it opens with "to", "against", "with",
+  "using", "while", "when", "for" or "in" (`when: to Demoralize a target of your level or lower`), and joins its parts
+  into one phrase with no semicolon. A bonus for the use of the record itself has the record's name (`when: Nimble Dodge`).
 - **Weapons and armor.** `add-weapon-proficiency {weapons, rank}` and `add-armor-proficiency {armor, rank}` take a
   filter, a record or a choice, and no other kind of value. A filter names what it narrows to and leaves out what it
   doesn't: `weapons: {category: martial}`, `{group: sword}`, `{category: advanced, group: sword}`,
