@@ -53,6 +53,8 @@ Before submitting a pull request, determine whether the change belongs in OmenAr
 3. **Structured System Fields (e.g., Hit Points, Speeds, Actions)**:
    - Check if the upstream source matches the printed Remaster book. If upstream is outdated, update the file and report the issue.
 
+**Proposing a correction:** cite the source, either Paizo's errata document or the book's printing and page number. Quote only text published under the ORC License.
+
 ## Corpus Manifests and Migrations
 
 The `docs/` directory contains critical metadata artifacts that track upstream provenance and historic path migrations:
