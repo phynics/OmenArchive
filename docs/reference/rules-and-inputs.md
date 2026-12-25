@@ -122,7 +122,9 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
 - **Vocabulary terms.** A weapon group, damage type, terrain, crafting specialty or roll target is a term of a vocabulary
   the mechanics descriptor declares (its `vocabularies`), and a book adds terms in its `publication.yml`. The check accepts
   a term from the descriptor or from any publication of the archive, and names the term it does not know. A resistance's
-  `type` is a `damage-type` term. See [Archive Format and Repository
+  `type` is a `damage-type` term. Four inputs take a word from a closed list: `add-speed`'s `movement` (`land`, `climb`,
+  `swim`, `fly`, `burrow`), `add-modifier`'s `type` (`item`, `status`, `circumstance`, `untyped`), `add-resource-pool`'s
+  `refresh` (`daily`, `manual`) and `add-trait`'s `as` (`ancestry`). See [Archive Format and Repository
   Layout](format-and-layout.md#publication-manifests).
 - **Resource pools.** `add-resource-pool {name, maximum, itemLevel?, refresh?, craftable?}` declares a count the player
   spends and refills at the table. `maximum` and `itemLevel` are sheet values (`maximum: (add 2 $.attributes.int)`).
@@ -143,6 +145,9 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   record: `hasSense: darkvision` is met by a character with that sense from any source.
 - **Record inputs** are named by their role, not their type: `feat:`, `feature:`, `heritage:`, `spell:`, `item:`,
   `action:` (never `featId`), each taking an `@` reference.
+- **Granted items.** `add-item {item, quantity, entryId?}` gives the character an item. Leave `entryId` out: the granted
+  entry is identified by its source, its rule and its item. Where a record writes one, keep it, because a player's
+  changes to the granted item are saved under it.
 - **Ranks.** A proficiency rank is a word (`untrained`, `trained`, `expert`, `master` or `legendary`) under one input
   name, `rank`, on every effect that takes one: `rank: expert`. `add-skill-increase {skill, rank}` raises the skill to
   `rank`. A number is not a rank, and `rank` means only a proficiency rank, and an expression compares a rank read with a rank word (see [Sheet Expressions](expressions.md#ranks)): a spell's rank keeps the names
