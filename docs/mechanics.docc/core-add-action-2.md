@@ -10,9 +10,13 @@ Effect `add-action`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 |---|---|---|
 | `action` | `action-id` | yes |
 
+## Writes
+
+- domain `record`, name input `action`
+
 ## Usage in the archive
 
-Used by 27 rules.
+Used by 53 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/hobgoblin/heritages/elfbane-hobgoblin.yml`:
 

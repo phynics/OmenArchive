@@ -13,9 +13,13 @@ Effect `add-resistance`, revision 3, from module `me.atkn.omen.pf2e.playercore`.
 | `exceptions` | `string` | no, default `""` |
 | `when` | `string` | no |
 
+## Writes
+
+- domain `resistance`, name input `type`
+
 ## Usage in the archive
 
-Used by 33 rules.
+Used by 27 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/winter-catfolk.yml`:
 
@@ -24,5 +28,5 @@ Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/winter-
   inputs:
     type: cold
     value: (max 1 (divide $.level 2))
-  key: cold-resistance
+  key: resistance-1
 ```

@@ -19,7 +19,15 @@ description: 'You''ve continued to refine the knowledge and skills you''ve gaine
   either make you trained in the skill you chose with Ancestral Longevity or make
   you an expert in the skill you chose with Expert Longevity.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its skill training is not applied yet. Its notes on rolls are in
-  its text.
+unsupportedCategory: text
+unsupportedReason: Its offer to retrain a skill increase is not applied. Change the
+  increase yourself.
 foundryID: vfuHVSuExvtyajkW
+rules:
+- key: daily-skill
+  effect: core/add-skill-increase@3
+  level: 9
+  inputs:
+    rank: expert
+    until: daily-preparations
+    after: '@feat.ancestral-longevity'

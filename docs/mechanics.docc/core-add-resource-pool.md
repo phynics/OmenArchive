@@ -20,7 +20,7 @@ Effect `add-resource-pool`, revision 1, from module `me.atkn.omen.pf2e.playercor
 
 ## Usage in the archive
 
-Used by 4 rules.
+Used by 6 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/advanced-alchemy.yml`:
 
@@ -31,6 +31,7 @@ Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/advanced
       all:
       - trait: alchemical
       - trait: consumable
+    itemLevel: $.level
     maximum: 4
     name: advanced-alchemy
     refresh: daily

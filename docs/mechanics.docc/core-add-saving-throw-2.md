@@ -17,9 +17,9 @@ Effect `add-saving-throw`, revision 2, from module `me.atkn.omen.pf2e.playercore
 
 ## Usage in the archive
 
-Used by 73 rules.
+Used by 61 rules.
 
-Example, from `paizo-pathfinder-player-core-2/class/alchemist/features/chemical-hardiness.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/barbarian/feats/juggernauts-fortitude.yml`:
 
 ```yaml
 - effect: core/add-saving-throw@2
@@ -27,5 +27,4 @@ Example, from `paizo-pathfinder-player-core-2/class/alchemist/features/chemical-
     rank: master
     savingThrow: fortitude
   key: fortitude-master
-  level: 11
 ```

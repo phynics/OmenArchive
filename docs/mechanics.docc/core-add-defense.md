@@ -13,16 +13,21 @@ Effect `add-defense`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 | `value` | `sheet-value` | no |
 | `when` | `string` | no |
 
+## Writes
+
+- domain `defense`, name input `type`
+
 ## Usage in the archive
 
 Used by 2 rules.
 
-Example, from `paizo-pathfinder-player-core-2/versatile-heritage/dhampir.yml`:
+Example, from `paizo-pathfinder-player-core-2/feat/nudge-the-scales.yml`:
 
 ```yaml
 - effect: core/add-defense
   inputs:
     defense: healing
     type: void
+    when: while aligned with death
   key: void-healing
 ```

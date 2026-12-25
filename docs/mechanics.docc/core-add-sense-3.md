@@ -19,7 +19,7 @@ Effect `add-sense`, revision 3, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 35 rules.
+Used by 37 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/hunting-catfolk.yml`:
 

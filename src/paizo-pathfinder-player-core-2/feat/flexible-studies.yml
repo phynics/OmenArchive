@@ -11,8 +11,11 @@ description: You've collected a cross-section of information on various discipli
   your choice. This proficiency lasts until you prepare again. As this proficiency
   is temporary, you can't use it as a prerequisite for a permanent character option
   like a skill increase or a feat.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its skill training is not applied yet. Its notes on rolls are in
-  its text.
+mechanicsScope: builder
 foundryID: 9bgl6qYWKHzqWZj0
+rules:
+- key: daily-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: trained
+    until: daily-preparations

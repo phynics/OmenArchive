@@ -4,10 +4,6 @@ Module `me.atkn.omen.pf2e.playercore`, revision 1. Depends on: none.
 
 Rules refer to it with the alias `core`, declared in a publication's `mechanicsModules`.
 
-## State keys
-
-- `formula-families`: `formula-families`
-
 ## Lists
 
 Character lists the module declares for the engine. Rules add to and read them like a list a record declares (<doc:character-lists>).
@@ -18,6 +14,9 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.class.key-attribute-options` | `attribute` | Key attribute options |
 | `$.skills.substitutions` | entries of `skill` (`skill`), `substitute` (`skill`) | Skill substitutions |
 | `$.crafting.formulas` | any record under `omen://item` | Formulas |
+| `$.languages.picks` | `int` | Language picks |
+| `$.languages.granted` | `language` | Granted languages |
+| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`) | Unarmed attacks |
 
 ## Reads
 
@@ -33,11 +32,20 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.feats.<feat>.class-dc` | `int` | sheet | The class DC a feat uses |
 | `$.skills.<skill>.rank` | `int`, compared with a `rank` word | builder | The skill's proficiency rank, compared with a rank word |
 | `$.armor.<unarmored, light, medium or heavy>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that kind of armor, compared the same way |
+| `$.saves.<fortitude, reflex or will>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that saving throw, compared the same way |
+| `$.feats.<feat>.copies` | a list of `int` | builder | One item for each copy of that feat the character has, granted copies included |
 | `$.archetype.<archetype>.feat-count` | `int` | builder | How many feats the character has from that archetype, dedication included |
 | `$.spellcasting.proficiency` | `int`, compared with a `rank` word | builder | The character's spell attack and spell DC rank, compared the same way |
+| `$.speed.land` | `int` | builder | The character's land Speed in feet |
+| `$.armor.worn.category` | `int`, compared with a `armor-category` word | sheet | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
+| `$.shield.held.ac-bonus` | `int` | sheet | The bonus to Armor Class the held shield gives when raised, 0 with none |
+| `$.shield.held.level` | `int` | sheet | The held shield's item level, 0 with none |
 | `$.class.hit-points` | `int` | builder | The hit points the class record states |
 | `$.ancestry.hit-points` | `int` | builder | The hit points the ancestry record states |
 | `$.heritage.hit-points` | `int` | builder | The hit points the heritage record states |
+| `$.strike.rank` | `int`, compared with a `rank` word | strike | The proficiency rank of the Strike whose damage is worked out, compared with a rank word |
+| `$.strike.melee` | `int` | strike | 1 when the Strike whose damage is worked out is melee, 0 when it is ranged |
+| `$.strike.traits` | a list of `string` | strike | The traits of the weapon or unarmed attack of the Strike whose damage is worked out |
 
 ## Value types
 
@@ -48,28 +56,30 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `attribute` | 1 | `{"kind":"enum","values":["str","dex","con","int","wis","cha"]}` |
 | `bool` | 1 | `{"kind":"boolean"}` |
 | `crafting-specialty` | 1 | `{"kind":"vocabulary","name":"crafting-specialty"}` |
+| `damage-type` | 1 | `{"kind":"vocabulary","name":"damage-type"}` |
 | `domain-id` | 1 | `{"kind":"string"}` |
-| `feat-choice-settings` | 1 | `{"additionalProperties":true,"kind":"object","properties":{},"required":[]}` |
+| `feat-choice-settings` | 1 | `{"kind":"map","values":{"kind":"oneOf","options":[{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["fixed"]},"value":{"additionalProperties":false,"kind":"object","properties":{"payload":{"kind":"any"},"revision":{"kind":"integer"},"typeID":{"kind":"string"}},"required":["payload","revision","typeID"]}},"required":["kind","value"]},{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["from"]},"values":{"items":{"additionalProperties":false,"kind":"object","properties":{"payload":{"kind":"any"},"revision":{"kind":"integer"},"typeID":{"kind":"string"}},"required":["payload","revision","typeID"]},"kind":"array"}},"required":["kind","values"]},{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["choice"]},"name":{"kind":"string"}},"required":["kind","name"]}]}}` |
 | `feat-id` | 1 | `{"kind":"string"}` |
 | `feature-id` | 1 | `{"kind":"string"}` |
-| `formula-families` | 1 | `{"items":{"kind":"string"},"kind":"array"}` |
 | `heritage-id` | 1 | `{"kind":"string"}` |
 | `int` | 1 | `{"kind":"integer"}` |
 | `item-id` | 1 | `{"kind":"string"}` |
 | `item-id-list` | 1 | `{"items":{"kind":"string"},"kind":"array"}` |
+| `language` | 1 | `{"kind":"vocabulary","name":"language"}` |
 | `list-display` | 1 | `{"kind":"enum","values":["items","count","hidden"]}` |
 | `list-entry` | 1 | `{"kind":"any"}` |
 | `list-item` | 1 | `{"kind":"any"}` |
 | `list-path` | 1 | `{"kind":"string"}` |
-| `list-value-type` | 1 | `{"kind":"any"}` |
+| `list-value-type` | 1 | `{"kind":"oneOf","options":[{"kind":"string"},{"additionalProperties":false,"kind":"object","properties":{"records":{"kind":"string"}},"required":["records"]},{"additionalProperties":false,"kind":"object","properties":{"entry":{"kind":"map","values":{"kind":"oneOf","options":[{"kind":"string"},{"additionalProperties":false,"kind":"object","properties":{"records":{"kind":"string"}},"required":["records"]}]}}},"required":["entry"]}]}` |
 | `proficiency-rank` | 1 | `{"kind":"enum","values":[0,2,4,6,8]}` |
 | `resource-filter` | 1 | `{"additionalProperties":true,"kind":"object","properties":{},"required":[]}` |
-| `roll-description` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"description":{"items":{"additionalProperties":false,"kind":"object","properties":{"action":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]},"anyAttack":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anyAttribute":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anyNonPerceptionSavingThrow":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anySavingThrow":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anySkill":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"attribute":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"enum","values":["str","dex","con","int","wis","cha"]}},"required":["_0"]},"perception":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"savingThrow":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"enum","values":["fortitude","reflex","will","perception"]}},"required":["_0"]},"skill":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"acrobatics":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"arcana":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"athletics":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"crafting":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"deception":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"diplomacy":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"intimidation":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"lore":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]},"medicine":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"nature":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"occultism":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"performance":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"religion":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"society":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"stealth":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"survival":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"thievery":{"additionalProperties":false,"kind":"object","properties":{},"required":[]}},"required":[]}},"required":["_0"]},"speed":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"spellAttack":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"weaponAttack":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"filter":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"group":{"kind":"vocabulary","name":"weapon-group"},"kind":{"additionalProperties":false,"kind":"object","properties":{"advanced":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"any":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anyNonAdvanced":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"martial":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"simple":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"unarmed":{"additionalProperties":false,"kind":"object","properties":{},"required":[]}},"required":[]}},"required":["group","kind"]}},"required":["_0"]},"specific":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]}},"required":[]}},"required":["_0"]}},"required":[]},"kind":"array"}},"required":[]}` |
-| `saving-throw` | 1 | `{"kind":"enum","values":["fortitude","reflex","will","perception"]}` |
+| `roll-description` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"description":{"items":{"additionalProperties":false,"kind":"object","properties":{"action":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]},"anyAttack":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anyAttribute":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anySavingThrow":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anySkill":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"armorClass":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"attribute":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"enum","values":["str","dex","con","int","wis","cha"]}},"required":["_0"]},"initiative":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"meleeStrikeDamage":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"perception":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"savingThrow":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"enum","values":["fortitude","reflex","will"]}},"required":["_0"]},"skill":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"acrobatics":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"arcana":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"athletics":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"crafting":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"deception":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"diplomacy":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"intimidation":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"lore":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]},"medicine":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"nature":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"occultism":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"performance":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"religion":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"society":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"stealth":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"survival":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"thievery":{"additionalProperties":false,"kind":"object","properties":{},"required":[]}},"required":[]}},"required":["_0"]},"speed":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"spellAttack":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"strikeDamage":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"weaponAttack":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"filter":{"additionalProperties":false,"kind":"object","properties":{"_0":{"additionalProperties":false,"kind":"object","properties":{"group":{"kind":"vocabulary","name":"weapon-group"},"kind":{"additionalProperties":false,"kind":"object","properties":{"advanced":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"any":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"anyNonAdvanced":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"martial":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"simple":{"additionalProperties":false,"kind":"object","properties":{},"required":[]},"unarmed":{"additionalProperties":false,"kind":"object","properties":{},"required":[]}},"required":[]}},"required":["group","kind"]}},"required":["_0"]},"specific":{"additionalProperties":false,"kind":"object","properties":{"_0":{"kind":"string"}},"required":["_0"]}},"required":[]}},"required":["_0"]}},"required":[]},"kind":"array"}},"required":[]}` |
+| `saving-throw` | 1 | `{"kind":"enum","values":["fortitude","reflex","will"]}` |
 | `sheet-value` | 1 | `{"kind":"any"}` |
 | `skill` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["acrobatics","arcana","athletics","crafting","deception","diplomacy","intimidation","medicine","nature","occultism","performance","religion","society","stealth","survival","thievery","lore"]},"name":{"kind":"string"}},"required":["kind"]}` |
 | `string` | 1 | `{"kind":"string"}` |
 | `terrain` | 1 | `{"kind":"vocabulary","name":"terrain"}` |
+| `trait-list` | 1 | `{"items":{"kind":"string"},"kind":"array"}` |
 | `uuid` | 1 | `{"kind":"string"}` |
 | `weapon-designation` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["filter","specific"]},"name":{"kind":"string"},"weaponGroup":{"kind":"vocabulary","name":"weapon-group"},"weaponKind":{"kind":"enum","values":["unarmed","simple","martial","advanced","any","any-non-advanced"]}},"required":["kind"]}` |
 | `weapon-group` | 1 | `{"kind":"vocabulary","name":"weapon-group"}` |
@@ -84,26 +94,19 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 - <doc:core-add-defense>
 - <doc:core-add-feat-3>
 - <doc:core-add-feature-2>
-- <doc:core-add-formulas>
-- <doc:core-add-heritage>
 - <doc:core-add-hit-points-2>
 - <doc:core-add-item-3>
 - <doc:core-add-modifier-2>
 - <doc:core-add-note>
 - <doc:core-add-perception>
-- <doc:core-add-resistance-2>
+- <doc:core-add-resistance-3>
 - <doc:core-add-resource-pool>
 - <doc:core-add-saving-throw-2>
-- <doc:core-add-sense-2>
-- <doc:core-add-skill-increase-2>
-- <doc:core-add-specialty-crafting>
-- <doc:core-add-speed>
-- <doc:core-add-terrain-expertise>
+- <doc:core-add-sense-3>
+- <doc:core-add-skill-increase-3>
+- <doc:core-add-speed-2>
 - <doc:core-add-to-list>
 - <doc:core-add-trait>
-- <doc:core-add-weapon-critical-specialization>
 - <doc:core-add-weapon-die-step>
 - <doc:core-add-weapon-proficiency-3>
 - <doc:core-declare-list-2>
-- <doc:core-extend-class-key-attribute>
-- <doc:core-substitute-skill>

@@ -10,9 +10,13 @@ Effect `increase-spell-proficiency`, revision 2, from module `me.atkn.omen.pf2e.
 |---|---|---|
 | `rank` | `proficiency-rank` | yes |
 
+## Writes
+
+- domain `spell-proficiency`, name `spell-proficiency`
+
 ## Usage in the archive
 
-Used by 42 rules.
+Used by 63 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/beastmaster/feats/beastmaster-dedication.yml`:
 

@@ -15,6 +15,28 @@ Effect `allow-known-spells`, revision 1, from module `me.atkn.omen.pf2e.playerco
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
+## Writes
+
+- domain `known-spell-allowance`, name `known-spell-allowance`
+
 ## Usage in the archive
 
-Used by 0 rules.
+Used by 63 rules.
+
+Example, from `paizo-pathfinder-player-core-2/archetype/oracle/feats/basic-oracle-spellcasting.yml`:
+
+```yaml
+- effect: spellcasting/allow-known-spells
+  inputs:
+    count: 1
+    filter:
+      all:
+      - type: spell
+      - spell.tradition: divine
+      - rarity: common
+    pick:
+      rank: 1
+    source: oracle-archetype-spells
+  key: known-4-spell-1
+  level: 4
+```

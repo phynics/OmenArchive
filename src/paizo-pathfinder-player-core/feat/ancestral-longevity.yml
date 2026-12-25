@@ -15,8 +15,11 @@ description: You have accumulated a vast array of lived knowledge over the years
   the trained proficiency rank in one skill of your choice. This proficiency lasts
   until you prepare again. Since this proficiency is temporary, you can't use it as
   a prerequisite for a skill increase or a permanent character option like a feat.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its skill training is not applied yet. Its notes on rolls are in
-  its text.
+mechanicsScope: builder
 foundryID: WoLh16gyDp8y9WOZ
+rules:
+- key: daily-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: trained
+    until: daily-preparations

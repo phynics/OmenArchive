@@ -14,9 +14,14 @@ Effect `add-feat`, revision 3, from module `me.atkn.omen.pf2e.playercore`.
 
 Derived from the rule key, never written: `selectionId`.
 
+## Writes
+
+- domain `record`, name input `feat`
+- domain `feat-granted`, name `feat`
+
 ## Usage in the archive
 
-Used by 100 rules.
+Used by 185 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/nine-lives-catfolk.yml`:
 

@@ -19,15 +19,14 @@ Effect `add-note`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 80 rules.
+Used by 194 rules.
 
-Example, from `paizo-pathfinder-player-core-2/class/alchemist/features/chemical-hardiness.yml`:
+Example, from `paizo-pathfinder-player-core-2/ancestry/tengu/heritages/dogtooth-tengu.yml`:
 
 ```yaml
 - effect: core/add-note
   inputs:
-    target: fortitude
-    text: When you roll a success on a Fortitude save, the result is one degree better.
-  key: fortitude-success-note
-  level: 11
+    target: strike-damage
+    text: Your beak unarmed attack gains the deadly d8 trait.
+  key: strike-note-1
 ```

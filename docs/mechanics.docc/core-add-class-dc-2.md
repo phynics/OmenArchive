@@ -18,15 +18,15 @@ Effect `add-class-dc`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 27 rules.
+Used by 28 rules.
 
-Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/alchemist-dedication.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/alchemical-power.yml`:
 
 ```yaml
 - effect: core/add-class-dc@2
   inputs:
     className: alchemist
     keyAttribute: intelligence
-    rank: trained
-  key: dedication-class-dc
+    rank: expert
+  key: alchemical-power-class-dc
 ```

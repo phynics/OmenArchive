@@ -14,10 +14,11 @@ Effect `add-trait`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 ## Writes
 
 - domain `trait`, name input `trait`
+- domain `path`, name `ancestry.feat-ancestries`
 
 ## Usage in the archive
 
-Used by 11 rules.
+Used by 12 rules.
 
 Example, from `paizo-pathfinder-player-core-2/versatile-heritage/dhampir.yml`:
 

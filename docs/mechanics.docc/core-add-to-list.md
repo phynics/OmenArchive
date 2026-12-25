@@ -17,15 +17,16 @@ Effect `add-to-list`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 1 rules.
+Used by 204 rules.
 
-Example, from `paizo-pathfinder-player-core/feat/adopted-ancestry.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/alchemist-dedication.yml`:
 
 ```yaml
 - effect: core/add-to-list
+  forEach: $.feats.alchemist-dedication.formulas
   inputs:
-    list: $.ancestry.feat-ancestries
+    list: $.crafting.formulas
     value:
-      choice: $.feats.adopted-ancestry.ancestry
-  key: feat-ancestry
+      item: true
+  key: learn-choice-feats-alchemist-dedication-formulas
 ```

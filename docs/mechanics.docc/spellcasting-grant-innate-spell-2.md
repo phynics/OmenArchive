@@ -21,11 +21,16 @@ Derived from the rule key, never written: `grantId`.
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
+## Writes
+
+- domain `record`, name input `spell`
+- domain `spellcasting`, name `spellcasting`
+
 ## Usage in the archive
 
 Used by 11 rules.
 
-Example, from `paizo-pathfinder-player-core/ancestry/gnome/heritages/wellspring-gnome.yml`:
+Example, from `paizo-pathfinder-player-core-2/background/blessed.yml`:
 
 ```yaml
 - effect: spellcasting/grant-innate-spell@2
@@ -33,11 +38,9 @@ Example, from `paizo-pathfinder-player-core/ancestry/gnome/heritages/wellspring-
     attribute: charisma
     castFrequency: atWill
     rankPolicy: cantrip
-    source: wellspring-gnome
-    sourceName: Wellspring Gnome
-    spell:
-      choice: $.gnome.wellspring-cantrip
-    tradition:
-      choice: $.gnome.wellspring-tradition
-  key: grant-wellspring-cantrip
+    source: blessed
+    sourceName: Blessed
+    spell: '@spell.guidance?source=paizo-pathfinder-player-core'
+    tradition: divine
+  key: grant-innate-guidance
 ```

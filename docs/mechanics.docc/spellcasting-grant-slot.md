@@ -14,18 +14,22 @@ Effect `grant-slot`, revision 1, from module `me.atkn.omen.pf2e.playercore-spell
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
+## Writes
+
+- domain `spell-slot`, name `spell-slot`
+
 ## Usage in the archive
 
-Used by 2 rules.
+Used by 112 rules.
 
-Example, from `paizo-pathfinder-player-core-2/feat/bloodline-perfection.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/oracle/feats/basic-oracle-spellcasting.yml`:
 
 ```yaml
 - effect: spellcasting/grant-slot
   inputs:
     count: 1
-    source: sorcerer-spellcasting
-    spellRank: 10
-  key: rank-10-slot
-  level: 20
+    source: oracle-archetype-spells
+    spellRank: 1
+  key: slot-4-1
+  level: 4
 ```

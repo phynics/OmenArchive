@@ -8,13 +8,17 @@ Effect `add-item`, revision 3, from module `me.atkn.omen.pf2e.playercore`.
 
 | Input | Type | Required |
 |---|---|---|
-| `entryId` | `uuid` | yes |
 | `item` | `item-id` | yes |
 | `quantity` | `int` | yes |
+| `entryId` | `uuid` | no |
+
+## Writes
+
+- domain `item`, name input `item`
 
 ## Usage in the archive
 
-Used by 2 rules.
+Used by 4 rules.
 
 Example, from `paizo-pathfinder-player-core-2/class/alchemist/alchemy-benefits/formula-book.yml`:
 

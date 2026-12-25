@@ -13,9 +13,13 @@ Effect `declare-list`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 | `label` | `string` | no |
 | `display` | `list-display` | no |
 
+## Writes
+
+- domain `path`, name input `list`
+
 ## Usage in the archive
 
-Used by 24 rules.
+Used by 27 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/champion/feats/champion-dedication.yml`:
 

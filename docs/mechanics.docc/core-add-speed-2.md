@@ -19,7 +19,7 @@ Effect `add-speed`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 34 rules.
+Used by 33 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/kholo/heritages/dog-kholo.yml`:
 

@@ -10,9 +10,13 @@ Effect `add-weapon-die-step`, revision 1, from module `me.atkn.omen.pf2e.playerc
 |---|---|---|
 | `weapon` | `weapon-reference` | yes |
 
+## Writes
+
+- domain `weapon-die-step`, name `weapon-die-step`
+
 ## Usage in the archive
 
-Used by 1 rules.
+Used by 3 rules.
 
 Example, from `paizo-pathfinder-player-core-2/class/champion/deity-benefits/deific-weapon.yml`:
 

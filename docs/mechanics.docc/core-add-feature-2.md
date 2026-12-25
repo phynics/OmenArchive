@@ -10,15 +10,19 @@ Effect `add-feature`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 |---|---|---|
 | `feature` | `feature-id` | yes |
 
+## Writes
+
+- domain `record`, name input `feature`
+
 ## Usage in the archive
 
-Used by 57 rules.
+Used by 84 rules.
 
-Example, from `paizo-pathfinder-player-core-2/class/alchemist/features/alchemy.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/barbarian/feats/barbarian-dedication.yml`:
 
 ```yaml
 - effect: core/add-feature@2
   inputs:
-    feature: '@class.alchemist.alchemy-benefits.formula-book'
-  key: grant-alchemy-benefits-formula-book
+    feature: '@class.barbarian.features.rage'
+  key: grant-features-rage
 ```

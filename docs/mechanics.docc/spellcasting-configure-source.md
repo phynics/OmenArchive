@@ -22,7 +22,7 @@ Effect `configure-source`, revision 1, from module `me.atkn.omen.pf2e.playercore
 
 ## Usage in the archive
 
-Used by 147 rules.
+Used by 98 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/blessed-one/feats/blessed-one-dedication.yml`:
 

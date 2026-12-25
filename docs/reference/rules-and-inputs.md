@@ -124,7 +124,8 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   a term from the descriptor or from any publication of the archive, and names the term it does not know. A resistance's
   `type` is a `damage-type` term. Four inputs take a word from a closed list: `add-speed`'s `movement` (`land`, `climb`,
   `swim`, `fly`, `burrow`), `add-modifier`'s `type` (`item`, `status`, `circumstance`, `untyped`), `add-resource-pool`'s
-  `refresh` (`daily`, `manual`) and `add-trait`'s `as` (`ancestry`). See [Archive Format and Repository
+  `refresh` (`daily`, `manual`), `add-trait`'s `as` (`ancestry`) and `add-skill-increase`'s `until`
+  (`daily-preparations`). See [Archive Format and Repository
   Layout](format-and-layout.md#publication-manifests).
 - **Resource pools.** `add-resource-pool {name, maximum, itemLevel?, refresh?, craftable?}` declares a count the player
   spends and refills at the table. `maximum` and `itemLevel` are sheet values (`maximum: (add 2 $.attributes.int)`).
@@ -145,6 +146,11 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   record: `hasSense: darkvision` is met by a character with that sense from any source.
 - **Record inputs** are named by their role, not their type: `feat:`, `feature:`, `heritage:`, `spell:`, `item:`,
   `action:` (never `featId`), each taking an `@` reference.
+- **A skill for the day.** `add-skill-increase {rank, until: daily-preparations, after?}` leaves `skill` out: the player
+  chooses it on the character sheet, among the skills whose own rank is one below `rank`, and it has the rank until the
+  next daily preparations. The character's own rank doesn't change, so no prerequisite or skill increase counts it.
+  `after: '@feat.ancestral-longevity'` names a feat whose own daily skill must be chosen first. A rule writes `skill` or
+  `until`, never both.
 - **Granted items.** `add-item {item, quantity, entryId?}` gives the character an item. Leave `entryId` out: the granted
   entry is identified by its source, its rule and its item. Where a record writes one, keep it, because a player's
   changes to the granted item are saved under it.

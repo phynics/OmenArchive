@@ -10,15 +10,19 @@ Effect `add-hit-points`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 |---|---|---|
 | `amount` | `sheet-value` | yes |
 
+## Writes
+
+- domain `hit-points`, name `hit-points`
+
 ## Usage in the archive
 
-Used by 4 rules.
+Used by 7 rules.
 
-Example, from `paizo-pathfinder-player-core/archetype/fighter/feats/fighter-resiliency.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/barbarian/feats/barbarian-resiliency.yml`:
 
 ```yaml
 - effect: core/add-hit-points@2
   inputs:
-    amount: (multiply 3 $.archetype.fighter.feat-count)
+    amount: (multiply 3 $.archetype.barbarian.feat-count)
   key: hit-points-per-feat
 ```

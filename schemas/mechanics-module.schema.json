@@ -240,6 +240,17 @@
             "$ref": "#/$defs/write"
           },
           "description": "The character state the effect writes, in terms of its inputs."
+        },
+        "exactlyOneOf": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "description": "Groups of optional inputs a rule states exactly one of."
         }
       },
       "required": [
@@ -258,6 +269,7 @@
             "path",
             "sense",
             "skill",
+            "daily-skill",
             "saving-throw",
             "record",
             "feat-granted",

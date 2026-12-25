@@ -13,6 +13,10 @@ Effect `add-spell-list`, revision 1, from module `me.atkn.omen.pf2e.playercore-s
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
+## Writes
+
+- domain `spell-list`, name `spell-list`
+
 ## Usage in the archive
 
 Used by 18 rules.
