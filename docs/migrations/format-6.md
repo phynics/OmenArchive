@@ -208,12 +208,6 @@ record's level, so every Ranger held all three upgrades at 17th level. Now the `
 feature holds one `add-feature` rule for each hunter's edge, and it applies only when
 `$.ranger.hunters-edge` is that edge. The class does not grant the new folder.
 
-## Format 5 Schemas
-
-The schemas of format 5 stay in `docs/migrations/format-5-schemas/` for one release window. A reader
-that cannot move yet can validate an archive of format 5 against them. They are not kept after the
-window.
-
 ## Counts and the map
 
 The first migration pass ran 27 steps across 1,428 files. Its own-book link step compacted 2,217 links across 1,183 files. Subsequent reviewed refreshes and normalization also changed files.
