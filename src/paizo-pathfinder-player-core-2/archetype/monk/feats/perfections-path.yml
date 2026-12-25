@@ -15,10 +15,7 @@ prerequisites:
   - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
 description: Choose one saving throw \(Fortitude, Reflex, or Will\) in which you are
   an expert. Your proficiency rank in the chosen saving throw increases to master.
-mechanicsScope: mixed
-unsupportedCategory: choice
-unsupportedReason: 'Its list also offers a saving throw you''re already a master in,
-  which gains nothing: choose one you''re an expert in.'
+mechanicsScope: builder
 foundryID: 1ZbLYY5m2YALrrgA
 rules:
 - key: options-save
@@ -31,7 +28,9 @@ rules:
   effect: core/add-to-list
   level: 12
   prerequisites:
-  - hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
+  - hasChoice:
+      name: $.saves.fortitude.rank
+      equals: {type: core/int, value: 2}
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: fortitude}
@@ -39,7 +38,9 @@ rules:
   effect: core/add-to-list
   level: 12
   prerequisites:
-  - hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
+  - hasChoice:
+      name: $.saves.reflex.rank
+      equals: {type: core/int, value: 2}
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: reflex}
@@ -47,7 +48,9 @@ rules:
   effect: core/add-to-list
   level: 12
   prerequisites:
-  - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
+  - hasChoice:
+      name: $.saves.will.rank
+      equals: {type: core/int, value: 2}
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: will}
@@ -55,9 +58,15 @@ rules:
   level: 12
   prerequisites:
   - anyOf:
-    - hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
-    - hasSavingThrowProficiency: {savingThrow: reflex, rank: expert}
-    - hasSavingThrowProficiency: {savingThrow: will, rank: expert}
+    - hasChoice:
+        name: $.saves.fortitude.rank
+        equals: {type: core/int, value: 2}
+    - hasChoice:
+        name: $.saves.reflex.rank
+        equals: {type: core/int, value: 2}
+    - hasChoice:
+        name: $.saves.will.rank
+        equals: {type: core/int, value: 2}
   choice:
     name: $.feats.perfections-path.save
     label: Saving Throw

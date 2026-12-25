@@ -12,5 +12,14 @@ description: You can use your shield to fend off explosions and the like. When y
 specialText: If you have the [Shield Block](omen://feat/shield-block) reaction, damage
   you take as a result of a Reflex save can trigger that reaction, even if the damage
   isn't physical damage.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: dHUoQVzDa9Cf4QCG
+rules:
+- key: reflex-circumstance-bonus-while-shield-raised
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: $.shield.held.ac-bonus
+    type: circumstance
+    when: while your shield is raised
+    requires: (gte $.shield.held.ac-bonus 1)

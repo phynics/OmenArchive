@@ -98,7 +98,7 @@ It is **one-way**: a question leaves out only items that rules authored before i
 
 ## Offering options by rank
 
-A question's case holds no condition, so an option offered only at some ranks goes on a list. Declare a typed list, add each option under a `hasChoice` on the rank read (`$.skills.<skill>.rank` or `$.armor.<unarmored, light, medium or heavy>.rank`, a number from 0 for untrained to 4 for legendary), and narrow the question with `optionsFrom`. The question takes the same condition as a prerequisite, so it isn't asked when no option is eligible. Declare and fill the list before the question, in authored order: a question applied while its list is empty freezes the list empty.
+A question's case holds no condition, so an option offered only at some ranks goes on a list. Declare a typed list, add each option under a `hasChoice` on the rank read (`$.skills.<skill>.rank`, `$.armor.<unarmored, light, medium or heavy>.rank` or `$.saves.<fortitude, reflex or will>.rank`, a number from 0 for untrained to 4 for legendary), and narrow the question with `optionsFrom`. The question takes the same condition as a prerequisite, so it isn't asked when no option is eligible. Declare and fill the list before the question, in authored order: a question applied while its list is empty freezes the list empty.
 
 <!-- docs-check: not a whole example — two of the list's rules and the question, shown on their own -->
 ```yaml

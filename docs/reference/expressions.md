@@ -29,8 +29,9 @@ name       := one of the operator names in the table below
 ```
 
 Tokens are separated by spaces and parentheses. An expression is written in prefix form: the
-operator comes first, then its arguments. A word is a rank (see [Ranks](#ranks)) or the item
-argument of `contains`; it has no other use.
+operator comes first, then its arguments. A word is a rank (see [Ranks](#ranks)), an armor category
+(see [Worn armor and the held shield](#worn-armor-and-the-held-shield)) or the item argument of
+`contains`; it has no other use.
 
 ## Operators
 
@@ -76,12 +77,16 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.attributes.<str, dex, con, int, wis or cha>` | The attribute modifier |
 | `$.skills.<skill>.rank` | The skill's proficiency rank, compared with a rank word |
 | `$.armor.<unarmored, light, medium or heavy>.rank` | The proficiency rank in that kind of armor, compared the same way |
+| `$.saves.<fortitude, reflex or will>.rank` | The proficiency rank in that saving throw, compared the same way |
 | `$.spellcasting.proficiency` | The character's spell attack and spell DC rank, compared the same way |
 | `$.class.dc` | The class DC of the character's class |
 | `$.class.<class>.dc` | The class DC of a class the character has |
 | `$.feats.<feat>.class-dc` | The class DC a feat uses |
 | `$.archetype.<archetype>.feat-count` | How many feats the character has from that archetype, dedication included |
 | `$.speed.land` | The character's land Speed in feet |
+| `$.armor.worn.category` | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
+| `$.shield.held.ac-bonus` | The bonus to Armor Class the held shield gives when raised, 0 with none |
+| `$.shield.held.level` | The held shield's item level, 0 with none |
 | `$.class.hit-points` | The hit points the class record states |
 | `$.ancestry.hit-points` | The hit points the ancestry record states |
 | `$.heritage.hit-points` | The hit points the heritage record states |
@@ -120,11 +125,32 @@ the words by position, so `(gte $.skills.diplomacy.rank master)` holds for maste
 Comparing a rank read with a number is an error that names the word to use. Attribute reads and the
 level stay number.
 
-**When a rank is read.** A skill or armor rank that a rule's condition reads is the rank the character
+**When a rank is read.** A skill, armor or saving throw rank that a rule's condition reads is the rank the character
 holds as the level begins, plus the skill increases the player chose for that level. A rank another rule
 grants at the same level doesn't count until the next level, so a rule that offers an option by rank
 offers the same options whatever order the level's other rules apply in. A `hasChoice` on one of these
 reads and an expression that reads one are read alike.
+
+## Worn armor and the held shield
+
+`$.armor.worn.category` is the category of the armor the character wears: unarmored, light, medium or
+heavy, in that order. A comparison reads the words by position, as it reads ranks, so
+`(gte $.armor.worn.category medium)` holds in medium and heavy armor. With no armor on, or in an armor
+whose category is unarmored, it is unarmored. The two `$.shield.held` reads give the numbers of the shield the
+character holds, whether or not it is raised.
+
+Only the character sheet knows what is worn and held. An input the sheet works out can read these
+(`amount`, `value`, `maximum`, `requires`). A prerequisite can't, and the rules of an item can't.
+
+```yaml
+key: unarmored-speed-bonus
+effect: core/add-modifier@2
+inputs:
+  target: speed
+  amount: 10
+  type: status
+  requires: (eq $.armor.worn.category unarmored)
+```
 
 ## Counting a list
 

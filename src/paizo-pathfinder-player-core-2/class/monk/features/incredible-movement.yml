@@ -15,4 +15,4 @@ rules:
     target: speed
     amount: (multiply 5 (floor (divide (add $.level 5) 4)))
     type: status
-    when: while not wearing armor
+    requires: (eq $.armor.worn.category unarmored)
