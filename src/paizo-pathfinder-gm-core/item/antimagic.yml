@@ -12,7 +12,7 @@ physical:
 details:
   equipment:
     rune:
-      'on': armor
+      onto: armor
 description: 'This intricate rune displaces spell energy, granting you a +1 status
   bonus to saving throws against magical effects.
 
@@ -29,3 +29,11 @@ description: 'This intricate rune displaces spell energy, granting you a +1 stat
   **Craft Requirements** Supply one casting of dispel magic.'
 mechanicsScope: builder
 foundryID: o02lg3k1RBoFXVFV
+rules:
+- key: saving-throws-status-bonus-against-magical-effects
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against magical effects

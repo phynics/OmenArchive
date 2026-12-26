@@ -9,9 +9,7 @@ description: You have spent so much time in armor that you know how to make the 
   of its protection. Your proficiency ranks for light, medium, and heavy armor, as
   well as for unarmored defense, increase to expert. You gain the armor specialization
   effects of medium and heavy armor.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: The armor's potency rune is not added to its resistance yet.
+mechanicsScope: builder
 foundryID: x5jaCJxsmD5sx3KB
 rules:
 - key: heavy-armor-expert
@@ -38,64 +36,64 @@ rules:
   effect: core/add-resistance@4
   inputs:
     type: piercing
-    value: 1
+    value: (add 1 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
       composite))
 - key: resistance-bludgeoning-medium-leather
   effect: core/add-resistance@4
   inputs:
     type: bludgeoning
-    value: 1
+    value: (add 1 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
       leather))
 - key: resistance-slashing-medium-plate
   effect: core/add-resistance@4
   inputs:
     type: slashing
-    value: 1
+    value: (add 1 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
       plate))
 - key: resistance-piercing-heavy-composite
   effect: core/add-resistance@4
   inputs:
     type: piercing
-    value: 2
+    value: (add 2 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group composite))
 - key: resistance-bludgeoning-heavy-leather
   effect: core/add-resistance@4
   inputs:
     type: bludgeoning
-    value: 2
+    value: (add 2 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group leather))
 - key: resistance-slashing-heavy-plate
   effect: core/add-resistance@4
   inputs:
     type: slashing
-    value: 2
+    value: (add 2 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group plate))
 - key: resistance-precision-medium-skeletal
   effect: core/add-resistance@4
   inputs:
     type: precision
-    value: 3
+    value: (add 3 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
       skeletal))
 - key: resistance-precision-heavy-skeletal
   effect: core/add-resistance@4
   inputs:
     type: precision
-    value: 5
+    value: (add 5 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group skeletal))
 - key: resistance-critical-hits-medium-chain
   effect: core/add-resistance@4
   inputs:
     type: critical-hits
-    value: 4
+    value: (add 4 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
       chain))
 - key: resistance-critical-hits-heavy-chain
   effect: core/add-resistance@4
   inputs:
     type: critical-hits
-    value: 6
+    value: (add 6 $.armor.worn.potency)
     requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group chain))

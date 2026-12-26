@@ -12,7 +12,7 @@ physical:
 details:
   equipment:
     rune:
-      'on': weapon
+      onto: weapon
 description: 'This rune causes a weapon to transform into pure, brilliant energy.
   The weapon deals an additional 1d4 fire damage on a successful Strike, as well as
   1d4 spirit damage to fiends and 1d4 vitality damage to undead.
@@ -30,3 +30,12 @@ description: 'This rune causes a weapon to transform into pure, brilliant energy
   vitality.'
 mechanicsScope: builder
 foundryID: n8MonEa4ZBdvEovc
+rules:
+- key: strike-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals an extra 1d4 fire damage, 1d4 spirit damage to fiends and
+      1d4 vitality damage to undead. On a critical hit, the target must succeed at
+      a DC 41 Fortitude save or be blinded for 1 round. This damage ignores the target's
+      resistances to fire, spirit, and vitality.

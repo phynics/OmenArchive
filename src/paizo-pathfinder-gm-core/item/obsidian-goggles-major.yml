@@ -22,8 +22,14 @@ description: 'The sleek, black lenses of these goggles somehow make everything s
   it as an Interact action or the item is no longer invested by you, whichever comes
   first.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its bonus or penalty in some situations is not applied yet. Its
-  sense, resistance or immunity is not applied yet. Its notes on rolls are in its
-  text.
+unsupportedCategory: benefit
+unsupportedReason: Its sense, resistance or immunity is not applied yet.
 foundryID: rXXNw6dwVn96giDi
+rules:
+- key: perception-item-bonus-for-checks-involve-sight
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 3
+    type: item
+    when: for checks that involve sight

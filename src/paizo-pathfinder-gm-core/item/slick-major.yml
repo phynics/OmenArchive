@@ -12,8 +12,16 @@ physical:
 details:
   equipment:
     rune:
-      'on': armor
+      onto: armor
 description: This property makes armor slippery, as though it were coated with a thin
   film of oil. You gain a +3 item bonus to Acrobatics checks to Escape and Squeeze.
 mechanicsScope: builder
 foundryID: 9imz3VgBXCg13RfT
+rules:
+- key: acrobatics-item-bonus-escape-or-squeeze
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 3
+    type: item
+    when: to Escape or Squeeze

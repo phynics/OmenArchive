@@ -53,47 +53,47 @@
                 {
                   "type": "object",
                   "properties": {
-                    "on": { "enum": ["weapon", "armor", "shield"] }
+                    "onto": { "enum": ["weapon", "armor", "shield"] }
                   },
-                  "required": ["on"],
+                  "required": ["onto"],
                   "additionalProperties": false
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "on": { "enum": ["weapon", "armor"] },
+                    "onto": { "enum": ["weapon", "armor"] },
                     "potency": { "type": "integer", "minimum": 1, "maximum": 4 }
                   },
-                  "required": ["on", "potency"],
+                  "required": ["onto", "potency"],
                   "additionalProperties": false
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "on": { "const": "weapon" },
+                    "onto": { "const": "weapon" },
                     "striking": { "type": "integer", "minimum": 1, "maximum": 4 }
                   },
-                  "required": ["on", "striking"],
+                  "required": ["onto", "striking"],
                   "additionalProperties": false
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "on": { "const": "armor" },
+                    "onto": { "const": "armor" },
                     "resilient": { "type": "integer", "minimum": 1, "maximum": 4 }
                   },
-                  "required": ["on", "resilient"],
+                  "required": ["onto", "resilient"],
                   "additionalProperties": false
                 },
                 {
                   "type": "object",
                   "properties": {
-                    "on": { "const": "shield" },
+                    "onto": { "const": "shield" },
                     "reinforcing": { "type": "integer", "minimum": 1, "maximum": 6 },
                     "hardness": { "$ref": "#/$defs/runeGain" },
                     "hitPoints": { "$ref": "#/$defs/runeGain" }
                   },
-                  "required": ["on", "reinforcing", "hardness", "hitPoints"],
+                  "required": ["onto", "reinforcing", "hardness", "hitPoints"],
                   "additionalProperties": false
                 }
               ]

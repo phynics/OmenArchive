@@ -13,7 +13,14 @@ physical:
 description: These lenses of amber crystal fit over your eyes. They grant you low-light
   vision and a +2 item bonus to Perception checks that involve sight.
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its bonus or penalty in some situations is not applied yet. Its
-  sense, resistance or immunity is not applied yet.
+unsupportedCategory: benefit
+unsupportedReason: Its sense, resistance or immunity is not applied yet.
 foundryID: dLTN4FU3qBoDZ5CJ
+rules:
+- key: perception-item-bonus-for-checks-involve-sight
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: item
+    when: for checks that involve sight

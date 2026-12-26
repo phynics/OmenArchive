@@ -76,9 +76,15 @@ description: '**Perception** +28; normal vision and hearing within 60 feet
   melts into a pool of mundane iron.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: The item's built-in runes, item bonus, splash damage, persistent
-  damage or apex attribute increase are not applied yet. Its bonus or penalty in some
-  situations is not applied yet. Its change to the character's Strikes is not applied
-  yet. Its sense, resistance or immunity is not applied yet. Its notes on rolls are
-  in its text. Its effect is used at the table.
+unsupportedReason: A condition on its +4 status bonus to saving throws is only in
+  its text. Its change to the character's Strikes is not applied yet. Its sense, resistance
+  or immunity is not applied yet.
 foundryID: emGyagWNmjvtjiGK
+rules:
+- key: saving-throws-status-bonus-against-death-or-void
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 4
+    type: status
+    when: against a death or void effect

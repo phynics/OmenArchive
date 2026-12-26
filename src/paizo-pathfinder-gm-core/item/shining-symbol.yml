@@ -27,8 +27,13 @@ description: 'If you worship a deity, this golden amulet transforms into your de
 
   **Craft Requirements** You must be holy or unholy.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: A bonus or other change to a statistic that always applies is not
-  applied yet. It holds only bookkeeping the builder does not need. Its effect is
-  used at the table.
+unsupportedCategory: text
+unsupportedReason: It holds only bookkeeping the builder does not need.
 foundryID: YVtXlsEWb3NIkDyy
+rules:
+- key: religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 1
+    type: item

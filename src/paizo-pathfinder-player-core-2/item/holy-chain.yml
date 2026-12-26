@@ -48,8 +48,21 @@ description: 'This suit of +2 resilient chain mail is made of fine white links o
 
   **Craft Requirements** You''re holy.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: The item's built-in runes, item bonus, splash damage, persistent
-  damage or apex attribute increase are not applied yet. Its bonus or penalty in some
-  situations is not applied yet. Its notes on rolls are in its text.
+unsupportedCategory: text
+unsupportedReason: Its notes on rolls are in its text.
 foundryID: 2uHcTZ40oZ62R9gy
+rules:
+- key: armor-class-and-saving-throws-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 1
+    type: circumstance
+    when: against a fiend
+- key: diplomacy-item-bonus-doesn-t-fiend
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: against a target that isn't a fiend
