@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phynics/OmenArchive/refs/heads/main/schemas/publication.schema.json",
+  "title": "OmenArchive Publication",
+  "description": "Metadata that identifies and orders one archive publication.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "published": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "mechanicsModules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "moduleID": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "The short name files use for this module in effect and type names (core/add-feat)."
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "moduleID",
+          "alias",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "externalRecords": {
+      "type": "array",
+      "description": "Records that rules refer to but no publication of the archive holds, as canonical omen:// paths. A reference to one of them is not a miss.",
+      "items": {
+        "type": "string",
+        "pattern": "^omen://[a-z0-9-]+(/[a-z0-9-]+)+\\?source=[a-z0-9-]+$"
+      }
+    },
+    "spellcastingSources": {
+      "type": "object",
+      "description": "The spellcasting sources the publication's rules name, each by a key in kebab-case after the source's name (ranger-focus-spells), mapped to the source's ID. A rule writes the key as its source; the wire form and the OmenDB store keep the ID.",
+      "propertyNames": {
+        "pattern": "^(?!patron$)[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      }
+    },
+    "vocabularies": {
+      "type": "object",
+      "description": "The vocabularies the publication declares, or adds terms to. A vocabulary is a named set of terms that a value of a vocabulary type draws from (a weapon group, a damage type). With extends, the entry adds its terms to a vocabulary a mechanics module declares, written <module alias>/<vocabulary>; the module decides whether its vocabulary is open to other books.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "extends": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "terms": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          }
+        },
+        "required": [
+          "terms"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "description": "The facts the publication's records carry, each declared for a collection. A collection path names every book, so it is declared once for the archive. A record states them under facts.",
+      "minItems": 1,
+      "items": {
+      "type": "object",
+      "properties": {
+        "collection": {
+          "type": "string",
+          "pattern": "^@[a-z][a-z0-9-]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)*$",
+          "description": "The records the fact belongs to: @, a family, then any folders, joined by dots (@domain, @class.commander.tactics)."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*(?:-[a-z0-9][A-Za-z0-9]*)*$"
+        },
+        "type": {
+          "type": "string",
+          "pattern": "^(?:int|bool|@[a-z][a-z0-9-]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)*|[a-z0-9]+(?:-[a-z0-9]+)*|\\[(?:int|bool|@[a-z][a-z0-9-]*(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)*|[a-z0-9]+(?:-[a-z0-9]+)*)\\])$",
+          "description": "int, bool, the name of a vocabulary, @collection for a reference to a record, or one of these in brackets for a list."
+        }
+      },
+      "required": [
+        "collection",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    }
+    },
+    "requires": {
+      "type": "array",
+      "description": "The publications this one needs, by id, in a list. A reference, prerequisite or grant that names a record of another publication with ?source= fails without that publication, so it has to be listed here; a record listed in externalRecords is the exception. A link in a description doesn't count, because without its publication a link only loses its target. From format 6.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "publisher",
+    "title",
+    "published",
+    "mechanicsModules"
+  ],
+  "additionalProperties": false
+}
