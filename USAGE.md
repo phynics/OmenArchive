@@ -10,7 +10,7 @@ Detailed technical specifications are divided into focused topic guides:
 
 | Guide | Description |
 | :--- | :--- |
-| [**Format and Repository Layout**](docs/reference/format-and-layout.md) | File trees, publication manifests (`publication.yml`), collections, and epoch/version rules. |
+| [**Format and Repository Layout**](docs/reference/format-and-layout.md) | File trees, publication manifests (`publication.yml`), collections, and the version rule. |
 | [**Identities and References**](docs/reference/identities-and-references.md) | `@reference` syntax, canonical `omen://` URIs, member resolution, and prose links. |
 | [**Rules and Inputs**](docs/reference/rules-and-inputs.md) | The `rules` array, choices (`$.` paths), effect invocations, and input typing. |
 | [**Character Lists**](docs/reference/character-lists.md) | Declared, typed, derived sets of items (`declare-list`, `add-to-list`, `addTo:`, `distinct`, `$.list[].field`). |

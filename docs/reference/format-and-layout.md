@@ -2,13 +2,12 @@
 
 This document describes the repository layout, publication structures, manifest contracts, and general file conventions of OmenArchive.
 
-## Epoch and Format Version
+## Format Version
 
 OmenArchive adheres to the format declared in [`schemas/archive-format.json`](../../schemas/archive-format.json):
-- **`epoch`**: `2`
-- **`version`**: `6`
+- **`version`**: `7`
 
-Every reader and validator requires exactly this pair. Breaking wire changes increment `version` within an epoch, while structural breaks with earlier data begin a new `epoch`.
+Every reader and validator requires exactly this version. Every breaking change increments it.
 
 ## Repository Layout
 

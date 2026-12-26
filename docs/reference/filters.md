@@ -83,4 +83,4 @@ filter:
     - { not: { trait: uncommon } }
 ```
 
-No other negation shapes are permitted in epoch 2.
+No other negation shapes are permitted.
