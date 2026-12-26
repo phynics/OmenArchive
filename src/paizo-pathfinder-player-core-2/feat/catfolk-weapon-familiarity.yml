@@ -14,26 +14,27 @@ description: 'You gain access to all uncommon weapons with the catfolk trait. Yo
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the catfolk trait is not applied yet.
-  Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: bEh5qUgX5eFaQwzU
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: catfolk-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: catfolk}
+    familiar: true
+- key: kama
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: kama}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-2
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: kukri
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: kukri}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-3
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: scimitar
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: scimitar}}
-    rank: trained
-    selfScaling: true
+    familiar: true

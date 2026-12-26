@@ -38,6 +38,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.spellcasting.proficiency` | `int`, compared with a `rank` word | builder | The character's spell attack and spell DC rank, compared the same way |
 | `$.speed.land` | `int` | builder | The character's land Speed in feet |
 | `$.armor.worn.category` | `int`, compared with a `armor-category` word | sheet | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
+| `$.armor.worn.group` | a list of `string` | sheet | The group of the worn armor, a list of one; empty with none |
 | `$.shield.held.ac-bonus` | `int` | sheet | The bonus to Armor Class the held shield gives when raised, 0 with none |
 | `$.shield.held.level` | `int` | sheet | The held shield's item level, 0 with none |
 | `$.class.hit-points` | `int` | builder | The hit points the class record states |
@@ -81,7 +82,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `terrain` | 1 | `{"kind":"vocabulary","name":"terrain"}` |
 | `trait-list` | 1 | `{"items":{"kind":"string"},"kind":"array"}` |
 | `uuid` | 1 | `{"kind":"string"}` |
-| `weapon-designation` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"kind":{"kind":"enum","values":["filter","specific"]},"name":{"kind":"string"},"weaponGroup":{"kind":"vocabulary","name":"weapon-group"},"weaponKind":{"kind":"enum","values":["unarmed","simple","martial","advanced","any","any-non-advanced"]}},"required":["kind"]}` |
+| `weapon-designation` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"familiar":{"kind":"enum","values":[true]},"kind":{"kind":"enum","values":["filter","specific"]},"name":{"kind":"string"},"range":{"kind":"enum","values":["melee","ranged"]},"trait":{"kind":"string"},"usage":{"kind":"vocabulary","name":"item-usage"},"weaponGroup":{"kind":"vocabulary","name":"weapon-group"},"weaponKind":{"kind":"enum","values":["unarmed","simple","martial","advanced","any","any-non-advanced"]}},"required":["kind"]}` |
 | `weapon-group` | 1 | `{"kind":"vocabulary","name":"weapon-group"}` |
 | `weapon-kind` | 1 | `{"kind":"enum","values":["unarmed","simple","martial","advanced","any","any-non-advanced"]}` |
 | `weapon-reference` | 1 | `{"kind":"string"}` |
@@ -99,7 +100,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 - <doc:core-add-modifier-2>
 - <doc:core-add-note>
 - <doc:core-add-perception>
-- <doc:core-add-resistance-3>
+- <doc:core-add-resistance-4>
 - <doc:core-add-resource-pool>
 - <doc:core-add-saving-throw-2>
 - <doc:core-add-sense-3>
@@ -108,5 +109,5 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 - <doc:core-add-to-list>
 - <doc:core-add-trait>
 - <doc:core-add-weapon-die-step>
-- <doc:core-add-weapon-proficiency-3>
+- <doc:core-add-weapon-proficiency-4>
 - <doc:core-declare-list-2>

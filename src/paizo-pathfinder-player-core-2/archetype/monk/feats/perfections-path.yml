@@ -70,7 +70,8 @@ rules:
   choice:
     name: $.feats.perfections-path.save
     label: Saving Throw
-    optionsFrom: $.feats.perfections-path.save-options
+    allowedFrom: $.feats.perfections-path.save-options
+    lockedReason: You can only pick a save you're an expert in.
     type: core/saving-throw
     cases: [fortitude, reflex, will]
 - key: chosen-save-master

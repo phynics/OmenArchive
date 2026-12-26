@@ -14,27 +14,28 @@ description: 'You gain access to all uncommon weapons with the kobold trait. You
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the kobold trait is not applied yet.
-  Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: OTjRxyCtwPoqNFP2
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: kobold-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: kobold}
+    familiar: true
+- key: greatpick
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: greatpick}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-2
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: light-pick
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: light
           pick}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-3
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: pick
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: pick}}
-    rank: trained
-    selfScaling: true
+    familiar: true

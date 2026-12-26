@@ -87,21 +87,31 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   by a choice); `add-trait {trait, as?: ancestry}` grants a trait; `add-speed@2 {movement, speed | bonus, when?}` sets a
   movement type (`land`, `climb`, `swim`, `fly`, `burrow`) or adds a bonus to land Speed, and its `speed` is a sheet
   value, so a Speed equal to your land Speed is `speed: $.speed.land`; `add-sense@3 {sense, acuity?, range?, when?}`
-  grants a sense; `add-resistance@3 {type, value, exceptions, when?}` grants a resistance (`type` is a `damage-type`
-  term, `all-damage` included); `add-defense {defense, type, value?, when?}` grants a weakness (with its `value`), an
+  grants a sense; `add-resistance@4 {type, value, exceptions?, when?, requires?}` grants a resistance (`type` is a
+  `damage-type` term, `all-damage` and `critical-hits` included; `requires` is a condition the sheet reads, such as the
+  [worn armor](expressions.md#worn-armor-and-the-held-shield)); `add-defense {defense, type, value?, when?}` grants a weakness (with its `value`), an
   immunity, or `healing` by an energy other than vitality (`type: void`, void healing).
 - **Situations.** `when` on a sense, a resistance, a defense or a Speed other than land is the situation as the
   player reads it (`when: while raging`). The sheet shows the entry with it and toggles nothing.
 - **Conditions are phrases.** Every `when` finishes the sentence of its rule, so it opens with "to", "against", "with",
   "using", "while", "when", "for" or "in" (`when: to Demoralize a target of your level or lower`), and joins its parts
   into one phrase with no semicolon. A bonus for the use of the record itself has the record's name (`when: Nimble Dodge`).
-- **Weapons and armor.** `add-weapon-proficiency {weapons, rank}` and `add-armor-proficiency {armor, rank}` take a
+- **Weapons and armor.** `add-weapon-proficiency@4 {weapons, rank | familiar | countsAs, maxRank?}` and `add-armor-proficiency {armor, rank}` take a
   filter, a record or a choice, and no other kind of value. A filter names what it narrows to and leaves out what it
   doesn't: `weapons: {category: martial}`, `{group: sword}`, `{category: advanced, group: sword}`,
   `armor: {category: heavy}` (categories `unarmed`, `simple`, `martial`, `advanced`, and `any-non-advanced` for weapons;
   `unarmored`, `light`, `medium`, `heavy` for armor). A record is `weapons: '@item.club'`. A choice reads the answer
   to a question, and the answer is a weapon group, a weapon, or an armor category; a weapon group answer takes the
   optional `category: any-non-advanced` to leave out advanced weapons. The archive check refuses any other value type.
+  A weapon filter also takes `trait` (a trait on the weapon), `usage` (an `item-usage` word), `range` (`melee`, a weapon
+  with no range, or `ranged`) and `familiar: true` (only weapons the character has familiarity with). A weapon matches
+  when every part does; alternatives are separate rules. A rule for one weapon also covers the items whose `base` it is,
+  and a rule for such an item doesn't cover the base.
+- **What a weapon rule gives.** One of three. `rank` is a rank. `familiar: true` is familiarity: for proficiency, martial
+  weapons count as simple and advanced weapons as martial. `countsAs: unarmed` gives the weapons the rank of that
+  category, and `maxRank` caps it. The last two store no rank: the sheet reads the counted category's rank at each level,
+  and a weapon keeps its own rank where that is better. A weapon name that no weapon has is an error, and a trait or usage
+  that no weapon has is a warning.
 - **Modifiers and notes.** `add-modifier@2 {target, amount, type, when?, requires?}` gives a typed bonus or penalty to
   rolls (`type: circumstance`), and `add-note {target, text, when?, requires?}` adds a note. The record's own name labels
   them; there is no `source` or `slug`. Revision 2: `amount` is a number or an expression. A bonus that depends on the
@@ -223,12 +233,12 @@ A choice rule prompts the player for a decision. It uses `choice:` instead of `e
 
 ```yaml
 rules:
-  - key: choice-cleric-divine-font
+  - key: choice-cleric-doctrine
     choice:
-      name: $.cleric.divine-font
-      label: Divine Font
-      type: spellcasting/spell-id
-      cases: ['@spell.heal', '@spell.harm']
+      name: $.cleric.doctrine
+      label: Doctrine
+      type: core/feature-id
+      records: { filter: { pathPrefix: '@class.cleric.doctrines' } }
 ```
 
 ### Choice Properties
@@ -241,7 +251,8 @@ rules:
   - `records`: A query object `{ filter: { ... } }` dynamically populated from the archive, with the answers' `type:` on the choice. `records: { filter: …, from: $.deity.domains }` limits the options to the values selected in another choice.
   - `freeText: true`: Accepts arbitrary text typed by the player (e.g. edicts/anathema), of the choice's `type`. `freeTextKind: lore` on a `core/skill` question asks for a Lore: the text becomes a Lore skill, lowercased, trimmed and without a trailing "Lore" ("Sailing Lore", "sailing" and "Sailing" are one skill).
 - **`multiple`**: Specifies multi-selection: `multiple: { min: 1, max: 3 }`.
-- **`optionsFrom`**: The same limit on a choice with `cases`: `optionsFrom: $.deity.divine-font`. On a `records` choice it is written `records: { from: … }`; `optionsFrom` beside `records` is refused.
+- **`optionsFrom`**: The same limit on a choice with `cases`: `optionsFrom: $.feats.armor-proficiency.armor-options`. The rules offer nothing else: what the list leaves out isn't shown, and one option left answers the question. On a `records` choice it is written `records: { from: … }`; `optionsFrom` beside `records` is refused.
+- **`allowedFrom`** and **`lockedReason`**: Always together: the list of the options the character may pick now, and why the others can't be picked. The question lists every option and locks those that aren't on the list, with the reason. The player answers it even when one option is left. The [Divine Font](../../src/paizo-pathfinder-player-core/class/cleric/features/divine-font.yml) question lists both fonts and locks the one the deity doesn't allow. Beside `optionsFrom`, it locks only what that list offers ([Stylish Tricks](../../src/paizo-pathfinder-player-core-2/class/swashbuckler/features/stylish-tricks.yml)).
 - **`distinct`**: Leaves out the value of one or more `$` paths: another choice or a built-in. One path is bare, `distinct: $.ancestry.name`; several are a list, `distinct: [$.bard.muse, $.feats.other]`. It is one-way: the choice it names keeps its own options. An unanswered path leaves out nothing. `{list: $.path}` leaves out the items on a [character list](character-lists.md), and `distinct: false` goes with `addTo`.
 - **`addTo`**: Names the character list the answer goes to (`addTo: $.feats.assurance.skills`). The reader expands it into an `add-to-list` rule keyed `<question key>-add` and a `distinct` over the same list; the wire form carries only those rules. See [Character lists](character-lists.md#addto-on-a-question).
 - **`optional: true`**: Marks the choice as optional, excluding it from blocking open-question counts.

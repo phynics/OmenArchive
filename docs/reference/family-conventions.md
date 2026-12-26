@@ -4,12 +4,12 @@ This document specifies directory conventions, schemas, and authoring guidelines
 
 ## Fields left out when empty
 
-A file leaves out a field that is empty, and the reader puts the empty value back. The fields are
+A file leaves out a field that is empty or has its usual value, and the reader puts the value back. The fields are
 `traits` (actions, spells, items, features), `traditions` (spells), `description` (items and feats),
 `grantedSkills` (classes), `languageAccess` (ancestries), `attributes.chooseFrom` (backgrounds),
-`details.weapon.reload` and `details.kit.contents` (items), the two members of a feat's
+`physical.quantity: 1`, `physical.size: medium` and `details.kit.contents` (items), the two members of a feat's
 `repeatPolicy` (`instanceLevelGates`, `maxCount`, so a feat with no limit has
-`repeatPolicy: {}`), and `details` of an `equipment` item. A background's `loreSkill` is not on this list:
+`repeatPolicy: {}`), and `details` of an `equipment`, `treasure` or `kit` item that has nothing to state. A background's `loreSkill` is not on this list:
 some backgrounds have no key and others have it empty, and the two mean different things, so an empty
 one is written `loreSkill: ''`. A background with no skill feat to name leaves out `skillFeat`.
 The archive check rejects an empty array.
@@ -362,10 +362,6 @@ traits:
 physical:
   bulk: "1"
   price: 1 gp
-  quantity: 1
-  hardness: 0
-  hitPoints: 0
-  size: med
   usage: held-in-one-hand
 details:
   weapon:
@@ -377,6 +373,19 @@ description: |
 ```
 
 Equipment uses a single canonical `item/` family. `type` designates `equipment`, `weapon`, `armor`, `shield`, `consumable`, `container`, `treasure`, or `kit`.
+
+- **`details`** has one block, the one named by the item's `type`. An `equipment` item has one only when it is a rune. A `treasure` or `kit` item leaves `details` out when the block would be empty.
+- **`physical.quantity`** is how many the price buys, when that isn't 1. **`physical.size`** is `tiny`, `small`, `large`, `huge` or `gargantuan`, when the item isn't `medium`.
+- **`physical.hardness`** and **`physical.hitPoints`** are for an item that isn't a shield. Leave them out when the book gives none; a zero is refused. A shield states them in `details.shield`.
+- **`physical.usage`** is a term of the core module's `item-usage` vocabulary: `held-in-two-hands`, `worn-cloak`, `etched-onto-weapon`. Its terms leave out articles. A book adds one in its `publication.yml`: `vocabularies: {item-usage: {extends: core/item-usage, terms: [worn-ring]}}`. A usage that is `worn` or starts with `worn-` is worn, and one that starts with `held-` is held: an app offers to equip an item by that start, so a new term keeps it.
+- **`details.weapon`**: `category` is `unarmed`, `simple`, `martial` or `advanced`; `group` is a term of `weapon-group`; `damage` is an amount and a term of `damage-type` (`1d8 slashing`); `reload` is a number as text, left out for a weapon that doesn't reload.
+- **`details.armor.category`** is `unarmored`, `light`, `medium`, `heavy`, `light-barding` or `heavy-barding`; `group` is a term of `armor-group` (`plate`).
+- **`base`**, on a weapon, armor or shield, is the name of the item it is built on, as that record's `name` spells it: `base: longsword`. It is a name and not a reference, so a book can name an item of a book it doesn't require. Leave it out on an item that is itself a base. The base is an item of the same `type` that has no `base`, and a weapon's base states the fact `base-weapon: true`. The archive check refuses any other name; when it checks a book alone, a name it can't find is a warning.
+- **`specific: true`** marks a specific weapon, armor or shield. It keeps the property runes the book gives it, and takes no others.
+- **`runes`** are the runes built into the item. A weapon has `potency` and `striking` (1 to 4), armor `potency` and `resilient` (1 to 4), and a shield `reinforcing` (1 to 6). `property` lists the property runes of a weapon or armor by reference: `property: ['@item.ghost-touch?source=paizo-pathfinder-gm-core']`. Leave out a rune the item doesn't have.
+- **`bonus`**, **`splash`** and **`persistent`** (weapons) are the item bonus to attack rolls, the splash damage, and the persistent damage in the form of `damage` (`3d6 acid`, `1 bleed`).
+- **`details.equipment.rune`** says what a loose rune is, and every item whose usage starts with `etched-onto-` has one. `on` is `weapon`, `armor` or `shield`. A fundamental rune adds its one rank: `rune: {on: weapon, striking: 1}`. A reinforcing rune also says what it adds and the most the shield can then have: `hardness: {add: 3, most: 8}` and `hitPoints: {add: 44, most: 64}`. A property rune has only `on`.
+- **`apex`**, at the top of the record, is the attribute an apex item raises while it is invested: `apex: constitution`.
 
 ---
 

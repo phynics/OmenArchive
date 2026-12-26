@@ -12,7 +12,77 @@ description: You have trained hard to optimize your armor's unique protective qu
   to maximize the materials used in its creation. You gain the armor specialization
   effects for all armors you are proficient with.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its resistance depends on the armor worn, which is not applied
-  yet. Its sense, resistance or immunity is not applied yet.
+unsupportedCategory: numbers
+unsupportedReason: The armor's potency rune is not added to its resistance yet.
 foundryID: 7NdMHszAiiveihoW
+rules:
+- key: resistance-piercing-medium-composite
+  effect: core/add-resistance@4
+  inputs:
+    type: piercing
+    value: 1
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      composite))
+- key: resistance-bludgeoning-medium-leather
+  effect: core/add-resistance@4
+  inputs:
+    type: bludgeoning
+    value: 1
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      leather))
+- key: resistance-slashing-medium-plate
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: 1
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      plate))
+- key: resistance-piercing-heavy-composite
+  effect: core/add-resistance@4
+  inputs:
+    type: piercing
+    value: 2
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group composite)
+      (gte $.armor.heavy.rank trained))
+- key: resistance-bludgeoning-heavy-leather
+  effect: core/add-resistance@4
+  inputs:
+    type: bludgeoning
+    value: 2
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group leather)
+      (gte $.armor.heavy.rank trained))
+- key: resistance-slashing-heavy-plate
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: 2
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group plate)
+      (gte $.armor.heavy.rank trained))
+- key: resistance-precision-medium-skeletal
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: 3
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      skeletal))
+- key: resistance-precision-heavy-skeletal
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: 5
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group skeletal)
+      (gte $.armor.heavy.rank trained))
+- key: resistance-critical-hits-medium-chain
+  effect: core/add-resistance@4
+  inputs:
+    type: critical-hits
+    value: 4
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      chain))
+- key: resistance-critical-hits-heavy-chain
+  effect: core/add-resistance@4
+  inputs:
+    type: critical-hits
+    value: 6
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group chain)
+      (gte $.armor.heavy.rank trained))

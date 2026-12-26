@@ -24,21 +24,30 @@ specialText: When you select this feat, you become trained in the longbow, short
   class feature, your proficiency rank for these weapons increases to expert, and
   if you gain the master strikes class feature, your proficiency rank for these weapons
   increases to master.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Proficiency in weapons with the monk trait is not applied yet.
-  Its proficiency training is not applied yet.
+mechanicsScope: builder
 foundryID: YG2RxXE9SMfwo6wP
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: martial-monk-bow-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: bow, trait: monk}
+    countsAs: unarmed
+    maxRank: master
+- key: simple-monk-bow-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: simple, group: bow, trait: monk}
+    countsAs: unarmed
+    maxRank: master
+- key: longbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: longbow}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-1-2
-  effect: core/add-weapon-proficiency@3
+    countsAs: unarmed
+    maxRank: master
+- key: shortbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
-    rank: trained
-    selfScaling: true
+    countsAs: unarmed
+    maxRank: master

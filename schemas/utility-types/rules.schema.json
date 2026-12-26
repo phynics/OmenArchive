@@ -234,6 +234,15 @@
           "$ref": "#/$defs/choiceName",
           "description": "Intersects candidates with this named fact's valid values."
         },
+        "allowedFrom": {
+          "$ref": "#/$defs/choiceName",
+          "description": "The options the character may pick now, from this list. The question lists the others too, locked with lockedReason."
+        },
+        "lockedReason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why an option that allowedFrom leaves out can't be picked. Goes with allowedFrom."
+        },
         "additionalCases": {
           "type": "array",
           "items": {

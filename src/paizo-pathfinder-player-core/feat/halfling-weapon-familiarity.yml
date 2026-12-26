@@ -15,14 +15,17 @@ description: 'You favor traditional halfling weapons, so you''ve learned how to 
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the halfling trait is not applied
-  yet. Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: 2ebcYbg68pCZfAFQ
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: halfling-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: halfling}
+    familiar: true
+- key: shortsword
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortsword}}
-    rank: trained
-    selfScaling: true
+    familiar: true

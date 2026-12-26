@@ -136,7 +136,9 @@ reads and an expression that reads one are read alike.
 `$.armor.worn.category` is the category of the armor the character wears: unarmored, light, medium or
 heavy, in that order. A comparison reads the words by position, as it reads ranks, so
 `(gte $.armor.worn.category medium)` holds in medium and heavy armor. With no armor on, or in an armor
-whose category is unarmored, it is unarmored. The two `$.shield.held` reads give the numbers of the shield the
+whose category is unarmored, it is unarmored. `$.armor.worn.group` is a list with the armor's group in it, empty
+with no armor or an armor that has no group, so `(contains $.armor.worn.group plate)` holds in plate armor. The
+two `$.shield.held` reads give the numbers of the shield the
 character holds, whether or not it is raised.
 
 Only the character sheet knows what is worn and held. An input the sheet works out can read these

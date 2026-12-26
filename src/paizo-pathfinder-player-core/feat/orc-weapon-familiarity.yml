@@ -15,20 +15,22 @@ description: 'In combat, you favor the brutal weapons that are traditional for y
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the orc trait is not applied yet.
-  Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: 1tVC0mcxl8sTCg4U
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: orc-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: orc}
+    familiar: true
+- key: falchion
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: falchion}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-1-2
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: greataxe
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: greataxe}}
-    rank: trained
-    selfScaling: true
+    familiar: true

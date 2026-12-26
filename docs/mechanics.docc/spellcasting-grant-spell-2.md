@@ -24,7 +24,7 @@ Derived from the rule key, never written: `grantId`.
 
 ## Usage in the archive
 
-Used by 11 rules.
+Used by 14 rules.
 
 Example, from `paizo-pathfinder-player-core/class/bard/features/composition-spells.yml`:
 

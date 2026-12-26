@@ -70,7 +70,8 @@ rules:
   choice:
     name: $.feats.marshal-dedication.marshal-skill
     label: Marshal Skill
-    optionsFrom: $.feats.marshal-dedication.marshal-skill-options
+    allowedFrom: $.feats.marshal-dedication.marshal-skill-options
+    lockedReason: You're already an expert in this skill.
     type: core/skill
     cases:
     - {key: diplomacy, value: diplomacy}

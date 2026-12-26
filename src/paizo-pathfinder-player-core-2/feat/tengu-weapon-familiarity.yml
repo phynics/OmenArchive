@@ -18,35 +18,35 @@ description: 'You gain access to all uncommon weapons with the tengu trait plus 
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the tengu trait and a weapon the player
-  chose is not applied yet. Critical specialization is not applied yet: it can''t
-  be limited to the weapons the record names. Its proficiency training is not applied
-  yet. Its change to the character''s Strikes is not applied yet. It holds only bookkeeping
-  the builder does not need.'
+unsupportedReason: 'Proficiency in a weapon the player chose is not applied yet. Critical
+  specialization is not applied yet: it can''t be limited to the weapons the record
+  names. Its proficiency training is not applied yet. Its change to the character''s
+  Strikes is not applied yet. It holds only bookkeeping the builder does not need.'
 foundryID: AmFv3ClkAVRowHLI
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: tengu-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: tengu}
+    familiar: true
+- key: katana
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: katana}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-2
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: khakkhara
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: khakkhara}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-3
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: temple-sword
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: temple
           sword}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-4
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: wakizashi
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: wakizashi}}
-    rank: trained
-    selfScaling: true
+    familiar: true

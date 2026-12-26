@@ -46,6 +46,7 @@ that type ([the full rules](docs/reference/rules-and-inputs.md)):
 
   A `prerequisites:` entry on a rule takes the bare condition (`- has: '@feat.domain-initiate'`), with no `text:`.
 - An attribute is spelled out (`wisdom`), never abbreviated; the decoded wire form keeps `wis`.
+- An item's numbers are in the `details` block of its type: `runes`, `bonus`, `splash` and `persistent` damage. A property rune is a reference (`'@item.flaming'`), and an apex item's `apex` stands at the top of the record.
 - A proficiency rank is a word under the input name `rank` (`rank: expert`); a number is not a rank. In a sheet expression a rank is a word too: `(gte $.skills.diplomacy.rank master)`.
 - A kind is a word (`skill: arcana`, `rankPolicy: cantrip`), or a one-key map when it carries a datum
   (`rankPolicy: { fixed: 4 }`, `castFrequency: { perDay: 1 }`, `skill: { lore: Name }`).

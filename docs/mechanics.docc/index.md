@@ -43,7 +43,7 @@ Generated from the manifests in `mechanics/`. Describes the shape of each rule, 
 - <doc:core-add-modifier-2>
 - <doc:core-add-note>
 - <doc:core-add-perception>
-- <doc:core-add-resistance-3>
+- <doc:core-add-resistance-4>
 - <doc:core-add-resource-pool>
 - <doc:core-add-saving-throw-2>
 - <doc:core-add-sense-3>
@@ -52,5 +52,5 @@ Generated from the manifests in `mechanics/`. Describes the shape of each rule, 
 - <doc:core-add-to-list>
 - <doc:core-add-trait>
 - <doc:core-add-weapon-die-step>
-- <doc:core-add-weapon-proficiency-3>
+- <doc:core-add-weapon-proficiency-4>
 - <doc:core-declare-list-2>

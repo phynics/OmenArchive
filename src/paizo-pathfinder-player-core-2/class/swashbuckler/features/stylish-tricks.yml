@@ -10,11 +10,104 @@ description: At 3rd level, 7th level, and 15th level, you gain an additional ski
 mechanicsScope: mixed
 foundryID: pthjQIK9pDxnbER6
 rules:
+- key: options-stylish-tricks-skill-3
+  effect: core/declare-list@2
+  level: 3
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    valueType: core/skill
+- key: allow-stylish-tricks-skill-3-acrobatics
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.acrobatics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-stylish-tricks-skill-3-athletics
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-stylish-tricks-skill-3-deception
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: deception}
+- key: allow-stylish-tricks-skill-3-diplomacy
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.diplomacy.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-stylish-tricks-skill-3-intimidation
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.intimidation.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-stylish-tricks-skill-3-performance
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.performance.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: performance}
+- key: allow-stylish-tricks-skill-3-thievery
+  effect: core/add-to-list
+  level: 3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.thievery.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-3-options
+    value: {type: core/skill, literal: thievery}
 - key: choice-stylish-tricks-skill-increase-3
   level: 3
   choice:
     name: $.swashbuckler.stylish-tricks-skill-3
-    label: Skill
+    label: Stylish Tricks Skill Increase
+    optionsFrom: $.swashbuckler.skill-feat-skills
+    allowedFrom: $.swashbuckler.stylish-tricks-skill-3-options
+    lockedReason: You can't raise this skill further at this level.
     type: core/skill
     cases:
     - {key: acrobatics, value: acrobatics}
@@ -30,11 +123,111 @@ rules:
   inputs:
     skill: {choice: $.swashbuckler.stylish-tricks-skill-3}
     rank: expert
+- key: options-stylish-tricks-skill-7
+  effect: core/declare-list@2
+  level: 7
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    valueType: core/skill
+- key: allow-stylish-tricks-skill-7-acrobatics
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.acrobatics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-stylish-tricks-skill-7-athletics
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-stylish-tricks-skill-7-deception
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: deception}
+- key: allow-stylish-tricks-skill-7-diplomacy
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.diplomacy.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-stylish-tricks-skill-7-intimidation
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.intimidation.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-stylish-tricks-skill-7-performance
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.performance.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: performance}
+- key: allow-stylish-tricks-skill-7-thievery
+  effect: core/add-to-list
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.skills.thievery.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-7-options
+    value: {type: core/skill, literal: thievery}
 - key: choice-stylish-tricks-skill-increase-7
   level: 7
   choice:
     name: $.swashbuckler.stylish-tricks-skill-7
-    label: Skill
+    label: Stylish Tricks Skill Increase
+    optionsFrom: $.swashbuckler.skill-feat-skills
+    allowedFrom: $.swashbuckler.stylish-tricks-skill-7-options
+    lockedReason: You can't raise this skill further at this level.
     type: core/skill
     cases:
     - {key: acrobatics, value: acrobatics}
@@ -50,11 +243,118 @@ rules:
   inputs:
     skill: {choice: $.swashbuckler.stylish-tricks-skill-7}
     rank: master
+- key: options-stylish-tricks-skill-15
+  effect: core/declare-list@2
+  level: 15
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    valueType: core/skill
+- key: allow-stylish-tricks-skill-15-acrobatics
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.acrobatics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-stylish-tricks-skill-15-athletics
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-stylish-tricks-skill-15-deception
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: deception}
+- key: allow-stylish-tricks-skill-15-diplomacy
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.diplomacy.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-stylish-tricks-skill-15-intimidation
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.intimidation.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-stylish-tricks-skill-15-performance
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.performance.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: performance}
+- key: allow-stylish-tricks-skill-15-thievery
+  effect: core/add-to-list
+  level: 15
+  prerequisites:
+  - hasChoice:
+      name: $.skills.thievery.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+  inputs:
+    list: $.swashbuckler.stylish-tricks-skill-15-options
+    value: {type: core/skill, literal: thievery}
 - key: choice-stylish-tricks-skill-increase-15
   level: 15
   choice:
     name: $.swashbuckler.stylish-tricks-skill-15
-    label: Skill
+    label: Stylish Tricks Skill Increase
+    optionsFrom: $.swashbuckler.skill-feat-skills
+    allowedFrom: $.swashbuckler.stylish-tricks-skill-15-options
+    lockedReason: You can't raise this skill further at this level.
     type: core/skill
     cases:
     - {key: acrobatics, value: acrobatics}
@@ -70,3 +370,57 @@ rules:
   inputs:
     skill: {choice: $.swashbuckler.stylish-tricks-skill-15}
     rank: legendary
+- key: choice-swashbuckler-skill-feat-3
+  level: 3
+  choice:
+    name: $.swashbuckler.skill-feat-3
+    label: Stylish Tricks Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: 3}
+        - {prerequisiteSkill: {in: $.swashbuckler.skill-feat-skills}}
+- key: skill-feat-3
+  effect: core/add-feat@3
+  level: 3
+  inputs:
+    feat: {choice: $.swashbuckler.skill-feat-3}
+- key: choice-swashbuckler-skill-feat-7
+  level: 7
+  choice:
+    name: $.swashbuckler.skill-feat-7
+    label: Stylish Tricks Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: 7}
+        - {prerequisiteSkill: {in: $.swashbuckler.skill-feat-skills}}
+- key: skill-feat-7
+  effect: core/add-feat@3
+  level: 7
+  inputs:
+    feat: {choice: $.swashbuckler.skill-feat-7}
+- key: choice-swashbuckler-skill-feat-15
+  level: 15
+  choice:
+    name: $.swashbuckler.skill-feat-15
+    label: Stylish Tricks Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: 15}
+        - {prerequisiteSkill: {in: $.swashbuckler.skill-feat-skills}}
+- key: skill-feat-15
+  effect: core/add-feat@3
+  level: 15
+  inputs:
+    feat: {choice: $.swashbuckler.skill-feat-15}

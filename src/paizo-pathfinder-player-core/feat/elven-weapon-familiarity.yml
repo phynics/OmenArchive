@@ -17,40 +17,39 @@ description: 'You favor bows and other elegant weapons. You gain access to all u
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the elf trait is not applied yet.
-  Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: 4NKyZVkmWjDyyIYZ
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: elf-weapons
+  effect: core/add-weapon-proficiency@4
   inputs:
-    weapons: {type: core/weapon-designation, literal: {kind: specific, name: longbow}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-1-2
-  effect: core/add-weapon-proficiency@3
-  inputs:
-    weapons: {type: core/weapon-designation, literal: {kind: specific, name: rapier}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-1-3
-  effect: core/add-weapon-proficiency@3
-  inputs:
-    weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
-    rank: trained
-    selfScaling: true
-- key: composite-longbow-1
-  effect: core/add-weapon-proficiency@3
+    weapons: {trait: elf}
+    familiar: true
+- key: composite-longbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: composite
           longbow}}
-    rank: trained
-    selfScaling: true
-- key: composite-shortbow-1
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: composite-shortbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: composite
           shortbow}}
-    rank: trained
-    selfScaling: true
+    familiar: true
+- key: longbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: longbow}}
+    familiar: true
+- key: rapier
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: rapier}}
+    familiar: true
+- key: shortbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
+    familiar: true

@@ -18,8 +18,31 @@ description: You have trained with the weaponry of your monastery or school. You
   feature, for example—you also gain it with monk weapons.
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the monk trait is not applied yet.
-  Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names. Its proficiency training is not applied yet. Its change to the
-  character''s Strikes is not applied yet.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: YW4FdWgzTwRFneFF
+rules:
+- key: familiar-agile-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: agile, familiar: true}
+    countsAs: unarmed
+    maxRank: master
+- key: familiar-finesse-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: finesse, familiar: true}
+    countsAs: unarmed
+    maxRank: master
+- key: martial-monk-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, trait: monk}
+    countsAs: unarmed
+    maxRank: master
+- key: simple-monk-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: simple, trait: monk}
+    countsAs: unarmed
+    maxRank: master

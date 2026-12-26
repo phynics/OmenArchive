@@ -15,46 +15,44 @@ description: 'You gain access to all uncommon weapons with the hobgoblin trait. 
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in weapons with the hobgoblin trait is not applied
-  yet. Critical specialization is not applied yet: it can''t be limited to the weapons
-  the record names.'
+unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
+  to the weapons the record names.'
 foundryID: n9CBjyiB17srkyr4
 rules:
-- key: trained
-  effect: core/add-weapon-proficiency@3
+- key: hobgoblin-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: hobgoblin}
+    familiar: true
+- key: composite-longbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: composite
           longbow}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-2
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: composite-shortbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: composite
           shortbow}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-3
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: glaive
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: glaive}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-4
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: longbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: longbow}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-5
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: longsword
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: longsword}}
-    rank: trained
-    selfScaling: true
-- key: martial-proficiency-2-6
-  effect: core/add-weapon-proficiency@3
+    familiar: true
+- key: shortbow
+  effect: core/add-weapon-proficiency@4
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
-    rank: trained
-    selfScaling: true
+    familiar: true

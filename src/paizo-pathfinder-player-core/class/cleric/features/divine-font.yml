@@ -39,35 +39,42 @@ rules:
     castingKind: prepared
     tradition: divine
     attribute: wisdom
+- key: divine-font-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.cleric.allowed-divine-fonts
+    valueType: {records: '@class.cleric.divine-fonts'}
+- key: allow-divine-font-healing-font
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.deity.divine-font
+      oneOf:
+      - {type: spellcasting/spell-id-list, value: ['@spell.heal']}
+      - {type: spellcasting/spell-id-list, value: ['@spell.heal', '@spell.harm']}
+  inputs:
+    list: $.cleric.allowed-divine-fonts
+    value: {type: core/feature-id, literal: '@class.cleric.divine-fonts.healing-font'}
+- key: allow-divine-font-harmful-font
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.deity.divine-font
+      oneOf:
+      - {type: spellcasting/spell-id-list, value: ['@spell.harm']}
+      - {type: spellcasting/spell-id-list, value: ['@spell.heal', '@spell.harm']}
+  inputs:
+    list: $.cleric.allowed-divine-fonts
+    value: {type: core/feature-id, literal: '@class.cleric.divine-fonts.harmful-font'}
 - key: choice-cleric-divine-font
   choice:
     name: $.cleric.divine-font
     label: Divine Font
-    optionsFrom: $.deity.divine-font
-    type: spellcasting/spell-id
-    cases:
-    - {label: Heal, value: '@spell.heal'}
-    - {label: Harm, value: '@spell.harm'}
-- key: chosen-divine-font-spell-level-1
-  effect: spellcasting/grant-spell@2
+    allowedFrom: $.cleric.allowed-divine-fonts
+    lockedReason: Your deity doesn't allow this font.
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.cleric.divine-fonts'}}
+- key: chosen-divine-font-feature
+  effect: core/add-feature@2
   inputs:
-    source: cleric-spellcasting
-    spell: {choice: $.cleric.divine-font}
-    rankPolicy: cantrip
-    castFrequency: {perDay: 4}
-- key: chosen-divine-font-spell-level-5
-  effect: spellcasting/grant-spell@2
-  level: 5
-  inputs:
-    source: cleric-spellcasting
-    spell: {choice: $.cleric.divine-font}
-    rankPolicy: cantrip
-    castFrequency: {perDay: 1}
-- key: chosen-divine-font-spell-level-15
-  effect: spellcasting/grant-spell@2
-  level: 15
-  inputs:
-    source: cleric-spellcasting
-    spell: {choice: $.cleric.divine-font}
-    rankPolicy: cantrip
-    castFrequency: {perDay: 1}
+    feature: {choice: $.cleric.divine-font}
