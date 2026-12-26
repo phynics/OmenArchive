@@ -95,7 +95,7 @@ spellcastingSources:
 - A source a `spellcasting:` block defines is declared under the key of its feature's name (`wizard-spellcasting`) with the ID the block derives, so the check holds the two together.
 - To add a source, choose its key, write a new lowercase UUID for it under `spellcastingSources`, and name the key in the rules.
 
-A wizard school providing curriculum spells declares its slots and spells in a `curriculum:` block on the school feature record.
+A wizard school providing curriculum spells declares its slots and spells in a `curriculum:` block on the school feature record. The block lists `@spell.` references by rank.
 
 ## Witch Patrons and Traditions
 
@@ -112,6 +112,6 @@ A witch's spellcasting source tradition depends on their patron:
 
 ## Focus pool and spell proficiency
 
-- **Focus pool**: derived, never written. A character has one focus point for each focus spell granted (`spellcasting/grant-focus-spell`, which is the only way to grant one), up to 3. A focus cantrip cast at will adds nothing. Domain spells are granted by reading the chosen domain's `domainSpell` or `advancedDomainSpell` field: `spellId: $.cleric.domains.domainSpell` (the short form of `{choice: $.cleric.domains, field: domainSpell}`).
+- **Focus pool**: derived, never written. A character has one focus point for each focus spell granted (`spellcasting/grant-focus-spell`, which is the only way to grant one), up to 3. A focus cantrip cast at will adds nothing. Domain spells are granted by reading the chosen domain's `domain-spell` or `advanced-domain-spell` field: `spell: $.cleric.domains.domain-spell`.
 - **Spell proficiency**: a character has one spell attack and spell DC rank, raised with `spellcasting/increase-spell-proficiency`; each source keeps its own key attribute. A character with an innate source is at least trained.
 - **Known spells and the spell list**: `add-known-spell` adds a list of spells the feature names to the repertoire or spellbook; `allow-known-spells` lets the player pick a number of spells for it; `add-spell-list` adds spells to the source's spell list only. A feature that does both (the oracle's Divine Access) carries one rule of each.

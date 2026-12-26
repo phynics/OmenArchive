@@ -13,12 +13,7 @@ rules:
     name: $.heritage.feat
     label: Heritage Feat
     type: core/feat-id
-    records:
-      filter:
-        all:
-        - {type: feat}
-        - {maxLevel: 1}
-        - {trait: systemTrait-general}
+    records: {filter: {all: [{type: feat}, {maxLevel: 1}, {trait: general}]}}
 - key: chosen-feat
   effect: core/add-feat@3
   inputs:

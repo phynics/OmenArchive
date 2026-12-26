@@ -11,22 +11,7 @@ prerequisites:
 - text: Intelligence +2
   hasAttributeModifier: {attribute: intelligence, modifier: 2}
 - text: not a member of the investigator class
-  anyOf:
-  - hasClassWithName: alchemist
-  - hasClassWithName: barbarian
-  - hasClassWithName: bard
-  - hasClassWithName: champion
-  - hasClassWithName: cleric
-  - hasClassWithName: druid
-  - hasClassWithName: fighter
-  - hasClassWithName: monk
-  - hasClassWithName: oracle
-  - hasClassWithName: ranger
-  - hasClassWithName: rogue
-  - hasClassWithName: sorcerer
-  - hasClassWithName: swashbuckler
-  - hasClassWithName: witch
-  - hasClassWithName: wizard
+  not: {hasClassWithName: investigator}
 description: You gain the [On the Case](omen://class/investigator/features/on-the-case)
   class feature, which grants you both the [Pursue a Lead](omen://action/pursue-a-lead)
   activity and [Clue In](omen://action/clue-in) reaction. You become trained in Society

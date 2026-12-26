@@ -10,7 +10,6 @@ traits:
 - manipulate
 - ranger
 - vitality
-time: '2'
 action:
   count: two_actions
 range: 30 feet
@@ -20,15 +19,11 @@ defense:
   counteraction: false
   save: fortitude
 damage:
-  0:
-    formula: 2d8
-    kinds:
-    - damage
-    - healing
-    type: vitality
+- formula: 2d8
+  type: vitality
+  kinds: [damage, healing]
+  heightened: 1d8
 heightening:
-  damage:
-    0: 1d8
   interval: 1
   type: interval
 description: 'You call forth a magical mist that envelops a creature. The mist restores

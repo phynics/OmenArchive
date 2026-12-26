@@ -30,7 +30,7 @@ rules:
 - **`effect`**: `<module-alias>/<effect-name>`, optionally with `@<revision>` if different from 1 (e.g. `core/add-feat@3`). Module aliases are declared in `publication.yml`.
 - **`level`**: The level at which the rule takes effect (defaults to 1 if omitted).
 - **`forEach`**: Optional, from format 6. The `$` path of a declared list: the rule runs once for each item of it. See [Rules for each item](character-lists.md#rules-for-each-item).
-- **`prerequisites`**: Optional list of typed prerequisite conditions.
+- **`prerequisites`**: Optional list of typed prerequisite conditions. They never say `not`.
 - **`inputs`**: Map of input parameter names to their values as declared by the effect's descriptor.
 
 ## Derived Identity Inputs
@@ -144,6 +144,12 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   pick, a granted spell): `has: '@spell.lay-on-hands'`. A name never stands for a record (`hasFeatWithName` and its kin
   are gone). A `has` on an item, a condition or any other record a character never has is an error. A sense is not a
   record: `hasSense: darkvision` is met by a character with that sense from any source.
+- **A feat's prerequisite can say `not`.** `not: {hasClassWithName: rogue}` is met by a character of any other class,
+  whichever book the class is in. `not` holds one condition, which can be an `allOf` or an `anyOf`, and it can stand
+  inside either. A condition that can't be worked out yet stays unchecked under `not`: a class exclusion is unchecked
+  until the character has a class. Only the prerequisites of a feat take it. A rule's `prerequisites` don't, because a
+  later rule could add what the condition says is missing, and `not` never holds an `unsupported`, at any depth.
+  `hasClassWithName` takes a name, not a reference; the archive check warns when no class in the archive has it.
 - **Record inputs** are named by their role, not their type: `feat:`, `feature:`, `heritage:`, `spell:`, `item:`,
   `action:` (never `featId`), each taking an `@` reference.
 - **A skill for the day.** `add-skill-increase {rank, until: daily-preparations, after?}` leaves `skill` out: the player
@@ -188,19 +194,14 @@ absent when the rule doesn't use it (`add-sense`'s `acuity` and `range`, `add-sp
 
 - `{ choice: $.cleric.divine-font }`: reads the chosen answer from a named character choice.
 - `{ choiceList: $.deity.spells }`: reads a list of answers from a multi-select choice.
-- `{ choice: $.cleric.domains, field: domainSpell }`: reads a field of the record the choice holds (here a
-  domain), not the record itself. The field's value must match the input's value type: `domainSpell` and
-  `advancedDomainSpell` are spell references (a domain states them under `facts:`), so they fill a `spell-id` input. The rule waits until the choice
-  is answered; a record without that field applies nothing and reports it. On the wire the source is
-  `{kind: choiceField, name: $.cleric.domains, field: domainSpell}`. `field` is allowed only with `choice`.
-- `$.cleric.domains.domainSpell`: the short form of that field read, for a choice that holds one answer. A
-  bare `$` path on an input that isn't a sheet value is a field read exactly when its last segment is the name
-  of a fact a publication or module declares under `facts:` (`domainSpell`, `advancedDomainSpell`,
-  `advanced-bloodline-spell` and the others); the path before it names the choice
-  (`$.cleric.advanced-domains.advancedDomainSpell` reads the field of `$.cleric.advanced-domains`, and
-  `$.sorcerer.bloodline.advanced-bloodline-spell` the field of `$.sorcerer.bloodline`). Any other bare `$` path
-  on such an input is an error, and a choice is never named after a declared fact. The writer
-  uses the short form where it reads back to the same source, and the long form is always accepted.
+- `$.cleric.domains.domain-spell`: reads a field of the record a choice holds (here a domain), not the record itself.
+  The last segment is the field and the path before it names the choice: `$.cleric.advanced-domains.advanced-domain-spell`
+  reads the field of `$.cleric.advanced-domains`. A bare `$` path on an input that isn't a sheet value is a field read
+  exactly when its last segment is the name of a fact a publication or module declares under `facts:` (`domain-spell`,
+  `advanced-bloodline-spell` and the others). Any other bare `$` path on such an input is an error, and a choice is never
+  named after a declared fact. The choice holds one answer, and the field's value must match the input's value type. The
+  rule waits until the choice is answered; a record without that field applies nothing and reports it. On the wire the
+  source is `{kind: choiceField, name: $.cleric.domains, field: domain-spell}`.
 - `{ literal: ... }`: only an escape, for a payload that is itself a map whose keys are all `type` or a
   source key. A map that merely has a `type` key (`numeric: {amount: 1, type: item}`) is written bare.
 - `{ type: core/skill, … }`: names the input's value type where it isn't the one the descriptor declares.

@@ -43,24 +43,28 @@ rules:
         - {rarity: common}
         - {maxLevel: 4}
         - any:
-          - {name: augury}
-          - {name: charm}
-          - {name: clairaudience}
-          - {name: clairvoyance}
-          - {name: dream message}
-          - {name: illusory disguise}
+          - {id: '@spell.augury'}
+          - {id: '@spell.charm'}
+          - {id: '@spell.clairaudience'}
+          - {id: '@spell.clairvoyance'}
+          - {id: '@spell.dream-message'}
+          - {id: '@spell.illusory-disguise'}
           - all:
-            - {characterHasFeat: brine may}
-            - {any: [{name: humanoid form}, {name: water walk}]}
+            - {characterHasFeat: '@feat.brine-may'}
+            - any:
+              - {id: '@spell.humanoid-form'}
+              - {id: '@spell.water-walk'}
           - all:
-            - {characterHasFeat: callow may}
-            - {any: [{name: honeyed words}, {name: outcast's curse}]}
+            - {characterHasFeat: '@feat.callow-may'}
+            - any:
+              - {id: '@spell.honeyed-words'}
+              - {id: '@spell.outcasts-curse'}
           - all:
-            - {characterHasFeat: dream may}
-            - {any: [{name: nightmare}]}
+            - {characterHasFeat: '@feat.dream-may'}
+            - {any: [{id: '@spell.nightmare'}]}
           - all:
-            - {characterHasFeat: slag may}
-            - {any: [{name: earthbind}]}
+            - {characterHasFeat: '@feat.slag-may'}
+            - {any: [{id: '@spell.earthbind'}]}
 - key: chosen-innate-spell
   effect: spellcasting/grant-innate-spell@2
   inputs:

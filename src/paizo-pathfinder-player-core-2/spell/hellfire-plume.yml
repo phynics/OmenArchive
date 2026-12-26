@@ -10,7 +10,6 @@ traits:
 - manipulate
 - sorcerer
 - spirit
-time: '2'
 action:
   count: two_actions
 range: 60 feet; 10-foot radius, 60-foot tall cylinder
@@ -20,20 +19,13 @@ defense:
   counteraction: false
   save: reflex
 damage:
-  0:
-    formula: 4d6
-    kinds:
-    - damage
-    type: fire
-  1:
-    formula: 4d6
-    kinds:
-    - damage
-    type: spirit
+- formula: 4d6
+  type: fire
+  heightened: 1d6
+- formula: 4d6
+  type: spirit
+  heightened: 1d6
 heightening:
-  damage:
-    0: 1d6
-    1: 1d6
   interval: 1
   type: interval
 description: 'You call forth a plume of hellfire that erupts from below, dealing 4d6

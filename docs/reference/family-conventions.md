@@ -11,9 +11,14 @@ A file leaves out a field that is empty, and the reader puts the empty value bac
 `repeatPolicy` (`instanceLevelGates`, `maxCount`, so a feat with no limit has
 `repeatPolicy: {}`), and `details` of an `equipment` item. A background's `loreSkill` is not on this list:
 some backgrounds have no key and others have it empty, and the two mean different things, so an empty
-one is written `loreSkill: ''`. From format 6 a background with no skill feat to name leaves out
-`skillFeat` (it is optional, and a blank one is refused). The archive check rejects an
-empty array.
+one is written `loreSkill: ''`. A background with no skill feat to name leaves out `skillFeat`.
+The archive check rejects an empty array.
+
+## Traits
+
+A trait is the word the book prints: `wizard`, `gnome`, `skill`, `two-hand-d8`. A word that states its kind
+(`classTrait-wizard`, `ancestryTrait-gnome`, `systemTrait-skill`) is refused, in a record and in a filter.
+To ask for class feats or ancestry feats, filter on the feat's type: `{ feat.type: class }`.
 
 ---
 
@@ -77,7 +82,11 @@ description: |
 - `rank` is `0` for cantrips and `1`–`10` for ranked spells.
 - `category` is one of `spell`, `cantrip`, `focus`, or `ritual`.
 - Traditions (`arcane`, `divine`, `occult`, `primal`) stay in `traditions`.
-- `defense` is an object, never a bare word: `defense: reflex` is refused. A basic Reflex save is written as below; the schema lists the other keys (`attack`, `passive`, `counteraction`).
+- `defense` is an object, never a bare word: `defense: reflex` is refused. A basic Reflex save is written as below; the schema lists the other keys. `passive` is the DC the caster rolls against: `ac`, `fortitude-dc`, `reflex-dc` or `will-dc`.
+- The casting time is stated once. `action.count` says it in actions (`two_actions`, `reaction`); any other casting time goes in `time` (`10 minutes`), and a spell with both is refused.
+- `action` also takes a `trigger`, a `frequency` and the four degrees of success (`criticalSuccess`, `success`, `failure`, `criticalFailure`). What the spell requires goes in the record's own `requirements`.
+- `damage` is a list, one entry for each part, with a `formula` and a `type`. `kinds` says whether the part is `damage`, `healing` or both; leave it out for `[damage]`. `category` names a special kind of damage, such as `persistent`.
+- A spell heightened by an interval states what each interval adds to a part as that part's `heightened`. A spell heightened at fixed ranks states what changes in `heightening.levels`, by rank: `range`, `target`, `area`, or `damage`. A rank's `damage` replaces the whole list, so it repeats a part that doesn't change.
 
 ```yaml
 name: acid grip
@@ -94,8 +103,42 @@ traditions:
 defense:
   basic: true
   save: reflex
+damage:
+- formula: 2d8
+  type: acid
+  heightened: 2d8
+heightening:
+  interval: 2
+  type: interval
 description: |
   Your hand drips acid...
+```
+
+A spell with an interval, and one with a fixed rank:
+
+<!-- docs-check: not a whole example — two spells' damage and heightening alone -->
+```yaml
+damage:
+- formula: 6d6
+  type: fire
+  heightened: 2d6
+heightening:
+  interval: 1
+  type: interval
+---
+damage:
+- formula: 1d8
+  type: vitality
+  kinds: [damage, healing]
+heightening:
+  levels:
+    8:
+      damage:
+      - {formula: 1d10, type: vitality, kinds: [damage, healing]}
+    9:
+      damage:
+      - {formula: 1d12, type: vitality, kinds: [damage, healing]}
+  type: fixed
 ```
 
 ---
@@ -171,10 +214,10 @@ attributes:
 skillOption:
   - intimidation
 loreSkill: plains
-skillFeat: group coercion
+skillFeat: '@feat.group-coercion'
 ```
 
-Backgrounds with alternate choices use a `variants` array. `loreSkill` is set to `""` when the player or GM chooses the specific lore topic.
+`skillFeat` is a [reference](identities-and-references.md) to a feat, with `?source=` when another publication holds it. Backgrounds with alternate choices use a `variants` array. `loreSkill` is set to `""` when the player or GM chooses the specific lore topic.
 
 ---
 
@@ -201,9 +244,9 @@ armorProficiency:
   medium: trained
 weaponProficiency:
   advanced: trained
-  unarmored: expert
   martial: expert
   simple: expert
+  unarmed: expert
 savingThrowProficiency:
   fortitude: expert
   reflex: expert
@@ -212,9 +255,23 @@ perceptionProficiency: expert
 additionalSkillCount: 3
 ```
 
+`weaponProficiency` has the four categories, and `other` for any further weapons: a list of a weapon filter (`category`, `group` or both, as `core/add-weapon-proficiency` takes them) and its rank. A filter with no `category` includes advanced weapons. The alchemist's bombs:
+
+```yaml
+weaponProficiency:
+  advanced: untrained
+  martial: untrained
+  other:
+  - {weapons: {group: bomb}, rank: trained}
+  simple: trained
+  unarmed: trained
+```
+
+A rank that follows a choice, such as the deity's favored weapon, is a rule of the record that makes the choice, not a line here.
+
 Perception is a statistic of its own, not a saving throw: from format 6 a class states `perceptionProficiency` beside the three saving throws.
 
-Class options declared in `schemas/archive-format.json` live in custom child directories (such as `muses/` for bards, `rackets/` for rogues, `schools/` for wizards, and `patrons/` for witches).
+Class options live in custom child directories (such as `muses/` for bards, `rackets/` for rogues, `schools/` for wizards, and `patrons/` for witches). The publication that holds the class declares each list in `optionLists`.
 
 ---
 
@@ -234,7 +291,7 @@ description: |
   You move faster on foot. You gain a +5-foot status bonus to your Speed.
 ```
 
-Feats can include `alternateLevels`, `prerequisites`, `relatedArchetype`, `specialText`, and `action`.
+Feats can include `prerequisites`, `relatedArchetype`, `specialText`, and `action`.
 
 ---
 
@@ -268,10 +325,25 @@ For versatile heritages, set `ancestry: versatile` and use inline rules to grant
 name: bard
 description: |
   You have studied the arts of performance and occult magic...
-entryFeat: omen://archetype/bard/feats/bard-dedication?source=paizo-pathfinder-player-core
+entryFeat: '@archetype.bard.feats.bard-dedication'
 ```
 
-Archetypes are bundles whose owned feats live in `feats/`. The `entryFeat` links to the dedication feat.
+Archetypes are bundles whose owned feats live in `feats/`. `entryFeat` names the dedication feat, which is always one of the archetype's own.
+
+`progression` states what the archetype changes in the rule that another dedication needs two more feats first:
+
+<!-- docs-check: not a whole example — the `progression` block on its own -->
+```yaml
+progression:
+  countsFeatsFrom: ['@archetype.marshal']            # this publication's Marshal
+  dedicationLockExceptions: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
+```
+
+- `countsFeatsFrom`: archetypes whose feats count as this one's, for that rule and for the archetype's feat count.
+- `dedicationLockExceptions`: archetypes whose dedication can be taken before this one has its feats.
+- `dedicationLockChoice`: a `$` choice the dedication asks, whose answer names one more such archetype (a pledge).
+
+Two publications can each have an archetype of one name. A reference means the one it names. `$.archetype.bard.feat-count` counts by name, over every publication's, except in a feat of an archetype of that name: there it counts that feat's own archetype.
 
 ---
 
@@ -318,11 +390,11 @@ name: air
 description: |
   You have power over the winds, skies, and air.
 facts:
-  advancedDomainSpell: '@spell.updraft'
-  domainSpell: '@spell.air-cushion'
+  advanced-domain-spell: '@spell.updraft'
+  domain-spell: '@spell.air-cushion'
 ```
 
-From format 6 a domain's two spells are facts of the record, written under `facts:` in name order, and the publication that holds the domains declares them once for the collection: `- {collection: '@domain', name: domainSpell, type: '@spell'}` and the same for `advancedDomainSpell`, under `facts:` in its `publication.yml`. A rule reads the chosen domain's fact (`$.cleric.domains.domainSpell`). See [Facts](filters.md#facts-from-format-6).
+From format 6 a domain's two spells are facts of the record, written under `facts:` in name order, and the publication that holds the domains declares them once for the collection: `- {collection: '@domain', name: domain-spell, type: '@spell'}` and the same for `advanced-domain-spell`, under `facts:` in its `publication.yml`. A rule reads the chosen domain's fact (`$.cleric.domains.domain-spell`). See [Facts](filters.md#facts-from-format-6).
 
 ---
 
@@ -342,6 +414,18 @@ Describes animal companion and familiar templates, basic statistics, attacks, an
 - **Schema**: [`schemas/character-feature.schema.json`](../../schemas/character-feature.schema.json)
 
 Features represent innate, progressing, or granted abilities belonging to an ancestry, class, or custom class group.
+
+A feature lists the spells it grants under `grantedSpells`, and a wizard school its spells by rank under `curriculum`. Both name spells by reference:
+
+<!-- docs-check: not a whole example — the two fields on their own -->
+```yaml
+grantedSpells:
+- spell: '@spell.force-bolt'
+  grant: focus
+curriculum:
+- rank: 0
+  spells: ['@spell.shield', '@spell.telekinetic-projectile']
+```
 
 ## Rules
 

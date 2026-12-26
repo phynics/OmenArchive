@@ -28,8 +28,8 @@ Example, from `paizo-pathfinder-player-core/ancestry/gnome/heritages/wellspring-
     grantedBy:
       all:
       - type: feat
-      - trait: systemTrait-ancestry
-      - trait: ancestryTrait-gnome
+      - feat.type: ancestry
+      - trait: gnome
     setTradition:
       choice: $.gnome.wellspring-tradition
     tradition: primal

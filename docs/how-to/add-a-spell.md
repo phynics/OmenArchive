@@ -51,17 +51,22 @@ action:
 range: touch or 30 feet
 description: |
   You channel positive vitality to heal the living or harm the undead...
+damage:
+- formula: 1d8
+  type: vitality
+  kinds: [damage, healing]
+  heightened: 1d8
 heightening:
   type: interval
   interval: 1
-  damage:
-    0: 1d8
 ```
 
 ### Guidelines
 - **`rank`**: Use `0` for cantrips; integers `1` through `10` for leveled spells.
 - **`category`**: Choose from `cantrip`, `spell`, `focus`, or `ritual`.
 - **`traditions`**: Array containing any of `arcane`, `divine`, `occult`, or `primal`.
+- **Casting time**: State it once. Use `action.count` for actions and reactions, and `time` for anything longer, such as `10 minutes`.
+- **`damage`**: A list of parts, each with a `formula` and a `type`. [Family conventions](../reference/family-conventions.md) explains `kinds`, `heightened` and fixed ranks.
 - **No Embedded Scripting**: Do not include raw roll macros or Foundry script snippets. Describe mechanics clearly in `description`.
 
 ## 3. Validate

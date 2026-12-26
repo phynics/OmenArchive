@@ -11,31 +11,13 @@ prerequisites:
 - text: Dexterity +2
   hasAttributeModifier: {attribute: dexterity, modifier: 2}
 - text: not a member of the rogue class
-  anyOf:
-  - hasClassWithName: alchemist
-  - hasClassWithName: barbarian
-  - hasClassWithName: bard
-  - hasClassWithName: champion
-  - hasClassWithName: cleric
-  - hasClassWithName: druid
-  - hasClassWithName: fighter
-  - hasClassWithName: investigator
-  - hasClassWithName: monk
-  - hasClassWithName: oracle
-  - hasClassWithName: ranger
-  - hasClassWithName: sorcerer
-  - hasClassWithName: swashbuckler
-  - hasClassWithName: witch
-  - hasClassWithName: wizard
+  not: {hasClassWithName: rogue}
 description: You gain a skill feat and the rogue's [Surprise Attack](omen://class/rogue/features/surprise-attack)
   class feature. You become trained in light armor. In addition, you become trained
   in Stealth or Thievery plus one skill of your choice; if you are already trained
   in both Stealth and Thievery, you become trained in an additional skill of your
   choice. You become trained in rogue class DC.
-mechanicsScope: mixed
-unsupportedCategory: choice
-unsupportedReason: 'The skill feat pick is not capped by the character''s level: it
-  offers skill feats of every level.'
+mechanicsScope: builder
 foundryID: bCWieNDC1CD35tin
 rules:
 - key: dedication-class-dc
@@ -99,7 +81,12 @@ rules:
     name: $.feats.rogue-dedication.skill-feat
     label: Skill Feat
     type: core/feat-id
-    records: {filter: {all: [{type: feat}, {trait: systemTrait-skill}]}}
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: $.level}
 - key: chosen-skill-feat
   effect: core/add-feat@3
   inputs:

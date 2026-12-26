@@ -51,6 +51,17 @@ featureId: '@feat.assurance#feature'
 pathPrefix: '@class.witch.patrons'
 ```
 
+These record fields take a reference too, and refuse a name, an `omen://` URL, an ID and another family's record:
+
+| Field | Names |
+|---|---|
+| a background's `skillFeat` | a feat |
+| a feature's `grantedSpells[].spell` and `curriculum[].spells[]` | a spell |
+| an archetype's `entryFeat` | one of its own feats, `'@archetype.bard.feats.bard-dedication'`, never with a `?source=` |
+| an archetype's `progression.countsFeatsFrom[]` and `progression.dedicationLockExceptions[]` | an archetype |
+
+The decoded wire form holds each as a qualified `omen://` URL.
+
 ### Unqualified Paths From Format 6
 
 From format 6, one rule covers every reference and link in a file:
@@ -59,7 +70,7 @@ From format 6, one rule covers every reference and link in a file:
 - **A path to a collection keeps meaning every publication.** `pathPrefix: '@class.witch.patrons'` and `records:` name a set, and a later publication adds options to that set. Written with a `?source=` (`'@class.witch.patrons?source=paizo-pathfinder-player-core'`), the prefix means the options of that one publication, which can be the file's own. The decoded wire form keeps the prefix as it is written: with a `?source=` only when the file has one.
 - **A record's path names the publication it is in.** An option that one publication adds to another's class has its own publication in its path: `omen://class/witch/patrons/{slug}?source={the publication that adds it}`.
 - **Prose links leave out the file's own `?source=`.** `[Trip](omen://action/trip)` is a link to the file's own publication; the decoded wire form keeps the qualified link, so a reader of the wire never needs this rule.
-- **Structured `omen://` values, review notes and `externalRecords` keep their `?source=`.** Only links in descriptions compact.
+- **Review notes and `externalRecords` keep their `?source=`.** Among `omen://` values, only links in descriptions compact.
 - **A publication lists the others it needs in `requires`.** Every `?source=` in a reference, a prerequisite or a grant names a publication the file needs, so `publication.yml` lists it under `requires` (`requires: [paizo-pathfinder-player-core]`). A record in `externalRecords` and a link in a description don't count. The validator names the missing publication and the first use.
 
 Before format 6, the validator only warns about an unqualified `@` reference or link whose record only another publication holds (the rules below).

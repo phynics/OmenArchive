@@ -58,7 +58,7 @@ Create `src/{publication}/archetype/{archetype-slug}/{archetype-slug}.yml` match
 name: medic
 description: |
   You are an expert field medic...
-entryFeat: omen://archetype/medic/feats/medic-dedication?source=paizo-pathfinder-player-core-2
+entryFeat: '@archetype.medic.feats.medic-dedication'
 ```
 
 ### 3. Author the Feats

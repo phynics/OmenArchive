@@ -9,25 +9,28 @@ traits:
 - manipulate
 - oracle
 - vitality
-time: '1'
 action:
   count: one_action
 range: 30 feet
 target: 1 creature other than you
 duration: 1 minute
 damage:
-  wmKl5ucMQTyXMxz1:
-    formula: 1d4
-    kinds:
-    - healing
-    type: vitality
+- formula: 1d4
+  type: vitality
+  kinds: [healing]
 heightening:
   levels:
     3:
+      damage:
+      - {formula: 3d4, type: vitality, kinds: [healing]}
       target: 2 creatures other than you
     6:
+      damage:
+      - {formula: 6d4, type: vitality, kinds: [healing]}
       target: 3 creatures other than you
     9:
+      damage:
+      - {formula: 9d4, type: vitality, kinds: [healing]}
       target: 4 creatures other than you
   type: fixed
 description: 'You forge a connection of life energy between you and your target, distributing
@@ -58,7 +61,5 @@ description: 'You forge a connection of life energy between you and your target,
   **Heightened \(9th\)** You can target 4 creatures other than you. The initial healing
   increases to 9d4 Hit Points and the maximum damage reduced and Hit Points lost increases
   to 15.'
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: 'fixed heightening fields are not supported yet: damage'
+mechanicsScope: encounter
 foundryID: 2gQYrCPwBmwau26O

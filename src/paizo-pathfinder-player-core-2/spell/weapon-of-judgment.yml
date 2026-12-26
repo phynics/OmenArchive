@@ -10,20 +10,19 @@ traits:
 - spirit
 traditions:
 - divine
-time: '2'
 action:
   count: two_actions
-  requirements: You have a deity.
 range: 100 feet
 target: 1 creature
 duration: 1 minute
 damage:
-  0:
-    formula: 4d10
-    kinds:
-    - damage
-    type: untyped
+- formula: 4d10
+  type: untyped
 heightening:
+  levels:
+    10:
+      damage:
+      - {formula: 5d10, type: untyped}
   type: fixed
 requirements: You have a deity.
 description: 'An immense weapon of spiritual energy appears, hovering in the air above
@@ -61,7 +60,5 @@ description: 'An immense weapon of spiritual energy appears, hovering in the air
 
 
   **Heightened \(10th\)** The damage increases by 1d10.'
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: 'fixed heightening fields are not supported yet: damage'
+mechanicsScope: encounter
 foundryID: ZqmP9gijBmK7y8Xy

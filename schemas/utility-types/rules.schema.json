@@ -27,7 +27,7 @@
             "prerequisites": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/prerequisite"
+                "$ref": "#/$defs/rulePrerequisite"
               }
             },
             "effect": {
@@ -68,7 +68,7 @@
             "prerequisites": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/prerequisite"
+                "$ref": "#/$defs/rulePrerequisite"
               }
             },
             "choice": {
@@ -92,6 +92,32 @@
       "description": "A record: @family.name[.collection.name]*, then an optional #member and ?source=. Without ?source= it is the file's own publication's record. A raw UUID passes the schema but not the validator: the archive names records by reference, and a writer that stages into an archive without the record keeps the UUID until the record exists.",
       "type": "string",
       "pattern": "^(?:@[^\\s#?]+(?:#[^\\s?]+)?(?:\\?source=[a-z0-9-]+)?|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+    },
+    "featReference": {
+      "description": "A feat: @feat.name, with ?source= when it is another book's.",
+      "type": "string",
+      "pattern": "^@feat\\.[^\\s.#?]+(?:\\?source=[a-z0-9-]+)?$"
+    },
+    "spellReference": {
+      "description": "A spell: @spell.name, with ?source= when it is another book's.",
+      "type": "string",
+      "pattern": "^@spell\\.[^\\s.#?]+(?:\\?source=[a-z0-9-]+)?$"
+    },
+    "archetypeReference": {
+      "description": "An archetype: @archetype.name, with ?source= when it is another book's.",
+      "type": "string",
+      "pattern": "^@archetype\\.[^\\s.#?]+(?:\\?source=[a-z0-9-]+)?$"
+    },
+    "archetypeFeatReference": {
+      "description": "A feat of the archetype whose record states it: @archetype.name.feats.name. It is always the same book's.",
+      "type": "string",
+      "pattern": "^@archetype\\.[^\\s.#?]+\\.feats\\.[^\\s.#?]+$"
+    },
+    "traitWord": {
+      "description": "A trait as the book writes it: wizard, gnome, skill. A word that states its kind (classTrait-, ancestryTrait- or systemTrait-) is refused.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!(?:system|class|ancestry)Trait-).+$"
     },
     "choice": {
       "type": "object",
@@ -370,9 +396,8 @@
           "type": "object",
           "properties": {
             "has": {
-              "type": "string",
-              "description": "A reference to the record the character must have, such as @feat.power-attack",
-              "minLength": 1
+              "$ref": "#/$defs/recordReference",
+              "description": "A reference to the record the character must have, such as @feat.power-attack"
             }
           },
           "required": [
@@ -531,6 +556,26 @@
           },
           "required": [
             "anyOf"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "description": "The character does not meet this. Only a feat's prerequisites may hold it. A condition the engine can't work out stays unchecked.",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/prerequisite"
+                },
+                {
+                  "$ref": "#/$defs/withoutUnsupported"
+                }
+              ]
+            }
+          },
+          "required": [
+            "not"
           ],
           "additionalProperties": false
         },
@@ -641,6 +686,54 @@
         }
       ]
     },
+    "rulePrerequisite": {
+      "description": "A prerequisite of a rule. A rule can't ask for something the character lacks, because a later rule could add it.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/prerequisite"
+        },
+        {
+          "$ref": "#/$defs/withoutNot"
+        }
+      ]
+    },
+    "withoutNot": {
+      "description": "No `not` at any depth.",
+      "type": "object",
+      "properties": {
+        "not": {"not": {}},
+        "allOf": {
+          "items": {
+            "$ref": "#/$defs/withoutNot"
+          }
+        },
+        "anyOf": {
+          "items": {
+            "$ref": "#/$defs/withoutNot"
+          }
+        }
+      }
+    },
+    "withoutUnsupported": {
+      "description": "No `unsupported` at any depth: the opposite of a condition nobody can check is not met either.",
+      "type": "object",
+      "properties": {
+        "unsupported": {"not": {}},
+        "not": {
+          "$ref": "#/$defs/withoutUnsupported"
+        },
+        "allOf": {
+          "items": {
+            "$ref": "#/$defs/withoutUnsupported"
+          }
+        },
+        "anyOf": {
+          "items": {
+            "$ref": "#/$defs/withoutUnsupported"
+          }
+        }
+      }
+    },
     "valueTypeID": {
       "type": "string",
       "pattern": "^[a-z0-9.-]+/value/[a-z0-9-]+$"
@@ -720,7 +813,7 @@
       "additionalProperties": false
     },
     "inputs": {
-      "description": "Effect inputs by name. Bare values are literals typed by the effect descriptor. Explicit forms are {choice: $.path}, {choiceList: $.path}, {choice: $.path, field: name} (a field of the record the choice holds), {list: $.path, field: name} (one field of every item of a list, short for $.list[].field), {entry: {field: {type, value}}} (one entry of an entry list) and {literal: ...}, each with an optional type. A list read requires a confirmed answer. A list is named by its plain $ path, without the \\$ escape; add-to-list takes {choice: $.path} or a value with its type.",
+      "description": "Effect inputs by name. Bare values are literals typed by the effect descriptor. Explicit forms are {choice: $.path} (with one more step, $.path.name, a field of the record the choice holds), {choiceList: $.path}, {list: $.path, field: name} (one field of every item of a list, short for $.list[].field), {entry: {field: {type, value}}} (one entry of an entry list) and {literal: ...}, each with an optional type. A list read requires a confirmed answer. A list is named by its plain $ path, without the \\$ escape; add-to-list takes {choice: $.path} or a value with its type.",
       "type": "object",
       "additionalProperties": {}
     },
@@ -819,9 +912,8 @@
           "type": "object",
           "properties": {
             "has": {
-              "type": "string",
-              "description": "A reference to the record the character must have, such as @feat.power-attack",
-              "minLength": 1
+              "$ref": "#/$defs/recordReference",
+              "description": "A reference to the record the character must have, such as @feat.power-attack"
             },
             "text": {
               "type": "string",
@@ -1133,6 +1225,43 @@
           "required": [
             "text",
             "anyOf"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "description": "The character does not meet this. Only a feat's prerequisites may hold it. A condition the engine can't work out stays unchecked.",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/prerequisite"
+                },
+                {
+                  "$ref": "#/$defs/withoutUnsupported"
+                }
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "diagnostic": {
+              "description": "true: the unsupported reason is also reported as a diagnostic; text: a different diagnostic",
+              "oneOf": [
+                {
+                  "const": true
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "not"
           ],
           "additionalProperties": false
         },
