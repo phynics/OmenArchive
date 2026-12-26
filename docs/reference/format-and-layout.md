@@ -28,6 +28,7 @@ OmenArchive/
 ├── schemas/                      # JSON Schema definitions (Draft 2020-12)
 │   ├── archive-format.json
 │   ├── character-*.schema.json
+│   ├── official-option-lists.yml
 │   └── utility-types/
 ├── scripts/                      # Local validation scripts
 │   ├── check-schemas.mjs
@@ -84,6 +85,8 @@ spellcastingSources:
 - **`requires`**: Optional, from format 6. A list of the publication ids this publication needs. A reference, prerequisite or grant that names a record of another publication with `?source=` fails without that publication, so the validator expects the publication's id here and, when it is missing, names the publication and the first use. Two uses are exempt: a record listed in `externalRecords`, and a link in a description, which only loses its target without the publication. A publication does not list itself or list another twice.
 - **`vocabularies`**: Optional, from format 6. A map from a vocabulary's name to its `terms` (kebab-case words). With `extends: <module alias>/<vocabulary>` the entry adds terms to a vocabulary a mechanics module declares; without it, the entry declares a vocabulary of the book's own. A vocabulary is closed to other books when it is ordered, or when the rules engine acts on every one of its words (`movement`, `modifier-type`, `pool-refresh`, `trait-kind`, `lasts-until`, `roll-target`), unless its module marks it open. For example, `vocabularies: {weapon-group: {extends: core/weapon-group, terms: [harpoon]}}` adds one term to the weapon groups.
 - **`facts`**: Optional, from format 6. The facts the publication's records state under `facts:`, each declared once for a collection with its type (`- {collection: '@domain', name: domainSpell, type: '@spell'}`). See [Facts](filters.md#facts-from-format-6).
+- **`license`**: Optional, from format 7. The licence of the publication's rules text. The only accepted value is `ORC`.
+- **`optionLists`**: Optional, from format 7. The option lists of the publication's classes. See [Option Lists of a Class](#option-lists-of-a-class).
 
 ## Resource Families: Flat vs. Bundle Layouts
 
@@ -101,20 +104,27 @@ The archive classifies records into 13 distinct families:
 | `condition` | Flat | `src/{pub}/condition/{slug}.yml` | `character-condition.schema.json` |
 | `versatile-heritage` | Flat | `src/{pub}/versatile-heritage/{slug}.yml` | `character-heritage.schema.json` |
 | `ancestry` | Bundle | `src/{pub}/ancestry/{name}/{name}.yml`<br>`src/{pub}/ancestry/{name}/features/{slug}.yml`<br>`src/{pub}/ancestry/{name}/heritages/{slug}.yml` | `character-ancestry.schema.json`<br>`character-feature.schema.json`<br>`character-heritage.schema.json` |
-| `class` | Bundle | `src/{pub}/class/{name}/{name}.yml`<br>`src/{pub}/class/{name}/features/{slug}.yml`<br>`src/{pub}/class/{name}/{group}/{slug}.yml` | `character-class.schema.json`<br>`character-feature.schema.json`<br>`character-feature.schema.json` |
+| `class` | Bundle | `src/{pub}/class/{name}/{name}.yml`<br>`src/{pub}/class/{name}/features/{slug}.yml`<br>`src/{pub}/class/{name}/{list}/{slug}.yml` | `character-class.schema.json`<br>`character-feature.schema.json`<br>`character-feature.schema.json` |
 | `archetype` | Bundle | `src/{pub}/archetype/{name}/{name}.yml`<br>`src/{pub}/archetype/{name}/feats/{slug}.yml` | `character-archetype.schema.json`<br>`character-feat.schema.json` |
 
-### Custom Groups for Classes
+### Option Lists of a Class
 
-Classes define specific sub-collections declared in `schemas/archive-format.json`. These files use the `character-feature` schema:
-- Bard: `muses/`
-- Cleric: `doctrine-features/`, `deities/`
-- Druid: `orders/`
-- Ranger: `hunters-edge/`, and from format 6 `masterful-hunter/` (the upgrades of the Masterful Hunter feature, one for each hunter's edge)
-- Rogue: `rackets/`
-- Sorcerer: `bloodlines/`, and from format 6 `draconic-exemplars/` and `elemental-influences/` (the records the Draconic and Elemental bloodlines add for the option a player chooses)
-- Witch: `patrons/`, `basic-lessons/`, `greater-lessons/`, `major-lessons/`
-- Wizard: `schools/`, `theses/`
+A class can have lists of options a player picks from: a bard's `muses/`, a witch's `patrons/`. The publication that holds the class declares each list once, under `optionLists` in its `publication.yml`:
+
+<!-- docs-check: not a whole example — one key of a publication.yml shown on its own -->
+```yaml
+optionLists:
+- {collection: '@class.witch.patrons', noun: {one: patron, other: patrons}}
+- {collection: '@class.cleric.doctrine-features'}
+```
+
+- **`collection`** is `@class.{class}.{list}`, and `{list}` is the name of the folder `class/{class}/{list}/`. Its files use the `character-feature` schema. `features` is not an option list: that folder holds what the class grants.
+- **`noun`** is optional: what one option and several are called in a sentence. Give both forms or neither. Two classes can have a list of the same name, each with its own noun.
+- **The class is the publication's own.** A list on a class that the publication doesn't hold is refused, and so is a second declaration of the same list.
+- **Another publication can add options to the list.** It puts the file in its own `class/{class}/{list}/` folder and names the publication that declares the list under `requires`. It doesn't declare the list. Any other file for a class that the publication doesn't hold is refused.
+- **A folder that no publication declares is refused.**
+
+[`schemas/official-option-lists.yml`](../../schemas/official-option-lists.yml) repeats the lists of the publications in this repository. A checker can then check an archive that adds to one of those lists and doesn't hold its publication. A script writes the file; edit the `publication.yml` instead.
 
 ## Collections
 

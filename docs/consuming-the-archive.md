@@ -69,7 +69,7 @@ Families represent discrete categories of game concepts. The 14 core families ar
 * `rule`
 * `spell`
 
-Some families use nested directories (custom groups or bundles). For example, class features and options live in subdirectories under the owning class (`src/<pub>/class/<class>/...`).
+Some families use nested directories (option lists or bundles). For example, class features and options live in subdirectories under the owning class (`src/<pub>/class/<class>/...`).
 
 ---
 

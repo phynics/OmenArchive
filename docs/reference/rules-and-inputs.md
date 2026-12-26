@@ -6,7 +6,7 @@ This document details the structure of `rules:` blocks, effect invocations, bare
 
 The `rules:` array is used on feats, features, ancestries, heritages, and backgrounds to modify character game state or prompt player selections.
 
-- **Classes**: Classes never define inline `rules:`. All class mechanics reside in dedicated feature files under `features/` or custom group directories.
+- **Classes**: Classes never define inline `rules:`. All class mechanics reside in dedicated feature files under `features/` or the class's option list directories.
 - **Ancestries, Heritages, Backgrounds**: Apply inline rules at 1st level.
 - **Feats and Features**: Apply rules at the feat's level or when configured by `level:`.
 - **Omission**: Omit the `rules:` key entirely when a record has no mechanical effects. Do not commit empty arrays (`rules: []`), here or anywhere in a record: the archive check rejects an empty array, and the reader puts back the empty lists the stored form needs.

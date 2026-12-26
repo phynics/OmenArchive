@@ -30,7 +30,7 @@ Filters fitting within 56 characters may be written inline on a single line. Lon
 | `trait` | Presence of a game trait | `{ trait: concentrate }` |
 | `id` | Exact record reference | `{ id: '@feat.nimble-dodge' }` |
 | `excludesIds` | List of record references to exclude | `{ excludesIds: ['@feat.shield-block'] }` |
-| `pathPrefix` | Scopes options to a collection directory | `{ pathPrefix: '@class.witch.patrons' }` |
+| `pathPrefix` | Scopes options to a collection directory, in every publication. With a `?source=`, in that publication only | `{ pathPrefix: '@class.witch.patrons' }` |
 | `sharesAncestryTrait` | Matches records sharing the character's ancestry trait | `{ sharesAncestryTrait: true }` |
 | `sharesClassTrait` | Matches records sharing the character's class trait | `{ sharesClassTrait: true }` |
 | `characterHasFeat` | Tests whether the character has taken a specific feat | `{ characterHasFeat: '@feat.assurance' }` |

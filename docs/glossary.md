@@ -41,6 +41,9 @@ A directory containing single, self-contained record files for a resource family
 ### OmenPath
 The canonical URI identifying a record across the archive: `omen://{family}/{path}?source={publication-id}`.
 
+### Option List
+The options of a class that a player picks from, such as a witch's patrons. The publication that holds the class declares the list in its `publication.yml`, and other publications can add options to it.
+
 ### Publication
 A published source book or document with an identifier, metadata manifest (`publication.yml`), and content directories under `src/{publication-id}/`.
 

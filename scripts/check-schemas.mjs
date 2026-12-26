@@ -68,6 +68,31 @@ function addSchemas(dir) {
 }
 addSchemas(schemasDir);
 
+// "@class.<class>.<list>" for every option list a class may have: the lists the archive's own publications declare, and
+// those of the official ones, for a publication kept outside the official archive.
+function declaredOptionLists() {
+  const lists = new Set();
+  const add = (entries) => {
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      if (typeof entry?.collection === "string") lists.add(entry.collection);
+    }
+  };
+  const official = path.join(schemasDir, "official-option-lists.yml");
+  if (fs.existsSync(official)) Object.values(YAML.parse(fs.readFileSync(official, "utf8")) || {}).forEach(add);
+  const src = path.join(archiveRoot, "src");
+  for (const publication of fs.existsSync(src) ? fs.readdirSync(src) : []) {
+    const file = path.join(src, publication, "publication.yml");
+    if (!fs.existsSync(file)) continue;
+    try {
+      add(YAML.parse(fs.readFileSync(file, "utf8"))?.optionLists);
+    } catch {
+      // The file's own check reports that it can't be read.
+    }
+  }
+  return lists;
+}
+const optionLists = declaredOptionLists();
+
 function schemaForRelativePath(relPath) {
   const normalized = relPath.replace(/\\/g, "/");
   if (normalized.startsWith("collections/")) {
@@ -100,14 +125,9 @@ function schemaForRelativePath(relPath) {
       const child = family.children.find((c) => c.directory === childDir);
       if (child) return child.schema;
     }
-    if (manifest.customGroups) {
-      const custom = manifest.customGroups.find(
-        (g) =>
-          g.familyID === family.id &&
-          g.directory === childDir &&
-          (!g.ownerPath || g.ownerPath.includes(owner))
-      );
-      if (custom) return custom.schema;
+    // An option list belongs to one class: another class's folder of the same name is not declared by it.
+    if (family.id === "class" && optionLists.has(`@class.${owner}.${childDir}`)) {
+      return family.children.find((c) => c.directory === "features")?.schema ?? null;
     }
   }
 
@@ -157,7 +177,7 @@ for (const relPath of targetFiles) {
   const schemaFile = schemaForRelativePath(relPath);
   if (!schemaFile) {
     console.error(
-      `${relPath}: unmapped archive path (does not match declared family or collection layout in archive-format.json)`
+      `${relPath}: unmapped archive path (does not match a family or collection layout in archive-format.json, or an option list a publication.yml declares)`
     );
     totalErrors++;
     continue;

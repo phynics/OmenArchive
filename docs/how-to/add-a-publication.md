@@ -15,16 +15,15 @@ Create directory `src/{publication-id}/` and add `publication.yml` conforming to
 id: paizo-pathfinder-howl-of-the-wild
 publisher: Paizo
 title: Pathfinder Howl of the Wild
-code: "21-08"
-isbn: "978-1-64078-600-4"
-releaseDate: "2024-05-29"
+published: "2024-05-29"
 license: ORC
 mechanicsModules:
-  core: me.atkn.omen.pf2e.playercore
-  spellcasting: me.atkn.omen.pf2e.playercore-spellcasting
-externalRecords: []
-spellcastingSources: {}   # optional: key -> ID of each spellcasting source the book's rules name
+- moduleID: me.atkn.omen.pf2e.playercore
+  alias: core
+  revision: 1
 ```
+
+[Archive Format and Repository Layout](../reference/format-and-layout.md#publication-manifests) lists the optional keys, such as `requires`, `externalRecords` and `spellcastingSources`.
 
 ## 3. Create Resource Subdirectories
 
@@ -33,11 +32,28 @@ Add subdirectories for the resource families contained in this book:
 mkdir -p src/paizo-pathfinder-howl-of-the-wild/{action,ancestry,archetype,feat,item,spell}
 ```
 
-## 4. Update Collections (Optional)
+## 4. Declare Option Lists (If the Book Has a Class With Options)
+
+Do this step only if the book holds a class whose players pick one of a set, such as a witch's patron.
+
+1. Put each option in `class/{class}/{list}/{slug}.yml`. The file is a feature.
+2. Declare the list in `publication.yml`:
+
+   <!-- docs-check: not a whole example — one key of a publication.yml shown on its own -->
+   ```yaml
+   optionLists:
+   - {collection: '@class.shaman.spirits', noun: {one: spirit, other: spirits}}
+   ```
+
+3. In the class feature that asks for the option, filter by the list: `{pathPrefix: '@class.shaman.spirits'}`.
+
+To add an option to a class of another publication, don't declare the list again. Put the file in your own publication, in `class/{class}/{list}/`, and list the other publication under `requires`. See [Option Lists of a Class](../reference/format-and-layout.md#option-lists-of-a-class).
+
+## 5. Update Collections (Optional)
 
 If the publication belongs to a core or themed collection, update the relevant file in `collections/` (e.g. `collections/pathfinder-core.yml`).
 
-## 5. Validate
+## 6. Validate
 
 Run the schema check on the new publication:
 ```bash
@@ -49,7 +65,7 @@ Verify the whole archive:
 node scripts/check-schemas.mjs
 ```
 
-## 6. Commit
+## 7. Commit
 
 ```bash
 git add src/paizo-pathfinder-howl-of-the-wild/
