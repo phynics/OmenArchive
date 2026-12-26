@@ -5,9 +5,9 @@
   "description": "Canonical equipment record. The type discriminator selects one subtype payload while physical fields stay shared.",
   "type": "object",
   "properties": {
-    "name": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
-    "foundryID": { "type": "string", "minLength": 1 },
+    "foundryID": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "apex": {
       "$ref": "utility-types/attribute.schema.json",
       "description": "The attribute an apex item raises while it is invested."
@@ -15,6 +15,7 @@
     "formulaFamily": {
       "type": "string",
       "minLength": 1,
+      "pattern": "\\S",
       "description": "The alchemical formula the item is made from: each grade of an item shares one family. Matching is exact."
     },
     "type": {
@@ -24,16 +25,16 @@
     "level": { "type": "integer", "minimum": 0, "maximum": 30 },
     "rarity": { "$ref": "utility-types/rarity.schema.json" },
     "traits": { "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" } },
-    "description": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "physical": {
       "type": "object",
       "properties": {
-        "bulk": { "type": "string", "minLength": 1 },
-        "price": { "type": "string", "minLength": 1 },
+        "bulk": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "price": { "type": "string", "minLength": 1, "pattern": "\\S" },
         "quantity": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1, "description": "How many one purchase gives. Left out when it is 1." },
         "hardness": { "type": "integer", "minimum": 1, "maximum": 100, "description": "Only on an item that isn't a shield, which states it in its details." },
         "hitPoints": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "Only on an item that isn't a shield, which states them in its details." },
-        "usage": { "type": "string", "minLength": 1, "description": "How the item is held, worn or attached: a term of the item-usage vocabulary." },
+        "usage": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "How the item is held, worn or attached: a term of the item-usage vocabulary." },
         "size": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge", "gargantuan"], "default": "medium", "description": "Left out when it is medium." }
       },
       "additionalProperties": false
@@ -47,6 +48,7 @@
         "equipment": {
           "type": "object",
           "properties": {
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the property rune this one is a stronger version of, when an item holds only one of the two." },
             "rune": {
               "description": "What the item is as a rune: the kind of item it is etched onto and, for a fundamental rune, its rank. A property rune states only what it goes on.",
               "oneOf": [
@@ -106,9 +108,9 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "base": { "type": "string", "minLength": 1, "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
             "category": { "type": "string", "enum": ["unarmed", "simple", "martial", "advanced"] },
-            "group": { "type": "string", "minLength": 1, "description": "A term of the weapon-group vocabulary, other than any." },
+            "group": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "A term of the weapon-group vocabulary, other than any." },
             "damage": { "$ref": "#/$defs/damage" },
             "range": { "type": "integer", "minimum": 0, "maximum": 10000 },
             "reload": { "type": "string", "pattern": "^[0-9]+$" },
@@ -139,9 +141,9 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "base": { "type": "string", "minLength": 1, "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
             "category": { "type": "string", "enum": ["unarmored", "light", "medium", "heavy", "light-barding", "heavy-barding"] },
-            "group": { "type": "string", "minLength": 1, "description": "A term of the armor-group vocabulary." },
+            "group": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "A term of the armor-group vocabulary." },
             "acBonus": { "type": "integer" },
             "dexterityCap": { "type": "integer", "minimum": 0, "maximum": 20 },
             "checkPenalty": { "type": "integer" },
@@ -171,7 +173,7 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "base": { "type": "string", "minLength": 1, "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
             "acBonus": { "type": "integer" },
             "hardness": { "type": "integer", "minimum": 0, "maximum": 100 },
             "hitPoints": { "type": "integer", "minimum": 0, "maximum": 1000 },
@@ -193,8 +195,8 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "category": { "type": "string", "minLength": 1 },
-            "activation": { "type": "string", "minLength": 1 },
+            "category": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "activation": { "type": "string", "minLength": 1, "pattern": "\\S" },
             "uses": { "type": "integer", "minimum": 0, "maximum": 1000 }
           },
           "additionalProperties": false
@@ -203,8 +205,8 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "capacity": { "type": "string", "minLength": 1 },
-            "bulkReduction": { "type": "string", "minLength": 1 }
+            "capacity": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "bulkReduction": { "type": "string", "minLength": 1, "pattern": "\\S" }
           },
           "additionalProperties": false
         },
@@ -212,7 +214,7 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "category": { "type": "string", "minLength": 1 }
+            "category": { "type": "string", "minLength": 1, "pattern": "\\S" }
           },
           "additionalProperties": false
         },
@@ -220,7 +222,7 @@
           "type": "object",
           "minProperties": 1,
           "properties": {
-            "contents": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "The names of the items in the kit." }
+            "contents": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "pattern": "\\S" }, "description": "The names of the items in the kit." }
           },
           "additionalProperties": false
         }
@@ -241,7 +243,8 @@
     "unsupportedReason": {
       "x-omen-ownership": "archive",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "facts": {
       "type": "object",

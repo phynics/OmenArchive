@@ -8,12 +8,14 @@
     "foundryID": {
       "type": "string",
       "minLength": 1,
+      "pattern": "\\S",
       "description": "Stable source-system identifier retained for import diagnostics"
     },
     "name": {
       "type": "string",
       "description": "Name of the feat",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
     "type": {
@@ -36,14 +38,15 @@
     },
     "description": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "prerequisites": {
       "type": "array",
       "description": "One list per feat: each prerequisite's text and, next to it, its typed form. A bare string is text with no typed form.",
       "items": {
         "oneOf": [
-          { "type": "string", "minLength": 1 },
+          { "type": "string", "minLength": 1, "pattern": "\\S" },
           { "$ref": "utility-types/rules.schema.json#/$defs/prerequisiteEntry" }
         ]
       },
@@ -53,13 +56,15 @@
       "oneOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "minItems": 1
         }
@@ -67,7 +72,8 @@
     },
     "specialText": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "repeatPolicy": {
       "type": "object",
@@ -120,7 +126,8 @@
     "unsupportedReason": {
       "x-omen-ownership": "archive",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "facts": {
       "type": "object",

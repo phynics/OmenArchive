@@ -64,7 +64,7 @@ The decoded wire form holds each as a qualified `omen://` URL.
 
 ### Unqualified Paths From Format 6
 
-From format 6, one rule covers every reference and link in a file:
+One rule covers every reference and link in a file:
 
 - **A path to a record without `?source=` means the file's own publication.** Nothing searches the other publications for it, and which other publications are installed never changes what a file means. A reference or link to a record that only another publication holds is an error. To point at another publication's record, write its `?source=`; on a path to a record, a `?source=` therefore always means "from another publication".
 - **A path to a collection keeps meaning every publication.** `pathPrefix: '@class.witch.patrons'` and `records:` name a set, and a later publication adds options to that set. Written with a `?source=` (`'@class.witch.patrons?source=paizo-pathfinder-player-core'`), the prefix means the options of that one publication, which can be the file's own. The decoded wire form keeps the prefix as it is written: with a `?source=` only when the file has one.
@@ -73,11 +73,9 @@ From format 6, one rule covers every reference and link in a file:
 - **Review notes and `externalRecords` keep their `?source=`.** Among `omen://` values, only links in descriptions compact.
 - **A publication lists the others it needs in `requires`.** Every `?source=` in a reference, a prerequisite or a grant names a publication the file needs, so `publication.yml` lists it under `requires` (`requires: [paizo-pathfinder-player-core]`). A record in `externalRecords` and a link in a description don't count. The validator names the missing publication and the first use.
 
-Before format 6, the validator only warns about an unqualified `@` reference or link whose record only another publication holds (the rules below).
-
 ### Resolution Rules
 
-1. **Unqualified References**: An `@` reference without `?source=` resolves to a record in the **same publication** as the referencing file. If the referenced record only exists in a different publication, the validator flags an `ambiguous` warning requiring an explicit `?source=`. From format 6 the warning is an error, and its message names the `?source=` to write.
+1. **Unqualified References**: An `@` reference without `?source=` resolves to a record in the **same publication** as the referencing file. If the referenced record only exists in a different publication, the validator reports an `ambiguous` error, and its message names the `?source=` to write.
 2. **Missing Targets**: A reference that does not resolve in any publication of the archive produces a `dangling` error, unless explicitly registered in the publication's `externalRecords` list in `publication.yml`.
 3. **YAML Quoting**: In YAML, `@` is a reserved indicator character. All shorthand references starting with `@` **must be quoted** in single or double quotes (`'@feat.example'`).
 4. **No Raw UUIDs**: Never author raw UUIDs for record identities in YAML files.

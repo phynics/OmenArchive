@@ -33,7 +33,7 @@ The format and structural contract of the archive are governed by `schemas/archi
 
 * **`version`:** The format's one version number. It increments when a breaking schema change or layout modification is introduced. A reader accepts exactly the version it was written for.
 * **Backward-compatible additions:** Adding a field to a schema, even an optional one, increments the version, because every object in a record is closed and a reader of an older version refuses a key it does not know. Introducing new mechanics effects or adding new content families do not increment the version.
-* **Contract stability:** Any change to schema structures, required fields, or identifier semantics is documented in migration notes and gated across the test suite before release. The move from version 5 to version 6 is in [Moving From Format 5 to Format 6](migrations/format-6.md).
+* **Contract stability:** Any change to schema structures, required fields, or identifier semantics is documented in migration notes and gated across the test suite before release. The move from version 6 to version 7 is in [Moving From Format 6 to Format 7](migrations/format-7.md), and the one before it in [Moving From Format 5 to Format 6](migrations/format-6.md).
 
 ---
 

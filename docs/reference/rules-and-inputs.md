@@ -257,6 +257,6 @@ rules:
 - **`addTo`**: Names the character list the answer goes to (`addTo: $.feats.assurance.skills`). The reader expands it into an `add-to-list` rule keyed `<question key>-add` and a `distinct` over the same list; the wire form carries only those rules. See [Character lists](character-lists.md#addto-on-a-question).
 - **`optional: true`**: Marks the choice as optional, excluding it from blocking open-question counts.
 
-Format 6 refuses the older spellings: `records: { filter: …, type: … }`, `freeText: core/string` (a type in place of `true`), and `optionsFrom` beside `records`. Write `type:` on the choice, `freeText: true`, and `records: { filter: …, from: … }`. A field of every item of a list is not an input source either: read the list with `{ choiceList: $.list }`, or one item's field with a field read.
+The reader refuses the older spellings: `records: { filter: …, type: … }`, `freeText: core/string` (a type in place of `true`), and `optionsFrom` beside `records`. Write `type:` on the choice, `freeText: true`, and `records: { filter: …, from: … }`. A field of every item of a list is not an input source either: read the list with `{ choiceList: $.list }`, or one item's field with a field read.
 
 For complete documentation on all registered effects, see the native DocC catalog in `docs/mechanics.docc/`.

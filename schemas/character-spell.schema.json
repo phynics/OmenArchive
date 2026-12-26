@@ -5,15 +5,15 @@
   "description": "Source-independent spell contract for ordinary, cantrip, focus, and ritual spells.",
   "type": "object",
   "properties": {
-    "name": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
-    "foundryID": { "type": "string", "minLength": 1 },
+    "foundryID": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "rank": { "type": "integer", "minimum": 0, "maximum": 10 },
     "category": { "type": "string", "enum": ["spell", "cantrip", "focus", "ritual"] },
     "traditions": { "type": "array", "items": { "type": "string", "enum": ["arcane", "divine", "occult", "primal"] } },
     "rarity": { "$ref": "utility-types/rarity.schema.json" },
     "traits": { "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" } },
-    "description": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "action": {
       "description": "How the spell is cast: its action count, and any trigger, frequency or degrees of success stated outside the description. A spell's requirements are the record's own `requirements`.",
       "type": "object",
@@ -22,12 +22,12 @@
           "type": "string",
           "enum": ["one_action", "two_actions", "three_actions", "one_to_two_actions", "one_to_three_actions", "two_to_three_actions", "reaction", "free_action"]
         },
-        "trigger": { "type": "string", "minLength": 1 },
-        "frequency": { "type": "string", "minLength": 1 },
-        "criticalSuccess": { "type": "string", "minLength": 1 },
-        "success": { "type": "string", "minLength": 1 },
-        "failure": { "type": "string", "minLength": 1 },
-        "criticalFailure": { "type": "string", "minLength": 1 }
+        "trigger": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "frequency": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "criticalSuccess": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "success": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "failure": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "criticalFailure": { "type": "string", "minLength": 1, "pattern": "\\S" }
       },
       "additionalProperties": false
     },
@@ -55,7 +55,7 @@
           "type": { "$ref": "#/$defs/damageType" },
           "category": { "$ref": "#/$defs/damageCategory" },
           "kinds": { "$ref": "#/$defs/damageKinds" },
-          "heightened": { "type": "string", "minLength": 1 }
+          "heightened": { "type": "string", "minLength": 1, "pattern": "\\S" }
         },
         "required": ["formula", "type"],
         "additionalProperties": false
@@ -64,7 +64,8 @@
     "time": {
       "description": "How long the spell takes to cast (`10 minutes`), when `action.count` doesn't say it.",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "heightening": {
       "type": "object",
@@ -77,9 +78,9 @@
             "^[0-9]+$": {
               "type": "object",
               "properties": {
-                "range": { "type": "string" },
-                "target": { "type": "string" },
-                "area": { "type": "string" },
+                "range": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                "target": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                "area": { "type": "string", "minLength": 1, "pattern": "\\S" },
                 "damage": {
                   "description": "The spell's whole damage at this rank, in place of the record's list.",
                   "type": "array",
@@ -105,16 +106,16 @@
       "required": ["type"],
       "additionalProperties": false
     },
-    "range": { "type": "string" },
-    "target": { "type": "string" },
-    "area": { "type": "string" },
-    "duration": { "type": "string" },
-    "cost": { "type": "string" },
-    "requirements": { "type": "string" },
+    "range": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "target": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "area": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "duration": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "cost": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "requirements": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "mechanicsScope": {
     "x-omen-ownership": "archive", "type": "string", "enum": ["builder", "encounter", "mixed"] },
     "unsupportedReason": {
-  "x-omen-ownership": "archive", "type": "string", "minLength": 1 },
+  "x-omen-ownership": "archive", "type": "string", "minLength": 1, "pattern": "\\S" },
     "facts": {
       "type": "object",
       "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
@@ -143,9 +144,9 @@
     "required": ["action", "time"]
   },
   "$defs": {
-    "damageFormula": { "type": "string", "minLength": 1 },
-    "damageType": { "type": "string", "minLength": 1 },
-    "damageCategory": { "type": "string", "minLength": 1 },
+    "damageFormula": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "damageType": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "damageCategory": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "damageKinds": {
       "description": "What the part does. Left out, it is `[damage]`.",
       "type": "array",

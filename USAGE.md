@@ -20,6 +20,7 @@ Detailed technical specifications are divided into focused topic guides:
 | [**Family Conventions**](docs/reference/family-conventions.md) | Structural schemas, directory locations, and examples for all 13 content families. |
 | [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties reading the archive's YAML without Swift. |
 | [**Converter Ownership**](docs/converter-ownership.md) | Field ownership during upstream refreshes (`"x-omen-ownership": "archive"`). |
+| [**Moving From Format 6 to Format 7**](docs/migrations/format-7.md) | What a reader of format 6 must change. |
 | [**Moving From Format 5 to Format 6**](docs/migrations/format-6.md) | What a reader of format 5 must change, and what moved. |
 
 ---
@@ -94,6 +95,6 @@ bash scripts/check-links.sh
 Before committing:
 1. All authored YAML files are UTF-8 encoded and read with the YAML 1.2 core schema; quote any scalar that would read as a boolean, a date, or a number other than decimal. One authored file is at most 1,048,576 bytes and 100,000 nodes, and uses no YAML anchors or aliases; a reader refuses a file over a limit, naming the file and the limit.
 2. File paths strictly match `{publication}/{family}/{slug}.yml` or the bundle conventions.
-3. Every file validates against its JSON Schema under `schemas/`. A key the schema does not list is an error in every object. A count, a page number and a hit-point value have the range its schema gives, and a name, description, trait or reference is not empty.
+3. Every file validates against its JSON Schema under `schemas/`. A key the schema does not list is an error in every object. A count, a page number and a hit-point value have the range its schema gives, and text (a name, description, trait or reason, for example) is not empty or only spaces.
 4. `@` references and `omen://` URI destinations resolve to valid targets. From format 6, a path without `?source=` means the file's own publication (a record of another publication needs its `?source=`), and a description's link to the file's own publication is written without it.
 5. No unreviewed Foundry rule element JSON exists in descriptive text fields.

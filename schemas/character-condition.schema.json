@@ -5,12 +5,12 @@
   "description": "A condition such as frightened or prone: its rules text and the facts an app shows. Its mechanics are not part of the record yet.",
   "type": "object",
   "properties": {
-    "name": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
     "traits": { "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" } },
     "valued": { "type": "boolean", "description": "The condition carries a value (frightened 2). Left out when false." },
-    "group": { "type": "string", "description": "The group of related conditions, such as attitudes or detection." },
-    "description": { "type": "string", "minLength": 1 },
+    "group": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The group of related conditions, such as attitudes or detection." },
+    "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "facts": {
       "type": "object",
       "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
