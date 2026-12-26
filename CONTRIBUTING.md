@@ -70,7 +70,8 @@ node scripts/check-schemas.mjs src/paizo-pathfinder-player-core/feat/fleet.yml
 **What Tier 1 Checks:**
 - Structural YAML syntax and valid UTF-8 encoding.
 - Field types, required properties, enums, regex patterns, and value ranges against `schemas/*.schema.json`.
-- Publication manifests and collections.
+- Publication manifests and collections, and the licence a manifest states.
+- That a publication which adds an option to another publication's option list names that publication under `requires`.
 
 **What Tier 1 Does NOT Check:**
 - Cross-file `@` reference resolution and inline `omen://` link targets.

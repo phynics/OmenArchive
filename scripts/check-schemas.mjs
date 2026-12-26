@@ -10,7 +10,9 @@
  * - Structural YAML syntax and UTF-8 encoding.
  * - Conformance of each record to its family schema (required properties, types, enums,
  *   patterns, ranges, and layout rules).
- * - Publication manifests and collections against their schemas.
+ * - Publication manifests and collections against their schemas, and the licence a manifest states.
+ * - The folder of an option list: a publication declares it, and a publication that adds an option to
+ *   another one's list names that one under `requires`.
  *
  * What it does NOT cover (verified by the full maintainer gate in OmenArchiveKit):
  * - Cross-record reference resolution (@family.slug and omen:// links).
@@ -68,30 +70,62 @@ function addSchemas(dir) {
 }
 addSchemas(schemasDir);
 
-// "@class.<class>.<list>" for every option list a class may have: the lists the archive's own publications declare, and
-// those of the official ones, for a publication kept outside the official archive.
+// What `license` in a publication.yml may say.
+const acceptedLicenses = ["ORC"];
+
+// The publications of this archive, by id: `null` for a publication.yml that can't be read, which its own check reports.
+const publications = new Map();
+const srcDir = path.join(archiveRoot, "src");
+for (const id of fs.existsSync(srcDir) ? fs.readdirSync(srcDir).sort() : []) {
+  const file = path.join(srcDir, id, "publication.yml");
+  if (!fs.existsSync(file)) continue;
+  try {
+    publications.set(id, YAML.parse(fs.readFileSync(file, "utf8")));
+  } catch {
+    publications.set(id, null);
+  }
+}
+
+// "@class.<class>.<list>" -> the publication that declares the list: one of this archive, or an official one this
+// archive doesn't hold.
 function declaredOptionLists() {
-  const lists = new Set();
-  const add = (entries) => {
+  const declaredBy = new Map();
+  const add = (entries, publication) => {
     for (const entry of Array.isArray(entries) ? entries : []) {
-      if (typeof entry?.collection === "string") lists.add(entry.collection);
+      const collection = entry?.collection;
+      if (typeof collection === "string" && !declaredBy.has(collection)) declaredBy.set(collection, publication);
     }
   };
+  for (const [id, publication] of publications) add(publication?.optionLists, id);
   const official = path.join(schemasDir, "official-option-lists.yml");
-  if (fs.existsSync(official)) Object.values(YAML.parse(fs.readFileSync(official, "utf8")) || {}).forEach(add);
-  const src = path.join(archiveRoot, "src");
-  for (const publication of fs.existsSync(src) ? fs.readdirSync(src) : []) {
-    const file = path.join(src, publication, "publication.yml");
-    if (!fs.existsSync(file)) continue;
-    try {
-      add(YAML.parse(fs.readFileSync(file, "utf8"))?.optionLists);
-    } catch {
-      // The file's own check reports that it can't be read.
+  if (fs.existsSync(official)) {
+    for (const [id, entries] of Object.entries(YAML.parse(fs.readFileSync(official, "utf8")) || {})) {
+      if (!publications.has(id)) add(entries, id);
     }
   }
-  return lists;
+  return declaredBy;
 }
 const optionLists = declaredOptionLists();
+
+// Why an option can't be where it is, or null: it is in another publication's list, which its own doesn't require.
+function contributionProblem(relPath) {
+  const [root, id, family, owner, list, file] = relPath.replace(/\\/g, "/").split("/");
+  if (root !== "src" || family !== "class" || !file || !publications.get(id)) return null;
+  const collection = `@class.${owner}.${list}`;
+  const declaring = optionLists.get(collection);
+  if (!declaring || declaring === id) return null;
+  const requires = publications.get(id).requires;
+  if (Array.isArray(requires) && requires.includes(declaring)) return null;
+  return `${collection} is a list of ${declaring}: add ${declaring} to requires in this book's publication.yml`;
+}
+
+// The schema requires text that isn't blank; which licences the archive takes is the list above.
+function licenseProblem(relPath, parsed) {
+  const license = parsed?.license;
+  if (!/^src\/[^/]+\/publication\.yml$/.test(relPath.replace(/\\/g, "/")) || typeof license !== "string") return null;
+  if (!license.trim() || acceptedLicenses.includes(license)) return null;
+  return `$.license: ${license} is not a licence the archive takes; it takes ${acceptedLicenses.join(", ")}`;
+}
 
 function schemaForRelativePath(relPath) {
   const normalized = relPath.replace(/\\/g, "/");
@@ -213,6 +247,12 @@ for (const relPath of targetFiles) {
     console.error(`${relPath}: YAML parse error: ${err.message}`);
     totalErrors++;
     continue;
+  }
+
+  for (const problem of [contributionProblem(relPath), licenseProblem(relPath, parsed)]) {
+    if (!problem) continue;
+    console.error(`${relPath}: ${problem}`);
+    totalErrors++;
   }
 
   const isValid = validate(parsed);
