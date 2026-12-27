@@ -22,7 +22,7 @@ A rule writes exactly one of `skill` and `until`.
 
 ## Usage in the archive
 
-Used by 219 rules.
+Used by 220 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/kholo/heritages/ant-kholo.yml`:
 

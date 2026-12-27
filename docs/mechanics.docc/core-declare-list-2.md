@@ -19,7 +19,7 @@ Effect `declare-list`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 31 rules.
+Used by 43 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/champion/feats/champion-dedication.yml`:
 

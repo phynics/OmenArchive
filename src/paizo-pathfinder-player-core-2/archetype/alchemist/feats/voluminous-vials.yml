@@ -16,8 +16,12 @@ description: Your number of versatile vials per day increases to 5.
 specialText: At 12th level or higher, you can select this feat a second time to increase
   your number of versatile vials per day to 6. At 18th level or higher, you can select
   this feat a third time to increase your number of versatile vials per day to 7.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: soHLtpMM9h3AE7PD
+rules:
+- key: versatile-vials-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: versatile-vials
+    maximum: (add 4 (count $.feats.voluminous-vials.copies))
+    refresh: daily

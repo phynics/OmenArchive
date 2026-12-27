@@ -20,7 +20,7 @@ Effect `add-resource-pool`, revision 1, from module `me.atkn.omen.pf2e.playercor
 
 ## Usage in the archive
 
-Used by 6 rules.
+Used by 22 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/advanced-alchemy.yml`:
 

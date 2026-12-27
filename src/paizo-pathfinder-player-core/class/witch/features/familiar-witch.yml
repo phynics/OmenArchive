@@ -44,3 +44,48 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: '@feat.pet'
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-witch-1
+  effect: core/add-to-list
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: witch-1}
+- key: familiar-ability-witch-2
+  effect: core/add-to-list
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: witch-2}
+- key: familiar-ability-witch-3
+  effect: core/add-to-list
+  level: 6
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: witch-3}
+- key: familiar-ability-witch-4
+  effect: core/add-to-list
+  level: 12
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: witch-4}
+- key: familiar-ability-witch-5
+  effect: core/add-to-list
+  level: 18
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: witch-5}

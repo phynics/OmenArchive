@@ -23,7 +23,13 @@ description: 'You are trained in the use of talismans and similar magical paraph
   Finally, when you Affix a Talisman, you can \(in any combination\) affix or remove
   up to four talismans in the 10-minute span.'
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
 foundryID: 1t5479E6bdvFs4E7
+rules:
+- key: daily-talismans-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: daily-talismans
+    maximum: 2
+    itemLevel: (floor (divide $.level 2))
+    refresh: daily
+    craftable: {trait: talisman}

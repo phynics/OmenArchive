@@ -12,8 +12,43 @@ prerequisites:
   has: '@feat.enhanced-familiar?source=paizo-pathfinder-player-core'
 description: Your familiar is infused with even more magic than other familiars. You
   can select six familiar or master abilities each day, instead of four.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: KcNXoSvULnuQjC9a
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}
+- key: familiar-ability-base-4
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-4}
+- key: familiar-ability-base-5
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-5}
+- key: familiar-ability-base-6
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-6}

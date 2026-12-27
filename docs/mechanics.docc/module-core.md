@@ -40,6 +40,9 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.speed.land` | `int` | builder | The character's land Speed in feet |
 | `$.armor.worn.category` | `int`, compared with a `armor-category` word | sheet | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
 | `$.armor.worn.group` | a list of `string` | sheet | The group of the worn armor, a list of one; empty with none |
+| `$.armor.worn.potency` | `int` | sheet | The potency rune of the worn armor, 0 with none or while the armor isn't invested |
+| `$.armor.worn.check-penalty` | `int` | sheet | What the worn armor takes off Strength and Dexterity skill checks, 0 or below; 0 with none or with enough Strength |
+| `$.armor.worn.speed-penalty` | `int` | sheet | The feet the worn armor takes off the land Speed, 0 or below; 0 with none |
 | `$.shield.held.ac-bonus` | `int` | sheet | The bonus to Armor Class the held shield gives when raised, 0 with none |
 | `$.shield.held.level` | `int` | sheet | The held shield's item level, 0 with none |
 | `$.class.hit-points` | `int` | builder | The hit points the class record states |

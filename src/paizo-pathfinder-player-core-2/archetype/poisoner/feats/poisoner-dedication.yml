@@ -14,13 +14,22 @@ description: You make a point of always having a few toxins near at hand—you n
   benefits. You can use advanced alchemy to create four alchemical poison consumables
   each day. You remember alchemical poison formulas and don't need a formula book
   for them.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: y7DDs03GtDnmhxFp
 rules:
 - key: alchemical-crafting-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.alchemical-crafting?source=paizo-pathfinder-player-core'
+- key: poison-alchemy-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: poison-alchemy
+    maximum: 4
+    itemLevel: $.level
+    refresh: daily
+    craftable:
+      all:
+      - {trait: alchemical}
+      - {trait: consumable}
+      - {trait: poison}

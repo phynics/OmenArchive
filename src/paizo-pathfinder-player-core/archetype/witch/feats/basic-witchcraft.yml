@@ -10,10 +10,7 @@ prerequisites:
   has: '@archetype.witch.feats.witch-dedication'
 description: You gain a 1st- or 2nd-level witch feat of your choice. You can select
   three familiar abilities for your familiar each day, instead of two.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: geESDWQVvwScyPph
 rules:
 - key: choice-feats-basic-witchcraft-feat
@@ -32,3 +29,25 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: {choice: $.feats.basic-witchcraft.feat}
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}

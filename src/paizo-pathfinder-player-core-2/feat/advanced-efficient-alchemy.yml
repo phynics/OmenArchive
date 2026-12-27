@@ -11,8 +11,14 @@ prerequisites:
 description: You make an even-larger batch of alchemical items each morning. Increase
   the maximum number of items you can create with advanced alchemy to 8 + your Intelligence
   modifier, or to 10 + your Intelligence modifier if you're 16th level or higher.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: bGCQg3XAF0twCU9w
+rules:
+- key: advanced-alchemy-resource-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: advanced-alchemy
+    maximum: (add 8 $.attributes.int (multiply 2 (gte $.level 16)))
+    itemLevel: $.level
+    refresh: daily
+    craftable: {all: [{trait: alchemical}, {trait: consumable}]}

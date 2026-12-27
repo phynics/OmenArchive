@@ -23,3 +23,33 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: '@feat.familiar'
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-attunement-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: attunement-1}
+- key: familiar-ability-attunement-2
+  effect: core/add-to-list
+  level: 6
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: attunement-2}
+- key: familiar-ability-attunement-3
+  effect: core/add-to-list
+  level: 12
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: attunement-3}
+- key: familiar-ability-attunement-4
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: attunement-4}

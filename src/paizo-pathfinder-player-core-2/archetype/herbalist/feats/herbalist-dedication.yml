@@ -21,9 +21,6 @@ description: 'You can create natural remedies. You gain the Advanced Alchemy ben
   consumables with the healing trait. You don''t need to be trained in Crafting to
   do so, and you can use healer''s tools instead of alchemist''s tools.'
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
 foundryID: 5CRt5Dy9eLv5LpRF
 rules:
 - key: nature-expert
@@ -35,3 +32,15 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: '@feat.alchemical-crafting?source=paizo-pathfinder-player-core'
+- key: herbal-alchemy-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: herbal-alchemy
+    maximum: 4
+    itemLevel: $.level
+    refresh: daily
+    craftable:
+      all:
+      - {trait: alchemical}
+      - {trait: consumable}
+      - {trait: healing}

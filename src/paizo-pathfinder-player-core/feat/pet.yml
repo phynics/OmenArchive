@@ -38,8 +38,23 @@ description: "You have a pet—a Tiny animal of a type you choose, such as a cat
 specialText: You can gain a new pet by retraining this feat, releasing any previous
   pet you have. If you later gain a familiar or other companion that uses the Pet
   feat, you can immediately retrain this feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: 6yPrvbSDaa8glLjn
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}

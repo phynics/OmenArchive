@@ -8,8 +8,23 @@ traits:
 description: You have a pet rat that has become magically bonded to you. You gain
   a familiar, and this familiar must be a rat. It still gets the benefits of familiar
   abilities, but its base form remains a rat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: W2LmEXJH75tyeCSn
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}

@@ -33,8 +33,33 @@ specialText: Add the bonus familiar abilities you gain for being a witch to this
   If your arcane thesis is [Improved Familiar Attunement](omen://class/wizard/theses/improved-familiar-attunement),
   your familiar's base number of familiar abilities, before adding any extra abilities
   from the arcane thesis, is four.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: N7dTFxpjXGn4ddq8
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}
+- key: familiar-ability-base-4
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-4}

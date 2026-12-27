@@ -17,6 +17,13 @@ description: You've devoted extra time in the lab to improve your knowledge of a
   a master, or three if you're legendary.
 mechanicsScope: mixed
 unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+unsupportedReason: The formulas it adds to your formula book are not applied yet.
 foundryID: 0FNLI8APwj9NsBDa
+rules:
+- key: versatile-vials-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: versatile-vials
+    maximum: (add $.attributes.int (subtract $.skills.crafting.rank 1))
+    itemLevel: $.level
+    refresh: daily

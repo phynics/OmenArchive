@@ -14,7 +14,35 @@ description: 'You have forged a mystical bond with a creature. This might have i
   Whatever the details, you are now comrades until the end. You gain a familiar. If
   you already have a familiar, you gain the [Enhanced Familiar](omen://feat/enhanced-familiar?source=paizo-pathfinder-player-core)
   feat.'
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The familiar it grants is not applied yet.
+mechanicsScope: builder
 foundryID: 4zaU3GlTGMNqLFS8
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: enhanced-familiar-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - anyOf:
+    - has: '@class.witch.features.familiar-witch?source=paizo-pathfinder-player-core'
+    - has: '@feat.familiar?source=paizo-pathfinder-player-core'
+    - has: '@feat.leshy-familiar?source=paizo-pathfinder-player-core'
+    - has: '@feat.rat-familiar'
+    - has: '@feat.hyena-familiar'
+    - has: '@feat.alchemical-familiar'
+  inputs:
+    feat: '@feat.enhanced-familiar?source=paizo-pathfinder-player-core'

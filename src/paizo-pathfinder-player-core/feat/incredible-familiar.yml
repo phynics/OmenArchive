@@ -17,7 +17,44 @@ description: '**Thaumaturge** By taking the best parts of each magical tradition
   You can select a base of six familiar or master abilities each day, instead of four.'
 specialText: Add the bonus familiar abilities you gain for being a witch to this amount.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet. Its change to another item's text is not applied.
+unsupportedCategory: text
+unsupportedReason: Its change to another item's text is not applied.
 foundryID: Joy1e6pdqx6fN9mH
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}
+- key: familiar-ability-base-4
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-4}
+- key: familiar-ability-base-5
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-5}
+- key: familiar-ability-base-6
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-6}

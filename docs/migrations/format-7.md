@@ -201,6 +201,7 @@ energy-resistant runes. [Items](../reference/family-conventions.md#10-items-and-
 - **A weapon filter** also takes `trait`, `usage`, `range` and `familiar`. `{trait: elf}` replaces a rule
   for each elf weapon. A rule for one weapon or armor also covers the items whose `base` it is.
 - **Reads.** `$.armor.worn.group` is the worn armor's group, and `$.armor.worn.potency` its potency rune.
+  `$.armor.worn.check-penalty` and `$.armor.worn.speed-penalty` are what it takes off skill checks and Speed.
 - **Vocabularies.** `item-usage` and `armor-group` are new, and `damage-type` has the term
   `critical-hits`.
 - **A rune's `rules`** reach only the weapon the rune is on, or the character who wears the armor.

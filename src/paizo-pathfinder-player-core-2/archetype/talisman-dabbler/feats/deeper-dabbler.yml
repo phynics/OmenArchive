@@ -14,8 +14,14 @@ description: With some streamlining to your process and a deeper collection of t
   materials, you make a greater number of talismans every day. You can create two
   additional talismans during your daily preparations.
 specialText: You can select this feat a second time if you are 14th level or higher.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: PTXZ2C3AV8tZf0iX
+rules:
+- key: daily-talismans-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: daily-talismans
+    maximum: (add 2 (multiply 2 (count $.feats.deeper-dabbler.copies)))
+    itemLevel: (floor (divide $.level 2))
+    refresh: daily
+    craftable: {trait: talisman}

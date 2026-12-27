@@ -25,9 +25,7 @@ description: 'You cast spells like a witch. Choose a [Patron](omen://class/witch
 
   You become trained in the skill associated with the patron''s tradition; if you
   were already trained in it, you instead become trained in a skill of your choice.'
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The familiar it grants is not applied yet.
+mechanicsScope: builder
 foundryID: y0vdu6DGhKKElmE6
 rules:
 - key: choice-witch-patron
@@ -151,3 +149,7 @@ rules:
       - {type: spell}
       - {hasSourceTradition: witch-archetype-spells}
       - {rarity: common}
+- key: grant-features-familiar-witch
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.witch.features.familiar-witch'

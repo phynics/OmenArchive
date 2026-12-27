@@ -31,11 +31,27 @@ specialText: Rangers can adapt snare crafting techniques to create snares from n
   Survival to Craft a snare.\)
 mechanicsScope: mixed
 unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet. Its effect is used at the table.
+unsupportedReason: The formulas it adds to your formula book are not applied yet.
+  Its effect is used at the table.
 foundryID: 4MUbwilvb9dI0X59
 rules:
 - key: snare-crafting-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.snare-crafting'
+- key: prepared-snares-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: prepared-snares
+    maximum: (max 4 (multiply 2 $.skills.crafting.rank))
+    refresh: daily
+    craftable: {trait: snare}
+- key: ranger-prepared-snares-pool
+  effect: core/add-resource-pool
+  prerequisites:
+  - hasClassWithName: ranger
+  inputs:
+    name: prepared-snares
+    maximum: (max 4 (multiply 2 (max $.skills.crafting.rank $.skills.survival.rank)))
+    refresh: daily
+    craftable: {trait: snare}

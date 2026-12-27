@@ -19,14 +19,18 @@ Effect `add-note`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 194 rules.
+Used by 225 rules.
 
-Example, from `paizo-pathfinder-player-core-2/ancestry/tengu/heritages/dogtooth-tengu.yml`:
+Example, from `paizo-pathfinder-gm-core/item/astral-greater.yml`:
 
 ```yaml
 - effect: core/add-note
   inputs:
     target: strike-damage
-    text: Your beak unarmed attack gains the deadly d8 trait.
-  key: strike-note-1
+    text: The Strike has the effects of a ghost touch rune and deals an extra 1d6
+      spirit damage. It deals no damage to a possessed creature. On a critical hit
+      against a creature possessing another, it must succeed at a DC 36 Will save
+      or be expelled and unable to possess a creature for 1d4 rounds. This damage
+      ignores the target's spirit resistance.
+  key: strike-damage-note
 ```

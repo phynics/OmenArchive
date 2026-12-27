@@ -20,7 +20,7 @@ Effect `add-modifier`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 348 rules.
+Used by 404 rules.
 
 Example, from `paizo-pathfinder-gm-core/item/accolade-robe-greater.yml`:
 

@@ -10,8 +10,22 @@ prerequisites:
   has: '@archetype.snarecrafter.feats.snarecrafter-dedication'
 description: You can prepare incredible numbers of snares each day out of simple ingredients.
   Double the number of prepared snares granted by [Snarecrafter Dedication](omen://archetype/snarecrafter/feats/snarecrafter-dedication).
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: wGaxWwJhIXbMJft1
+rules:
+- key: prepared-snares-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: prepared-snares
+    maximum: (multiply 2 (max 4 (multiply 2 $.skills.crafting.rank)))
+    refresh: daily
+    craftable: {trait: snare}
+- key: ranger-prepared-snares-pool
+  effect: core/add-resource-pool
+  prerequisites:
+  - hasClassWithName: ranger
+  inputs:
+    name: prepared-snares
+    maximum: (multiply 2 (max 4 (multiply 2 (max $.skills.crafting.rank $.skills.survival.rank))))
+    refresh: daily
+    craftable: {trait: snare}

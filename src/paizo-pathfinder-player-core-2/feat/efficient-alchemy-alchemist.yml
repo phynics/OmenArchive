@@ -22,7 +22,13 @@ description: 'Thanks to the time you''ve spent studying and experimenting, you k
   required to craft each item, nor does it change your rate of progress for days past
   the base downtime spent.'
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
 foundryID: c7jNms3ZQ8eaMUqv
+rules:
+- key: advanced-alchemy-resource-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: advanced-alchemy
+    maximum: (add 6 $.attributes.int)
+    itemLevel: $.level
+    refresh: daily
+    craftable: {all: [{trait: alchemical}, {trait: consumable}]}

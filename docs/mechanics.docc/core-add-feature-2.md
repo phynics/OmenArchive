@@ -16,7 +16,7 @@ Effect `add-feature`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 85 rules.
+Used by 86 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/barbarian/feats/barbarian-dedication.yml`:
 

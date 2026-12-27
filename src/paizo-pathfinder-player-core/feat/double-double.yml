@@ -12,8 +12,14 @@ description: For each temporary oil or potion you brew during your daily prepara
   you brew two copies of it. This allows you to brew two temporary oils or potions
   each day, four if you have master proficiency in spell DC, or six if you have legendary
   proficiency.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
+mechanicsScope: builder
 foundryID: wwnhnV3balaVdMu5
+rules:
+- key: cauldron-resource-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: cauldron
+    maximum: (multiply 2 (add 1 (gte $.spellcasting.proficiency master) (gte $.spellcasting.proficiency
+      legendary)))
+    refresh: daily
+    craftable: {any: [{trait: oil}, {trait: potion}]}

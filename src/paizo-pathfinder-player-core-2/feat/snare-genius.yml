@@ -20,7 +20,12 @@ description: 'If the snare normally takes 1 minute to Craft, you can Craft it wi
   the initial effect of a snare you Crafted and deployed, that creature is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
   until the end of its next turn.'
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its familiar abilities, crafting or pool sizes are not applied
-  yet.
 foundryID: 8DIzXO1YpsU3DpJw
+rules:
+- key: quick-snares-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: quick-snares
+    maximum: (add 1 $.skills.crafting.rank)
+    refresh: daily
+    craftable: {trait: snare}
