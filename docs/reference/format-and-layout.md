@@ -70,7 +70,7 @@ mechanicsModules:
   alias: spellcasting
   revision: 1
 externalRecords:
-- omen://feat/fire-lung?source=paizo-pathfinder-player-core
+- omen://feat/animal-companion-druid?source=paizo-pathfinder-player-core
 spellcastingSources:
   bard-focus-spells: 82cec964-0fa9-5155-b45a-790771953c07
 ```

@@ -19,7 +19,9 @@ description: 'You ran the numbers on a large farm, for a merchant''s endeavors, 
 
   You''re trained in the Society skill and the Accounting Lore skill. You gain the
   Eye for Numbers skill feat.'
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Eye for Numbers, the skill feat it grants, is from a book the archive
-  doesn't hold, so it is not granted.
+mechanicsScope: builder
+rules:
+- key: eye-for-numbers
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.eye-for-numbers'
