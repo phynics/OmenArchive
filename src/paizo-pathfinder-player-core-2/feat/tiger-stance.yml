@@ -19,4 +19,27 @@ description: 'You enter the stance of a tiger and can make tiger claw attacks. T
   As long as your Speed is at least 20 feet while in Tiger Stance, you can Step 10
   feet.'
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: VCjAlOvjNvFJOsG5
+rules:
+- key: unarmed-attack-tiger-claw
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: tiger claw}
+        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
+        when: {type: core/string, value: while in Tiger Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: On a critical success, if you deal damage, the target takes 1d4 persistent
+      bleed damage.
+    when: with a tiger claw while in Tiger Stance

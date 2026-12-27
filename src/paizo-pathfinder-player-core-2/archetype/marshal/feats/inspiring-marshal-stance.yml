@@ -25,3 +25,18 @@ description: You become a brilliant example of dedication and poise in battle, e
   on the result of your check.
 mechanicsScope: mixed
 foundryID: bvOsJNeI0ewvQsFa
+rules:
+- key: attack-rolls-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: status
+    when: while in Inspiring Marshal Stance
+- key: saving-throws-status-bonus-against-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against mental effects while in Inspiring Marshal Stance

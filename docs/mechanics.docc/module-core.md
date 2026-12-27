@@ -17,7 +17,7 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.crafting.formulas` | any record under `omen://item` | Formulas |
 | `$.languages.picks` | `int` | Language picks |
 | `$.languages.granted` | `language` | Granted languages |
-| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`) | Unarmed attacks |
+| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`), `when` (`string`, optional) | Unarmed attacks |
 
 ## Reads
 

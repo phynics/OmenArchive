@@ -19,3 +19,29 @@ description: 'Your arms flutter like a crane''s wings.
   you Leap, you can move an additional 5 feet horizontally or 2 feet vertically.'
 mechanicsScope: mixed
 foundryID: bf7NCeKqDClaqhTR
+rules:
+- key: unarmed-attack-crane-wing
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: crane wing}
+        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
+        when: {type: core/string, value: while in Crane Stance}
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: while in Crane Stance
+- key: athletics-jump-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: Reduce the DC by 5.
+    when: to High Jump or Long Jump while in Crane Stance

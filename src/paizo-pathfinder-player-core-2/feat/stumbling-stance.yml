@@ -25,3 +25,24 @@ description: 'You enter a seemingly unfocused stance that mimics the movements o
   next turn.'
 mechanicsScope: mixed
 foundryID: 7FRYyKXDKjGoANYj
+rules:
+- key: unarmed-attack-stumbling-swing
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: stumbling swing}
+        traits: {type: core/trait-list, value: [agile, backstabber, finesse, nonlethal,
+            unarmed]}
+        when: {type: core/string, value: while in Stumbling Stance}
+- key: deception-circumstance-bonus-to-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: to Feint while in Stumbling Stance

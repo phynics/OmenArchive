@@ -28,4 +28,29 @@ description: Putting on a grim face for the battle ahead, you encourage your all
   DC of your level, but the GM can assign a different DC based on the circumstances.
   The effect depends on the result of your check.
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: R7c4PyTNkZb0yvoT
+rules:
+- key: strike-damage-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 1
+    type: status
+    when: while in Dread Marshal Stance
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: If your weapon has more than one damage die, the bonus can equal its number
+      of damage dice instead of +1.
+    when: while in Dread Marshal Stance
+- key: strike-note-2
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you critically hit an enemy with a Strike, that enemy is frightened
+      1.
+    when: while in Dread Marshal Stance

@@ -17,4 +17,27 @@ description: 'You enter the stance of a wolf, low to the ground with your hands 
   If you''re flanking a target while in Wolf Stance, your wolf jaw unarmed attacks
   also gain the trip trait.'
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: AN9jY1JVcU20Qdw6
+rules:
+- key: unarmed-attack-wolf-jaw
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: wolf jaw}
+        traits: {type: core/trait-list, value: [agile, backstabber, finesse, nonlethal,
+            unarmed]}
+        when: {type: core/string, value: while in Wolf Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The attack gains the trip trait.
+    when: with a wolf jaw against a target you flank while in Wolf Stance

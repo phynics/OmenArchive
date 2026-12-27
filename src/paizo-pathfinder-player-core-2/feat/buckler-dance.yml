@@ -12,5 +12,14 @@ action:
 description: You spin your buckler defensively toward every attack. You constantly
   have your buckler raised as if you'd used [Raise a Shield](omen://action/raise-a-shield?source=paizo-pathfinder-player-core),
   as long as you meet that action's requirements.
-mechanicsScope: mixed
+mechanicsScope: builder
 foundryID: tDWc2LQNl0Op1Auq
+rules:
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: $.shield.held.ac-bonus
+    type: circumstance
+    when: while in Buckler Dance
+    requires: (gte $.shield.held.ac-bonus 1)

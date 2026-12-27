@@ -14,5 +14,14 @@ description: Once you've had a moment to set your stance, you always have your s
   ready without a thought. While you are in this stance, you constantly have your
   shield raised as if you'd used the [Raise a Shield](omen://action/raise-a-shield)
   action.
-mechanicsScope: mixed
+mechanicsScope: builder
 foundryID: hPDerDCYmag3s0dP
+rules:
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: $.shield.held.ac-bonus
+    type: circumstance
+    when: while in Paragon's Guard
+    requires: (gte $.shield.held.ac-bonus 1)

@@ -82,4 +82,4 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 | `$.crafting.formulas` | any record under `omen://item` | `core` |
 | `$.languages.picks` | `int` | `core` |
 | `$.languages.granted` | `language` | `core` |
-| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`) | `core` |
+| `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`), `when` (`string`, optional) | `core` |

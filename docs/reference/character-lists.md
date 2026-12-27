@@ -64,7 +64,7 @@ A labeled list can appear under Reference in Play. Set `display` to `items` to s
 
 A list is a **set**: the same value from two sources is one item with two origins. Each origin is the rule that added it and the record and copy that holds the rule, so a builder can show why an item is on a list. Removing one source keeps the item. Rules cannot read origins.
 
-The archive check types the value against the list's declaration: a value type must match, an entry needs exactly the declared fields, and a record must be under the declared collection.
+The archive check types the value against the list's declaration: a value type must match, an entry needs exactly the declared fields (a list of the engine can mark one optional, which an entry may leave out), and a record must be under the declared collection.
 
 ### `addTo` on a question
 

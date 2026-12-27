@@ -15,5 +15,24 @@ description: 'You enter the stance of impenetrable iron, refusing to yield to an
 
   While in Ironblood Stance, you gain resistance 2 to all damage. The resistance increases
   to 3 at 12th level, to 4 at 16th level, and to 5 at 20th level.'
-mechanicsScope: mixed
+mechanicsScope: builder
 foundryID: x9cYkB8DrUBBwqJd
+rules:
+- key: unarmed-attack-iron-sweep
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: iron sweep}
+        traits: {type: core/trait-list, value: [nonlethal, parry, sweep, unarmed]}
+        when: {type: core/string, value: while in Ironblood Stance}
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add 2 (gte $.level 12) (gte $.level 16) (gte $.level 20))
+    when: while in Ironblood Stance

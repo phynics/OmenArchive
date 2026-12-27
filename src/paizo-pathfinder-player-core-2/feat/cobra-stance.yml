@@ -17,5 +17,32 @@ description: 'You enter a tight stance, coiled up like a lashing cobra with your
 
   While in Cobra Stance, you gain a +1 circumstance bonus to Fortitude saves and your
   Fortitude DC, and you gain poison resistance equal to half your level.'
-mechanicsScope: mixed
+mechanicsScope: builder
 foundryID: AkV4Jyllo6nlK2Sl
+rules:
+- key: unarmed-attack-cobra-fang
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: cobra fang}
+        traits: {type: core/trait-list, value: [agile, deadly-d10, finesse, unarmed,
+            venomous]}
+        when: {type: core/string, value: while in Cobra Stance}
+- key: fortitude-circumstance-bonus-cobra-stance
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: circumstance
+    when: while in Cobra Stance
+- key: resistance-poison-cobra-stance
+  effect: core/add-resistance@4
+  inputs:
+    type: poison
+    value: (floor (divide $.level 2))
+    when: while in Cobra Stance

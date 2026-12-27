@@ -23,4 +23,16 @@ description: 'You enter a mindful stance that creates a deep connection between 
   directly back to you in a straight line. If a solid barrier blocks its path, it
   falls to the ground after hitting the barrier.'
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: IaiEZaA8erufMUCr
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The weapon gains the thrown 10 feet trait, unless it already has the thrown
+      trait with a greater range.
+    when: with a melee monk weapon that has the finesse trait while in Whirling Blade
+      Stance

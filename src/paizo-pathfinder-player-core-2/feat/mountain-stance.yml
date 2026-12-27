@@ -23,4 +23,51 @@ description: 'You enter the stance of an implacable mountain—a technique creat
   reduced by 5 feet. The item bonus to AC from Mountain Stance is cumulative with
   armor potency runes on your explorer''s clothing, mystic armor, and bands of force.'
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its 5-foot reduction is applied to the land Speed only, and the
+  bonus from mystic armor or bands of force is not added to its item bonus to Armor
+  Class.
 foundryID: ZL5UU9quCTvcWzfY
+rules:
+- key: unarmed-attack-falling-stone
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: falling stone}
+        traits: {type: core/trait-list, value: [forceful, nonlethal, unarmed]}
+        when: {type: core/string, value: while in Mountain Stance}
+- key: armor-class-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (add 4 $.armor.worn.potency)
+    type: item
+    when: while in Mountain Stance
+- key: armor-class-dexterity-cap
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (subtract (min $.attributes.dex (add (count $.feats.mountain-stronghold.copies)
+      (count $.feats.mountain-quake.copies))) $.attributes.dex)
+    type: untyped
+    when: while in Mountain Stance
+- key: saving-throws-circumstance-bonus-against-forced-movement
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against Reposition, Shove, Trip and other forced movement while in Mountain
+      Stance
+- key: speed-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: -5
+    type: untyped
+    when: while in Mountain Stance

@@ -18,3 +18,16 @@ description: 'You enter the stance of a dragon and make powerful leg strikes lik
   Striding.'
 mechanicsScope: mixed
 foundryID: 8sy3sHwOHS4ImwvJ
+rules:
+- key: unarmed-attack-dragon-tail
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d10}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: dragon tail}
+        traits: {type: core/trait-list, value: [backswing, nonlethal, unarmed]}
+        when: {type: core/string, value: while in Dragon Stance}

@@ -20,3 +20,16 @@ description: 'You extend your arms like gnarled branches to interfere with your 
   for that action. If you prefer, you can allow the enemy to move.'
 mechanicsScope: mixed
 foundryID: 2tUdsoPEnW9yS8so
+rules:
+- key: unarmed-attack-lashing-branch
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: lashing branch}
+        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
+        when: {type: core/string, value: while in Tangled Forest Stance}

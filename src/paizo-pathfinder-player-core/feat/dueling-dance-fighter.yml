@@ -16,5 +16,13 @@ action:
 description: Using a free hand as pivot and balance, you both attack and defend with
   your weapon. While you are in this stance, you constantly have the benefits of [Dueling
   Parry](omen://feat/dueling-parry).
-mechanicsScope: mixed
+mechanicsScope: builder
 foundryID: FYz5eQeTox9IDkSd
+rules:
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: while in Dueling Dance

@@ -203,6 +203,37 @@
                       "records"
                     ],
                     "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "optional": {
+                        "description": "The type of a field that an entry may leave out. Only an engine list has one.",
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^[a-z0-9.-]+/value/[a-z0-9-]+$"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "records": {
+                                "type": "string",
+                                "pattern": "^omen://[^?#\\s]+$"
+                              }
+                            },
+                            "required": [
+                              "records"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "optional"
+                    ],
+                    "additionalProperties": false
                   }
                 ]
               }
