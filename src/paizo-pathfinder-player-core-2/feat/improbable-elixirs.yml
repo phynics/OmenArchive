@@ -14,5 +14,23 @@ description: Your mastery of alchemical secrets enables you to replicate effects
   \(for [Quick Alchemy](omen://action/quick-alchemy)\) or an alchemist's lab \(for
   the Craft activity\) instead of any other required toolkits. Other than that, the
   formula doesn't change. Once you've chosen the potion formulas, they can't be changed.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The number of potions you may choose equals your Intelligence modifier;
+  the choice allows 1 to 7. Using reagents and an alchemist's toolkit in place of
+  the usual components is not applied.
 foundryID: nnsoFOtuHnpz2QHc
+rules:
+- key: choice-feats-improbable-elixirs-formulas
+  choice:
+    name: $.feats.improbable-elixirs.formulas
+    label: Improbable Elixirs formulas
+    multiple: {min: 1, max: 7}
+    type: core/item-id
+    records: {filter: {all: [{type: item}, {trait: potion}, {maxLevel: 9}]}}
+- key: learn-choice-feats-improbable-elixirs-formulas
+  forEach: $.feats.improbable-elixirs.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

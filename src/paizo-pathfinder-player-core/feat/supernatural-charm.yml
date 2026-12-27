@@ -8,5 +8,16 @@ traits:
 description: The elven magic in your blood manifests as a force you can use to become
   more appealing or alluring. You can cast 1st-rank [Charm](omen://spell/charm) as
   an arcane innate spell once per day.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: Rr7GdUjXhGhV04Pe
+rules:
+- key: charm-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: supernatural-charm
+    sourceName: Supernatural Charm
+    spell: '@spell.charm'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

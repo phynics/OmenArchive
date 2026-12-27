@@ -11,5 +11,52 @@ prerequisites:
 description: Your magic continues to flourish. Choose one common 3rd-rank arcane spell
   and one common 4th-rank arcane spell. You can cast each of these spells once per
   day as arcane innate spells.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: OP5OZFXJwxCTtJyK
+rules:
+- key: choice-feats-resplendent-spellhorn-spell-one
+  choice:
+    name: $.feats.resplendent-spellhorn.spell-one
+    label: 3rd-rank arcane spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {level: 3}
+- key: choice-feats-resplendent-spellhorn-spell-two
+  choice:
+    name: $.feats.resplendent-spellhorn.spell-two
+    label: 4th-rank arcane spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {level: 4}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: resplendent-spellhorn
+    sourceName: Resplendent Spellhorn
+    spell: {choice: $.feats.resplendent-spellhorn.spell-one}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: resplendent-spellhorn
+    sourceName: Resplendent Spellhorn
+    spell: {choice: $.feats.resplendent-spellhorn.spell-two}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

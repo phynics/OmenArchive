@@ -14,5 +14,30 @@ description: Your blood boils when you take a beating, and you throw caution to 
   wind to finish the fight. You get a +2 circumstance bonus to attack rolls, a –1
   penalty to AC, and a –1 penalty to saves. These bonuses and penalties last until
   your Rage ends or until you are above half Hit Points, whichever comes first.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: EWeso1zDkCLGlnsW
+rules:
+- key: desperate-wrath-attack-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: circumstance
+    when: when you have used Desperate Wrath, until your Rage ends or you are above
+      half Hit Points
+- key: desperate-wrath-ac-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: -1
+    type: untyped
+    when: when you have used Desperate Wrath, until your Rage ends or you are above
+      half Hit Points
+- key: desperate-wrath-save-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: -1
+    type: untyped
+    when: when you have used Desperate Wrath, until your Rage ends or you are above
+      half Hit Points

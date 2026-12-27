@@ -12,5 +12,23 @@ description: You learn a mystical stance that transforms your qi into sticky smo
   that shrouds your limbs. You gain the [Clinging Shadows Stance](omen://spell/clinging-shadows-stance)
   qi spell. While entering the stance is a qi spell, the shadow grasp attacks it grants
   are not, so you can use them as often as you like while in the stance.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: QkKMile0qqmuVY67
+rules:
+- key: monk-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: monk-focus-spells
+    sourceName: Monk Focus Spells
+    castingKind: focus
+    tradition: {choice: $.qi.tradition}
+    attribute: wisdom
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: clinging-shadows-stance-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: monk-focus-spells
+    spell: '@spell.clinging-shadows-stance'

@@ -10,5 +10,17 @@ description: Your forceful blows shatter objects with ease. While you are raging
   damage from your melee Strikes ignores the first 5 Hardness of an object. If you
   have the [Devastator](omen://class/barbarian/features/devastator) class feature,
   the damage instead ignores the first 10 points Hardness of an object.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: RL7faGkymMFLAqTU
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: While you are raging, damage from your melee Strikes ignores the first 5
+      Hardness of an object. If you have the Devastator class feature, the damage
+      instead ignores the first 10 points Hardness of an object.
+    when: with a melee Strike while raging

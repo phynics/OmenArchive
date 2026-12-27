@@ -8,5 +8,18 @@ traits:
 description: Your research has paid off, culminating in the legendary philosopher's
   stone. You learn the formula for the [Philosopher's Stone](omen://item/philosophers-stone)
   and can add it to your formula book.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: zOK6IFSz3DIBRjEw
+rules:
+- key: choice-feats-craft-philosophers-stone-formula
+  choice:
+    name: $.feats.craft-philosophers-stone.formula
+    label: Philosopher's Stone formula
+    type: core/item-id
+    records: {filter: {id: '@item.philosophers-stone'}}
+- key: learn-choice-feats-craft-philosophers-stone-formula
+  forEach: $.feats.craft-philosophers-stone.formula
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

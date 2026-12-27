@@ -8,5 +8,26 @@ traits:
 description: You call upon divine power to place a benediction upon your allies or
   a malediction upon your foes. Choose either [Bless](omen://spell/bless) or [Bane](omen://spell/bane).
   You can cast the chosen spell once per day as a 1st-rank divine innate spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: n3CbbtK4fgBznIMf
+rules:
+- key: choice-feats-extraplanar-supplication-spell
+  choice:
+    name: $.feats.extraplanar-supplication.spell
+    label: Extraplanar Supplication Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {any: [{id: '@spell.bless'}, {id: '@spell.bane'}]}
+- key: chosen-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: extraplanar-supplication
+    sourceName: Extraplanar Supplication
+    spell: {choice: $.feats.extraplanar-supplication.spell}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

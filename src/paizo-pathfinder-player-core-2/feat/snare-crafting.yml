@@ -11,5 +11,25 @@ prerequisites:
   hasSkillProficiency: {skill: crafting, rank: trained}
 description: You can use the Craft activity to create snares. When you select this
   feat, you add the formulas for four common 1st-level snares to your formula book.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: DMetdzt1VJL2Y62i
+rules:
+- key: choice-feats-snare-crafting-formulas
+  choice:
+    name: $.feats.snare-crafting.formulas
+    label: Snare Crafting formulas
+    multiple: {min: 4, max: 4}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {trait: snare}
+        - {rarity: common}
+        - {level: 1}
+- key: learn-choice-feats-snare-crafting-formulas
+  forEach: $.feats.snare-crafting.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

@@ -8,5 +8,13 @@ traits:
 description: The short human life span lends perspective and has taught you from a
   young age to set aside differences and work with others to achieve greatness. You
   gain a +4 circumstance bonus on checks to Aid.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: lwLcUHQMOqfaNND4
+rules:
+- key: circumstance-bonus-aid
+  effect: core/add-modifier@2
+  inputs:
+    target: [skills, attack-rolls, perception]
+    amount: 4
+    type: circumstance
+    when: to Aid

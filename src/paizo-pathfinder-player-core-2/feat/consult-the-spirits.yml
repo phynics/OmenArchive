@@ -48,5 +48,15 @@ description: You have learned rites or meditations that enable you to perceive m
 specialText: You can select this feat multiple times, each time picking a different
   skill in which you have the master proficiency rank. You can use this feat with
   each skill once per day \(or once per hour, if you're legendary\).
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: fvYwsHM9O1twQa5N
+rules:
+- key: choice-feats-consult-the-spirits-skill
+  choice:
+    name: $.feats.consult-the-spirits.skill
+    label: Consult the Spirits Skill
+    type: core/skill
+    cases:
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}

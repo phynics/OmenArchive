@@ -17,5 +17,20 @@ description: 'Dwarves have a long history fighting common foes, and you''ve mast
   regardless of whether it has one of the listed traits.'
 specialText: Your GM can add appropriate creature traits to the ancestral foes list
   if your character is from a community that commonly fights other types of enemies.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: UFn85K7uDsZj5Hep
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You gain a +1 circumstance bonus to damage with weapons and unarmed attacks
+      against creatures with the giant, goblin, hryngar, or orc trait, or equal to
+      the number of weapon dice or unarmed attack dice if it would deal more than
+      one die. If a creature critically succeeds at an attack against you and deals
+      damage, you gain this bonus to damage against that creature for 1 minute.
+    when: against creatures with the giant, goblin, hryngar, or orc trait, or a creature
+      that critically hit you

@@ -8,5 +8,16 @@ traits:
 description: Your command over your vital essence allows you or an ally to recover
   from grievous wounds. You can cast [Regenerate](omen://spell/regenerate) as a 7th-rank
   primal innate spell once per day.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: ffjoPXtAoIR2Drwe
+rules:
+- key: regenerate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: regrowth
+    sourceName: Regrowth
+    spell: '@spell.regenerate'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

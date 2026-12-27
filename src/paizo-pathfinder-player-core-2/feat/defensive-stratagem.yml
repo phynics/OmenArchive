@@ -12,5 +12,29 @@ description: 'By scrutinizing a foe, you learn how to better avoid its attacks. 
   **Defensive Stratagem** You can''t attempt to Strike the target until the start
   of your next turn. You gain a +1 circumstance bonus to all your defenses against
   effects caused by the target until the start of your next turn.'
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: l4CIXeffWhHbIFWU
+rules:
+- key: defensive-stratagem-armor-class-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against the target of your Defensive Stratagem, until the start of your
+      next turn
+- key: defensive-stratagem-saving-throws-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against the target of your Defensive Stratagem, until the start of your
+      next turn
+- key: defensive-stratagem-strike-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you use Defensive Stratagem, you can't attempt to Strike the target
+      until the start of your next turn.
+    when: Defensive Stratagem

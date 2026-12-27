@@ -7,5 +7,18 @@ traits:
 - halfling
 description: You won't allow others to restrain you. You can cast [Unfettered Movement](omen://spell/unfettered-movement)
   on yourself as a primal innate spell once per day.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that you can cast it only on yourself is not applied.
 foundryID: RFXzsfEgz7WbDCQO
+rules:
+- key: unfettered-movement-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: unhampered-passage
+    sourceName: Unhampered Passage
+    spell: '@spell.unfettered-movement'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

@@ -9,3 +9,30 @@ description: Since hatching in the vicinity of a powerful source of magic, a tra
   attack modifier and spell DC statistics, and your key spellcasting attribute is
   Charisma.
 mechanicsScope: builder
+rules:
+- key: choice-kobold-spellhorn-cantrip
+  choice:
+    name: $.kobold.spellhorn-cantrip
+    label: Spellhorn Kobold Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: arcane}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: spellhorn-kobold
+    sourceName: Spellhorn Kobold
+    spell: {choice: $.kobold.spellhorn-cantrip}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

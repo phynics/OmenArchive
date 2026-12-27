@@ -13,5 +13,11 @@ prerequisites:
   has: '@class.champion.blessings.blessed-swiftness'
 description: You gain the [Spectral Advance](omen://spell/spectral-advance) devotion
   spell, which lets you move to an enemy, bypassing hindrances.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: pCx2vSnIYIdnSKnr
+rules:
+- key: spectral-advance-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: champion-focus-spells
+    spell: '@spell.spectral-advance'

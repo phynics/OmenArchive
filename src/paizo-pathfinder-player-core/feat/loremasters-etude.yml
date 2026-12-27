@@ -11,5 +11,11 @@ prerequisites:
   hasChoice: {name: $.bard.muses, contains: '@class.bard.muses.enigma'}
 description: You magically unlock memories, making them easier to recall. You learn
   the [Loremaster's Etude](omen://spell/loremasters-etude) composition spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: VToVEOxiyy53AcEp
+rules:
+- key: loremasters-etude-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.loremasters-etude'

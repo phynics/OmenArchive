@@ -12,5 +12,18 @@ description: Your patron grants you the power to summon other creatures to aid y
   your familiar to replace one spell you've prepared in one of your witch spell slots
   with the spell you chose, heightened to the same rank. The spell you replaced must
   be of at least the summon spell's minimum spell rank.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: j01dM0ZAC7KzShx0
+rules:
+- key: choice-feats-rites-of-convocation-spell
+  choice:
+    name: $.feats.rites-of-convocation.spell
+    label: Summon Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {trait: summon}
+        - {hasSourceTradition: witch-spellcasting}

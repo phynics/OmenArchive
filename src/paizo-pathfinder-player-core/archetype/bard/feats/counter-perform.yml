@@ -11,5 +11,19 @@ prerequisites:
 description: You gain the [Counter Performance](omen://spell/counter-performance)
   composition spell. This is a focus spell, granting you a focus pool or expanding
   that pool. You can Refocus by engaging your muse.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: t5zeg3m9rEnWnYXY
+rules:
+- key: bard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: bard-focus-spells
+    sourceName: Bard Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: charisma
+- key: counter-performance-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.counter-performance'

@@ -13,5 +13,34 @@ description: Your connection to your iruxi ancestors manifests as a simple prima
 specialText: Choose when you gain this feat whether your innate spells are primal
   or occult; this choice applies to all innate spells you gain from lizardfolk ancestry
   feats that have Bone Magic as a prerequisite.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: fLDhS0e6fBDjiCUA
+rules:
+- key: choice-feats-bone-magic-tradition
+  choice:
+    name: $.feats.bone-magic.tradition
+    label: Bone Magic tradition
+    type: spellcasting/tradition
+    cases: [occult, primal]
+- key: choice-feats-bone-magic-cantrip
+  choice:
+    name: $.feats.bone-magic.cantrip
+    label: Bone Magic Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {hasChoiceTradition: $.feats.bone-magic.tradition}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: bone-magic
+    sourceName: Bone Magic
+    spell: {choice: $.feats.bone-magic.cantrip}
+    tradition: {choice: $.feats.bone-magic.tradition}
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

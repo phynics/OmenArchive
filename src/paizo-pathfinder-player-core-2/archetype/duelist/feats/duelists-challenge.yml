@@ -19,4 +19,18 @@ description: 'Select one enemy you can see and proclaim a challenge against it. 
   If you attack a creature other than your dueling opponent, you take a circumstance
   penalty to damage equal to the number of damage dice your weapon deals.'
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: 5op3m0gwZjL4udit
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Against your dueling opponent, when you hit using a single one-handed melee
+      weapon while your other hand or hands are free, you gain a circumstance bonus
+      to the Strike's damage equal to the number of damage dice your weapon deals.
+      If you attack a creature other than your dueling opponent, you take a circumstance
+      penalty to damage equal to the number of damage dice your weapon deals.
+    when: while you have a dueling opponent

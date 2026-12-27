@@ -10,5 +10,11 @@ prerequisites:
   has: '@feat.wind-caller'
 description: You can invoke nature's fury upon your foes. You gain the [Storm Lord](omen://spell/storm-lord)
   order spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 2RaDe6Fi4t7S2IDF
+rules:
+- key: storm-lord-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.storm-lord'

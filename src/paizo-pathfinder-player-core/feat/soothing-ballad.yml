@@ -7,5 +7,11 @@ traits:
 - bard
 description: You soothe your allies' wounds with the power of your performance. You
   learn the [Soothing Ballad](omen://spell/soothing-ballad) composition spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: LmdOWCDffhBiyzM3
+rules:
+- key: soothing-ballad-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.soothing-ballad'

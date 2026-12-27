@@ -15,3 +15,16 @@ description: Your moist skin is especially resistant to damage from temperature-
   equal to half your level for 1 minute.
 mechanicsScope: mixed
 foundryID: IwETJ7fhszmlNo7X
+rules:
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: (max 1 (divide $.level 2))
+    when: for 1 minute after using Moisture Bath
+- key: resistance-cold
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: (max 1 (divide $.level 2))
+    when: for 1 minute after using Moisture Bath

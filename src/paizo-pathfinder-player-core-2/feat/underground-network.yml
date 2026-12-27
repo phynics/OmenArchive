@@ -27,5 +27,23 @@ description: 'You''re connected to groups that know what''s going on in the stre
   bonus if you''re using Underworld Lore for the check. The GM might change the Lore
   skill related to the network depending on your location or the specifics of the
   network you''re tapping into.'
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: gydOsP9VsdRw3Wg1
+rules:
+- key: skills-circumstance-bonus-recall-knowledge-underground-network
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: to the next Recall Knowledge check about the subject you were Gathering
+      Information on, after successfully consulting the underground network
+- key: skills-circumstance-bonus-recall-knowledge-underworld-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to the next Recall Knowledge check about the subject you were Gathering
+      Information on using Underworld Lore, after successfully consulting the underground
+      network

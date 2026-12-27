@@ -7,5 +7,13 @@ traits:
 - bard
 description: You erect an imaginary barrier others believe to be real. You learn the
   [House of Imaginary Walls](omen://spell/house-of-imaginary-walls) composition cantrip.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: dutiFC41YFllm8fM
+rules:
+- key: house-of-imaginary-walls-composition-cantrip
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.house-of-imaginary-walls'
+    rankPolicy: cantrip
+    castFrequency: atWill

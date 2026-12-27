@@ -11,5 +11,14 @@ prerequisites:
 description: Residual energy from your domain spells bolsters your defenses. When
   you spend a Focus Point to cast a domain spell, you gain a +1 status bonus to your
   AC until the start of your next turn.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: w3qyriA1YnzXaas3
+rules:
+- key: armor-class-status-bonus-domain-spell
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: status
+    when: when you have spent a Focus Point to cast a domain spell, until the start
+      of your next turn

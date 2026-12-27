@@ -10,5 +10,11 @@ prerequisites:
   hasChoice: {name: $.bard.muses, contains: '@class.bard.muses.maestro'}
 description: By adding a flourish, you make your compositions last longer. You learn
   the [Lingering Composition](omen://spell/lingering-composition) focus spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: sVjATEo8eqkAosNp
+rules:
+- key: lingering-composition-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.lingering-composition'

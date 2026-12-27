@@ -7,5 +7,13 @@ traits:
 - bard
 description: You learn the [Song of Marching](omen://spell/song-of-marching) composition
   cantrip, which enables you and your allies to cross vast distances without strain.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 0zSoSPwC4cpqRewj
+rules:
+- key: song-of-marching-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.song-of-marching'
+    rankPolicy: cantrip
+    castFrequency: atWill

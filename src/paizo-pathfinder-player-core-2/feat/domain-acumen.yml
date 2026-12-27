@@ -12,5 +12,20 @@ description: Every oracle's mystery touches on a divine domain of the deities th
   domain spell from that domain, which you cast as a revelation spell.
 specialText: You can select this feat multiple times, selecting a different domain
   each time and gaining its domain spell as a revelation spell.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Restricting the domain choice to domains associated with your mystery
+  and for which you don't already have an initial domain spell is not applied.
 foundryID: qmFWCHOuubEl7VpX
+rules:
+- key: choice-oracle-domains
+  choice:
+    name: $.oracle.domains
+    label: Domain
+    type: core/domain-id
+    records: {filter: {type: domain}}
+- key: domain-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: $.oracle.domains.domain-spell

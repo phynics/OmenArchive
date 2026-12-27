@@ -7,4 +7,18 @@ description: You come from a line of tengu ascetics, leaving you with a link to 
   cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank
   equal to half your level rounded up. Each time you cast a spell from a tengu heritage
   or ancestry feat, you can decide whether it's a divine or primal spell.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Each time you cast a spell from a tengu heritage or ancestry feat,
+  choosing whether it is divine or primal is not applied yet.
+rules:
+- key: grant-vitality-lash
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: mountainkeeper-tengu
+    sourceName: Mountainkeeper Tengu
+    spell: '@spell.vitality-lash?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

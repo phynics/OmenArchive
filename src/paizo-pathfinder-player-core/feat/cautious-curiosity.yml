@@ -16,5 +16,29 @@ description: You've learned a few magical techniques for getting yourself both i
   and [Silence](omen://spell/silence) as 2nd-rank arcane or occult innate spells.
   The tradition of these spells must match the tradition you use for your gnome ancestry
   options. You can cast each spell once per day and can target only yourself.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its restriction that the spells can target only yourself is not
+  applied.
 foundryID: ZPK2Un5ChzeNc9Dx
+rules:
+- key: disguise-magic-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: cautious-curiosity
+    sourceName: Cautious Curiosity
+    spell: '@spell.disguise-magic'
+    tradition: {choice: $.gnome.wellspring-tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: silence-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: cautious-curiosity
+    sourceName: Cautious Curiosity
+    spell: '@spell.silence'
+    tradition: {choice: $.gnome.wellspring-tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

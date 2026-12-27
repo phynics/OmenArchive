@@ -13,5 +13,23 @@ description: 'You learn a stance that lets you attack from a distance. You gain 
 
   While entering the stance is a qi spell, the wind crash Strikes the stance grants
   are not, so you can use them as often as you like while in the stance.'
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: CL9pFxxMXqzIyg4j
+rules:
+- key: monk-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: monk-focus-spells
+    sourceName: Monk Focus Spells
+    castingKind: focus
+    tradition: {choice: $.qi.tradition}
+    attribute: wisdom
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: wild-winds-stance-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: monk-focus-spells
+    spell: '@spell.wild-winds-stance'

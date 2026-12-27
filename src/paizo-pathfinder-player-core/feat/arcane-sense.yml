@@ -13,5 +13,19 @@ description: Your study of magic allows you to instinctively sense its presence.
   can cast 1st-rank [Detect Magic](omen://spell/detect-magic) at will as an arcane
   innate spell. If you're a master in Arcana, the spell is heightened to 3rd rank;
   if you're legendary, it is heightened to 4th rank.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The spell's heightening to 3rd rank with master Arcana and to 4th
+  rank with legendary Arcana is not applied.
 foundryID: blMeVamjGz4ODWxq
+rules:
+- key: arcane-sense-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: arcane-sense
+    sourceName: Arcane Sense
+    spell: '@spell.detect-magic'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: atWill

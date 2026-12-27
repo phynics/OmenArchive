@@ -27,5 +27,14 @@ description: 'You understand the principles of forensic medicine, making you bet
 
   The circumstance bonus increases to +3 if you have master proficiency in Medicine
   and +4 if you have legendary proficiency.'
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: Ws9JlysHcFoz6WAQ
+rules:
+- key: skills-circumstance-bonus-recall-knowledge-after-forensic-exam
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: (add 2 (gte $.skills.medicine.rank master) (gte $.skills.medicine.rank
+      legendary))
+    type: circumstance
+    when: to Recall Knowledge after succeeding at a forensic examination

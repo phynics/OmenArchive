@@ -13,5 +13,25 @@ description: You understand how to defend against your prey. When you grant bonu
   gains a +2 circumstance bonus either to their AC the next time the creature attacks
   them or to their next saving throw against an effect from that particular creature
   \(whichever comes first.\)
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The bonus granted to allies who benefit from Monster Hunter is
+  not applied.
 foundryID: 2yq3l8e2Vzz34yRV
+rules:
+- key: armor-class-circumstance-bonus-monster-warden
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against your prey's next attack after you grant Monster Hunter's bonuses,
+      if it comes before your next save against its effects
+- key: saving-throws-circumstance-bonus-monster-warden
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against your prey's next effect after you grant Monster Hunter's bonuses,
+      if it comes before its next attack on you

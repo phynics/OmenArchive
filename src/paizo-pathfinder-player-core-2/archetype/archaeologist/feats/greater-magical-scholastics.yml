@@ -18,5 +18,36 @@ description: 'You broaden your magical studies, allowing you to find the right p
   Privacy](omen://spell/veil-of-privacy?source=paizo-pathfinder-player-core) as occult
   innate spells, each once per day. You can cast this veil of privacy spell only on
   an object, and it''s automatically heightened to half your level rounded up.'
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: ErKwliHplziJY2BW
+rules:
+- key: augury-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: greater-magical-scholastics
+    sourceName: Greater Magical Scholastics
+    spell: '@spell.augury?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: locate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: greater-magical-scholastics
+    sourceName: Greater Magical Scholastics
+    spell: '@spell.locate?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: veil-of-privacy-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: greater-magical-scholastics
+    sourceName: Greater Magical Scholastics
+    spell: '@spell.veil-of-privacy?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: {perDay: 1}

@@ -14,5 +14,35 @@ description: 'You have a deep reverence for and connection to stone. You can cas
   in Perception. If you have both Stonemason''s Eye and legendary proficiency in Perception,
   when the GM rolls a secret check for you to notice unusual stonework, you keep your
   bonus from Stonemason''s Eye.'
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: KTLdk65OOAVixqtY
+rules:
+- key: one-with-stone-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: stonewalker
+    sourceName: Stonewalker
+    spell: '@spell.one-with-stone'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: perception-keep-stonemasons-eye-bonus
+  effect: core/add-note
+  prerequisites:
+  - has: '@feat.stonemasons-eye'
+  - hasPerceptionProficiency: legendary
+  inputs:
+    target: perception
+    text: When the GM rolls a secret check for you to notice unusual stonework, you
+      keep your bonus from Stonemason's Eye.
+    when: to notice unusual stonework with a secret check
+- key: perception-legendary-stonework-note
+  effect: core/add-note
+  prerequisites:
+  - has: '@feat.stonemasons-eye'
+  inputs:
+    target: perception
+    text: You can attempt to find unusual stonework and stonework traps that require
+      legendary proficiency in Perception.
+    when: to find unusual stonework or stonework traps

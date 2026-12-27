@@ -12,5 +12,20 @@ description: You command a deep understanding of the domains related to your mys
   Choose one of the domains associated with your mystery for which you have an initial
   domain spell. You gain an advanced domain spell from that domain, which you cast
   as a revelation spell.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The choice offers any domain, not only one associated with your
+  mystery for which you have an initial domain spell.
 foundryID: ENoRkTXtdfsbs98S
+rules:
+- key: choice-domain-fluency-domain
+  choice:
+    name: $.feats.domain-fluency.domain
+    label: Domain
+    type: core/domain-id
+    records: {filter: {type: domain}}
+- key: domain-fluency-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: $.feats.domain-fluency.domain.advanced-domain-spell

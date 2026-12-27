@@ -8,5 +8,13 @@ traits:
 description: You learn the [Dirge of Doom](omen://spell/dirge-of-doom) composition
   cantrip, which frightens your enemies and keeps them from fully recovering from
   their fear.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: vWrGwqy4AhHMPz8V
+rules:
+- key: dirge-of-doom-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.dirge-of-doom'
+    rankPolicy: cantrip
+    castFrequency: atWill

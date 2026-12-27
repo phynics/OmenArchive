@@ -8,5 +8,36 @@ traits:
 description: Your innate connection to magic lets you cast more spells with greater
   freedom. You gain two additional signature spells, each of which must have a base
   rank of 3rd or lower.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: UjYHf7rlWTFJ0v0A
+rules:
+- key: choice-feats-signature-spell-expansion-signature-spell-one
+  choice:
+    name: $.feats.signature-spell-expansion.signature-spell-one
+    label: Signature spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {maxLevel: 3}
+        - {knownBySource: sorcerer-spellcasting}
+- key: chosen-signature-spell-one
+  effect: spellcasting/mark-signature-spell@2
+  inputs:
+    source: sorcerer-spellcasting
+    spell: {choice: $.feats.signature-spell-expansion.signature-spell-one}
+- key: choice-feats-signature-spell-expansion-signature-spell-two
+  choice:
+    name: $.feats.signature-spell-expansion.signature-spell-two
+    label: Signature spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {maxLevel: 3}
+        - {knownBySource: sorcerer-spellcasting}
+- key: chosen-signature-spell-two
+  effect: spellcasting/mark-signature-spell@2
+  inputs:
+    source: sorcerer-spellcasting
+    spell: {choice: $.feats.signature-spell-expansion.signature-spell-two}

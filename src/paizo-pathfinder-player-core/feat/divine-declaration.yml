@@ -8,5 +8,16 @@ traits:
 description: You can call forth a holy or unholy word from the realms beyond to punish
   your foes. Once per day, you can cast [Divine Decree](omen://spell/divine-decree)
   as a 7th-rank divine innate spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: KL3Pk10ReItAHTw9
+rules:
+- key: divine-decree-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: divine-declaration
+    sourceName: Divine Declaration
+    spell: '@spell.divine-decree'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

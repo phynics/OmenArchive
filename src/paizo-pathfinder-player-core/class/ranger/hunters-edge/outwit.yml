@@ -7,5 +7,41 @@ description: You are talented at outwitting your prey. You gain a +1 circumstanc
   bonus to AC against your prey's attacks and a +2 circumstance bonus to Deception
   checks, Intimidation checks, Stealth checks, and any checks to Recall Knowledge
   about the prey.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: NBHyoTrI8q62uDsU
+rules:
+- key: outwit-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against your hunted prey's attacks
+- key: outwit-deception
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: circumstance
+    when: against your hunted prey
+- key: outwit-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: against your hunted prey
+- key: outwit-stealth
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: against your hunted prey
+- key: outwit-recall-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Recall Knowledge about your hunted prey

@@ -14,5 +14,16 @@ prerequisites:
 description: Your celestial powers allow you to remove lesser afflictions with ease.
   You can cast [Cleanse Affliction](omen://spell/cleanse-affliction) twice per day
   as a 4th-rank divine innate spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: V6iJ4v15Qc8awVCH
+rules:
+- key: cleanse-affliction-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: celestial-mercy
+    sourceName: Celestial Mercy
+    spell: '@spell.cleanse-affliction'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 2}

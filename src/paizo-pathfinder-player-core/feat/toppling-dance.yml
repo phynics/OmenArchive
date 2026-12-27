@@ -12,5 +12,17 @@ description: While sharing a creature's space using Dance Underfoot, your melee 
   and unarmed attacks gain the trip trait, but only against the creature whose space
   you share. You can be in the same space as a Large or larger [Prone](omen://condition/prone)
   creature, even if it's not your ally.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it. Sharing a space with a Large
+  or larger prone creature that is not your ally is played from its text.
 foundryID: l78KwojlT0AWvS4l
+rules:
+- key: attack-rolls-trip-trait-dance-underfoot-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: Your melee weapons and unarmed attacks gain the trip trait.
+    when: while sharing a creature's space using Dance Underfoot, against the creature
+      whose space you share

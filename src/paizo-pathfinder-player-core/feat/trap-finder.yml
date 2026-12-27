@@ -14,5 +14,41 @@ description: You have an intuitive sense that alerts you to the dangers and pres
   traps that require a proficiency rank of master in Thievery. If you have master
   proficiency in Thievery, you can disable traps that require a proficiency rank of
   legendary instead, and your circumstance bonuses against traps increase to +2.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: oA866uVEFu1OrAX0
+rules:
+- key: perception-circumstance-bonus-against-trap
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: (add 1 (gte $.skills.thievery.rank master))
+    type: circumstance
+    when: to find traps
+- key: armor-class-circumstance-bonus-against-trap
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (add 1 (gte $.skills.thievery.rank master))
+    type: circumstance
+    when: against attacks made by traps
+- key: saving-throws-circumstance-bonus-against-trap
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: (add 1 (gte $.skills.thievery.rank master))
+    type: circumstance
+    when: against traps
+- key: perception-find-traps-without-searching-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: Even if you aren't Searching, you get a check to find traps that normally
+      require you to be Searching. You still need to meet any other requirements.
+    when: to find traps
+- key: thievery-disable-traps-note
+  effect: core/add-note
+  inputs:
+    target: thievery
+    text: You can disable traps that require master proficiency in Thievery. If you
+      have master proficiency, you can instead disable traps that require legendary.
+    when: to Disable a Device on a trap

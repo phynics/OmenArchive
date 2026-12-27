@@ -20,4 +20,15 @@ description: You extend your body and prepare to attack foes outside your normal
   has the reach trait, but it does combine with abilities that increase your reach
   due to increased size, such as Giant's Stature.
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The 10-foot reach for melee weapons and unarmed attacks while raging
+  is not calculated.
 foundryID: MFqFvuiYDAoADcft
+rules:
+- key: strike-reach-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your melee weapons and unarmed attacks have reach 10 feet unless they already
+      have the reach trait.
+    when: while raging, after using Giant's Lunge

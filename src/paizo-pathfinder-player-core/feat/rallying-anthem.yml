@@ -7,5 +7,13 @@ traits:
 - bard
 description: You learn the [Rallying Anthem](omen://spell/rallying-anthem) composition
   cantrip, which protects you and allies.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: sahJHnojXO9eEXVE
+rules:
+- key: rallying-anthem-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.rallying-anthem'
+    rankPolicy: cantrip
+    castFrequency: atWill

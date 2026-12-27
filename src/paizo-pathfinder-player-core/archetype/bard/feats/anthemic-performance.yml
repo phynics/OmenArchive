@@ -11,5 +11,21 @@ prerequisites:
 description: Your music, speech, or other performance inspires your allies to dive
   into battle. You gain the [Courageous Anthem](omen://spell/courageous-anthem) composition
   cantrip.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: CIRseixX8dr36ZQK
+rules:
+- key: bard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: bard-focus-spells
+    sourceName: Bard Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: charisma
+- key: courageous-anthem-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.courageous-anthem'
+    rankPolicy: cantrip
+    castFrequency: atWill

@@ -37,5 +37,30 @@ description: You spread rumors, which may or may not be true, about a specific s
   or may be impossible. The DC similarly increases or decreases depending on how plausible
   your rumor is. For example, it might be harder to sow a rumor that the beloved,
   generous mayor is the head of a cult of murderous demon worshippers.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: sLEawQueTV1wGn0B
+rules:
+- key: skills-circumstance-bonus-invoke-rumor-critical-success
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy, intimidation]
+    amount: 2
+    type: circumstance
+    when: in an appropriate situation when you invoke your rumor after a critical
+      success at Sow Rumor (1 month)
+- key: skills-circumstance-bonus-invoke-rumor-success
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy, intimidation]
+    amount: 1
+    type: circumstance
+    when: in an appropriate situation when you invoke your rumor after a success at
+      Sow Rumor (1 week)
+- key: deception-circumstance-penalty-sow-rumor
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: -4
+    type: circumstance
+    when: to Sow Rumors about the same subject within the same region, for 1 week
+      after a critical failure

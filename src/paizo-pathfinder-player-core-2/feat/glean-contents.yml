@@ -19,5 +19,21 @@ description: You are adept at quickly scanning loose papers and carefully discer
   to avoid being noticed. In either use of this feat, the recipient is made aware
   of your efforts on a critical failure \(for instance, you might be caught rubbernecking
   or you might disturb the papers in a way their owner notices\).
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: WeQGWvlWdeLeOlCN
+rules:
+- key: society-circumstance-bonus-decipher-writing
+  effect: core/add-modifier@2
+  inputs:
+    target: society
+    amount: 1
+    type: circumstance
+    when: to Decipher Writing a message that is only partially glimpsed, upside down,
+      or reversed from your perspective
+- key: society-sealed-letter-note
+  effect: core/add-note
+  inputs:
+    target: society
+    text: You can use this feat to decipher sealed letters, adding the manipulate
+      trait to your attempt to Decipher Writing.
+    when: to Decipher Writing a sealed letter

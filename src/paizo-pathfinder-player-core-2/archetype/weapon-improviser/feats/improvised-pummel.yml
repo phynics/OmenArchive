@@ -25,5 +25,32 @@ description: 'When you make a Strike with an improvised weapon you''re wielding,
   of damage dice. Any property runes from the handwraps also apply if you use the
   handwraps'' number of weapon damage dice, provided they could apply to the improvised
   weapon \(as determined by the GM\).'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its two weapon damage dice (three at 16th level) in place of the
+  improvised weapon's normal number, and the handwraps' dice and runes, are only a
+  note; the sheet's damage doesn't include them.
 foundryID: FSxugo3zTgRhW7Og
+rules:
+- key: attack-rolls-item-bonus-improvised-pummel
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: (add 1 (gte $.level 12))
+    type: item
+    when: when you make a Strike with an improvised weapon
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you make a Strike with an improvised weapon you're wielding, you gain
+      a +1 item bonus to the attack roll (increasing to +2 at 12th level), and the
+      Strike can deal two weapon damage dice instead of the improvised weapon's normal
+      number (three at 16th level). If the attack is a critical hit, the improvised
+      weapon breaks after the normal effects of the critical hit occur, unless it
+      has a Hardness greater than your level or is an artifact, cursed item, or other
+      item difficult to break or destroy, in which case the attack is a normal hit
+      instead. You can choose not to get any of these effects. If you're benefiting
+      from Handwraps of Mighty Blows, you use the handwraps' item bonus if it's higher
+      and can choose to use its number of damage dice, whose property runes also apply
+      if they could apply to the improvised weapon.

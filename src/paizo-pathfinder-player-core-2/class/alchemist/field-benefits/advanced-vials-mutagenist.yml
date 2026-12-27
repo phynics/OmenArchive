@@ -7,3 +7,10 @@ description: When you drink one of your field vials, you also gain resistance to
   damage for the same duration. The resistance is equal to half your level.
 mechanicsScope: mixed
 foundryID: wYOdTCWQQ6ec8I6b
+rules:
+- key: field-vial-physical-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (floor (divide $.level 2))
+    when: when you drink one of your field vials, for the same duration

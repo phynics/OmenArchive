@@ -9,5 +9,26 @@ description: You can call upon the vital essence of your spirit to restore life 
   your allies and call forth vines to ensnare and bludgeon your foes. You can cast
   [Field of Life](omen://spell/field-of-life) and [Tangling Creepers](omen://spell/tangling-creepers)
   as 6th-rank primal innate spells once per day each.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: U9nJy5suyYDE0b20
+rules:
+- key: field-of-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: flourish-and-ruin
+    sourceName: Flourish and Ruin
+    spell: '@spell.field-of-life'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: tangling-creepers-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: flourish-and-ruin
+    sourceName: Flourish and Ruin
+    spell: '@spell.tangling-creepers'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}

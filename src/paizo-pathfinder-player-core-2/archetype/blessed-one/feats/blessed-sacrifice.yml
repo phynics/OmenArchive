@@ -11,5 +11,23 @@ prerequisites:
 description: You gain the [Protector's Sacrifice](omen://spell/protectors-sacrifice?source=paizo-pathfinder-player-core)
   domain spell as a devotion spell. Increase the number of Focus Points in your focus
   pool by 1.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: NrCloSukzSUCprsM
+rules:
+- key: blessed-one-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: blessed-one-focus-spells
+    sourceName: Blessed One Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: protectors-sacrifice-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: blessed-one-focus-spells
+    spell: '@spell.protectors-sacrifice?source=paizo-pathfinder-player-core'

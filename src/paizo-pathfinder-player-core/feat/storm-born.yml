@@ -13,5 +13,20 @@ description: You are at home out in the elements, reveling in the power of natur
   checks caused by weather, and your targeted spells don't require a flat check to
   succeed against a target [Concealed](omen://condition/concealed) by weather \(such
   as fog\).
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: UpEjRfQkCJCruAfb
+rules:
+- key: storm-born-spell-attack-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You do not take circumstance penalties to ranged spell attacks caused by
+      weather, and your targeted spells don't require a flat check to succeed against
+      a target concealed by weather (such as fog).
+    when: with a ranged spell attack in bad weather
+- key: storm-born-perception-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You do not take circumstance penalties to Perception checks caused by weather.
+    when: in bad weather

@@ -7,5 +7,13 @@ traits:
 - bard
 description: You can quicken your allies with a fast-paced performance. You learn
   the [Allegro](omen://spell/allegro) composition cantrip.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: rOx7r8ygmPHPC6qF
+rules:
+- key: allegro-cantrip
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.allegro'
+    rankPolicy: cantrip
+    castFrequency: atWill

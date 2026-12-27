@@ -11,5 +11,23 @@ prerequisites:
 description: You can enter a trance that allows you to briefly inhabit the body of
   one of your animal companions and share its senses. You gain the focus spell Beastmaster
   Trance. Increase the number of Focus Points in your focus pool by 1.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: Ckglzh4dXcGWPNS3
+rules:
+- key: beastmaster-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: beastmaster-focus-spells
+    sourceName: Beastmaster Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: charisma
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: beastmaster-trance-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: beastmaster-focus-spells
+    spell: '@spell.beastmaster-trance'

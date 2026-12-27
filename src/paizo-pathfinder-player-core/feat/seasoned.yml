@@ -17,5 +17,16 @@ description: You've mastered the preparation of many types of food and drink. Yo
   drink, including elixirs if you have [Alchemical Crafting](omen://feat/alchemical-crafting)
   and potions if you have [Magical Crafting](omen://feat/magical-crafting). If you
   are a master in one of the prerequisite skills, this bonus increases to +2.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The increase to +2 when you are a master in Alcohol Lore or Cooking
+  Lore is not applied.
 foundryID: 1Eceqc6zbMj2x0q9
+rules:
+- key: craft-food-and-drink-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: (add 1 (gte $.skills.crafting.rank master))
+    type: circumstance
+    when: to Craft food and drink

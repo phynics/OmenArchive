@@ -11,5 +11,29 @@ prerequisites:
 description: You can launch a wave of shadowy qi outward from your body, damaging
   your opponents and potentially binding them in place. You gain the [Shadow's Web](omen://spell/shadows-web)
   qi spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: AfTMuAln2f0Pa3Lj
+rules:
+- key: choice-qi-tradition
+  choice:
+    name: $.qi.tradition
+    label: Qi tradition
+    type: spellcasting/tradition
+    cases: [divine, occult]
+- key: qi-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: monk-focus-spells
+    sourceName: Monk Focus Spells
+    castingKind: focus
+    tradition: {choice: $.qi.tradition}
+    attribute: wisdom
+- key: qi-spell-proficiency
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: shadows-web-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: monk-focus-spells
+    spell: '@spell.shadows-web'

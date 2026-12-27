@@ -13,5 +13,14 @@ description: You quickly assess your prey and apply what you know. As part of th
   your next attack roll against that prey, and any ally you tell gains the same benefit.
   You can give bonuses from Monster Hunter only once per day against a particular
   creature.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: YTTJqRKH8QZl6al2
+rules:
+- key: attack-rolls-circumstance-bonus-monster-hunter
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: against your hunted prey after critically succeeding at Recall Knowledge
+      about it, once per day per creature

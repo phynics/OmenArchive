@@ -15,4 +15,25 @@ description: You use one-handed weapons to parry with style. You gain a +1 circu
   a Strike while you have this bonus, you gain panache until the end of your next
   turn.
 mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The panache you gain when a creature misses you with a Strike is
+  not applied yet.
 foundryID: WcY7H7mRiK2VDquV
+rules:
+- key: armor-class-circumstance-bonus-extravagant-parry
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: when you use Extravagant Parry, until the start of your next turn or until
+      you no longer wield a one-handed weapon
+- key: armor-class-circumstance-bonus-extravagant-parry-free-hand
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: when you use Extravagant Parry with a free hand or a weapon with the parry
+      trait, until the start of your next turn or until you no longer wield a one-handed
+      weapon

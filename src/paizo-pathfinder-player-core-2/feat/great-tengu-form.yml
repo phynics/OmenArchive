@@ -13,5 +13,22 @@ description: You take on the imposing form of a large, winged spirit. Once per d
   benefits of 4th-rank [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core)
   and [Fly](omen://spell/fly?source=paizo-pathfinder-player-core). This lasts for
   5 minutes or until you shift out of your Long-Nosed Form, whichever happens first.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Enlarge's size Huge, 10 more feet of reach and clumsy 1 are not
+  applied.
 foundryID: ABXUfGoeBgCyFasg
+rules:
+- key: great-tengu-form-fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: (max 20 $.speed.land)
+    when: while in Long-Nosed Form with the benefits of Great Tengu Form
+- key: great-tengu-form-melee-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 4
+    type: status
+    when: while in Long-Nosed Form with the benefits of Great Tengu Form

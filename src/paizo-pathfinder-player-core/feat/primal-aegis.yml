@@ -8,5 +8,38 @@ traits:
 description: You surround yourself with a thick field of protective primal energy.
   You and allies within 30 feet of you gain resistance equal to your Wisdom modifier
   to acid, cold, electricity, fire, vitality, and void damage.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: scope
+unsupportedReason: The resistance granted to allies within 30 feet is not applied.
 foundryID: AbjVJIBdNjbQbVnV
+rules:
+- key: resistance-acid
+  effect: core/add-resistance@4
+  inputs:
+    type: acid
+    value: $.attributes.wis
+- key: resistance-cold
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: $.attributes.wis
+- key: resistance-electricity
+  effect: core/add-resistance@4
+  inputs:
+    type: electricity
+    value: $.attributes.wis
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: $.attributes.wis
+- key: resistance-vitality
+  effect: core/add-resistance@4
+  inputs:
+    type: vitality
+    value: $.attributes.wis
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: $.attributes.wis

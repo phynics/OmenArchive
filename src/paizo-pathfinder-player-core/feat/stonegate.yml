@@ -12,5 +12,19 @@ description: Earthen barriers no longer impede your progress. You gain [Magic Pa
   as a 7th-rank divine innate spell that you can cast once per day. Unlike the spell,
   however, this ability can be used only to open passages through barriers of earth
   or stone.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its restriction to opening passages through barriers of earth or
+  stone is not applied.
 foundryID: UquGIEFKhutgJsEz
+rules:
+- key: magic-passage-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: stonegate
+    sourceName: Stonegate
+    spell: '@spell.magic-passage'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

@@ -21,5 +21,24 @@ description: "You show off for the crowd. Attempt a Performance check; the DC is
   Hit Points equal to your character level; these last for 1 minute.\n\t•\tA +1 circumstance
   bonus to AC until the end of your next turn.\n\t•\tA +1 circumstance bonus to your
   next attack roll before the end of your next turn."
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The temporary Hit Points equal to your level are not applied.
 foundryID: KrYvJ5n06yHCipCZ
+rules:
+- key: armor-class-circumstance-bonus-play-to-the-crowd
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: when you choose this benefit of Play to the Crowd, until the end of your
+      next turn
+- key: attack-rolls-circumstance-bonus-play-to-the-crowd
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: for your next attack roll before the end of your next turn, when you choose
+      this benefit of Play to the Crowd

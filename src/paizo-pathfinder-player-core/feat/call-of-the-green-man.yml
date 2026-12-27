@@ -9,5 +9,19 @@ description: You can call forth nearby nature spirits to augment your body. Once
   day, you can cast [Plant Form](omen://spell/plant-form) as a 5th-rank primal innate
   spell. When you reach 17th level, you can heighten the spell to 6th rank when you
   cast it.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: At 17th level you can heighten the spell to 6th rank when you cast
+  it; this heightening is not applied.
 foundryID: uDFgL6uCwJsaTHi3
+rules:
+- key: plant-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: call-of-the-green-man
+    sourceName: Call of the Green Man
+    spell: '@spell.plant-form'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

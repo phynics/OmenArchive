@@ -8,5 +8,26 @@ traits:
 description: You wield primal magic. You can cast [Entangling Flora](omen://spell/entangling-flora)
   and [Oaken Resilience](omen://spell/oaken-resilience) as 2nd-rank primal innate
   spells once per day each.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 2kAyZ3LB28BDhXKa
+rules:
+- key: entangling-flora-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: bark-and-tendril
+    sourceName: Bark and Tendril
+    spell: '@spell.entangling-flora'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: oaken-resilience-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: bark-and-tendril
+    sourceName: Bark and Tendril
+    spell: '@spell.oaken-resilience'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

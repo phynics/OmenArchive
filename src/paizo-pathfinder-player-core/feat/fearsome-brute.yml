@@ -11,5 +11,17 @@ description: 'Fear makes your foes weak and more vulnerable to your attacks. You
 
   If you''re a master in Intimidation, increase the bonus to triple the target''s
   frightened value.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: 1k3H7cnARIzAVCsm
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You gain a circumstance bonus to damage rolls for Strikes against frightened
+      creatures equal to double the target's frightened value, or triple the target's
+      frightened value if you're a master in Intimidation.
+    when: against frightened creatures

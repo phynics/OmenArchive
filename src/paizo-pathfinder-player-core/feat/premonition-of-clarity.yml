@@ -13,5 +13,13 @@ action:
 description: Your deity sends you a vision of faith to steel you against mental attacks.
   Reroll the triggering saving throw with a +2 circumstance bonus. You must use the
   second result, even if it's worse.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: 2h8a6pKhXTXwpJjP
+rules:
+- key: saving-throws-circumstance-bonus-against-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a mental effect, using Premonition of Clarity

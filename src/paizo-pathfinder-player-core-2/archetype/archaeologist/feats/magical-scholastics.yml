@@ -13,5 +13,36 @@ description: While study is key to your success, a bit of magic can be a helpful
   [Guidance](omen://spell/guidance?source=paizo-pathfinder-player-core), and [Read
   Aura](omen://spell/read-aura?source=paizo-pathfinder-player-core) as occult innate
   cantrips.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: AuIE19F9rY3YvXf6
+rules:
+- key: detect-magic-innate
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: magical-scholastics
+    sourceName: Magical Scholastics
+    spell: '@spell.detect-magic?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: guidance-innate
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: magical-scholastics
+    sourceName: Magical Scholastics
+    spell: '@spell.guidance?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: read-aura-innate
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: magical-scholastics
+    sourceName: Magical Scholastics
+    spell: '@spell.read-aura?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

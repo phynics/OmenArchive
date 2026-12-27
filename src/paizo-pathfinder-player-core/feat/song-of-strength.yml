@@ -11,5 +11,13 @@ prerequisites:
 description: Your performances inspire strength in your allies to aid them at physical
   tasks. You learn the [Song of Strength](omen://spell/song-of-strength) composition
   cantrip.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: FkN9QX1W2Iv56bkn
+rules:
+- key: song-of-strength-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: bard-focus-spells
+    spell: '@spell.song-of-strength'
+    rankPolicy: cantrip
+    castFrequency: atWill

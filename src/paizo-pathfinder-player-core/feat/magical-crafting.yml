@@ -12,5 +12,30 @@ prerequisites:
 description: You can [Craft](omen://action/craft) magic items, though some have other
   requirements. When you select this feat, you gain formulas for four common magic
   items of 2nd level or lower.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: xWY5omyIcILNR7y1
+rules:
+- key: choice-feats-magical-crafting-formulas
+  choice:
+    name: $.feats.magical-crafting.formulas
+    label: Magical Crafting formulas
+    multiple: {min: 4, max: 4}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {rarity: common}
+        - {maxLevel: 2}
+        - any:
+          - {trait: magical}
+          - {trait: arcane}
+          - {trait: divine}
+          - {trait: occult}
+          - {trait: primal}
+- key: learn-choice-feats-magical-crafting-formulas
+  forEach: $.feats.magical-crafting.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

@@ -14,5 +14,50 @@ description: You have delved deeper into the teaching of a new order, gaining ac
   You gain the initial order spell from that order.
 specialText: You can take this feat multiple times. Each time you do, you must choose
   a different order you have selected with Order Explorer.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: oHdUwzUUblg3neCT
+rules:
+- key: choice-feats-order-magic-order
+  choice:
+    name: $.feats.order-magic.order
+    label: Order
+    allowedFrom: $.druid.orders
+    lockedReason: You aren't a member of that order.
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.druid.orders'}}
+- key: order-magic-spell-animal
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.order-magic.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.animal'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.heal-animal'
+- key: order-magic-spell-leaf
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.order-magic.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.leaf'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.cornucopia'
+- key: order-magic-spell-storm
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.order-magic.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.storm'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.tempest-surge'
+- key: order-magic-spell-untamed
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.order-magic.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.untamed'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.untamed-shift'

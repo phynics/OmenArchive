@@ -15,5 +15,15 @@ description: 'You have studied a specific type of wild creature and can hunt it 
   Recall Knowledge. The benefit doesn''t apply against favored enemies disguised as
   other creatures, and the GM determines whether it applies against a creature disguised
   as a favored prey.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Using Hunt Prey as a free action when you roll initiative and can
+  see an enemy of your favored prey is not applied.
 foundryID: oGu9AtUAx0SpRXy8
+rules:
+- key: choice-favored-prey
+  choice:
+    name: $.feats.favored-prey.prey
+    label: Favored prey
+    type: core/string
+    cases: [animals, beasts, dragons, fungi-and-plants]

@@ -8,5 +8,52 @@ traits:
 description: Your inborn arcane power grows. Choose one common 1st-rank arcane spell
   and one common 2nd-rank arcane spell. You can cast each of these spells once per
   day as arcane innate spells.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: ELbjdZtAGppc1b30
+rules:
+- key: choice-feats-evolved-spellhorn-spell-one
+  choice:
+    name: $.feats.evolved-spellhorn.spell-one
+    label: 1st-rank arcane spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {level: 1}
+- key: choice-feats-evolved-spellhorn-spell-two
+  choice:
+    name: $.feats.evolved-spellhorn.spell-two
+    label: 2nd-rank arcane spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {level: 2}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: evolved-spellhorn
+    sourceName: Evolved Spellhorn
+    spell: {choice: $.feats.evolved-spellhorn.spell-one}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: evolved-spellhorn
+    sourceName: Evolved Spellhorn
+    spell: {choice: $.feats.evolved-spellhorn.spell-two}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

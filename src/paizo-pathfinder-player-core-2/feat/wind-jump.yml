@@ -10,5 +10,29 @@ prerequisites:
   has: '@feat.qi-spells'
 description: You gather the wind beneath you, allowing you to soar as you jump. You
   gain the [Wind Jump](omen://spell/wind-jump) qi spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: FWIQ3m5KZDWzDg47
+rules:
+- key: choice-qi-tradition
+  choice:
+    name: $.qi.tradition
+    label: Qi tradition
+    type: spellcasting/tradition
+    cases: [divine, occult]
+- key: qi-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: monk-focus-spells
+    sourceName: Monk Focus Spells
+    castingKind: focus
+    tradition: {choice: $.qi.tradition}
+    attribute: wisdom
+- key: qi-spell-proficiency
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: wind-jump-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: monk-focus-spells
+    spell: '@spell.wind-jump'

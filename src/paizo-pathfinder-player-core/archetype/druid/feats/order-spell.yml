@@ -11,5 +11,50 @@ prerequisites:
 description: You gain the initial order spell from your order. This is a focus spell,
   granting you a focus pool or expanding that pool. You can Refocus by being one with
   nature.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: TaoV7ArAuZjxpeQB
+rules:
+- key: druid-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: druid-focus-spells
+    sourceName: Druid Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: wisdom
+- key: order-spell-animal
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.druid.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.animal'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.heal-animal'
+- key: order-spell-leaf
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.druid.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.leaf'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.cornucopia'
+- key: order-spell-storm
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.druid.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.storm'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.tempest-surge'
+- key: order-spell-untamed
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.druid.order
+      equals: {type: core/feature-id, value: '@class.druid.orders.untamed'}
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.untamed-shift'

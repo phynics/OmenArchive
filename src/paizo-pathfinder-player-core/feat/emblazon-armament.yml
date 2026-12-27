@@ -17,5 +17,16 @@ description: "Carefully etching a sacred image into a physical object, you steel
   a +1 status bonus to its Hardness. \\(This causes it to reduce more damage with
   the Shield Block reaction.\\)\n\t•\t**Weapon** The wielder gains a +1 status bonus
   to damage rolls with the weapon."
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The emblazoned item becoming a religious symbol and the shield's
+  +1 status bonus to Hardness are left out.
 foundryID: 7RFjTTzznsdPcaYB
+rules:
+- key: emblazon-weapon-damage-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 1
+    type: status
+    when: with a weapon emblazoned with the symbol of the deity you follow

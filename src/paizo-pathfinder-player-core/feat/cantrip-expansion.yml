@@ -27,5 +27,75 @@ description: '**Bard, Oracle, Sorcerer** Study broadens your range of simple spe
   **Prepared** You can prepare two additional cantrips each day.
 
   **Spontaneous** Add two additional cantrips from your spell list to your repertoire.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: scope
+unsupportedReason: The additional prepared cantrips for magus and the additional repertoire
+  cantrips for psychic are left out because those classes are not in the archive.
 foundryID: A7ofsoPva0UtjqrX
+rules:
+- key: cleric-cantrip-slots
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - has: '@class.cleric.features.cleric-spellcasting'
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 0
+    count: 2
+- key: witch-cantrip-slots
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - has: '@class.witch.features.witch-spellcasting'
+  inputs:
+    source: witch-spellcasting
+    spellRank: 0
+    count: 2
+- key: wizard-cantrip-slots
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - has: '@class.wizard.features.wizard-spellcasting'
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 0
+    count: 2
+- key: bard-repertoire-cantrips
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - has: '@class.bard.features.bard-spellcasting'
+  inputs:
+    source: bard-spellcasting
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.category: cantrip}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: oracle-repertoire-cantrips
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasClassWithName: oracle
+  inputs:
+    source: oracle-spellcasting
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.category: cantrip}
+      - {spell.tradition: divine}
+      - {rarity: common}
+- key: sorcerer-repertoire-cantrips
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasClassWithName: sorcerer
+  inputs:
+    source: sorcerer-spellcasting
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.category: cantrip}
+      - {hasSourceTradition: sorcerer-spellcasting}
+      - {rarity: common}

@@ -20,5 +20,25 @@ description: 'Your nigh-constant tinkering and fiddling with objects means you a
   success on your Crafting check, you can opt to not only create the formula but also
   reassemble the original item at the same time, leaving you with the formula and
   the item instead of the formula and raw materials equal to half the item''s value.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Spending 1 day of setup instead of 2 to reverse engineer an item
+  is not applied.
 foundryID: f0s3WwaJN5f2UTYY
+rules:
+- key: crafting-circumstance-bonus-reverse-engineering
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: 2
+    type: circumstance
+    when: to reverse engineer a formula from an item
+- key: crafting-critical-success-note-reverse-engineering
+  effect: core/add-note
+  inputs:
+    target: crafting
+    text: If you get a critical success on your Crafting check to reverse engineer
+      an item, you can opt to also reassemble the original item at the same time,
+      leaving you with the formula and the item instead of the formula and raw materials
+      equal to half the item's value.
+    when: to reverse engineer an item

@@ -14,5 +14,16 @@ prerequisites:
 description: Like many fiends, you have the supernatural ability to teleport yourself
   to safety. Once per day, you can cast [Translocate](omen://spell/translocate) as
   a 5th-rank divine innate spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: rCajlx2KjGxzabAJ
+rules:
+- key: translocate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: slip-sideways
+    sourceName: Slip Sideways
+    spell: '@spell.translocate'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

@@ -23,5 +23,23 @@ description: You know basic facts off the top of your head. Choose a skill you'r
 specialText: You can select this feat multiple times, choosing a different skill each
   time. You can use Automatic Knowledge with any skills you have chosen, but you can
   still use Automatic Knowledge only once per round.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Using Recall Knowledge with the chosen skill as a free action once
+  per round with Assurance is not applied, and the choice isn't limited to skills
+  you're an expert in with Assurance.
 foundryID: H3I2X0f7v4EzwxuN
+rules:
+- key: choice-automatic-knowledge-skill
+  choice:
+    name: $.feats.automatic-knowledge.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: crafting, value: crafting}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+    - {key: society, value: society}

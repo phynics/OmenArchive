@@ -15,5 +15,20 @@ description: Your extensive service affords you certain divine privileges. First
   planar key for this spell, and you appear exactly where you want to be. If you're
   in your deity's realm due to this spell, you can return to the point you left when
   you cast it by spending a single action, which has the concentrate and divine traits.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The Commune ritual discount and automatic critical success, the
+  restriction to travel only to your deity's realm, and the action to return to where
+  you left are left out.
 foundryID: opeP0JF9WGmNG0pb
+rules:
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: avatars-audience
+    sourceName: Avatar's Audience
+    spell: '@spell.interplanar-teleport'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

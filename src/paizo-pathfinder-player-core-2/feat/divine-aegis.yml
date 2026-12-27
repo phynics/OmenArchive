@@ -14,5 +14,20 @@ description: A barrier offers protection against other magic but leaves you expo
   to divine energy. Until the beginning of your next turn, you gain a +1 circumstance
   bonus to saving throws against nondivine magical effects, but you also take a –1
   circumstance penalty to saves against divine effects
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: xoIxiRtBVHV27Rvd
+rules:
+- key: saving-throws-circumstance-bonus-against-nondivine-magic
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against nondivine magical effects, until the beginning of your next turn
+- key: saving-throws-circumstance-penalty-against-divine-effects
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: -1
+    type: circumstance
+    when: against divine effects, until the beginning of your next turn

@@ -14,3 +14,12 @@ description: You transfer vestiges of magical energy to the air around you, crea
   attacks.
 mechanicsScope: mixed
 foundryID: PqZZSo06BH5N7x7C
+rules:
+- key: armor-class-status-bonus-ranged
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: status
+    when: against ranged weapon attacks and physical ranged unarmed attacks, until
+      the start of your next turn after using Diverting Vortex

@@ -12,5 +12,12 @@ description: When you call upon your deity's power to fulfill the promise of the
   domain, you gain divine protection. After you cast a domain spell, you gain resistance
   to all damage until the start of your next turn. The amount of resistance is equal
   to the rank of the domain spell you cast.
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: DUb1VWSbTjdsbAkQ
+rules:
+- key: resistance-all-damage-after-domain-spell
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (floor (divide (add $.level 1) 2))
+    when: when you have cast a domain spell, until the start of your next turn
