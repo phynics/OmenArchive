@@ -14,8 +14,20 @@ Every property in our JSON schemas under `schemas/` declares an ownership model 
 
 | Ownership Value | Meaning | Examples |
 | :--- | :--- | :--- |
-| `"generated"` | Owned by the converter. Overwritten by refreshes when upstream text changes. | `description`, `foundryID`, `publication`, `traits`, `action`, `heightening` |
+| `"generated"` (or no annotation) | Written by the converter. A refresh updates the field when upstream changes, unless someone edited it here. | `description`, `traits`, `prerequisites`, `action`, `heightening` |
 | `"archive"` | Owned by OmenArchive. **Never** overwritten by automated refreshes. | `rules`, `spellcasting`, `mechanicsScope`, `unsupportedReason` |
+
+`name`, `foundryID` and `publication` tie a record to its upstream source, so a refresh always writes them.
+
+### Edits to Generated Fields
+
+You can correct a description, a trait list or any other generated field directly in the YAML file. Each corpus manifest holds, under `generatedFields`, a short hash of the converter's last value of each field of each file it writes. A refresh compares three values: that hash, the value the converter writes now, and the value in the archive.
+
+- The archive still holds the converter's last value: the field takes the new upstream value.
+- The archive holds something else: the edit stays.
+- The archive holds something else and upstream changed too: the edit stays, and the refresh lists the field so that an author can compare the two.
+
+A field is a top-level key of the file, so an edit inside `action` keeps all of `action`. Don't edit the hashes: only a refresh writes them.
 
 ### Rules and Mechanics Preservation
 
@@ -47,7 +59,7 @@ Before submitting a pull request, determine whether the change belongs in OmenAr
 
 1. **Typo or Text Error in an Existing Description**:
    - If the error is present in the published Paizo book, it is often intentional or errata.
-   - If the error is an artifact of upstream extraction, filing an issue or PR here is welcome; maintainers will ensure the fix is marked as human-reviewed or patched upstream.
+   - If the error is an artifact of upstream extraction, filing an issue or PR here is welcome. A refresh keeps the corrected text.
 2. **Missing Rule or Interactive Choice**:
    - Always authored directly in OmenArchive! Add or update the `rules:` block in the relevant YAML file.
 3. **Structured System Fields (e.g., Hit Points, Speeds, Actions)**:
