@@ -12,6 +12,7 @@ Character lists the module declares for the engine. Rules add to and read them l
 |---|---|---|
 | `$.ancestry.feat-ancestries` | `string` | Feat ancestries |
 | `$.class.key-attribute-options` | `attribute` | Key attribute options |
+| `$.background.attribute-options` | `attribute` | Background attribute options |
 | `$.skills.substitutions` | entries of `skill` (`skill`), `substitute` (`skill`) | Skill substitutions |
 | `$.crafting.formulas` | any record under `omen://item` | Formulas |
 | `$.languages.picks` | `int` | Language picks |

@@ -1,0 +1,75 @@
+---
+name: raised by belief
+rarity: common
+attributes:
+  freeBoosts: 1
+loreSkill: ''
+description: 'Whether in a monastery, a religious household, or just as part of your
+  everyday life, your upbringing was steeped in the traditions of a particular deity.
+  You might remain committed or you may have turned from your childhood creed, but
+  your skills are still founded in your devotion.
+
+  Choose two attribute boosts. One must be to an attribute specified in your deity''s
+  **Divine Attribute**, and the other is a free attribute boost.
+
+  You''re trained in the deity''s listed Divine Skill and gain the [Assurance](omen://feat/assurance)
+  feat with that skill. You gain a Lore skill related to your deity \(Abadar Lore,
+  for example\).'
+mechanicsScope: builder
+rules:
+- key: choice-deity-name
+  choice:
+    name: $.deity.name
+    label: Deity's name
+    type: core/string
+    freeText: true
+- key: choice-deity-divine-attribute
+  choice:
+    name: $.deity.divine-attribute
+    label: Divine attribute
+    type: core/attribute
+    cases:
+    - strength
+    - dexterity
+    - constitution
+    - intelligence
+    - wisdom
+    - charisma
+- key: deity-divine-attribute
+  effect: core/add-to-list
+  inputs:
+    list: $.background.attribute-options
+    value: {choice: $.deity.divine-attribute}
+- key: choice-deity-divine-skill
+  choice:
+    name: $.deity.divine-skill
+    label: Divine skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: deity-divine-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.deity.divine-skill}
+    rank: trained
+- key: assurance-divine-skill-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.assurance'
+    with:
+      $.feats.assurance.skill: {choice: $.deity.divine-skill}

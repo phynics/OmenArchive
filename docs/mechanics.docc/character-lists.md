@@ -77,6 +77,7 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 |---|---|---|
 | `$.ancestry.feat-ancestries` | `string` | `core` |
 | `$.class.key-attribute-options` | `attribute` | `core` |
+| `$.background.attribute-options` | `attribute` | `core` |
 | `$.skills.substitutions` | entries of `skill` (`skill`), `substitute` (`skill`) | `core` |
 | `$.crafting.formulas` | any record under `omen://item` | `core` |
 | `$.languages.picks` | `int` | `core` |
