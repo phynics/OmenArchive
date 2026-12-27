@@ -81,7 +81,7 @@ Every spellcasting source has a **key**: its name in kebab-case, as the book nam
     spell: {choice: $.feats.masterful-warden.spell}
 ```
 
-The publication declares each key once, in `spellcastingSources` of its `publication.yml`, with the ID the engine and the OmenDB store know the source by:
+The publication declares each key its records name, once, in `spellcastingSources` of its `publication.yml`, with the ID the engine and the OmenDB store know the source by:
 
 ```yaml
 spellcastingSources:
@@ -94,6 +94,7 @@ spellcastingSources:
 - A source is named the same way wherever it appears. The archive check refuses two source names that give one key (`Hag Magic` and `hag  magic`), a source whose key the publication doesn't declare or declares for another ID, and a record that names a key no source defines.
 - A source a `spellcasting:` block defines is declared under the key of its feature's name (`wizard-spellcasting`) with the ID the block derives, so the check holds the two together.
 - To add a source, choose its key, write a new lowercase UUID for it under `spellcastingSources`, and name the key in the rules.
+- To add to a source of another publication (a feat that gives a wizard one more focus spell), declare the same key with the same ID in your own `publication.yml`. The archive check refuses one key with two IDs, and one ID under two keys, and names both files.
 
 A wizard school providing curriculum spells declares its slots and spells in a `curriculum:` block on the school feature record. The block lists `@spell.` references by rank.
 
