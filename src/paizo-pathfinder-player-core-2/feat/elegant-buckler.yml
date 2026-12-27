@@ -13,7 +13,14 @@ description: 'You''ve learned a flexible way to position your [Buckler](omen://i
   While you have a buckler raised, if a creature critically misses you with a Strike,
   you gain panache until the end of your next turn.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its notes on
-  rolls are in its text.
+unsupportedCategory: text
+unsupportedReason: Its notes on rolls are in its text.
 foundryID: C5tSxOwDILefw4zq
+rules:
+- key: raised-buckler-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: while you have a buckler raised

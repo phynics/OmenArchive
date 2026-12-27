@@ -12,9 +12,7 @@ description: You move faster, especially when traveling, allowing you to scout a
   and report back without slowing your allies. You gain a +10-foot status bonus to
   your Speed. When calculating your travel speed, this increases to a +20-foot status
   bonus.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
+mechanicsScope: builder
 foundryID: elbj75qsUerbM725
 rules:
 - key: speed-status-bonus
@@ -23,3 +21,10 @@ rules:
     target: speed
     amount: 10
     type: status
+- key: travel-speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 20
+    type: status
+    when: when calculating your travel speed

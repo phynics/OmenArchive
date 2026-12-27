@@ -18,6 +18,12 @@ description: You are a highly skilled scout, capable of guiding your allies, det
   exploration activity. The bonus to initiative you grant when you Scout is +2 instead
   of +1.
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
 foundryID: qMa2fIP2nqrFzHrq
+rules:
+- key: scouting-initiative-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 2
+    type: circumstance
+    when: when you Scout before the encounter

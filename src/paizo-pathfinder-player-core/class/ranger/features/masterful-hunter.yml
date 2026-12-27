@@ -34,9 +34,8 @@ description: 'You have honed your abilities as a hunter to incredible levels. Yo
   2d8 precision damage, and your third hit in a round against your hunted prey deals
   1d8 precision damage.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its notes on
-  rolls are in its text.
+unsupportedCategory: text
+unsupportedReason: Its notes on rolls are in its text.
 foundryID: RVZC4wVy5B5W2OeS
 rules:
 - key: class-dc-master
@@ -73,3 +72,20 @@ rules:
       equals: {type: core/feature-id, value: '@class.ranger.hunters-edge.precision'}
   inputs:
     feature: '@class.ranger.masterful-hunter.masterful-hunter-precision'
+- key: track-prey-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 4
+    type: circumstance
+    when: when you Track your prey
+    requires: (gte $.skills.survival.rank master)
+- key: seek-prey-bonus
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasPerceptionProficiency: master
+  inputs:
+    target: perception
+    amount: 4
+    type: circumstance
+    when: when you Seek your prey

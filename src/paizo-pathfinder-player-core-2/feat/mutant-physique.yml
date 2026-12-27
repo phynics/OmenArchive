@@ -21,9 +21,7 @@ specialText: If you can be under the effects of multiple mutagens \(with the [mu
   for example\), you get all relevant benefits.
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its bonus or penalty in some situations is not applied yet. Its
-  change to another modifier is not applied yet. Its change to the character's Strikes
-  is not applied yet.
+unsupportedReason: Its change to the character's Strikes is not applied yet.
 foundryID: gQ2EvesPqLbISLQV
 rules:
 - key: resistance-physical
@@ -33,3 +31,31 @@ rules:
     value: (floor (divide $.level 2))
     when: while juggernaut mutagen lesser, juggernaut mutagen moderate, juggernaut
       mutagen greater or juggernaut mutagen major is in effect
+- key: bestial-mutagen-lesser-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: while bestial mutagen lesser is in effect
+- key: bestial-mutagen-moderate-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: item
+    when: while bestial mutagen moderate is in effect
+- key: bestial-mutagen-greater-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 3
+    type: item
+    when: while bestial mutagen greater is in effect
+- key: bestial-mutagen-major-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 4
+    type: item
+    when: while bestial mutagen major is in effect

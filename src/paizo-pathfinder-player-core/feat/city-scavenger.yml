@@ -14,9 +14,7 @@ description: 'You know that the greatest treasures often look like refuse. You g
   at the same time while you Subsist, without spending any additional days of downtime.
   You also gain a +1 circumstance bonus to this check.'
 specialText: If you have the irongut goblin heritage, increase the bonuses to +2.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
+mechanicsScope: builder
 foundryID: g388ImzpenYBoiEF
 rules:
 - key: society-and-survival-circumstance-bonus-subsist
@@ -31,5 +29,23 @@ rules:
   inputs:
     target: [society, survival]
     amount: 1
+    type: circumstance
+    when: to Earn Income while you Subsist
+- key: irongut-subsist-bonus
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@ancestry.goblin.heritages.irongut-goblin'
+  inputs:
+    target: [society, survival]
+    amount: 2
+    type: circumstance
+    when: to Subsist
+- key: irongut-earn-income-bonus
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@ancestry.goblin.heritages.irongut-goblin'
+  inputs:
+    target: [society, survival]
+    amount: 2
     type: circumstance
     when: to Earn Income while you Subsist

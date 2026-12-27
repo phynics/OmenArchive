@@ -16,5 +16,13 @@ description: 'You''ve learned techniques first devised by your ancestors during 
   If your Speed is taking multiple penalties, pick only one penalty to reduce.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
+unsupportedReason: Its change to your other Speeds, and to a penalty that doesn't
+  come from armor, is not applied yet.
 foundryID: C1R4wd6G46CAVIn7
+rules:
+- key: armor-speed-penalty-ignored
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: (subtract 0 $.armor.worn.speed-penalty)
+    type: untyped

@@ -7,12 +7,18 @@ description: You've refined your investigative techniques to an exceptional degr
   Your circumstance bonus from [Pursue a Lead](omen://action/pursue-a-lead) increases
   to +2. Your proficiency rank for your investigator class DC increases to expert.
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its change to
-  another item's text is not applied.
+unsupportedCategory: text
+unsupportedReason: Its change to another item's text is not applied.
 foundryID: PFvB79O2VFdiAeSj
 rules:
 - key: class-dc-expert
   effect: core/add-class-dc@2
   inputs:
     rank: expert
+- key: investigation-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, skills]
+    amount: 2
+    type: circumstance
+    when: to get closer to answering the question of an active investigation

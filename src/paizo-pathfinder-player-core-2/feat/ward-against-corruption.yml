@@ -10,9 +10,7 @@ description: Your soul is warded against the power of undeath and plague, as wel
   bonus to saving throws against death effects, disease, and all effects from undead
   or sahkils. This bonus increases to +2 against an undead or sahkil's death effect
   or disease.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
+mechanicsScope: builder
 foundryID: NFsQOa3ynthYLVj6
 rules:
 - key: saving-throws-circumstance-bonus-against-death
@@ -22,3 +20,10 @@ rules:
     amount: 1
     type: circumstance
     when: against a death or disease effect, an undead creature or a sahkil
+- key: undead-and-sahkil-death-and-disease-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against an undead creature's or a sahkil's death effect or disease

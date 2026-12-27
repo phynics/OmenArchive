@@ -21,6 +21,16 @@ description: 'You have learned techniques to adjust and modify your armor and mo
   a sufficient Strength score as normal.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its notes on
-  rolls are in its text.
+unsupportedReason: The sheet doesn't read the noisy trait. In noisy armor, leave out
+  the reduction it shows.
 foundryID: lB9MVGCJr7aJQuIH
+rules:
+- key: stealth-penalty-reduction
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: (min (subtract $.skills.stealth.rank 1) (subtract 0 $.armor.worn.check-penalty))
+    type: untyped
+    requires: (or (and (eq $.armor.worn.category light) (gte $.armor.light.rank trained))
+      (and (eq $.armor.worn.category medium) (gte $.armor.medium.rank trained)) (and
+      (eq $.armor.worn.category heavy) (gte $.armor.heavy.rank trained)))

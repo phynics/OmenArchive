@@ -15,7 +15,14 @@ description: You smell of honey and savory things. Your circumstance bonus to ch
   30 feet and the olfactory trait instead of the auditory trait. Targets don't gain
   any circumstance bonus for disagreeing with you.
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its change to
-  another item's text is not applied.
+unsupportedCategory: text
+unsupportedReason: Its change to another item's text is not applied.
 foundryID: FZZXgmVMAmvKHWIo
+rules:
+- key: make-an-impression-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Make an Impression on a target that can smell your breath

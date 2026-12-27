@@ -25,7 +25,15 @@ description: 'After your attempt to influence someone goes poorly, you add anoth
   rather than spending 1 action, adding Just One More Thing takes you half the amount
   of time you initially spent on the check, to a minimum of 1 more round.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its notes on
-  rolls are in its text.
+unsupportedCategory: text
+unsupportedReason: Its notes on rolls are in its text.
 foundryID: YluQPhevo0LKdF1p
+rules:
+- key: doubled-investigation-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: (multiply 2 (add 1 (eq $.archetype.investigator.feat-count 0)))
+    type: circumstance
+    when: for the check you reroll with Just One More Thing, against a creature involved
+      in an active investigation

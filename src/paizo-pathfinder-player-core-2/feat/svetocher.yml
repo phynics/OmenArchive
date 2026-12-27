@@ -14,8 +14,7 @@ description: You were born to a moroi, the most common vampires, and you share t
   choice.
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its bonus or penalty in some situations is not applied yet. Its
-  change to another modifier is not applied yet.
+unsupportedReason: Its bonus or penalty in some situations is not applied yet.
 foundryID: P1dk0LTWkQ1LT1ai
 rules:
 - key: diplomacy-trained
@@ -23,3 +22,10 @@ rules:
   inputs:
     skill: diplomacy
     rank: trained
+- key: drained-fortitude-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: untyped
+    when: while you are drained

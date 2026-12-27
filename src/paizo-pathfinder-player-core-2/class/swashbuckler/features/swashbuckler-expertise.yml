@@ -6,12 +6,17 @@ traits:
 description: You perform swashbuckling techniques with exceptional flair, making them
   harder to resist. Your circumstance bonus from Stylish Combatant increases to +2.
   Your proficiency rank for your swashbuckler class DC increases to expert.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet.
+mechanicsScope: builder
 foundryID: U74JoAcLHTOsZG6q
 rules:
 - key: class-dc-expert
   effect: core/add-class-dc@2
   inputs:
     rank: expert
+- key: bravado-skill-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: for a check with the bravado trait, in an encounter or with Continuous Flair
