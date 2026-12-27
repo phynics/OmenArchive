@@ -96,7 +96,7 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 
 A read can also name a question the record's rules declare, when its answer is a whole number. Reads
 that give text or lists, such as `$.ancestry.name`, can't be used as a value in an expression. A list
-can be the first argument of `count` and `contains`.
+can be the first argument of `count` and `contains`. A Lore has no rank read.
 
 **Copies of a feat.** The list `$.feats.<feat>.copies` holds one item for each copy of that feat the
 character has, granted copies included, numbered 1, 2, 3. `(count $.feats.multilingual.copies)` is how
