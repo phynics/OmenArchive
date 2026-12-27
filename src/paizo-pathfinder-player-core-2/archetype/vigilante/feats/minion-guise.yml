@@ -9,7 +9,14 @@ traits:
 - social
 prerequisites:
 - text: animal companion or familiar
-  anyOf: [{has: '@feat.animal-companion?source=paizo-pathfinder-player-core'}, {has: '@feat.familiar?source=paizo-pathfinder-player-core'}]
+  anyOf:
+  - anyOf:
+    - has: '@feat.animal-companion?source=paizo-pathfinder-player-core'
+    - has: '@feat.animal-companion-ranger?source=paizo-pathfinder-player-core'
+    - has: '@archetype.beastmaster.feats.beastmaster-dedication'
+    - has: '@archetype.cavalier.feats.cavalier-dedication'
+    - has: '@feat.faithful-steed'
+  - has: '@feat.familiar?source=paizo-pathfinder-player-core'
 - text: expert in Deception
   hasSkillProficiency: {skill: deception, rank: expert}
 - text: Vigilante Dedication
