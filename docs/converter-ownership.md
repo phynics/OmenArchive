@@ -74,3 +74,9 @@ The `docs/` directory contains critical metadata artifacts that track upstream p
 - **`docs/player-core-2-corpus-manifest.json`**: An accounting manifest for *Pathfinder Player Core 2*.
 - **`docs/gm-core-corpus-manifest.json`**: An accounting manifest for the equipment, actions and one spell of *Pathfinder GM Core*. The book's two `rule` records are hand-authored and are not in it.
 - **`docs/migrations/`**: Historical path maps (e.g. `docs/migrations/player-core-0055-v1.0.0.json`) used by consumers to preserve stable identity when records are moved or restructured between archive versions. These historical migration maps are frozen and must not be altered.
+
+### Records That Wait
+
+A corpus manifest can have a `setAside` list: the upstream records of the book that the archive doesn't have yet. Each entry holds the record's `foundryID`, `name`, `resourceType` and `sourcePath`, and a `reason` in one sentence. Every refresh tries these records again, and an entry leaves the list when its record arrives. The list is absent when no record waits.
+
+A record that the archive already holds is never on the list.
