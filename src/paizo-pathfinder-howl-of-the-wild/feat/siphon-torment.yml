@@ -7,10 +7,21 @@ traits:
 - minotaur
 description: Your progenitors suffered greatly at the hands of a curse, a fate you
   willingly take upon yourself rather than let fall upon others. Once per day, you
-  can cast Claim Curse as an innate divine spell. When you do, the target creature
+  can cast [Claim Curse](omen://spell/claim-curse?source=paizo-pathfinder-impossible-magic) as an innate divine spell. When you do, the target creature
   gains temporary Hit Points equal to your level.
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: Claim Curse is not in the archive, and the temporary Hit Points
-  the target gains when you cast it are not applied.
+unsupportedReason: The temporary Hit Points the target gains when you cast Claim Curse
+  are not applied.
 foundryID: XdicxD5jMJ8JSVqk
+rules:
+- key: claim-curse-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: siphon-torment
+    sourceName: Siphon Torment
+    spell: '@spell.claim-curse?source=paizo-pathfinder-impossible-magic'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
