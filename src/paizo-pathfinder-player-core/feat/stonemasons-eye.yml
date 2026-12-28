@@ -20,7 +20,10 @@ mechanicsScope: builder
 foundryID: HOUHs5rahwIsQoBf
 rules:
 - key: crafting-trained
+  asked: on-gain
   effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: crafting, rank: trained}}
   inputs:
     skill: crafting
     rank: trained
@@ -32,7 +35,10 @@ rules:
     type: circumstance
     when: to Seek unusual stonework
 - key: specialty-crafting-stonemasonry-feat
+  asked: on-gain
   effect: core/add-feat@3
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: trained}
   inputs:
     feat: '@feat.specialty-crafting'
     with:

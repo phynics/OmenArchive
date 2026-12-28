@@ -81,6 +81,9 @@ The prerequisites of a rule are judged at each level, so a feat taken at level 6
   inputs: {feat: '@feat.enhanced-familiar'}
 ```
 
+The levels below count, and so do the player's other picks at this level and the class's features of this level. What the
+record gives itself doesn't count, and neither does what another rule gives at the same level.
+
 Such a rule can say `not`, because nothing gained later changes the answer. `not` never holds an `unsupported`. On a
 question, the condition decides whether the question is asked at all. The key needs `prerequisites`. It is refused with
 `forEach`, with a daily question, on the effect of a case, and with a prerequisite that reads a question of the same record.
