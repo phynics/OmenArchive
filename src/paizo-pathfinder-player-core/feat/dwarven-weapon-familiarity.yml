@@ -15,9 +15,6 @@ description: 'Your kin have instilled in you an affinity for hard-hitting weapon
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: CXS0ryG2SODSobm9
 rules:
 - key: dwarf-weapons
@@ -41,3 +38,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: warhammer}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a battle axe, pick, warhammer or weapon
+      with the dwarf trait, you get its critical specialization effect.

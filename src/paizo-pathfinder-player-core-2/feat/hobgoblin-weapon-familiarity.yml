@@ -14,9 +14,6 @@ description: 'You gain access to all uncommon weapons with the hobgoblin trait. 
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: n9CBjyiB17srkyr4
 rules:
 - key: hobgoblin-weapons
@@ -56,3 +53,11 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a composite longbow, composite shortbow,
+      glaive, longbow, longsword, shortbow or weapon with the hobgoblin trait, you
+      get its critical specialization effect.

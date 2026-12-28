@@ -14,9 +14,6 @@ description: 'In combat, you favor the brutal weapons that are traditional for y
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: 1tVC0mcxl8sTCg4U
 rules:
 - key: orc-weapons
@@ -34,3 +31,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: greataxe}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a falchion, greataxe or weapon with
+      the orc trait, you get its critical specialization effect.

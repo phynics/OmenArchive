@@ -14,9 +14,6 @@ description: 'You favor unusual weapons tied to your people, such as blades with
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: 3zr5Gt5LgHsMNpSO
 rules:
 - key: gnome-weapons
@@ -34,3 +31,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: kukri}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a glaive, kukri or weapon with the
+      gnome trait, you get its critical specialization effect.

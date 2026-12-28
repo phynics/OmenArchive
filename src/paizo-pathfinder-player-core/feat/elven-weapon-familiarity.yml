@@ -16,9 +16,6 @@ description: 'You favor bows and other elegant weapons. You gain access to all u
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: 4NKyZVkmWjDyyIYZ
 rules:
 - key: elf-weapons
@@ -53,3 +50,11 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a longbow, composite longbow, rapier,
+      shortbow, composite shortbow or weapon with the elf trait, you get its critical
+      specialization effect.

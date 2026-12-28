@@ -13,9 +13,6 @@ description: 'You gain access to all uncommon weapons with the kobold trait. You
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: OTjRxyCtwPoqNFP2
 rules:
 - key: kobold-weapons
@@ -39,3 +36,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: pick}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a greatpick, light pick, pick or weapon
+      with the kobold trait, you get its critical specialization effect.

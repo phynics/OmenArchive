@@ -18,10 +18,7 @@ description: 'You gain access to all uncommon weapons with the tengu trait plus 
   its critical specialization effect.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: 'Proficiency in a weapon the player chose is not applied yet. Critical
-  specialization is not applied yet: it can''t be limited to the weapons the record
-  names. Its proficiency training is not applied yet. Its change to the character''s
-  Strikes is not applied yet. It holds only bookkeeping the builder does not need.'
+unsupportedReason: Proficiency in a weapon the player chose is not applied yet.
 foundryID: AmFv3ClkAVRowHLI
 rules:
 - key: tengu-weapons
@@ -50,3 +47,11 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: wakizashi}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a katana, khakkhara, temple sword,
+      wakizashi, weapon with the tengu trait or the sword you practiced with, you
+      get its critical specialization effect.

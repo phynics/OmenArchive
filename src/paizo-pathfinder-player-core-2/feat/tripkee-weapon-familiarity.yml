@@ -14,9 +14,6 @@ description: 'You gain access to all uncommon weapons with the tripkee trait. Yo
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: CvtJ98EZvBGSCLOX
 rules:
 - key: tripkee-weapons
@@ -45,3 +42,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortbow}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a blowgun, dart, hatchet, scythe, shortbow
+      or weapon with the tripkee trait, you get its critical specialization effect.

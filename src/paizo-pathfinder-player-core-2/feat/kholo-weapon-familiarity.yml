@@ -13,9 +13,6 @@ description: 'You gain access to all uncommon weapons with the kholo trait. You 
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: zb7F0M3H8PN3XsdX
 rules:
 - key: kholo-weapons
@@ -43,3 +40,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: war flail}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a flail, khopesh, mambele, war flail
+      or weapon with the kholo trait, you get its critical specialization effect.

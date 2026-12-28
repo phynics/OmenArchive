@@ -14,9 +14,6 @@ description: 'You favor traditional halfling weapons, so you''ve learned how to 
   At 5th level, whenever you get a critical hit with one of these weapons, you get
   its critical specialization effect.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: 2ebcYbg68pCZfAFQ
 rules:
 - key: halfling-weapons
@@ -29,3 +26,10 @@ rules:
   inputs:
     weapons: {type: core/weapon-designation, literal: {kind: specific, name: shortsword}}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a sling, shortsword or weapon with
+      the halfling trait, you get its critical specialization effect.

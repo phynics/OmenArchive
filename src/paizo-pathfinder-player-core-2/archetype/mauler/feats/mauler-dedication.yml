@@ -17,9 +17,6 @@ description: 'You specialize in melee weapons that require two hands. You have f
   If you are at least an expert in such a weapon, you gain access to the critical
   specialization effect with that weapon.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: 'Critical specialization is not applied yet: it can''t be limited
-  to the weapons the record names.'
 foundryID: AimSmPyiMhJZVZRq
 rules:
 - key: melee-held-in-two-hands-weapons
@@ -47,3 +44,10 @@ rules:
   inputs:
     weapons: {trait: two-hand-d8, range: melee}
     familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: If you are at least an expert in the melee weapon you are using, and it
+      requires two hands to wield or has the two-hand trait, you get its critical
+      specialization effect when you get a critical hit with it.
