@@ -24,10 +24,14 @@
               "maximum": 20,
               "description": "The level the rule starts at; 1 when left out"
             },
+            "asked": {
+              "description": "on-gain: the prerequisites are judged once, at the later of the level the record was gained and the rule's level, and not again. Without it they are judged at each level.",
+              "const": "on-gain"
+            },
             "prerequisites": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/rulePrerequisite"
+                "$ref": "#/$defs/prerequisite"
               }
             },
             "effect": {
@@ -65,10 +69,14 @@
               "maximum": 20,
               "description": "The level the rule starts at; 1 when left out"
             },
+            "asked": {
+              "description": "on-gain: the prerequisites are judged once, at the later of the level the record was gained and the rule's level, and not again. Without it they are judged at each level.",
+              "const": "on-gain"
+            },
             "prerequisites": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/rulePrerequisite"
+                "$ref": "#/$defs/prerequisite"
               }
             },
             "choice": {
@@ -86,7 +94,41 @@
           ],
           "additionalProperties": false
         }
-      ]
+      ],
+      "if": {
+        "required": [
+          "asked"
+        ]
+      },
+      "then": {
+        "required": [
+          "prerequisites"
+        ],
+        "properties": {
+          "prerequisites": {
+            "minItems": 1
+          },
+          "forEach": {
+            "not": {}
+          },
+          "choice": {
+            "properties": {
+              "until": {
+                "not": {}
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "prerequisites": {
+            "items": {
+              "$ref": "#/$defs/rulePrerequisite"
+            }
+          }
+        }
+      }
     },
     "recordReference": {
       "description": "A record: @family.name[.collection.name]*, then an optional #member and ?source=. Without ?source= it is the file's own publication's record. A raw UUID passes the schema but not the validator: the archive names records by reference, and a writer that stages into an archive without the record keeps the UUID until the record exists.",
@@ -124,6 +166,10 @@
       "properties": {
         "name": {
           "$ref": "#/$defs/choiceDefinitionName"
+        },
+        "until": {
+          "description": "daily-preparations: the question is asked in play, and its answer holds until the next daily preparations. Without it the answer is the character's for good.",
+          "const": "daily-preparations"
         },
         "label": {
           "type": "string",
@@ -575,7 +621,7 @@
           "type": "object",
           "properties": {
             "not": {
-              "description": "The character does not meet this. Only a feat's prerequisites may hold it. A condition the engine can't work out stays unchecked.",
+              "description": "The character does not meet this. Only a feat's prerequisites, and those of a rule with asked: on-gain, may hold it. A condition the engine can't work out stays unchecked.",
               "allOf": [
                 {
                   "$ref": "#/$defs/prerequisite"
@@ -700,7 +746,7 @@
       ]
     },
     "rulePrerequisite": {
-      "description": "A prerequisite of a rule. A rule can't ask for something the character lacks, because a later rule could add it.",
+      "description": "A prerequisite of a rule that has no asked. Such a rule can't ask for something the character lacks, because a later rule could add it.",
       "allOf": [
         {
           "$ref": "#/$defs/prerequisite"
@@ -1267,7 +1313,7 @@
           "type": "object",
           "properties": {
             "not": {
-              "description": "The character does not meet this. Only a feat's prerequisites may hold it. A condition the engine can't work out stays unchecked.",
+              "description": "The character does not meet this. Only a feat's prerequisites, and those of a rule with asked: on-gain, may hold it. A condition the engine can't work out stays unchecked.",
               "allOf": [
                 {
                   "$ref": "#/$defs/prerequisite"
