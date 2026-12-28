@@ -9,7 +9,7 @@ A spellcasting class feature defines its progression concisely using a `spellcas
 ```yaml
 spellcasting:
   source: { kind: prepared, tradition: arcane, attribute: intelligence }
-  slots:                       # Cumulative counts: cantrips, then ranks 1-10
+  slots:                       # The whole row: cantrips, then ranks 1-10
     1: [5, 2]
     2: [5, 3]
     3: [5, 3, 2]               # Omitted levels repeat the previous row
@@ -48,13 +48,26 @@ The rule's `filter` holds what the spells must be: common spells of the source's
 
 A record has no choice named `$.spellbook.*`; the archive check refuses one.
 
-### Cumulative Slot Rows
+### Slot Rows
 
-The `slots:` mapping specifies the cumulative spell slots per rank, matching printed book tables:
+The `slots:` mapping gives all the spell slots a character has at a level, as the book prints the table:
 - The first element is the number of prepared cantrips.
 - Subsequent elements correspond to spell ranks 1 through 10.
 - Levels with identical slot counts can be omitted; the engine repeats the prior row.
-- Slot counts may never decrease from one level to the next.
+- A row can have fewer slots of a rank than the row before. The character loses them at that level. A class with a small table loses its lowest rank when a new one opens:
+
+  ```yaml
+  slots:
+    3: [5, 2, 1]
+    4: [5, 2, 2]
+    5: [5, 0, 2, 2]            # The 1st-rank slots go away
+  ```
+
+- A row can't have fewer cantrips than the row before, or fewer slots of the highest rank while no higher rank opens. The reader refuses it as a mistake.
+
+Each difference between two rows expands to one `grant-slot` rule. Its `count` is negative where slots go away, and a `grant-slot` rule written by hand can have a negative `count` too. Such a rule can't take away more slots than the source has.
+
+Spells stay in the repertoire or spellbook when their rank's slots go away.
 
 ## Source Linkage and Curricula
 
