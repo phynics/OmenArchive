@@ -1,0 +1,38 @@
+---
+name: lesser creed
+level: 5
+traits:
+- cleric
+description: You gain expert proficiency with your deity's favored weapon, martial
+  weapons, simple weapons, and unarmed attacks. When you critically succeed at an
+  attack roll using your deity's favored weapon, you apply the weapon's critical specialization
+  effect. Your proficiency rank for your class DC increases to expert.
+mechanicsScope: builder
+foundryID: rzuZSgunJCQqdOxv
+rules:
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you critically succeed at an attack roll using your deity's favored
+      weapon, you apply the weapon's critical specialization effect.
+    when: with your deity's favored weapon
+- key: martial-weapons-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial}
+    rank: expert
+- key: simple-weapons-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: simple}
+    rank: expert
+- key: unarmed-attacks-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: unarmed}
+    rank: expert
+- key: class-dc-expert
+  effect: core/add-class-dc@2
+  inputs:
+    rank: expert

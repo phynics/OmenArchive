@@ -56,18 +56,107 @@ description: 'You have been specially trained to use guile and magic to reveal h
   the status penalty to their saving throws against divine spells you cast is –2.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its proficiency training is not applied yet. Its change to the
-  character's Strikes is not applied yet. Its choice is not offered yet. The features
-  it grants are not applied yet. Its change to the character's defenses is not applied
-  yet. Its unarmed attack is not added yet.
+unsupportedReason: The status bonus to your spell attack rolls and the penalty to
+  your prey's saving throws are in the text. The warden spells that feats give you
+  are still primal spells. The dedication feat that you select at 2nd level is not
+  in the archive yet.
 foundryID: QOOwC3S41CKGkxlN
 rules:
+- key: no-nature
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-skills
+    value: {type: core/skill, literal: nature}
 - key: religion-trained
   effect: core/add-skill-increase@3
   inputs:
     skill: religion
     rank: trained
+- key: choice-deity-name
+  choice:
+    name: $.deity.name
+    label: Deity's name
+    type: core/string
+    freeText: true
+- key: choice-deity-sanctification
+  choice:
+    name: $.deity.sanctification
+    label: Sanctification
+    type: core/string
+    cases:
+    - key: holy
+      value: holy
+      effects:
+      - key: add-holy-trait
+        effect: core/add-trait
+        inputs:
+          trait: holy
+    - key: unholy
+      value: unholy
+      effects:
+      - key: add-unholy-trait
+        effect: core/add-trait
+        inputs:
+          trait: unholy
+    - {value: none}
+- key: choice-deity-edicts
+  choice:
+    name: $.deity.edicts
+    label: Edicts
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-anathema
+  choice:
+    name: $.deity.anathema
+    label: Anathema
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-favored-weapon
+  choice:
+    name: $.deity.favored-weapon
+    label: Favored weapon
+    type: core/weapon-reference
+    additionalCases:
+    - {value: fist}
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+- key: deity-favored-weapon-proficiency
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {choice: $.deity.favored-weapon}
+    rank: trained
+    selfScaling: true
 - key: deadly-simplicity-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.deadly-simplicity?source=paizo-pathfinder-player-core'
+- key: vindicator-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: vindicator-focus-spells
+    sourceName: Vindicator Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: vindicators-mark-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: vindicator-focus-spells
+    spell: '@spell.vindicators-mark'
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: choice-ranger-trackless-terrain
+  level: 5
+  choice:
+    name: $.ranger.trackless-terrain
+    label: Terrain of Trackless Journey
+    type: core/string
+    cases: [natural, urban]

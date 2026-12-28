@@ -32,10 +32,57 @@ description: 'You use the power of ingested blood to generate magical power and 
   well as damage dealt by the creature whose blood you last drank using Harvest Blood
   \(see below\), regardless of the damage type.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to another modifier is not applied yet. Its change to
-  the character's Strikes is not applied yet. Its change to the damage or healing
-  of a spell or another effect is not applied yet. The features it grants are not
-  applied yet. Its sense, resistance or immunity is not applied yet. Its notes on
-  rolls are in its text.
+unsupportedCategory: benefit
+unsupportedReason: The damage from Rage that you add to a spell with a spell attack
+  roll is in the text. The dedication feat that you select at 2nd level is not in
+  the archive yet.
 foundryID: qwvO0B9t7LgQCVbV
+rules:
+- key: additional-skills
+  effect: core/add-to-list
+  inputs:
+    list: $.class.additional-skills
+    value: {type: core/int, literal: -1}
+- key: medicine-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: medicine
+    rank: trained
+- key: rage-damage
+  effect: core/add-modifier@2
+  level: 7
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract (divide (add 4 (multiply 4 (gte $.level 15))) (add 1 (contains
+      $.strike.traits agile))) (subtract 2 (contains $.strike.traits agile)))
+    type: untyped
+    when: while raging
+- key: persistent-bleed-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You deal extra persistent bleed damage equal to half your additional damage
+      from Rage.
+    when: while raging
+- key: resistance-slashing
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: slashing
+    value: (add 3 $.attributes.con)
+    when: while raging
+- key: resistance-bleed
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: bleed
+    value: (add 3 $.attributes.con)
+    when: while raging
+- key: resistance-last-blood
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: all-damage
+    value: (add 3 $.attributes.con)
+    when: against the creature whose blood you last drank with Harvest Blood, while
+      raging

@@ -1,0 +1,96 @@
+---
+name: war magic
+level: 1
+traits:
+- wizard
+description: 'Your studies have focused on using magic on the battlefield along with
+  the basics of warfare. With a sturdy breastplate to turn aside errant arrows, you
+  confidently use your spells to turn the tide of battle. If you choose this class
+  archetype, you must select War Mage Dedication as your 2nd-level class feat.
+
+  **Prerequisites:** You must be a wizard.
+
+  **War Mage Adjustments:** You become trained in light and medium armor. At 11th
+  level, you gain expert proficiency with light and medium armor, as well as unarmored
+  defense.
+
+  You gain the [Shield Block](omen://feat/shield-block?source=paizo-pathfinder-player-core)
+  general feat at 1st level.
+
+  You gain the war magic class feature at 1st level.
+
+  You must choose the [School of Battle Magic](omen://class/wizard/schools/battle-magic?source=paizo-pathfinder-player-core)
+  as your arcane school.
+
+  You have familiarity with martial weapons, treating them as simple weapons for the
+  purposes of proficiency. You do not gain the [Arcane Bond](omen://class/wizard/features/arcane-bond?source=paizo-pathfinder-player-core)
+  or [Arcane Thesis](omen://class/wizard/features/arcane-thesis?source=paizo-pathfinder-player-core)
+  class features.
+
+  You do not gain the [Defensive Robes](omen://class/wizard/features/defensive-robes?source=paizo-pathfinder-player-core)
+  feature at 13th level.
+
+  **War Magic:** As a free action that can be taken once per round at the start of
+  your turn, you can exchange any spell you currently have memorized for [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core),
+  heightened to the same level as the replaced spell. As normal, you can cast most
+  spells while wielding a weapon in your hands. You can Refocus by studying plans
+  of war, maps of troop movement, and reports from the field for an active conflict
+  in lieu of studying your spellbook.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The dedication feat that you select at 2nd level is not in the
+  archive yet. The question for your arcane school still offers every school.
+foundryID: vky5bQfK7SG3uOMA
+rules:
+- key: no-arcane-bond
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.wizard.features.arcane-bond?source=paizo-pathfinder-player-core'}
+- key: no-arcane-thesis
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.wizard.features.arcane-thesis?source=paizo-pathfinder-player-core'}
+- key: no-defensive-robes
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.wizard.features.defensive-robes?source=paizo-pathfinder-player-core'}
+- key: light-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: light}
+    rank: trained
+- key: medium-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: trained
+- key: light-armor-expert
+  effect: core/add-armor-proficiency@3
+  level: 11
+  inputs:
+    armor: {category: light}
+    rank: expert
+- key: medium-armor-expert
+  effect: core/add-armor-proficiency@3
+  level: 11
+  inputs:
+    armor: {category: medium}
+    rank: expert
+- key: unarmored-defense-expert
+  effect: core/add-armor-proficiency@3
+  level: 11
+  inputs:
+    armor: {category: unarmored}
+    rank: expert
+- key: shield-block-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.shield-block?source=paizo-pathfinder-player-core'
+- key: martial-weapons-familiarity
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial}
+    familiar: true

@@ -44,12 +44,21 @@ description: 'Trained far from watching eyes, you use stealth, intimidation, and
   gain light armor expertise, you also gain expert proficiency in medium armor, and
   when you gain light armor mastery, you also gain master proficiency in medium armor.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its proficiency training is not applied yet. Its change to the
-  character's Strikes is not applied yet. Its choice is not offered yet. The features
-  it grants are not applied yet. Its unarmed attack is not added yet.
+unsupportedCategory: benefit
+unsupportedReason: The dedication feat that you select at 2nd level is not in the
+  archive yet.
 foundryID: ONKUKCdsbGwhVoUb
 rules:
+- key: no-surprise-attack
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.rogue.features.surprise-attack?source=paizo-pathfinder-player-core'}
+- key: additional-skills
+  effect: core/add-to-list
+  inputs:
+    list: $.class.additional-skills
+    value: {type: core/int, literal: -4}
 - key: intimidation-trained
   effect: core/add-skill-increase@3
   inputs:
@@ -60,7 +69,99 @@ rules:
   inputs:
     skill: religion
     rank: trained
+- key: choice-deity-name
+  choice:
+    name: $.deity.name
+    label: Deity's name
+    type: core/string
+    freeText: true
+- key: choice-deity-divine-skill
+  choice:
+    name: $.deity.divine-skill
+    label: Divine skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: deity-divine-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.deity.divine-skill}
+    rank: trained
+- key: choice-deity-edicts
+  choice:
+    name: $.deity.edicts
+    label: Edicts
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-anathema
+  choice:
+    name: $.deity.anathema
+    label: Anathema
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-favored-weapon
+  choice:
+    name: $.deity.favored-weapon
+    label: Favored weapon
+    type: core/weapon-reference
+    additionalCases:
+    - {value: fist}
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+- key: deity-favored-weapon-proficiency
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {choice: $.deity.favored-weapon}
+    rank: trained
+    selfScaling: true
+- key: medium-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: trained
+    selfScaling: true
+- key: key-attribute
+  effect: core/add-to-list
+  inputs:
+    list: $.class.key-attribute-options
+    value: {type: core/attribute, literal: strength}
 - key: hunt-prey-action
   effect: core/add-action@2
   inputs:
     action: '@action.hunt-prey?source=paizo-pathfinder-player-core'
+- key: sneak-attack-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You can deal sneak attack damage to your hunted prey with your deity's favored
+      weapon.
+    when: against your hunted prey with your deity's favored weapon
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you critically succeed at an attack roll using your deity's favored
+      weapon against an off-guard target, you apply the weapon's critical specialization
+      effect.
+    when: against an off-guard creature with your deity's favored weapon

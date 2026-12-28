@@ -1,0 +1,49 @@
+---
+name: born of vegetation
+ancestry: yaoguai
+rarity: common
+traits:
+- yaoguai
+description: "You were a plant or fungi until the rain gifted you a mind. You gain
+  your choice of the plant or fungus trait.\n\t•\t**Humanoid Form** With fresh vegetation,
+  you can better aid those in need. You gain a +1 circumstance bonus to Medicine checks
+  to [Administer First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core).\n\t•\t**Yaoguai
+  Form** When anyone uses the Medicine skill to [Treat your Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core),
+  add your level to the Hit Points you regain from that treatment. Additionally, the
+  creature attempting the check gains a +1 circumstance bonus if you have the plant
+  trait and are in bright light, or the fungus trait and are in darkness."
+mechanicsScope: mixed
+rules:
+- key: choice-yaoguai-vegetation-trait
+  choice:
+    name: $.yaoguai.vegetation-trait
+    label: Trait
+    type: core/string
+    cases:
+    - key: plant
+      value: plant
+      effects:
+      - key: plant-trait
+        effect: core/add-trait
+        inputs:
+          trait: plant
+    - key: fungus
+      value: fungus
+      effects:
+      - key: fungus-trait
+        effect: core/add-trait
+        inputs:
+          trait: fungus
+- key: medicine-circumstance-bonus-administer-first-aid
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 1
+    type: circumstance
+    when: to Administer First Aid while in humanoid form
+- key: treat-wounds-note
+  effect: core/add-note
+  inputs:
+    target: medicine
+    text: Add your level to the Hit Points you regain.
+    when: to Treat Wounds on yourself while in yaoguai form

@@ -70,8 +70,54 @@ description: "You draw untold power from runes, sometimes called sin magic. You 
   weapon as a staff, you can physically merge one other staff in your possession into
   it, adding the staff's spells to your bonded weapon until your next daily preparations.
   While merged, the weapons haft takes on aesthetic aspects of the staff."
+facts: {advanced-school-spell: '@spell.personal-runewell'}
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its proficiency training is not applied yet. The features it grants
-  are not applied yet. Its change to another item's text is not applied.
+unsupportedCategory: benefit
+unsupportedReason: Your personal rune and what your bonded weapon must be and does
+  are in the text. The dedication feat that you select at 2nd level is not in the
+  archive yet.
 foundryID: HYTaibaCGE85rhbZ
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: no-arcane-thesis
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.wizard.features.arcane-thesis?source=paizo-pathfinder-player-core'}
+- key: martial-polearms
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: polearm}
+    countsAs: simple
+- key: martial-spears
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: spear}
+    countsAs: simple
+- key: language-thassilonian
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.granted
+    value: {type: core/language, literal: thassilonian}
+- key: choice-wizard-sin
+  choice:
+    name: $.wizard.sin
+    label: Sin
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.wizard.sins'}}
+- key: chosen-sin-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.wizard.sin}
+- key: advanced-school-spell-feat
+  effect: core/add-feat@3
+  level: 8
+  inputs:
+    feat: '@feat.advanced-school-spell?source=paizo-pathfinder-player-core'
