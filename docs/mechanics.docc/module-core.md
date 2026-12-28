@@ -60,6 +60,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `armor-designation` | 1 | `{"additionalProperties":false,"kind":"object","properties":{"armorKind":{"kind":"enum","values":["unarmored","light","medium","heavy"]},"kind":{"kind":"enum","values":["type","specific"]},"name":{"kind":"string"}},"required":["kind"]}` |
 | `attribute` | 1 | `{"kind":"enum","values":["str","dex","con","int","wis","cha"]}` |
 | `bool` | 1 | `{"kind":"boolean"}` |
+| `companion-id` | 1 | `{"kind":"string"}` |
 | `crafting-specialty` | 1 | `{"kind":"vocabulary","name":"crafting-specialty"}` |
 | `damage-type` | 1 | `{"kind":"vocabulary","name":"damage-type"}` |
 | `domain-id` | 1 | `{"kind":"string"}` |

@@ -24,7 +24,7 @@ A rule writes exactly one of `rank` and `familiar` and `countsAs`.
 
 ## Usage in the archive
 
-Used by 181 rules.
+Used by 183 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/alchemist-dedication.yml`:
 

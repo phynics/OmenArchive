@@ -24,9 +24,9 @@ Derived from the rule key, never written: `grantId`.
 
 ## Usage in the archive
 
-Used by 14 rules.
+Used by 23 rules.
 
-Example, from `paizo-pathfinder-player-core/class/bard/features/composition-spells.yml`:
+Example, from `paizo-pathfinder-player-core/archetype/bard/feats/anthemic-performance.yml`:
 
 ```yaml
 - effect: spellcasting/grant-spell@2

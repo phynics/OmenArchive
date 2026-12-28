@@ -28,9 +28,9 @@ Derived from the rule key, never written: `grantId`.
 
 ## Usage in the archive
 
-Used by 11 rules.
+Used by 46 rules.
 
-Example, from `paizo-pathfinder-player-core-2/background/blessed.yml`:
+Example, from `paizo-pathfinder-player-core-2/ancestry/kobold/heritages/spellhorn-kobold.yml`:
 
 ```yaml
 - effect: spellcasting/grant-innate-spell@2
@@ -38,9 +38,10 @@ Example, from `paizo-pathfinder-player-core-2/background/blessed.yml`:
     attribute: charisma
     castFrequency: atWill
     rankPolicy: cantrip
-    source: blessed
-    sourceName: Blessed
-    spell: '@spell.guidance?source=paizo-pathfinder-player-core'
-    tradition: divine
-  key: grant-innate-guidance
+    source: spellhorn-kobold
+    sourceName: Spellhorn Kobold
+    spell:
+      choice: $.kobold.spellhorn-cantrip
+    tradition: arcane
+  key: chosen-cantrip-innate-spell
 ```

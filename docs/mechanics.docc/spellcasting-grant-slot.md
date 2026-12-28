@@ -20,7 +20,7 @@ Effect `grant-slot`, revision 1, from module `me.atkn.omen.pf2e.playercore-spell
 
 ## Usage in the archive
 
-Used by 112 rules.
+Used by 115 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/oracle/feats/basic-oracle-spellcasting.yml`:
 

@@ -19,7 +19,7 @@ Effect `add-known-spell`, revision 1, from module `me.atkn.omen.pf2e.playercore-
 
 ## Usage in the archive
 
-Used by 189 rules.
+Used by 190 rules.
 
 Example, from `paizo-pathfinder-player-core-2/class/oracle/features/divine-access.yml`:
 

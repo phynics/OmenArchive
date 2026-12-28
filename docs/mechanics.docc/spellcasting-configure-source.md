@@ -22,17 +22,17 @@ Effect `configure-source`, revision 1, from module `me.atkn.omen.pf2e.playercore
 
 ## Usage in the archive
 
-Used by 98 rules.
+Used by 108 rules.
 
-Example, from `paizo-pathfinder-player-core-2/archetype/blessed-one/feats/blessed-one-dedication.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/beastmaster/feats/beastmasters-trance.yml`:
 
 ```yaml
 - effect: spellcasting/configure-source
   inputs:
     attribute: charisma
     castingKind: focus
-    source: blessed-one-focus-spells
-    sourceName: Blessed One Focus Spells
-    tradition: divine
-  key: blessed-one-focus-source
+    source: beastmaster-focus-spells
+    sourceName: Beastmaster Focus Spells
+    tradition: primal
+  key: beastmaster-focus-source
 ```

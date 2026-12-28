@@ -16,13 +16,13 @@ Effect `increase-spell-proficiency`, revision 2, from module `me.atkn.omen.pf2e.
 
 ## Usage in the archive
 
-Used by 63 rules.
+Used by 71 rules.
 
-Example, from `paizo-pathfinder-player-core-2/archetype/beastmaster/feats/beastmaster-dedication.yml`:
+Example, from `paizo-pathfinder-player-core-2/ancestry/kobold/heritages/spellhorn-kobold.yml`:
 
 ```yaml
 - effect: spellcasting/increase-spell-proficiency@2
   inputs:
     rank: trained
-  key: dedication-spell-proficiency
+  key: spell-proficiency-trained
 ```

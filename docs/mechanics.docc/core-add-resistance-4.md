@@ -20,7 +20,7 @@ Effect `add-resistance`, revision 4, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 59 rules.
+Used by 71 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/winter-catfolk.yml`:
 

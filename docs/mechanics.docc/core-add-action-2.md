@@ -16,7 +16,7 @@ Effect `add-action`, revision 2, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 53 rules.
+Used by 54 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/hobgoblin/heritages/elfbane-hobgoblin.yml`:
 

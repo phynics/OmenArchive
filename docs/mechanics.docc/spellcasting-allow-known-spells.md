@@ -21,7 +21,7 @@ Effect `allow-known-spells`, revision 1, from module `me.atkn.omen.pf2e.playerco
 
 ## Usage in the archive
 
-Used by 63 rules.
+Used by 86 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/oracle/feats/basic-oracle-spellcasting.yml`:
 

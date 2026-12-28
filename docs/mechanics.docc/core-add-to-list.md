@@ -17,7 +17,7 @@ Effect `add-to-list`, revision 1, from module `me.atkn.omen.pf2e.playercore`.
 
 ## Usage in the archive
 
-Used by 276 rules.
+Used by 280 rules.
 
 Example, from `paizo-pathfinder-player-core-2/archetype/alchemist/feats/alchemist-dedication.yml`:
 

@@ -19,7 +19,7 @@ Effect `mark-signature-spell`, revision 2, from module `me.atkn.omen.pf2e.player
 
 ## Usage in the archive
 
-Used by 30 rules.
+Used by 32 rules.
 
 Example, from `paizo-pathfinder-player-core-2/class/oracle/features/signature-spells.yml`:
 

@@ -21,7 +21,7 @@ Derived from the rule key, never written: `selectionId`.
 
 ## Usage in the archive
 
-Used by 187 rules.
+Used by 188 rules.
 
 Example, from `paizo-pathfinder-player-core-2/ancestry/catfolk/heritages/nine-lives-catfolk.yml`:
 

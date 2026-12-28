@@ -19,14 +19,14 @@ Effect `grant-focus-spell`, revision 2, from module `me.atkn.omen.pf2e.playercor
 
 ## Usage in the archive
 
-Used by 66 rules.
+Used by 102 rules.
 
-Example, from `paizo-pathfinder-player-core-2/archetype/blessed-one/feats/blessed-one-dedication.yml`:
+Example, from `paizo-pathfinder-player-core-2/archetype/beastmaster/feats/beastmasters-trance.yml`:
 
 ```yaml
 - effect: spellcasting/grant-focus-spell@2
   inputs:
-    source: blessed-one-focus-spells
-    spell: '@spell.lay-on-hands'
-  key: grant-lay-on-hands
+    source: beastmaster-focus-spells
+    spell: '@spell.beastmaster-trance'
+  key: beastmaster-trance-focus-spell
 ```
