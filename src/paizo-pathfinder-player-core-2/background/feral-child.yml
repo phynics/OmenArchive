@@ -27,7 +27,15 @@ rules:
 - key: darkvision
   effect: core/add-sense@3
   prerequisites:
-  - hasAncestryVision: low-light-vision
+  - anyOf:
+    - hasAncestryVision: low-light-vision
+    - has: '@ancestry.halfling.heritages.twilight-halfling?source=paizo-pathfinder-player-core'
+    - has: '@versatile-heritage.aiuvarin?source=paizo-pathfinder-player-core'
+    - has: '@versatile-heritage.changeling?source=paizo-pathfinder-player-core'
+    - has: '@versatile-heritage.dhampir'
+    - has: '@versatile-heritage.dromaar?source=paizo-pathfinder-player-core'
+    - has: '@versatile-heritage.duskwalker'
+    - has: '@versatile-heritage.nephilim?source=paizo-pathfinder-player-core'
   inputs:
     sense: darkvision
 - key: low-light-vision
