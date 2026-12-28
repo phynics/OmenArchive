@@ -79,4 +79,6 @@ The `docs/` directory contains critical metadata artifacts that track upstream p
 
 A corpus manifest can have a `setAside` list: the upstream records of the book that the archive doesn't have yet. Each entry holds the record's `foundryID`, `name`, `resourceType` and `sourcePath`, and a `reason` in one sentence. Every refresh tries these records again, and an entry leaves the list when its record arrives. The list is absent when no record waits.
 
-A record that the archive already holds is never on the list.
+A record that the archive already holds is never on the list, and neither is one whose file a person wrote.
+
+A `missingFeatures` list names what the book's classes and ancestries have upstream and the archive lacks, because upstream has no ORC record of it. Each entry holds the `owner` (`class/fighter`), the feature's `name` and a `reason`. An entry leaves the list when someone writes the feature from the book.
