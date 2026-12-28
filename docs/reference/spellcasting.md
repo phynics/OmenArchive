@@ -110,6 +110,7 @@ A witch's spellcasting source tradition depends on their patron:
 - **Innate Spells**: Handled as inline rules using `spellcasting/grant-innate-spell` or `grant-focus-spell`. Do not model innate spells as class spellcasting slots.
 - **Cantrips**: Innate cantrips use `rankPolicy: cantrip` and `castFrequency: atWill`.
 - **Daily Innate Spells**: Use `rankPolicy: { fixed: N }` and `castFrequency: { perDay: N }`.
+- **A rank that rises**: Write an expression, which gives the rank at each level: `rankPolicy: (add 5 (gte $.level 17))` is 5th rank, and 6th from level 17. It reads what the build knows (the level, a proficiency rank, an answer), not a total of the sheet. A rank that never changes stays `{ fixed: N }`. The sheet marks a result below the spell's own rank or above 10 as not checked.
 
 ## Focus pool and spell proficiency
 

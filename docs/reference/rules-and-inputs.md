@@ -233,6 +233,7 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   attribute choice, and `hasAttributeModifier: {attribute: strength, modifier: 2}` in a prerequisite. The decoded wire
   form (`omen-archive wire`) keeps the abbreviations (`wis`), because the answer to an attribute question in a saved
   character holds one.
+- **A spell's rank that rises** is an expression in place of the kind: `rankPolicy: (add 5 (gte $.level 17))`.
 - **Kinds without data** are a word: `skill: arcana`, `rankPolicy: cantrip`, `castFrequency: atWill`.
 - **Kinds with one datum** are a one-key map from the kind to the datum: `{lore: Boneyard Lore}`,
   `{fixed: 4}` (the rank), `{perDay: 1}` (the uses), `{rank: 1}` and `{upTo: 3}` (what a spell pick takes;

@@ -107,6 +107,8 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
   `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `when` is
   optional. The records whose attack changes were notes use it.
+- **`rankPolicy`** of `grant-spell` and `grant-innate-spell` also takes an expression, for a rank that rises with the level or
+  a proficiency rank. A bare number is refused: `{fixed: 5}` says it.
 - **`$.strikes.unarmed`** has a new optional field, `range`, the range increment in feet.
 - **`companion-id`** is a new value type, a reference to a companion record. The `feature` input of
   `add-feature` accepts it, as it accepts a `heritage-id`. The effect's revision didn't change.
