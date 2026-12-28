@@ -18,6 +18,9 @@
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
               "description": "Readable stable member identity for a rule. Its id is derived from the record path and this key, so a rule written in this format does not carry one."
             },
+            "companion": {
+              "$ref": "#/$defs/companion"
+            },
             "level": {
               "type": "integer",
               "minimum": 1,
@@ -62,6 +65,9 @@
               "type": "string",
               "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
               "description": "Readable stable member identity for a rule. Its id is derived from the record path and this key, so a rule written in this format does not carry one."
+            },
+            "companion": {
+              "$ref": "#/$defs/companion"
             },
             "level": {
               "type": "integer",
@@ -383,12 +389,34 @@
         }
       ]
     },
+    "companion": {
+      "description": "Whose rule it is, when it is a companion's and not the character's: the companion in one slot, or every companion whose creature has a trait. Such a rule reads its master's values under $.master ($.master.level). A companion record's own rules are that companion's and never have this key.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "trait": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          },
+          "required": [
+            "trait"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
     "choiceDefinitionName": {
-      "description": "A namespaced content choice definition; engine roots are reserved for reads.",
+      "description": "A namespaced content choice definition; engine roots and $.master are reserved for reads.",
       "type": "string",
       "anyOf": [
         {
-          "pattern": "^\\$\\.(?!level(?:\\.|$)|attributes(?:\\.|$))(?:[a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z0-9]+(-[a-z0-9]+)*$"
+          "pattern": "^\\$\\.(?!level(?:\\.|$)|attributes(?:\\.|$)|master\\.)(?:[a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z0-9]+(-[a-z0-9]+)*$"
         }
       ]
     },
@@ -887,6 +915,10 @@
         "key": {
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "companion": {
+          "$ref": "#/$defs/companion",
+          "description": "Whose effect it is, when the question is the character's and the case gives it to a companion."
         },
         "effect": {
           "$ref": "#/$defs/effectName"
