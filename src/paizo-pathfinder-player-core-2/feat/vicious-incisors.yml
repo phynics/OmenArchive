@@ -9,15 +9,15 @@ description: Your jaws unarmed attack deals 1d6 piercing damage instead of 1d4, 
   gains the backstabber trait. You can file down your teeth and regrow them later
   on, enabling you to select this feat at any level, and to retrain into and out of
   this feat.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+mechanicsScope: builder
 foundryID: QHwajD5n8P3oS9Wb
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: jaws-change
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: Your jaws unarmed attack deals 1d6 piercing damage instead of 1d4 and gains
-      the backstabber trait.
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [backstabber]}
+        attack: {type: core/string, value: jaws}
+        damageDice: {type: core/string, value: 1d6}

@@ -10,14 +10,14 @@ prerequisites:
   has: '@ancestry.centaur.heritages.ironhoof-centaur'
 description: You've girded your hooves in steel or other reinforcements aimed to inflict
   maximum damage. Your hoof attack deals 1d8 bludgeoning damage instead of 1d6.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+mechanicsScope: builder
 foundryID: eXJR3U9UcwMpSWgJ
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: hoof-change
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: Your hoof attack deals 1d8 bludgeoning damage instead of 1d6.
+    list: $.strikes.changes
+    value:
+      entry:
+        attack: {type: core/string, value: hoof}
+        damageDice: {type: core/string, value: 1d8}

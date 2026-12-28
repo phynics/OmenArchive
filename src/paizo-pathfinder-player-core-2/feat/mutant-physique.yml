@@ -20,8 +20,10 @@ specialText: If you can be under the effects of multiple mutagens \(with the [mu
   greater field discovery](omen://class/alchemist/field-benefits/greater-field-discovery-mutagenist),
   for example\), you get all relevant benefits.
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to the character's Strikes is not applied yet.
+unsupportedCategory: text
+unsupportedReason: The claws and jaws it changes are the bestial mutagen's, which
+  the sheet doesn't list as Strikes, so their larger die and deadly d10 are a note
+  on the damage rolls.
 foundryID: gQ2EvesPqLbISLQV
 rules:
 - key: resistance-physical
@@ -59,3 +61,11 @@ rules:
     amount: 4
     type: item
     when: while bestial mutagen major is in effect
+- key: bestial-mutagen-attacks-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The damage die of your claws and jaws is one step larger, and they gain
+      the deadly d10 trait.
+    when: while bestial mutagen lesser, bestial mutagen moderate, bestial mutagen
+      greater or bestial mutagen major is in effect

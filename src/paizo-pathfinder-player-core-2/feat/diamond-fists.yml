@@ -9,15 +9,33 @@ description: Your body hardens as you combine your attacks, making your finishin
   blows more damaging. Your unarmed attacks gain the forceful and deadly d10 traits.
   Any that already had one or both of these traits increase their weapon damage dice
   by one step.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+mechanicsScope: builder
 foundryID: zTulA4sVXwLRm28Z
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: unarmed-traits
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: Your unarmed attacks gain the forceful and deadly d10 traits. Any that already
-      had one or both of these traits increase their weapon damage dice by one step.
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [forceful, deadly-d10]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}
+- key: forceful-die-step
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dieStep: {type: core/int, value: 1}
+        weapons: {type: core/weapon-designation, value: {kind: filter, trait: forceful,
+            weaponGroup: any, weaponKind: unarmed}}
+- key: deadly-die-step
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dieStep: {type: core/int, value: 1}
+        weapons: {type: core/weapon-designation, value: {kind: filter, trait: deadly-d10,
+            weaponGroup: any, weaponKind: unarmed}}

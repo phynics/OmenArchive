@@ -104,5 +104,9 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
+- **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
+  `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `when` is
+  optional. The records whose attack changes were notes use it.
+- **`$.strikes.unarmed`** has a new optional field, `range`, the range increment in feet.
 - **`companion-id`** is a new value type, a reference to a companion record. The `feature` input of
   `add-feature` accepts it, as it accepts a `heritage-id`. The effect's revision didn't change.

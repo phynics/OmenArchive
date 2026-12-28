@@ -19,8 +19,8 @@ specialText: You can take this feat multiple times, choosing a different unarmed
   option each time.
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+unsupportedReason: The critical specialization effect from 5th level is a note on
+  the damage rolls.
 foundryID: VatkAzfBYjA6z6OP
 rules:
 - key: unarmed-attack-list
@@ -36,7 +36,18 @@ rules:
     addTo: $.feats.iruxi-armaments.unarmed-attacks
     type: core/string
     cases:
-    - {value: claw}
+    - key: claw
+      value: claw
+      effects:
+      - key: claw-change
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.changes
+          value:
+            entry:
+              addTraits: {type: core/trait-list, value: [versatile-p]}
+              attack: {type: core/string, value: claw}
+              damageDice: {type: core/string, value: 1d6}
     - key: fangs
       value: fangs
       effects:
@@ -65,12 +76,6 @@ rules:
               group: {type: core/weapon-group, value: brawling}
               name: {type: core/string, value: tail}
               traits: {type: core/trait-list, value: [sweep, unarmed]}
-- key: strike-note-1
-  effect: core/add-note
-  inputs:
-    target: strike-damage
-    text: 'Claws: your claw attack deals 1d6 slashing damage instead of 1d4 and gains
-      the versatile P trait.'
 - key: strike-note-2
   effect: core/add-note
   level: 5

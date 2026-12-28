@@ -6,13 +6,13 @@ description: In addition to a beak, your mouth also features a number of vicious
   pointed teeth. Some legends claim your powerful jaws can even bite through steel.
   While you aren't that strong yet, your fangs can still leave terrible wounds. Your
   beak unarmed attack gains the deadly d8 trait.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+mechanicsScope: builder
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: beak-change
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: Your beak unarmed attack gains the deadly d8 trait.
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d8]}
+        attack: {type: core/string, value: beak}
