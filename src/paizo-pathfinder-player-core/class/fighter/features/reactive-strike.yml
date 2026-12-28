@@ -13,3 +13,14 @@ rules:
   effect: core/add-action@2
   inputs:
     action: '@action.reactive-strike'
+- key: choice-fighter-class-archetype
+  choice:
+    name: $.fighter.class-archetype
+    label: Class Archetype
+    optional: true
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.fighter.class-archetypes'}}
+- key: chosen-class-archetype-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.fighter.class-archetype}

@@ -64,3 +64,15 @@ spellcasting:
   spellbook:
     1: {cantrips: 10, rank-1: 5}
     2-20: {any-rank: 2}
+rules:
+- key: choice-witch-class-archetype
+  choice:
+    name: $.witch.class-archetype
+    label: Class Archetype
+    optional: true
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.witch.class-archetypes'}}
+- key: chosen-class-archetype-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.witch.class-archetype}

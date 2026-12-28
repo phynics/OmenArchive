@@ -85,3 +85,7 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `range` (`int`, optional), `traits` (`trait-list`), `when` (`string`, optional) | `core` |
 | `$.size.changes` | entries of `max` (`size`, optional), `size` (`size`, optional), `step` (`int`, optional) | `core` |
 | `$.strikes.changes` | entries of `addTraits` (`trait-list`, optional), `attack` (`string`, optional), `damageDice` (`string`, optional), `dieStep` (`int`, optional), `range` (`int`, optional), `removeTraits` (`trait-list`, optional), `weapon` (`weapon-reference`, optional), `weapons` (`weapon-designation`, optional), `when` (`string`, optional) | `core` |
+| `$.class.withheld-features` | any record under `omen://class` | `core` |
+| `$.class.withheld-skills` | `skill` | `core` |
+| `$.class.withheld-armor` | `armor-designation` | `core` |
+| `$.class.additional-skills` | `int` | `core` |

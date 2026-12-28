@@ -129,6 +129,7 @@ optionLists:
 - **The class is the publication's own.** A list on a class that the publication doesn't hold is refused, and so is a second declaration of the same list.
 - **Another publication can add options to the list.** It puts the file in its own `class/{class}/{list}/` folder and names the publication that declares the list under `requires`. It doesn't declare the list. Any other file for a class that the publication doesn't hold is refused.
 - **A folder that no publication declares is refused.**
+- **A declared list can be empty**, for other publications to fill. Only a question with `optional: true` can ask about an empty list; it isn't asked until a record joins the list.
 
 [`schemas/official-option-lists.yml`](../../schemas/official-option-lists.yml) repeats the lists of the publications in this repository. A checker can then check an archive that adds to one of those lists and doesn't hold its publication. A script writes the file; edit the `publication.yml` instead.
 
