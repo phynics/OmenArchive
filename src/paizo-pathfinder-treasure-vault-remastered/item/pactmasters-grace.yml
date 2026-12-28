@@ -1,0 +1,50 @@
+---
+name: pactmaster's grace
+level: 14
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 4000 gp
+  usage: worn
+description: Granted by Katapesh's Pactmasters to influential merchants, exceptional
+  Zephyr Guards, and favorite retainers, a pactmaster's grace is a crystal-studded
+  blue platinum ring that sharpens the wearer's urban instincts. While invested, the
+  ring grants a +2 item bonus to saving throws while you are in an urban setting,
+  and this increases to a +3 item bonus if you have legendary proficiency in Guild
+  Lore, Katapesh Lore, Mercantile Lore, or Society. You also gain a +3 item bonus
+  to Mercantile Lore checks while wearing the ring, and you can attempt checks that
+  require a proficiency rank of master in Society.
+mechanicsScope: builder
+foundryID: IHybXd0JGwhMrOlr
+rules:
+- key: saving-throws-item-bonus-urban-terrain
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: in an urban setting
+- key: saving-throws-item-bonus-urban-setting-youre-legendary-guild
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 3
+    type: item
+    when: in an urban setting, if you're legendary in Guild Lore, Katapesh Lore, Mercantile
+      Lore or Society
+- key: skills-item-bonus-mercantile-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 3
+    type: item
+    when: with Mercantile Lore
+- key: society-note
+  effect: core/add-note
+  inputs:
+    target: society
+    text: You can attempt checks that require master proficiency in Society.

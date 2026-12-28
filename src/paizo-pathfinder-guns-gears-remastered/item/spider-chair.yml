@@ -1,0 +1,39 @@
+---
+name: spider chair
+level: 12
+rarity: uncommon
+type: equipment
+traits:
+- clockwork
+- magical
+physical:
+  bulk: '3'
+  price: 1800 gp
+  usage: worn
+description: 'This clockwork traveler''s chair has spinnerets and spider legs that
+  allow it to roll up walls, fire web lines to pull you to a location, and obstruct
+  foes with webs. While using the chair, you gain a climb Speed equal to your Speed.
+
+  **Activate—Web Swing** [one-action] \(manipulate\)
+
+  **Frequency** once per minute
+
+  **Effect** The chair shoots a web line at a solid wall, floor, or ceiling up to
+  60 feet away and then pulls itself and you to that location.
+
+  **Activate—Web** [three-actions] \(manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** You cause the chair to launch an enormous web to hinder your foes, with
+  the effects of a 4th-rank [Web](omen://spell/web?source=paizo-pathfinder-player-core-2)
+  spell.'
+mechanicsScope: builder
+foundryID: 6nJZGgIJIY3x0b1Q
+rules:
+- key: speed-climb
+  effect: core/add-speed@2
+  inputs:
+    movement: climb
+    speed: $.speed.land
+    when: while using the chair

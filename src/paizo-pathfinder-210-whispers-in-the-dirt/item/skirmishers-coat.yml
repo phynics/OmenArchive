@@ -1,0 +1,45 @@
+---
+name: skirmisher's coat
+level: 11
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 1300 gp
+  usage: worn-garment
+description: 'Valued among soldiers \(particularly those from war-torn Nirmathas\)
+  who often find themselves operating undercover, this large-collared garment is reminiscent
+  of a highwayman''s coat. A skirmisher''s coat is cleverly constructed, and contains
+  several concealed pockets and grants the wearer a +2 item bonus to checks made to
+  [Conceal an Object](omen://action/conceal-an-object?source=paizo-pathfinder-player-core).
+
+  **Activate—Costume Change** [one-action] \(concentrate, illusion\)
+
+  **Effect** You change the shape and appearance of all your clothing, making them
+  appear as ordinary or fine clothes of your imagining. This doesn''t change the statistics
+  of any armor you''re wearing. Only a creature that''s benefiting from [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)
+  or a similar effect can attempt to disbelieve this illusion, with a DC of 28.
+
+  **Activate—Unexpected Armament** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You reach into one of the coat''s pockets and withdraw a chunk of metal
+  that instantly expands into a common simple or martial melee weapon of your choice.
+  The weapon functions as a +1 striking weapon. When you produce the weapon, you decide
+  if it is made from cold iron or silver, and which one of the following property
+  runes it gains: corrosive, flaming, frost, shock, or thundering. This weapon remains
+  for 1 hour or until it leaves your grasp, at which point it vanishes.'
+mechanicsScope: builder
+foundryID: gjigpt5xi68xm2ub
+rules:
+- key: stealth-item-bonus-conceal-object
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: item
+    when: to Conceal an Object

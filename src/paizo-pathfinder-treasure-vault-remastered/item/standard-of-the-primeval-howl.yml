@@ -1,0 +1,40 @@
+---
+name: standard of the primeval howl
+level: 10
+rarity: common
+type: equipment
+traits:
+- magical
+- mental
+physical:
+  bulk: '1'
+  price: 900 gp
+  usage: held-in-one-hand
+description: 'These standards are always constructed from uncut wood and a leather
+  banner painted with the visage of a snarling beast—a wolf, boar, bear, lion, dragon,
+  or similarly imposing creature. And while it might become lost on a battlefield
+  scattered with gaudier standards, its effect bolsters those around a competent leader.
+  When carrying this banner, you gain a +1 item bonus to Intimidation checks and initiative
+  rolls, and creatures in a 20-foot emanation also gain a +1 item bonus to initiative
+  checks.
+
+  **Activate** [reaction] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Trigger** An ally within 20 feet of you critically hits with a Strike
+
+  **Requirements** You have the [Battle Cry](omen://feat/battle-cry?source=paizo-pathfinder-player-core)
+  skill feat
+
+  **Effect** You attempt to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  the foe the Strike hit.'
+mechanicsScope: builder
+foundryID: isWSWeuJR2cYVdfi
+rules:
+- key: intimidation-and-initiative-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [intimidation, initiative]
+    amount: 1
+    type: item

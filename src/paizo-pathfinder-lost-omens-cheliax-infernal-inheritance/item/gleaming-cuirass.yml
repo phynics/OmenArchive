@@ -1,0 +1,60 @@
+---
+name: gleaming cuirass
+level: 13
+rarity: common
+type: armor
+traits:
+- bulwark
+- invested
+- magical
+physical:
+  bulk: '4'
+  price: 2500 gp
+details:
+  armor:
+    acBonus: 6
+    base: full plate
+    category: heavy
+    checkPenalty: -3
+    dexterityCap: 0
+    group: plate
+    runes:
+      potency: 2
+      resilient: 1
+    specific: true
+    speedPenalty: -10
+    strength: 4
+description: 'Forged with a rare silver alloy, this +2 resilient standard-grade silver
+  [Full Plate](omen://item/full-plate?source=paizo-pathfinder-player-core) bears protective
+  inscriptions that strengthen the wearer''s resolve and draw the attention of enemies.
+  While wearing the armor, you gain a +1 circumstance bonus to saving throws against
+  emotion or possession effects.
+
+  **Activate—Face Me** [two-actions] \(emotion, mental\)
+
+  **Frequency** once per day
+
+  **Effect** You challenge an enemy, attracting its wrath. Choose an enemy within
+  30 feet that can see you; it must attempt a DC 31 Will saving throw.
+
+  **Critical Success** The target is unaffected.
+
+  **Success** The target takes 3d8 mental damage and takes a –1 status penalty to
+  attack rolls against creatures other than you until the end of its next turn.
+
+  **Failure** As success, but the target takes 6d8 mental damage, and the penalty
+  lasts for 1 minute.
+
+  **Critical Failure** As success, but the target takes 12d8 mental damage, and the
+  penalty lasts for 1 minute. In addition, the target is [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  and can''t reduce its frightened value below 1 for the duration of the penalty.'
+mechanicsScope: builder
+foundryID: VDweB8L2a95zif5Q
+rules:
+- key: saving-throws-circumstance-bonus-against-emotion
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against an emotion or possession effect

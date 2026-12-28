@@ -1,0 +1,29 @@
+---
+name: convincing
+level: 5
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '0'
+  price: 45 gp
+  usage: etched-onto-armor
+details:
+  equipment:
+    rune:
+      onto: armor
+description: A convincing rune blends in with your armor's decorative elements, such
+  as embossed patterns and colorful ornaments. While wearing the armor, you gain a
+  +1 item bonus to Diplomacy checks to [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  and Request.
+mechanicsScope: builder
+foundryID: ft3Iejj2UlqH4J3J
+rules:
+- key: diplomacy-item-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: item
+    when: to Make an Impression or make a Request

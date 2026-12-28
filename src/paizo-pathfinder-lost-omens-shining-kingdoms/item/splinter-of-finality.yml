@@ -1,0 +1,49 @@
+---
+name: splinter of finality
+level: 2
+rarity: rare
+type: equipment
+traits:
+- artifact
+- invested
+- occult
+physical:
+  bulk: L
+  usage: held-in-one-hand
+description: 'The sharpness of this dark metal splinter never dulls. By plunging it
+  into your neck, you anchor your soul to the fragment, granting you protection from
+  those that would harm it at the cost of weakening your body. You take a –1 status
+  penalty to saving throws against effects that would give you the [Clumsy](omen://condition/clumsy?source=paizo-pathfinder-player-core),
+  [Drained](omen://condition/drained?source=paizo-pathfinder-player-core), or [Enfeebled](omen://condition/enfeebled?source=paizo-pathfinder-player-core)
+  condition. At 10th level, the penalty increases to –2. However, you gain spirit
+  resistance equal to your level and a +2 status bonus to saving throws against spirits
+  or haunts and effects that would give you the [Confused](omen://condition/confused?source=paizo-pathfinder-player-core),
+  [Controlled](omen://condition/controlled?source=paizo-pathfinder-player-core), [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core),
+  or [Stupefied](omen://condition/stupefied?source=paizo-pathfinder-player-core) conditions.
+
+  **Destruction** All 13 splinters of finality must be gathered and used to reconstruct
+  Silent Lenore, which must then be destroyed by means of the Blunt the Final Blade
+  ritual.'
+mechanicsScope: builder
+foundryID: MEJfmtMXXnIV4Lzx
+rules:
+- key: saving-throws-status-bonus-against-spirit-haunt-effect-that-would
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against a spirit or haunt, or an effect that would make you confused, controlled,
+      doomed or stupefied
+- key: saving-throws-status-penalty-clumsy-drained-enfeebled
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: (subtract -1 (gte $.level 10))
+    type: status
+    when: against an effect that would make you clumsy, drained or enfeebled
+- key: resistance-spirit
+  effect: core/add-resistance@4
+  inputs:
+    type: spirit
+    value: $.level

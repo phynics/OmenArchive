@@ -1,0 +1,32 @@
+---
+name: core bugle
+level: 12
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 1800 gp
+  usage: held-in-one-hand
+description: 'This brass horn is marked by age but remains in excellent condition.
+  The rim of the mouth is ringed by finely carved runes. This bugle grants you a +2
+  item bonus to Performance checks while playing music with the instrument.
+
+  **Activate—Reveille** [one-action] \(auditory, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You blow a swift cadence of sharp notes that carries through the air.
+  You and all allies within a 30-foot emanation can immediately Stand as a free action;
+  this doesn''t provoke reactions.'
+mechanicsScope: builder
+foundryID: NynlyTZiZ8h9Ntfx
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing music with the instrument

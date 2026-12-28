@@ -1,0 +1,60 @@
+---
+name: celestial staff
+level: 17
+rarity: uncommon
+type: weapon
+traits:
+- holy
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 14000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+    runes:
+      potency: 2
+      property:
+      - '@item.holy?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: "Heavenly radiance shines from an active celestial staff, a golden staff
+  capped with a pair of sculpted angel's wings. Used as a weapon, the staff is a +2
+  greater striking holy staff. While wielding a celestial staff, you gain a +1 circumstance
+  bonus to saving throws against effects that have the unholy trait and effects created
+  by unholy creatures. When you prepare this staff, if you're unholy, you become [Drained
+  1](omen://condition/drained?source=paizo-pathfinder-player-core) until your next
+  daily preparations.\n**Activate** Cast a Spell\n**Effect** You expend a number of
+  charges from the staff to cast a spell from its list.\n\t•\t**Cantrip** [Divine
+  Lance](omen://spell/divine-lance?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Bless](omen://spell/bless?source=paizo-pathfinder-player-core), [Protection](omen://spell/protection?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Everlight](omen://spell/everlight?source=paizo-pathfinder-player-core), [Inner
+  Radiance Torrent](omen://spell/inner-radiance-torrent?source=paizo-pathfinder-impossible-magic)\n\t•\t**3rd**
+  [Anointed Ground](omen://spell/anointed-ground?source=paizo-pathfinder-player-core-2),
+  [Protection](omen://spell/protection?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Holy Cascade](omen://spell/holy-cascade?source=paizo-pathfinder-player-core-2),
+  [Inner Radiance Torrent](omen://spell/inner-radiance-torrent?source=paizo-pathfinder-impossible-magic)\n\t•\t**5th**
+  [Spiritual Guardian](omen://spell/spiritual-guardian?source=paizo-pathfinder-player-core),
+  [Summon Celestial](omen://spell/summon-celestial?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Holy Cascade](omen://spell/holy-cascade?source=paizo-pathfinder-player-core-2),
+  [Summon Celestial](omen://spell/summon-celestial?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Frigid Flurry](omen://spell/frigid-flurry?source=paizo-pathfinder-impossible-magic),
+  [Howling Blizzard](omen://spell/howling-blizzard?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** You're holy. Supply one casting of all listed ranks of all listed
+  spells."
+mechanicsScope: builder
+foundryID: S1ALL8osqV1pOtf3
+rules:
+- key: fortitude-and-reflex-more-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [fortitude, reflex, will]
+    amount: 1
+    type: circumstance
+    when: against an unholy effect or an unholy creature's effect

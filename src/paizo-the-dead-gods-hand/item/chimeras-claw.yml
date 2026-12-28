@@ -1,0 +1,82 @@
+---
+name: chimera's claw
+level: 4
+rarity: unique
+type: weapon
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 100 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: warhammer
+    category: martial
+    damage: 1d8 bludgeoning
+    group: hammer
+    runes:
+      potency: 1
+    specific: true
+description: 'This +1 warhammer has three stylized chimera carved into its gold-plated
+  head: a scowling horned dragon, a snorting goat with mighty horns, and a fearsome
+  great cat with its jaws open in a terrifying scream. By activating Chimera''s Visage,
+  you can select which of its three heads functions as its primary head, which in
+  turn determines the weapon''s capabilities.
+
+  **Activate—Chimera''s Visage** [one-action] \(manipulate\) You shift Chimera''s
+  Claw to change its primary head, allowing access to that head''s weapon traits and
+  secondary effect.
+
+  **Horned Dragon Head** The dragon head''s horn deals piercing damage. In this mode,
+  the warhammer has the sweep and versatile S weapon traits. Each time you damage
+  a creature with this weapon, the dragon''s flaring nostrils snort out a small cloud
+  of cloying, acrid gas that deals an additional 2 persistent poison damage in addition
+  to the weapon''s normal damage.
+
+  **Screaming Cat Head** The screaming cat''s brutal teeth deal slashing damage. In
+  this mode, the warhammer has the backstabber and versatile B weapon traits. Tiny
+  rubies inset into the eyes of the weapon''s screaming cat face ignite as bright-red
+  pinpoints, distracting foes with traces of crimson light as the weapon shifts and
+  moves in combat. This grants you a +2 item bonus to [Feint](omen://action/feint?source=paizo-pathfinder-player-core)
+  against a target you damaged with Chimera''s Claw in the previous round.
+
+  **Snorting Goat Head** The snorting goat''s curled horns and heavy brow deal bludgeoning
+  damage. In this mode, the warhammer has the shove and versatile P weapon traits.
+  The goat head''s long horns function as a levered crowbar.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: uLPTj8MCrJNIC8IV
+rules:
+- key: strike-damage-note-with-horned-dragon-head
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: With the horned dragon head, Chimera's Claw deals piercing damage, has the
+      sweep and versatile S traits, and each time it damages a creature deals an extra
+      2 persistent poison damage.
+    when: with the horned dragon head
+- key: strike-damage-note-with-screaming-cat-head
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: With the screaming cat head, Chimera's Claw deals slashing damage and has
+      the backstabber and versatile B traits.
+    when: with the screaming cat head
+- key: strike-damage-note-with-snorting-goat-head
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: With the snorting goat head, Chimera's Claw deals bludgeoning damage and
+      has the shove and versatile P traits.
+    when: with the snorting goat head
+- key: deception-item-bonus-feint-target-damaged-with-chimeras-claw
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: item
+    when: to Feint a target you damaged with Chimera's Claw in the previous round,
+      with the screaming cat head

@@ -1,0 +1,49 @@
+---
+name: reef heart
+level: 12
+rarity: common
+type: armor
+traits:
+- aquadynamic
+- invested
+- magical
+physical:
+  bulk: '2'
+  price: 2000 gp
+details:
+  armor:
+    acBonus: 3
+    base: coral armor
+    category: medium
+    checkPenalty: -2
+    dexterityCap: 2
+    group: skeletal
+    runes:
+      potency: 2
+      resilient: 1
+    specific: true
+    speedPenalty: -5
+    strength: 2
+description: 'This +2 resilient coral armor, often favored by allies of merfolk and
+  aquatic elves, is made of living coral carefully harvested from the ocean depths.
+  Legends speak of a variety of similar coral armors with distinct powers, but surface-dwellers
+  know of reef heart as a magic armor that makes it easier for them to travel under
+  the sea. Reef heart enables you to breathe underwater and gives you a swim Speed
+  equal to half your land Speed.
+
+  **Activate** [three-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You cast [Coral Eruption](omen://spell/coral-eruption?source=paizo-pathfinder-impossible-magic).
+  If you conjure the coral underwater, it ceases dealing damage after 1 minute, but
+  its duration is unlimited. If the magical coral remains in place for 1 year, it
+  becomes non-magical coral from which a reef might grow.'
+mechanicsScope: builder
+foundryID: uuBhzN6xrplrwKyI
+rules:
+- key: speed-swim
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: (floor (divide $.speed.land 2))

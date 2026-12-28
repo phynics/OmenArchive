@@ -1,0 +1,29 @@
+---
+name: jolt coil
+level: 3
+rarity: common
+type: equipment
+traits:
+- electricity
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 60 gp
+  usage: affixed-to-armor-or-weapon
+description: "Contained within this small glass tube is a twisted wire filament crackling
+  with electricity, sending static prickling through the hair of anyone holding it.
+  The spell DC of any spell cast by activating this item is 17.\n\t•\t**Armor** You
+  gain resistance 2 to electricity.\n\t•\t**Weapon** After you cast an electricity
+  spell by activating the coil, your Strikes with the weapon deal an additional 1d4
+  electricity damage until the end of your next turn.\n**Activate** Cast a Spell\n**Effect**
+  You cast [Electric Arc](omen://spell/electric-arc?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: 0gxqSZhYdOeJhPrp
+rules:
+- key: resistance-electricity
+  effect: core/add-resistance@4
+  inputs:
+    type: electricity
+    value: 2
+    when: while affixed to armor

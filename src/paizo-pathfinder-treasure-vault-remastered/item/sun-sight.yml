@@ -1,0 +1,43 @@
+---
+name: sun sight
+level: 10
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 850 gp
+  usage: tattooed-on-body
+description: 'Placed under the eyes like rays of light, this tattoo burns away illusions
+  with the unmerciful brilliance of the sun. You gain a +2 bonus to Perception checks
+  that involve sight. If you''re [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core),
+  you receive a new save at the start of each of your turns to end your dazzled condition.
+
+  **Activate** [one-action] to [three-actions] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** The tattoo casts a 4th-rank [Blazing Bolt](omen://spell/blazing-bolt?source=paizo-pathfinder-player-core),
+  with the rays emitting from your eyes. The number of actions you spend Activating
+  the tattoo determines blazing bolt''s number of rays. The tattoo also attempts to
+  dispel each illusion on a creature hit by a ray \(counteract rank 5th, counteract
+  modifier +19\).'
+mechanicsScope: builder
+foundryID: 3b0wleCdaPw3c9UX
+rules:
+- key: perception-untyped-bonus-for-checks-involve-sight
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: untyped
+    when: for checks that involve sight
+- key: saving-throws-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: If you are dazzled, you can attempt a new save at the start of each of your
+      turns.

@@ -1,0 +1,44 @@
+---
+name: fey staff (greater)
+level: 10
+rarity: common
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 860 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+description: "Vines twine around this wooden staff, carved with silhouettes of pixies
+  and nymphs. Some fey staves have the symbol of an Eldest inlaid in silver on their
+  surfaces. While wielding the staff, you gain a +2 circumstance bonus to Deception
+  and Diplomacy checks against creatures with the fey trait.\n**Activate** Cast a
+  Spell\n**Effect** You expend a number of charges from the staff to cast a spell
+  from its list.\n\t•\t**Cantrip** [Detect Magic](omen://spell/detect-magic?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Charm](omen://spell/charm?source=paizo-pathfinder-player-core), [Summon Fey](omen://spell/summon-fey?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Entangling Flora](omen://spell/entangling-flora?source=paizo-pathfinder-player-core),
+  [Mist](omen://spell/mist?source=paizo-pathfinder-player-core), [Summon Fey](omen://spell/summon-fey?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Speak with Plants](omen://spell/speak-with-plants?source=paizo-pathfinder-player-core),
+  [Summon Fey](omen://spell/summon-fey?source=paizo-pathfinder-player-core), [Threefold
+  Aspect](omen://spell/threefold-aspect?source=paizo-pathfinder-player-core-2)\n\t•\t**4th**
+  [Bestial Curse](omen://spell/bestial-curse?source=paizo-pathfinder-player-core-2),
+  [Fey Form](omen://spell/fey-form), [Summon Fey](omen://spell/summon-fey?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: MoxAqfNzUvEmIy5e
+rules:
+- key: deception-and-diplomacy-circumstance-bonus-fey
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy]
+    amount: 2
+    type: circumstance
+    when: against creatures with the fey trait

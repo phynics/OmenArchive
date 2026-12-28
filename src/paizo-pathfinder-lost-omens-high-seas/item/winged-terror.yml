@@ -1,0 +1,39 @@
+---
+name: winged terror
+level: 16
+rarity: rare
+type: armor
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 7900 gp
+details:
+  armor:
+    acBonus: 2
+    base: studded leather armor
+    category: light
+    checkPenalty: -1
+    dexterityCap: 3
+    group: leather
+    runes:
+      potency: 2
+      property:
+      - '@item.winged?source=paizo-pathfinder-gm-core'
+      resilient: 2
+    specific: true
+    speedPenalty: 0
+    strength: 1
+description: This +2 greater resilient winged studded leather armor features the Red
+  Mantis emblem in carapace studs. The wearer gains resistance 5 to physical damage
+  dealt by frightened creatures.
+mechanicsScope: builder
+foundryID: waxKqiCpeEvNNdeY
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 5
+    when: against damage dealt by frightened creatures

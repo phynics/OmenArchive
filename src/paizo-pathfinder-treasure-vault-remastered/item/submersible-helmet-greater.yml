@@ -1,0 +1,33 @@
+---
+name: submersible helmet (greater)
+level: 13
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 2700 gp
+  usage: worn-headwear
+description: 'A greater submersible helmet is a streamlined sallet with a visor and
+  a flanged rear. While wearing the helmet with the visor down, you can see, hear,
+  and speak clearly underwater. You also have a +2 item bonus to Athletics checks
+  to Swim.
+
+  **Activate** [three-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You can breathe underwater for 8 hours. During this time, you have a
+  swim Speed equal to your land Speed.'
+mechanicsScope: builder
+foundryID: mp20ggzn4790lalQ
+rules:
+- key: athletics-item-bonus-swim
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: item
+    when: to Swim

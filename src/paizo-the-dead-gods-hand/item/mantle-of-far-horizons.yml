@@ -1,0 +1,45 @@
+---
+name: mantle of far horizons
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 60 gp
+  usage: worn-cloak
+description: 'The mantle of far horizons helps to bring comfort and a sense of security
+  while traveling, filling you with confidence and bolstering your energy during long
+  journeys. In areas where you can see the horizon, you gain a +1 item bonus to Survival
+  checks made to Sense Direction.
+
+  **Activate—Gaze upon the Horizon** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You raise the mantle''s hood to augment your ability to see over large
+  distances or through adverse weather. For the next hour, or until you lower your
+  hood \(whichever comes first\), you gain a +1 item bonus to Perception checks made
+  to observe things more than 500 feet away, or while in weather-related conditions
+  that penalize your Perception checks \(such as fog or precipitation\).
+
+  **Activate—Listen to the World** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You lower the mantle''s hood to focus on the world''s natural sounds
+  rather than other distractions. For the next minute, or until you raise the mantle''s
+  hood \(whichever comes first\), you gain a +1 item bonus to saving throws against
+  auditory effects.'
+mechanicsScope: builder
+foundryID: A6ah2uq7xhTvMo3b
+rules:
+- key: survival-item-bonus-sense-direction-where-can-see-horizon
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: item
+    when: to Sense Direction where you can see the horizon

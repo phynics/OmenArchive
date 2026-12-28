@@ -1,0 +1,34 @@
+---
+name: polished demon horn (major)
+level: 12
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- spellheart
+physical:
+  bulk: L
+  price: 1750 gp
+  usage: affixed-to-armor-or-weapon
+description: "This spellheart is fashioned from the tip of a demon's horn that's been
+  polished until smooth and shiny. The spell DC of any spell cast by Activating this
+  item is 29.\n\t•\t**Armor** You gain resistance 10 to unholy.\n\t•\t**Weapon** After
+  you cast an enchantment spell by Activating the horn, your Strikes with the weapon
+  deal an additional 1d8 mental damage until end of your next turn.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Daze](omen://spell/daze?source=paizo-pathfinder-player-core)
+  \\(DC 29 basic Will save\\).\n**Activate** Cast a Spell\n**Frequency** once per
+  day\n**Effect** You cast 3rd-rank [Fear](omen://spell/fear?source=paizo-pathfinder-player-core)
+  \\(DC 29 basic Will save\\).\n**Activate** Cast a Spell\n**Frequency** once per
+  day\n**Effect** You cast [Outcast's Curse](omen://spell/outcasts-curse?source=paizo-pathfinder-player-core)
+  \\(DC 29 Will save\\).\n**Activate** Cast a Spell\n**Frequency** once per day\n**Effect**
+  You cast [Vision of Death](omen://spell/vision-of-death?source=paizo-pathfinder-player-core)
+  \\(DC 29 Will save\\)."
+mechanicsScope: builder
+foundryID: eRlOMigJjx5jAEKw
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 10
+    when: while affixed to armor, against damage from unholy effects

@@ -1,0 +1,38 @@
+---
+name: heartmoss
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- healing
+- magical
+- spellheart
+physical:
+  bulk: L
+  price: 55 gp
+  usage: affixed-to-armor-or-weapon
+description: "This burgundy moss grows in heart-shaped clumps and releases a pleasant,
+  calming scent. The spell DC of any spell cast by Activating this item is 17.\n\t•\t**Armor**
+  You gain resistance 2 to mental damage and a +1 item bonus to saving throws against
+  effects with the emotion trait.\n\t•\t**Weapon** After you cast a healing spell
+  by activating the heartmoss, the weapon exudes a soothing scent. Your Strikes with
+  the affixed weapon have the nonlethal trait for 1 minute. Until the end of your
+  next turn, Strikes with the affixed weapon cause the target to be [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  for 1 round if it hits \\(or for 3 rounds on a critical hit\\).\n**Activate** Cast
+  a Spell\n**Effect** You cast [Stabilize](omen://spell/stabilize?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: t21l7ssk3fntP1xU
+rules:
+- key: saving-throws-item-bonus-against-emotion
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against an emotion effect while affixed to armor
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: 2
+    when: while affixed to armor

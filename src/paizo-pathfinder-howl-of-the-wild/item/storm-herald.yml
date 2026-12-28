@@ -1,0 +1,60 @@
+---
+name: storm herald
+level: 12
+rarity: uncommon
+type: weapon
+traits:
+- agile
+- backstabber
+- deadly-d6
+- electricity
+- finesse
+- magical
+- monk
+- sonic
+physical:
+  bulk: L
+  price: 2000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: fighting fan
+    category: martial
+    damage: 1d4 slashing
+    group: knife
+    runes:
+      potency: 2
+      property:
+      - '@item.shock?source=paizo-pathfinder-gm-core'
+      - '@item.thundering?source=paizo-pathfinder-gm-core'
+      striking: 1
+    specific: true
+description: 'This iridescent, black +2 striking [Shock](omen://item/shock?source=paizo-pathfinder-gm-core)
+  [Thundering](omen://item/thundering?source=paizo-pathfinder-gm-core) fighting fan
+  is crafted from the crackling feathers of thunderbirds to resemble one of the beast''s
+  mighty wings. Channeling the avian''s tempestuous nature, you are surrounded by
+  a stormy shell of wind and electricity while wielding a storm herald, granting you
+  resistance 5 to electricity and sonic damage.
+
+  **Activate—Call the Storm** [two-actions] \(concentrate, magical, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You channel the full might of a storm with you as its epicenter. All
+  creatures within 30 feet take 3d10 electricity damage and 3d10 sonic damage \(DC
+  30 basic Reflex save\).
+
+  **Craft Requirements** The initial raw materials must include feathers from a thunderbird.'
+mechanicsScope: builder
+foundryID: WdxabLnY4c5epMql
+rules:
+- key: resistance-electricity
+  effect: core/add-resistance@4
+  inputs:
+    type: electricity
+    value: 5
+- key: resistance-sonic
+  effect: core/add-resistance@4
+  inputs:
+    type: sonic
+    value: 5

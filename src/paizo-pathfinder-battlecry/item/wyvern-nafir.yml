@@ -1,0 +1,31 @@
+---
+name: wyvern nafir
+level: 10
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 950 gp
+  usage: held-in-one-hand
+description: 'This simple trumpet is carved from a single wyvern horn. A wyvern nafir
+  grants you a +2 item bonus to Performance checks while playing music with the instrument.
+
+  **Activate—Wyvern Scream** [two-actions] \(auditory, concentrate, manipulate, sonic\)
+
+  **Frequency** once per day
+
+  **Effect** You blast a draconic scream from the nafir. All creatures in a 30-foot
+  cone take 5d10 sonic damage \(DC 27 basic Fortitude save\). On a failed save, the
+  target is pushed back 5 feet \(or 10 feet on a critical failure\).'
+mechanicsScope: builder
+foundryID: WcSPyUIYVEZw0cQp
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing music with the instrument

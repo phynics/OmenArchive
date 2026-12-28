@@ -1,0 +1,39 @@
+---
+name: five-feather wreath (greater)
+level: 8
+rarity: common
+type: equipment
+traits:
+- air
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 425 gp
+  usage: affixed-to-armor-or-weapon
+description: "Identical feathers radiate from the center of this spellheart, held
+  in place by woven straw. The spell attack roll of any spell cast by Activating this
+  item is +14, and the spell DC is 24.\n\t•\t**Armor** You gain a +1 item bonus to
+  Acrobatics checks and resistance 5 to falling damage.\n\t•\t**Weapon** After you
+  cast an air spell by Activating the wreath, you can Fly 5 feet as a single action,
+  or you can Fly 25 feet as a free action if the spell you cast wasn't a cantrip.
+  This must be your next action, and if you don't have a fly Speed, you must end the
+  flight on solid ground or fall.\n**Activate** Cast a Spell\n**Effect** You cast
+  [Gale Blast](omen://spell/gale-blast?source=paizo-pathfinder-player-core-2).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Wall of Wind](omen://spell/wall-of-wind?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: alV162EF3qZrbxt0
+rules:
+- key: acrobatics-item-bonus-affixed
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 1
+    type: item
+    when: while affixed to armor
+- key: resistance-falling
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: against falling damage while affixed to armor

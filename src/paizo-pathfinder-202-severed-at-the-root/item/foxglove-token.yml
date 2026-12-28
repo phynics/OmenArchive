@@ -1,0 +1,28 @@
+---
+name: foxglove token
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- magical
+- poison
+- spellheart
+physical:
+  bulk: L
+  price: 55 gp
+  usage: affixed-to-armor-or-weapon
+description: "This small piece of wood is finely carved to depict a foxglove. The
+  spell DC of any spell cast by Activating this item is 17.\n\t•\t**Armor** You gain
+  resistance 2 to poison damage.\n\t•\t**Weapon** After you cast a plant spell by
+  activating the foxglove token, your Strikes with the weapon it's attached to deal
+  an additional 1d4 poison damage until the end of your next turn.\n**Activate** Cast
+  a Spell\n**Effect** You cast [Puff of Poison](omen://spell/puff-of-poison?source=paizo-pathfinder-player-core-2)."
+mechanicsScope: builder
+foundryID: Wh9kusgVXera0bXh
+rules:
+- key: resistance-poison
+  effect: core/add-resistance@4
+  inputs:
+    type: poison
+    value: 2
+    when: while affixed to armor

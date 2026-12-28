@@ -1,0 +1,36 @@
+---
+name: pit's protection
+level: 15
+rarity: rare
+type: equipment
+traits:
+- contract
+- invested
+- magical
+physical:
+  bulk: '0'
+  usage: held-in-one-hand
+description: 'You are protected from physical harm. You gain resistance 5 to non-magical
+  physical damage \(except silver\). Once per day, at any distance, the devil who
+  holds this bargained contract can invoke a punitive damages clause as a single action
+  with the concentrate trait to deal fire damage to you equal to twice your level,
+  ignoring resistances, and gain half that many Hit Points.
+
+  **Activate—Reasonable Force** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You cite a right of self-defense article in your contract. The contract
+  casts [Diabolical Mantle](omen://spell/diabolical-mantle), and you can then [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  or [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core) an
+  adjacent creature.'
+mechanicsScope: builder
+foundryID: KtiaWESCPVwzazby
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 5
+    exceptions: silver
+    when: against non-magical damage

@@ -1,0 +1,38 @@
+---
+name: staff of earth
+level: 3
+rarity: common
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 60 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+description: "Geometric patterns are etched into the smooth brown-and-gray surface
+  of a staff of earth, which makes a solid, resonant thud whenever tapped against
+  the ground. While wielding a staff of earth, you gain a +1 circumstance bonus to
+  your Fortitude saves and DC against effects that [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  you or knock you [Prone](omen://condition/prone?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from the staff to cast a
+  spell from its list.\n\t•\t**Cantrip** [Scatter Scree](omen://spell/scatter-scree?source=paizo-pathfinder-player-core-2)\n\t•\t**1st**
+  [Pummeling Rubble](omen://spell/pummeling-rubble?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: pX3rpVDBLqClcL9M
+rules:
+- key: fortitude-circumstance-bonus-against-shove-and-would
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: circumstance
+    when: against being Shoved or knocked prone

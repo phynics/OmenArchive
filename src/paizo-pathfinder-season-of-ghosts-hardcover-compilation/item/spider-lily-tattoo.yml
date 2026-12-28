@@ -1,0 +1,61 @@
+---
+name: spider lily tattoo
+level: 3
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 60 gp
+  usage: tattooed-on-body
+description: 'The spider lily tattoo marks you as a trusted member of Granny Hu''s
+  network. This crimson tattoo fades and becomes invisible within a day of being applied,
+  reappearing only when you Activate it, when you gain the [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core)
+  condition, or when you die. The higher the doomed value, the more vivid the color.
+
+  If your tattoo is plainly visible, you gain a +1 item bonus to Intimidation checks
+  against all creatures that can see the tattoo, but you take a –1 item penalty to
+  Diplomacy checks to [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on those who understand the actual meaning of the spider lily tattoo \(including
+  all of Willowshore''s citizens\).
+
+  **Activate—Reveal Tattoo** [one-action] \(concentrate\)
+
+  **Requirements** Your tattoo isn''t currently visible
+
+  **Effect** You make the tattoo visible. You can use this activation again to make
+  the tattoo not visible, unless you have the doomed condition.
+
+  **Activate—Dead Like You** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** An undead creature detects you for the first time, and you''re aware
+  of the undead creature
+
+  **Effect** The spider lily tattoo manipulates your life force to make you appear
+  to be undead for a short time. Attempt a Deception check against the triggering
+  undead creature''s Perception DC. On a success, the triggering undead believes you''re
+  undead as well—a mindless undead is likely to ignore you, while a sapient undead
+  might react with curiosity or confusion. You can continue attempting Deception checks
+  each round as a single action to Sustain the effect for up to 1 minute.'
+mechanicsScope: builder
+foundryID: F4jOdM3qhYELTz1I
+rules:
+- key: intimidation-item-bonus-against-creatures-that-can-see-tattoo
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: against creatures that can see the tattoo, while it is plainly visible
+- key: diplomacy-item-penalty-make-impression-on-someone-who-knows
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: -1
+    type: item
+    when: to Make an Impression on someone who knows what your visible tattoo means

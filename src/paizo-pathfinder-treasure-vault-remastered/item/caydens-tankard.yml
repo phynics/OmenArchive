@@ -1,0 +1,78 @@
+---
+name: cayden's tankard
+level: 25
+rarity: unique
+type: weapon
+traits:
+- agile
+- artifact
+- divine
+- thrown-20
+physical:
+  bulk: L
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: light hammer
+    category: martial
+    damage: 1d6 bludgeoning
+    group: hammer
+    runes:
+      potency: 4
+      property:
+      - '@item.returning?source=paizo-pathfinder-gm-core'
+      - '@item.shockwave?source=paizo-pathfinder-gm-core'
+      striking: 3
+    specific: true
+description: 'This ordinary-looking silver tankard functions as a +4 major striking
+  returning shockwave light hammer when wielded as a weapon. Imbued with Cayden Cailean''s
+  courage, you are immune to fear effects. Any liquid poured into the tankard transforms
+  into a strong, alcoholic ambrosia that remains contained safely within until you
+  drink it. Drinking the ambrosia Activates the tankard, with one of the following
+  effects. If you aren''t the one blessed to borrow the tankard, you are [Drained
+  4](omen://condition/drained?source=paizo-pathfinder-player-core) and [Enfeebled
+  4](omen://condition/enfeebled?source=paizo-pathfinder-player-core) while holding
+  it, and its magic doesn''t function for you.
+
+  **Activate** [reaction] \(manipulate\)
+
+  **Trigger** You are targeted or included in the area of a fear effect
+
+  **Effect** Calmly swigging a drink on the battlefield turns your foe''s attempt
+  to frighten you against them. The fear effect is counteracted for all targets, and
+  the creature that created the effect must attempt a saving throw as if it alone
+  were the original target of the effect.
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** You drink from the tankard, ending the controlled, [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core),
+  [Immobilized](omen://condition/immobilized?source=paizo-pathfinder-player-core),
+  [Paralyzed](omen://condition/paralyzed?source=paizo-pathfinder-player-core), [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core),
+  and slowed conditions on yourself and creatures of your choice within 120 feet of
+  you, as well as anything giving such targets a circumstance penalty to Speed. Any
+  effect causing these conditions ends, and if the source of the effect is an item,
+  that item can''t produce the effect for 1 week, provided it is of a level lower
+  than the tankard''s. If a target needs to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  an effect imposing any of these conditions, it automatically does so on its next
+  attempt. You can Activate this ability even if one of the listed conditions would
+  normally prevent you from doing so \(such as paralyzed\).
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You enhance yourself with a shard of Cayden''s divine fortune and cast
+  indestructibility.
+
+  **Destruction** If an unholy creature carries Cayden''s Tankard into the Starstone
+  Cathedral, drinks from it, and returns outside with it, the tankard shatters.'
+mechanicsScope: builder
+foundryID: LMKw9PCVGeZy7knY
+rules:
+- key: immunity-fear
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: fear

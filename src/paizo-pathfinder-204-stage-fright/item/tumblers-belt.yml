@@ -1,0 +1,52 @@
+---
+name: tumbler's belt
+level: 13
+rarity: unique
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 3000 gp
+  usage: worn-belt
+description: 'This sparkling purple belt was made for the youngest member of a family
+  of jugglers and tumblers who traveled with the Crascondo Company. The thought was
+  this would allow the child to safely participate with their elder siblings and cousins,
+  but the belt found itself being "loaned" more and more often to dare-taking elders
+  in the troupe. The tumbler''s belt grants a +2 item bonus to Acrobatics checks,
+  and whenever you critically succeed at a check to [Tumble Through](omen://action/tumble-through?source=paizo-pathfinder-player-core),
+  you gain a +10-foot item bonus to your Speed until the end of your turn. While wearing
+  the tumbler''s belt, you''re not [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  while you [Balance](omen://action/balance?source=paizo-pathfinder-player-core).
+
+  **Activate—Land With Grace** [reaction]
+
+  **Frequency** once per day
+
+  **Trigger** You''re falling
+
+  **Effect** Treat your fall as if it were 120 feet shorter. Regardless of whether
+  you take damage or not from the fall, you land on your feet.'
+mechanicsScope: builder
+foundryID: i8VDsM0MRVpqC8zu
+rules:
+- key: acrobatics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 2
+    type: item
+- key: acrobatics-balance-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: You're not off-guard while you Balance.
+    when: to Balance
+- key: acrobatics-tumble-through-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: On a critical success, you gain a +10-foot item bonus to your Speed until
+      the end of your turn.
+    when: to Tumble Through

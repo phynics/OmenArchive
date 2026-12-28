@@ -1,0 +1,52 @@
+---
+name: suit of false impression
+level: 6
+rarity: common
+type: armor
+traits:
+- comfort
+- illusion
+- invested
+- magical
+- visual
+physical:
+  bulk: L
+  price: 200 gp
+details:
+  armor:
+    acBonus: 0
+    base: explorer's clothing
+    category: unarmored
+    checkPenalty: 0
+    dexterityCap: 5
+    group: cloth
+    runes:
+      potency: 1
+    specific: true
+    speedPenalty: 0
+    strength: 0
+description: 'This +1 explorer''s clothing is a simple, practical, and unassuming
+  two-piece outfit. The comfortable fabric is enchanted with illusory magic to make
+  it look as if the wearer is wearing heavy armor \(as illusory disguise\). While
+  wearing the suit, you gain a +1 item bonus to Deception checks to Impersonate someone
+  who would normally wear heavy armor.
+
+  **Activate—Faux Bulwark** [one-action] \(concentrate, emotion, fear, mental, visual\)
+
+  **Frequency** once per day
+
+  **Effect** You strike an intimidating pose that causes enemies to fear your supposedly
+  heavily armored form. Each foe in a 15-foot emanation who can see you must attempt
+  a DC 22 Will saving throw. On a failure, they''re [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  \([Frightened 2](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  on a critical failure\).'
+mechanicsScope: builder
+foundryID: slzJdwOimxyENTcY
+rules:
+- key: deception-item-bonus-impersonate-suit-false
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: item
+    when: to Impersonate someone who would normally wear heavy armor

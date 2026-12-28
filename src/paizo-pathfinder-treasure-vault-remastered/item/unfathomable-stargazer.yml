@@ -1,0 +1,52 @@
+---
+name: unfathomable stargazer
+level: 15
+rarity: rare
+type: equipment
+traits:
+- cursed
+- magical
+physical:
+  bulk: '1'
+  usage: held-in-one-hand
+description: An unfathomable stargazer is a handheld brass telescope etched with constellations,
+  the patterns of which form bizarre, shifting runes. You can observe the night sky
+  with an unfathomable stargazer, however, the constellations you glimpse through
+  the telescope distort with expanding and contracting fields of darkness among them.
+  You use Occultism instead of Perception or Astronomy Lore when observing the skies
+  with this item, and gain a +2 item bonus on all checks to do so. Once you use it,
+  it fuses to you, and you must succeed at a DC 35 Will save to use another device
+  to observe the stars, including your naked eyes. The telescope imposes a –4 circumstance
+  penalty to Survival checks to [Sense Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core)
+  or navigate. If you critically fail this Survival check, you're subjected to [Warp
+  Mind](omen://spell/warp-mind?source=paizo-pathfinder-player-core) \(DC 34 Will save\)
+  as you glimpse something horrifying and alien amid the darkness.
+mechanicsScope: builder
+foundryID: 7YkaMoB3YfYRZ21G
+rules:
+- key: survival-circumstance-penalty-sense-direction-navigate
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: -4
+    type: circumstance
+    when: to Sense Direction or navigate
+- key: occultism-item-bonus-when-observing-night-sky
+  effect: core/add-modifier@2
+  inputs:
+    target: occultism
+    amount: 2
+    type: item
+    when: when observing the night sky with it
+- key: perception-and-skills-note
+  effect: core/add-note
+  inputs:
+    target: [perception, skills]
+    text: You use Occultism instead of Perception or Astronomy Lore.
+    when: when observing the night sky with it
+- key: survival-note
+  effect: core/add-note
+  inputs:
+    target: survival
+    text: On a critical failure, you're subjected to warp mind (DC 34 Will save).
+    when: to Sense Direction or navigate

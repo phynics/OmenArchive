@@ -1,0 +1,62 @@
+---
+name: purloining cloak
+level: 18
+rarity: rare
+type: equipment
+traits:
+- apex
+- intelligent
+- invested
+- magical
+physical:
+  bulk: L
+  price: 24000 gp
+  usage: worn-cloak
+description: '**Perception** +30; precise vision 30 feet, imprecise hearing 30 feet
+
+  **Communication** speech \(Common and two other languages, usually regional and
+  ancestral\)
+
+  **Skills** Society +31, Thievery +31, Underworld Lore +31
+
+  **Int** +5, Wis +5, Cha +5
+
+  **Will** +30
+
+  Each purloining cloak is a [Mercurial Mantle](omen://item/mercurial-mantle?source=paizo-pathfinder-impossible-magic)
+  once worn by a legendary thief or two. The cloak became infused with a daredevil
+  spirit and a penchant for high-stakes thievery. If its owner isn''t willing to partake
+  in such activities, the cloak tries to convince them to sell or give it to someone
+  who will. A purloining cloak can use tendrils of its cloth to attempt Thievery checks
+  to Palm an Object or [Steal](omen://action/steal?source=paizo-pathfinder-player-core),
+  proudly offering you its loot later. In addition to those of a mercurial mantle,
+  a purloining cloak has the following activations.
+
+  **Activate** [two-actions] \(concentrate\)
+
+  **Effect** The cloak casts 2nd-rank [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  on you, usually to your specifications. However the cloak can choose the appearance
+  of the illusion for you.
+
+  **Activate** [one-action] \(concentrate\)
+
+  **Effect** The cloak assesses the price of valuables it can see. This valuation
+  doesn''t include the value of features the cloak can''t discern, such as magical
+  properties.'
+apex: dexterity
+mechanicsScope: builder
+foundryID: q11aZe8Gc09QkP0y
+rules:
+- key: acrobatics-and-stealth-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [acrobatics, stealth]
+    amount: 3
+    type: item
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against attacks from reactions triggered by your movement

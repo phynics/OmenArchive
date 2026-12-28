@@ -1,0 +1,32 @@
+---
+name: battle medic's baton
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 60 gp
+  usage: held-in-one-hand
+description: 'This short bronze rod has the form of a serpent coiled around it. While
+  you hold it, you gain a +1 item bonus to Medicine checks.
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per hour
+
+  **Requirements** You have the [Battle Medicine](omen://feat/battle-medicine?source=paizo-pathfinder-player-core)
+  action
+
+  **Effect** You use Battle Medicine. The target is temporarily immune to your Battle
+  Medicine for 1 hour instead of 1 day.'
+mechanicsScope: builder
+foundryID: 8kv4fmpE1geu4bFx
+rules:
+- key: medicine-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 1
+    type: item

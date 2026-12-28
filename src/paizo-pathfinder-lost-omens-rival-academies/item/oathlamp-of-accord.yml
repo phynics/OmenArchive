@@ -1,0 +1,36 @@
+---
+name: oathlamp of accord
+level: 3
+rarity: rare
+type: equipment
+traits:
+- light
+- magical
+- mental
+physical:
+  bulk: L
+  price: 50 gp
+  usage: held-in-one-hand
+description: 'This hooded lantern takes the form of a translucent prism. It functions
+  as a normal [Hooded Lantern](omen://item/lantern-hooded?source=paizo-pathfinder-player-core),
+  except that it isn''t fueled by oil, but by oaths. While you''re holding the lantern,
+  you gain a +1 item bonus to Diplomacy checks.
+
+  **Activate—Announce Oath** [reaction] \(light, mental\)
+
+  **Trigger** You make a promise in good faith
+
+  **Effect** The oathlamp of accord sheds light without consuming fuel until the promise
+  you made is broken or fulfilled. The GM adjudicates whether a spoken promise is
+  broken or fulfilled. This light and the shutters to conceal it work as normal for
+  a hooded lantern. Any creature in the light of the oathlamp becomes aware of the
+  contents of the oath, along with who made it and how long ago.'
+mechanicsScope: builder
+foundryID: ladz0husmGO1ZYZi
+rules:
+- key: diplomacy-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: item

@@ -1,0 +1,37 @@
+---
+name: kinetic wraps of strength (greater)
+level: 18
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 19000 gp
+  usage: worn-gloves
+description: 'These tightly woven strips strengthen the hands and arms, allowing for
+  the wearer to increase their application of force while lifting heavy loads, and
+  shoving past blockades. Promise sculptors primarily use them to handle large blocks
+  of stone, moving them around as they prepare to carve them. You gain a +3 item bonus
+  to Athletics checks to [Force Open](omen://action/force-open?source=paizo-pathfinder-player-core),
+  [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core), and
+  [Shove](omen://action/shove?source=paizo-pathfinder-player-core).
+
+  **Activate—Burst of Might** [free-action] \(fortune, manipulate\)
+
+  **Frequency** once per day
+
+  **Trigger** You attempt an Athletics check to Force Open, Reposition, or Shove
+
+  **Effect** You roll the skill check twice and take the better result.'
+mechanicsScope: builder
+foundryID: aiYkIeEfbuO8bvXx
+rules:
+- key: athletics-item-bonus-force-open-reposition
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 3
+    type: item
+    when: to Force Open, Reposition or Shove

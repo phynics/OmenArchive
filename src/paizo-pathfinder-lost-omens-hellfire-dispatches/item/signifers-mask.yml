@@ -1,0 +1,39 @@
+---
+name: signifer's mask
+level: 0
+rarity: uncommon
+type: equipment
+physical:
+  bulk: '0'
+  usage: worn-mask
+description: This mask is often devoid of eyeholes or other decorative features. The
+  mask doesn't obscure your vision, though it makes it impossible for others to see
+  your eyes. While wearing your signifer's mask, you gain a +1 circumstance bonus
+  to Deception checks to [Lie](omen://action/lie?source=paizo-pathfinder-player-core),
+  Intimidation checks to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core),
+  and Deception DCs against [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Deception DC is a note on Deception;
+  the DC doesn't include it.
+foundryID: XlmoKh60WMF9ou3J
+rules:
+- key: deception-circumstance-bonus-lie
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: to Lie
+- key: intimidation-circumstance-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: to Coerce
+- key: deception-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You have a +1 circumstance bonus to your Deception DC against Sense Motive.

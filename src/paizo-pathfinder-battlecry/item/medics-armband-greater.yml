@@ -1,0 +1,47 @@
+---
+name: medic's armband (greater)
+level: 10
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 900 gp
+  usage: worn
+description: 'You wear this white armband with a bright blue symbol identifying you
+  as a combat medic. You gain a +1 item bonus to Diplomacy checks to change the attitudes
+  of diseased, poisoned, and [Wounded](omen://condition/wounded?source=paizo-pathfinder-player-core)
+  creatures.
+
+  You gain a +2 item bonus to Medicine checks to [Administer First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core)
+  and [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core).
+
+  **Activate—Do No Harm** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** An enemy within 30 feet targets you with a Strike or a spell that deals
+  damage
+
+  **Effect** Your armband glows, showing that you''re here as a medic and not as a
+  combatant. Both you and the triggering enemy take a –8 status penalty to damage
+  rolls until the end of your next turn.'
+mechanicsScope: builder
+foundryID: IwDKK7t6yz0Q8I62
+rules:
+- key: diplomacy-item-bonus-change-attitude-diseased-poisoned-wounded-creature
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: item
+    when: to change the attitude of a diseased, poisoned or wounded creature
+- key: medicine-item-bonus-administer-first-aid-treat-wounds
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 2
+    type: item
+    when: to Administer First Aid or Treat Wounds

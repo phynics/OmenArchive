@@ -1,0 +1,35 @@
+---
+name: cassisian helmet
+level: 6
+rarity: common
+type: equipment
+traits:
+- holy
+- invested
+- magical
+physical:
+  bulk: L
+  price: 225 gp
+  usage: worn-headwear
+description: 'A small, feathered wing is attached to either side of this ornate brass
+  helmet. A visor on the front lowers to cover your face. While wearing the cassisian
+  helmet, you gain a +1 status bonus to AC and saves against unholy creatures and
+  effects.
+
+  **Activate** [two-actions] \(concentrate, holy, manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** Lowering the visor, you send out eye beams that deal your choice of 2d6
+  cold or 2d6 fire damage \(DC 20 basic Reflex save\) to all creatures in a 15-foot
+  line.'
+mechanicsScope: builder
+foundryID: YBKhjWqFuvgkArba
+rules:
+- key: armor-class-and-saving-throws-status-bonus-against
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 1
+    type: status
+    when: against an unholy creature or effect

@@ -1,0 +1,48 @@
+---
+name: mantle of amazing health
+level: 19
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: L
+  price: 40000 gp
+  usage: worn-cloak
+description: 'This ragged cloak doesn''t appear to be anything special at first glance,
+  seemingly made from mangy black bear fur with various rings of blackened iron piercing
+  the edge of the skin. While somewhat off-putting, the mantle grants a +2 status
+  bonus to all Fortitude saving throws against disease and poison. When you invest
+  the mantle, you either increase your Constitution modifier by 1 or increase it to
+  +4, whichever would give you a higher value.
+
+  **Activate** [reaction] \(manipulate\)
+
+  **Frequency** once per round
+
+  **Trigger** You take damage
+
+  **Effect** Drawing the cloak around you, you reduce the damage taken by 10.
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** If you''re currently afflicted by a poison or a disease, you can hold
+  the cloak tight to your body and immediately attempt a saving throw to end the effect.
+  If that saving throw succeeds, you end the effect of either the poison or disease
+  no matter the stage of the affliction. Furthermore, you gain immunity to that poison
+  or disease for 24 hours.'
+apex: constitution
+mechanicsScope: builder
+foundryID: aJ3mYuV0rjFBPOsg
+rules:
+- key: fortitude-status-bonus-against-disease-or-poison
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 2
+    type: status
+    when: against a disease or poison effect

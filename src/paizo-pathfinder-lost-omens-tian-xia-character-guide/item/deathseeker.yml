@@ -1,0 +1,58 @@
+---
+name: deathseeker
+level: 8
+rarity: common
+type: weapon
+traits:
+- agile
+- deadly-d8
+- finesse
+- magical
+physical:
+  bulk: L
+  price: 500 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    category: martial
+    damage: 1d4 piercing
+    group: knife
+    runes:
+      potency: 1
+      property:
+      - '@item.wounding?source=paizo-pathfinder-gm-core'
+      striking: 1
+    specific: true
+description: 'A hauntingly beautiful and masterfully crafted blade, this +1 striking
+  wounding kris has been whet with the spilled blood of its creator, imbuing violent
+  intent within its crimson curves. When you critically succeed at a Strike made with
+  a deathseeker, the target feels the blade''s unbridled bloodlust trying to consume
+  it and must attempt a DC 24 Will save; this effect has the incapacitation trait.
+
+  **Critical Success** The target is unaffected and is temporarily immune for 24 hours.
+
+  **Success** The target takes an additional 1 persistent bleed damage, and the DC
+  for recovering from persistent bleed damage is 17, or 12 with particularly effective
+  assistance.
+
+  **Failure** As success, except the target is also [Confused](omen://condition/confused?source=paizo-pathfinder-player-core)
+  for 1 round. It gets a flat check to recover from this confusion when it critically
+  succeeds at a Strike against another creature or reduces another living being to
+  0 Hit Points, but not when it takes damage.
+
+  **Critical Failure** As success, except the target is also confused for 3 rounds.
+  It gets a flat check to recover from this confusion when it critically succeeds
+  at a Strike against another creature or reduces another living being to 0 Hit Points,
+  but not when it takes damage.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: VYmdcWj6VmUrTxJI
+rules:
+- key: strike-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: On a critical success with the deathseeker, the target must attempt a DC
+      24 Will save against its bloodlust (incapacitation).

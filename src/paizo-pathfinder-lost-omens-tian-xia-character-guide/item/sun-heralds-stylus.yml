@@ -1,0 +1,40 @@
+---
+name: sun herald's stylus
+level: 14
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 4000 gp
+  usage: held-in-one-hand
+description: 'This writing instrument was made from the spur of one of the giant divine
+  roosters that heralds the presence of Shizuru. While you hold it, you gain a +2
+  item bonus to Calligraphy Lore and Medicine checks.
+
+  **Activate—Rejuvenating Ink** [two-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** Drawing a circle on the ground with your stylus, you cast [Field of Life](omen://spell/field-of-life?source=paizo-pathfinder-player-core)
+  centered on yourself.
+
+  **Craft Requirements** The feathers must be plucked from a living divine rooster
+  or given by the bird to a chosen mortal.'
+mechanicsScope: builder
+foundryID: tULEDu1O4fzhyBeB
+rules:
+- key: medicine-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 2
+    type: item
+- key: skills-item-bonus-calligraphy-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: item
+    when: with Calligraphy Lore

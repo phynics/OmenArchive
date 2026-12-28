@@ -1,0 +1,66 @@
+---
+name: boughshatter
+level: 13
+rarity: uncommon
+type: weapon
+traits:
+- earth
+- magical
+- poison
+- versatile-p
+physical:
+  bulk: '1'
+  price: 2875 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: morningstar
+    category: simple
+    damage: 1d6 bludgeoning
+    group: club
+    runes:
+      potency: 2
+      striking: 2
+    specific: true
+description: 'The spikes of this +2 greater striking standard-grade adamantine morningstar
+  have a faintly green shimmer, as if resembling Ayrzul''s crystalline teeth. The
+  weapon vibrates briefly when first drawn in or carried into a radioactive area,
+  with the intensity of the vibration correlating to the radioactivity''s strength.
+  While you carry Boughshatter, you gain a +4 status bonus to saving throws against
+  radiation, including Ayrzul''s Blight.
+
+  **Activate—Splintering Strike** [two-actions] \(manipulate\)
+
+  **Frequency** Once per minute
+
+  **Effect** Make a Strike with the morningstar that deals an extra die of weapon
+  damage. If you make this Strike against a fungus, plant, or creature with the wood
+  trait, the Strike ignores 10 points of the target''s resistances to bludgeoning
+  and piercing damage, if any. By damaging such a creature, the morningstar causes
+  the target''s flesh to explode in a shower of splinters that affect a 30-foot cone
+  originating from the target''s space, dealing 8d6 piercing damage to creatures in
+  the area \(DC 30 basic Reflex save\). You and the target are unaffected by these
+  splinters.
+
+  **Activate—Absorb Corruption** [reaction] \(concentrate\)
+
+  **Frequency** Once per day
+
+  **Trigger** You take poison or void damage;
+
+  **Effect** You channel some of the toxic energy into Boughshatter, granting the
+  weapon the effects of either a [Decaying](omen://item/decaying?source=paizo-pathfinder-gm-core)
+  weapon rune, [Grievous](omen://item/grievous?source=paizo-pathfinder-gm-core) weapon
+  rune, or [Wounding](omen://item/wounding?source=paizo-pathfinder-gm-core) weapon
+  rune for 1 minute. While under this effect, the morningstar glows with dim green
+  light in a 20-foot radius.'
+mechanicsScope: builder
+foundryID: DGehMCf2XViTvBDu
+rules:
+- key: saving-throws-status-bonus-using-radiation
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 4
+    type: status
+    when: against radiation

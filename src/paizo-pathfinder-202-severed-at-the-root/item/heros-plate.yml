@@ -1,0 +1,52 @@
+---
+name: hero's plate
+level: 10
+rarity: rare
+type: armor
+traits:
+- bulwark
+- invested
+- magical
+physical:
+  bulk: '4'
+  price: 1000 gp
+details:
+  armor:
+    acBonus: 6
+    base: full plate
+    category: heavy
+    checkPenalty: -3
+    dexterityCap: 0
+    group: plate
+    runes:
+      potency: 1
+      resilient: 1
+    specific: true
+    speedPenalty: -10
+    strength: 4
+description: 'Golden images of heroic deeds decorate the black plates of this +1 resilient
+  full plate. You gain resistance 5 to mental damage and a +1 status bonus to saves
+  against fear.
+
+  **Activate—Personal Legend** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** The scenes depicted on your armor shift and change, making room to accommodate
+  your current heroic feats. You cast [Heroism](omen://spell/heroism?source=paizo-pathfinder-player-core)
+  on yourself.'
+mechanicsScope: builder
+foundryID: qiRJhMvDnuorQZ62
+rules:
+- key: saving-throws-status-bonus-against-fear
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against a fear effect
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: 5

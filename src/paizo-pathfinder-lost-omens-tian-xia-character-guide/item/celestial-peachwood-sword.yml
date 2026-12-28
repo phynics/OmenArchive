@@ -1,0 +1,61 @@
+---
+name: celestial peachwood sword
+level: 17
+rarity: rare
+type: weapon
+traits:
+- agile
+- finesse
+- holy
+- magical
+- versatile-s
+- vitality
+physical:
+  bulk: L
+  price: 15000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: shortsword
+    category: martial
+    damage: 1d6 piercing
+    group: sword
+    runes:
+      potency: 3
+      property:
+      - '@item.holy?source=paizo-pathfinder-gm-core'
+      - '@item.vitalizing?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: 'From blade to pommel, this sword is carved from a branch of the now-extinct
+  celestial peach tree. The blade of this +3 greater striking holy vitalizing peachwood
+  shortsword has ancient runes that can permanently destroy the most powerful undead—if
+  you are willing to pay the price.
+
+  An undead creature of 12th level or lower that takes damage from a Strike with the
+  sword takes 10d6 vitality damage with a DC 35 basic Fortitude save. This damage
+  is separate from the Strike itself and isn''t included in any effect based on the
+  Strike''s damage.
+
+  **Activate—Violent Exorcism** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You critically hit an undead creature with the sword
+
+  **Effect** The creature must succeed at a DC 35 Fortitude save or be destroyed.
+  If the undead fails its saving throw and is destroyed, you suffer a backlash, taking
+  1d6 void damage per level of the destroyed undead.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: TKvAPv3jgv4l143r
+rules:
+- key: strike-damage-undead-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: A creature damaged by a Strike with the celestial peachwood sword takes
+      10d6 vitality damage (DC 35 basic Fortitude save), separate from the Strike.
+    when: against an undead creature of 12th level or lower

@@ -1,0 +1,45 @@
+---
+name: shacklebreaker
+level: 4
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 100 gp
+  usage: worn
+description: 'This bracelet has three charms depicting a dagger, a shield, and a rose.
+  While wearing this bracelet, you gain a +1 item bonus to Thievery checks. Whenever
+  you roll a success to free someone from manacles, it counts as two successes \(three
+  on a critical success\).
+
+  **Activate—No Chains** [reaction] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Trigger** A creature attempts to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  you
+
+  **Requirements** You are aware of the creature and aren''t [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+
+  **Effect** The bracelet yanks your body in one direction, attempting to throw off
+  your attacker''s grip. You gain a +1 circumstance bonus to your Fortitude DC against
+  the triggering Grapple.'
+mechanicsScope: builder
+foundryID: DdxmBp8ULtLESATE
+rules:
+- key: thievery-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: 1
+    type: item
+- key: thievery-note-free-someone-from-manacles
+  effect: core/add-note
+  inputs:
+    target: thievery
+    text: A success to free someone from manacles counts as two successes (three on
+      a critical success).
+    when: to free someone from manacles

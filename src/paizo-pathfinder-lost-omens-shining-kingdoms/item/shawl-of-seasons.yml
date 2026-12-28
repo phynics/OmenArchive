@@ -1,0 +1,53 @@
+---
+name: shawl of seasons
+level: 5
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 150 gp
+  usage: worn
+description: "This woven shawl changes its color, material, and abilities with the
+  seasons. In its usual state, it reflects the current season of the environment the
+  wearer is in. The handsome embroidery grants you a +2 item bonus to Diplomacy checks
+  to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core).\n**Activate—Change
+  of Seasons** 10 minutes \\(concentrate\\)\n**Frequency** once per day\n**Effect**
+  You arrange the shawl on your shoulders to gain the benefits of a season of your
+  choice until your next daily preparations. If the season you choose is the current
+  season, you also gain a +1 item bonus to Fortitude saving throws.\n\t•\t**Spring**
+  The shawl becomes smooth silk covered in delicate flowers. You gain a +5-foot item
+  bonus to your Speed.\n\t•\t**Summer** The shawl becomes light cotton with the hues
+  of fresh grass. You're protected from the effects of severe heat.\n\t•\t**Fall**
+  The shawl becomes thin leather with an ombre of red and orange leaves. You treat
+  falls as 10 feet shorter.\n\t•\t**Winter** The shawl becomes warm wool as white
+  as snow. You're protected from the effects of severe cold."
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: What the shawl gives in summer, fall and winter, such as protection
+  from severe cold, is not applied yet.
+foundryID: o8l0mvCHAnQUfD6o
+rules:
+- key: diplomacy-item-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: to Make an Impression
+- key: fortitude-item-bonus-while-shawl-shows-current-season-after
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: item
+    when: while the shawl shows the current season after Change of Seasons
+- key: speed-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: item
+    when: while the shawl shows spring

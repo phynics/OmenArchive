@@ -1,0 +1,63 @@
+---
+name: anima robe
+level: 15
+rarity: unique
+type: equipment
+traits:
+- illusion
+- invested
+- magical
+physical:
+  bulk: L
+  price: 6500 gp
+  usage: worn-garment
+description: 'This robe was the favored garment of the legendary Ekujae hero, Iyalirrin.
+  When the draconic god Dahak threatened destruction, Iyalirrin was the primary architect
+  of a powerful ritual to banish him called the anima invocation. Iyalirrin and many
+  others were forced to sacrifice themselves to empower this ritual, but he ensured
+  his Anima Robe remained in good hands before he did so. Since then, the Anima Robe
+  has been worn by dozens of elven occultists and bards who have traveled Golarion
+  and beyond. The Anima Robe has remained in the care of Queen Telandia for only the
+  past few dozen years.
+
+  While wearing the Anima Robe, you gain a +2 item bonus to Diplomacy checks made
+  to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  and to all Performance checks. You also gain resistance 10 to mental damage.
+
+  **Activate—Who Am I?** [one-action] \(concentrate, illusion, manipulate, visual\)
+  With a toss of the robe''s hood, you cast a 3rd-rank [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  on yourself.
+
+  **Activate—Who Are We?** [one-action] \(concentrate, illusion, manipulate, visual\)
+
+  **Frequency** once per day
+
+  **Effect** With a whirl of the robe''s hem, you cast a 7th-rank [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core).
+
+  **Activate—Who Are They?** [one-action] \(auditory, concentrate, illusion, manipulate,
+  olfactory, visual\)
+
+  **Frequency** once per day
+
+  **Effect** With a swish of the robe''s sleeve, you cast a 7th-rank [Illusory Creature](omen://spell/illusory-creature?source=paizo-pathfinder-player-core).'
+mechanicsScope: builder
+foundryID: OKJYb2UuJ1aAKlJ3
+rules:
+- key: diplomacy-item-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: to Make an Impression
+- key: performance-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: 10

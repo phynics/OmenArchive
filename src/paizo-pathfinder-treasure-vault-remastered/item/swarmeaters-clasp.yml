@@ -1,0 +1,34 @@
+---
+name: swarmeater's clasp
+level: 8
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 460 gp
+  usage: worn
+description: 'A swarmeater''s clasp features carved reliefs of verminous, swarming
+  creatures. When you wear the clasp, you gain resistance 10 to physical damage from
+  swarm creatures.
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Requirements** a swarm creature is within your reach
+
+  **Effect** You thrust your hand into the swarm, draw forth a squirming mass of vermin,
+  and devour it. You recover 3d10 + 8 Hit Points and deal the same amount of bludgeoning
+  damage to the swarm. The Hit Point recovery is a vitality healing effect.'
+mechanicsScope: builder
+foundryID: dPQhe0tAa5LkPFoW
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 10
+    when: against swarm creatures

@@ -1,0 +1,63 @@
+---
+name: crimson bluff
+level: 15
+rarity: rare
+type: weapon
+traits:
+- agile
+- finesse
+- illusion
+- magical
+- twin
+physical:
+  bulk: L
+  price: 6500 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: sawtooth saber
+    category: advanced
+    damage: 1d6 slashing
+    group: sword
+    runes:
+      potency: 2
+      property:
+      - '@item.grievous?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: 'This +2 greater striking grievous sawtooth saber has a red hilt and
+  a purple-black blade. Favored by Red Mantis assassins who enjoy using illusions
+  to confound their targets, a crimson bluff constantly flickers and flashes, creating
+  brief afterimages that can be quite distracting. If you use a crimson bluff as part
+  of a gesture when you [Create A Diversion](omen://action/create-a-diversion?source=paizo-pathfinder-player-core),
+  you gain a +2 item bonus to your Deception check.
+
+  **Activate—Shimmer Step** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You cast [Blur](omen://spell/blur?source=paizo-pathfinder-player-core)
+  and then you Step or Stride.
+
+  **Activate—Swap Places** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Requirements** You are under the effects of blur
+
+  **Trigger** An enemy would hit you with a melee Strike
+
+  **Effect** You swiftly dodge to the side as a momentary image of yourself manifests
+  to distract the foe. The triggering Strike uses the outcome for one degree of success
+  worse than the result of the attack roll. The duration of your blur effect is reduced
+  by 2 rounds.'
+mechanicsScope: builder
+foundryID: TD44V3u77AMbOnTo
+rules:
+- key: deception-item-bonus-create-diversion-with-crimson-bluff-as
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: item
+    when: to Create a Diversion with the crimson bluff as part of your gesture

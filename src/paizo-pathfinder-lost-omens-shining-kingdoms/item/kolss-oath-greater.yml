@@ -1,0 +1,45 @@
+---
+name: kols's oath (greater)
+level: 11
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- magical
+physical:
+  bulk: L
+  price: 1400 gp
+  usage: etched-onto-clan-dagger
+details:
+  equipment:
+    base: kols's oath
+    rune:
+      onto: weapon
+description: 'This filigree grants you, as the clan dagger''s owner, a +2 item bonus
+  to Society checks and to Diplomacy checks to Request. Additionally, once per day,
+  the filigree symbol can be activated to compel an enemy to act.
+
+  **Activate—Vow Unbreakable** [one-action] \(auditory, concentrate, linguistic, mental\)
+
+  **Frequency** once per day
+
+  **Effect** You command a creature within 30 feet to Stride away from you, drop [Prone](omen://condition/prone?source=paizo-pathfinder-player-core),
+  or release one item it''s holding. The creature can choose to perform that action
+  as the first action on its next turn; if it doesn''t, it takes 8d6 mental damage
+  \(DC 28 basic Will save\).'
+mechanicsScope: builder
+foundryID: BuQsMeD7IP4mvDCQ
+rules:
+- key: society-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: society
+    amount: 2
+    type: item
+- key: diplomacy-item-bonus-request
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: to Request

@@ -1,0 +1,42 @@
+---
+name: warding statuette
+level: 7
+rarity: common
+type: equipment
+traits:
+- force
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 325 gp
+  usage: affixed-to-armor-or-weapon
+description: "This small figurine is carved from soapstone in the shape of a deity
+  or guardian, facing both front and back to indicate unflagging vigilance. The spell
+  attack modifier of any spell cast by activating this item is +13.\n\t•\t**Armor**
+  You gain resistance 1 against ranged weapon attacks.\n\t•\t**Weapon** When you hit
+  with a Strike using the affixed weapon, or when a spell effect you created by activating
+  the statuette hits with a Strike, you can choose a creature adjacent to the creature
+  that was hit. That creature gains a +1 status bonus to AC until the start of your
+  next turn. No more than one creature can benefit from this each turn.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Shield](omen://spell/shield?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Spiritual Armament](omen://spell/spiritual-armament?source=paizo-pathfinder-player-core)."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: SW6JVF5SP59W8B0Q
+rules:
+- key: attack-rolls-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you hit with the affixed weapon, one creature adjacent to the target
+      gains a +1 status bonus to AC until your next turn, once per turn.
+    when: while affixed to a weapon
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 1
+    when: against ranged weapon attacks while affixed to armor

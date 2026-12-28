@@ -1,0 +1,47 @@
+---
+name: zetogeki hide armor
+level: 8
+rarity: uncommon
+type: armor
+traits:
+- earth
+- invested
+- magical
+physical:
+  bulk: '2'
+  price: 500 gp
+details:
+  armor:
+    acBonus: 3
+    base: hide armor
+    category: medium
+    checkPenalty: -2
+    dexterityCap: 2
+    group: leather
+    runes:
+      potency: 1
+      property:
+      - '@item.energy-resistant?source=paizo-pathfinder-gm-core'
+    specific: true
+    speedPenalty: -5
+    strength: 2
+description: 'This +1 fire-resistant hide armor is adorned with the shale-like scales
+  of the zetogeki, a giant reptile that dwells near sites of volcanic activity. Like
+  the armor''s namesake, you can adjust the scales to better absorb kinetic energy
+  at the cost of some mobility.
+
+  **Activate—Shift Scales** [one-action]
+
+  **Frequency** once per day
+
+  **Effect** Until the end of your next turn, you gain resistance 5 to bludgeoning,
+  piercing, and slashing damage, but your Speeds are reduced by 10 feet \(minimum
+  5 feet\).'
+mechanicsScope: builder
+foundryID: LTQDnvgZtY495c3x
+rules:
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 5

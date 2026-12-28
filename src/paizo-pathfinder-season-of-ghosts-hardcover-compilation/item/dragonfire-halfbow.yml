@@ -1,0 +1,52 @@
+---
+name: dragonfire halfbow
+level: 12
+rarity: uncommon
+type: weapon
+traits:
+- deadly-d10
+- fire
+- magical
+- propulsive
+physical:
+  bulk: '1'
+  price: 1800 gp
+  usage: held-in-one-or-more-hands
+details:
+  weapon:
+    base: composite shortbow
+    category: martial
+    damage: 1d6 piercing
+    group: bow
+    range: 60
+    reload: '0'
+    runes:
+      potency: 2
+      striking: 1
+    specific: true
+description: 'Crafted by layering bamboo with strips of sliced scales harvested from
+  a fire-breathing dragon, this bow has a significant draw strength. This design is
+  commonly seen in Hongal, as the shorter limb allows for easier maneuvering on horseback.
+  While the wielder of this +2 striking composite shortbow is mounted, they apply
+  the bow''s item bonus to Nature checks to [Command](omen://action/command-an-animal?source=paizo-pathfinder-player-core)
+  their mount.
+
+  **Activate—Dragon''s Arrow** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You draw the bow back to its maximum draw length without nocking an arrow,
+  and as you release the string, the dragonfire halfbow casts [Fireball](omen://spell/fireball?source=paizo-pathfinder-player-core)
+  \(heightened to 5th rank; DC 29 basic Reflex save\), targeted at a point of your
+  choosing within the spell''s range. You and your mount are immune to the effects
+  of this fireball.'
+mechanicsScope: builder
+foundryID: ergvi4pLRMndtiQj
+rules:
+- key: nature-item-bonus-command-mount-while-mounted
+  effect: core/add-modifier@2
+  inputs:
+    target: nature
+    amount: 2
+    type: item
+    when: to Command your mount while mounted

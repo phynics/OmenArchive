@@ -1,0 +1,30 @@
+---
+name: bedroll of deep slumber
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 50 gp
+  usage: held-in-two-hands
+description: This bedroll is made of especially fine cotton, stuffed with goose down,
+  and the hem is inscribed with the sigils of the Dreamlands. If you fall asleep in
+  the bedroll, you gain 5 temporary Hit Points that last while you sleep and for 1
+  minute after you wake up, as well as a +1 status bonus to saves against mental effects
+  that occur while you are asleep, such as the [Nightmare](omen://spell/nightmare?source=paizo-pathfinder-player-core)
+  spell.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The 5 temporary Hit Points you gain when you fall asleep in it
+  are not noted on the sheet.
+foundryID: NDoHsLu2FYjafFRa
+rules:
+- key: saving-throws-status-bonus-against-mental-effect-while-asleep-in
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against a mental effect while you are asleep in the bedroll

@@ -1,0 +1,39 @@
+---
+name: mask of allure
+level: 18
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: L
+  price: 24000 gp
+  usage: worn-mask
+description: "This mask appears to be a pool of mirrored, shifting silver adhered
+  to a thin metal plate. When you place it against your face, it melds to the shape
+  of your head. The material is breathable and light, and does not obscure vision.
+  You gain a +2 item bonus to Deception, Diplomacy, Intimidation, and Performance
+  checks while wearing the mask.\nWhen you invest the mask, you either increase your
+  Charisma modifier by 1 or increase it to +4, whichever would give you a higher value.\n**Activate—Shine
+  of Silver** [free-action] \\(concentrate, visual\\)\n**Frequency** once per day\n**Trigger**
+  You attempt a Deception, Diplomacy, Intimidation, or Performance check\n**Effect**
+  You gain a +4 status bonus to the triggering check. This ability has no effect if
+  you're under the effects of a disguise that hides the mask of allure. Depending
+  on the skill used, the mirrored silver transforms into one of the following appearances.\n\t•\t**Deception**
+  A swirl of silver, which entirely obscures and conceals your normal features.\n\t•\t**Diplomacy**
+  A kind, gentle, and inviting expression.\n\t•\t**Intimidation** An exaggerated visage
+  of horror that shocks viewers into paying attention.\n\t•\t**Performance** A humanoid
+  face, the mouth cracked wide with a comedic smile or a tragic frown, depending on
+  the nature of the performance."
+apex: charisma
+mechanicsScope: builder
+foundryID: hL6z9KnndTO2L12f
+rules:
+- key: deception-and-diplomacy-more-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy, intimidation, performance]
+    amount: 2
+    type: item

@@ -1,0 +1,23 @@
+---
+name: basic face mask
+level: 0
+rarity: common
+type: equipment
+physical:
+  bulk: '0'
+  price: 3 sp
+  usage: worn
+description: This simple cloth mask, sewn to closely fit your face, is fastened by
+  two sets of strings drawn across your face and secured behind your head. While wearing
+  the mask, you gain a +1 item bonus on any initial saves to avoid contracting airborne
+  diseases, such as choking death or tuberculosis.
+mechanicsScope: builder
+foundryID: IGgK7NAdfyAPm8V0
+rules:
+- key: fortitude-and-will-more-item-bonus-airborne-disease
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against contracting an airborne disease, on the initial save

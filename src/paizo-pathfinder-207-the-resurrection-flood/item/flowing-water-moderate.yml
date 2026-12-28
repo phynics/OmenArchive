@@ -1,0 +1,34 @@
+---
+name: flowing water (moderate)
+level: 7
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 320 gp
+  usage: tattooed-on-body
+description: 'The Flood Truce is a season of relative peace, and this tattoo of a
+  river can soothe your temper when you might otherwise lash out. You gain a +1 item
+  bonus to Diplomacy checks made against orcs who honor the Flood Truce.
+
+  **Activate—Embody the Truce** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** A mental effect would compel you to harm an ally or bystander
+
+  **Effect** Attempt a counteract check with a counteract rank of 4 to end the effect.'
+mechanicsScope: builder
+foundryID: jNuPjthEfk31Ewhb
+rules:
+- key: diplomacy-item-bonus-against-orc
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: item
+    when: against an orc who honors the Flood Truce

@@ -1,0 +1,48 @@
+---
+name: miniaturization module
+level: 7
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 350 gp
+  usage: worn
+description: 'A miniaturization module is a bulky clockwork belt interwoven with clear
+  rubber tubing. These tubes are filled with distilled liquid magic, which serves
+  as a power source. While wearing a miniaturization module, you gain a +1 item bonus
+  to checks to [Escape](omen://action/escape?source=paizo-pathfinder-player-core).
+
+  **Activate—Miniaturize Me\!** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You instantly shrink, becoming Tiny in size. Your equipment shrinks with
+  you but returns to its original size if removed. While Tiny, your reach changes
+  to 0 feet. You remain Tiny for 10 minutes, but you can Dismiss this effect.
+
+  **Activate—Miraculous Escape** [reaction]
+
+  **Frequency** once per hour
+
+  **Trigger** You become [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core),
+  [Immobilized](omen://condition/immobilized?source=paizo-pathfinder-player-core),
+  or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core)
+
+  **Effect** You instinctively trigger the miniaturization module and wiggle free,
+  then move and grow larger, seemingly escaping in a flicker of motion. You become
+  Tiny, then attempt to Escape the triggering effect, gaining a +4 circumstance bonus
+  to this check. If you successfully Escape, you Step into an adjacent space. Regardless
+  of the result, you then return to your original size.'
+mechanicsScope: builder
+foundryID: 6BGlAjt37jE4a6st
+rules:
+- key: attack-rolls-and-acrobatics-and-athletics-item-bonus-escape
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    amount: 1
+    type: item
+    when: to Escape

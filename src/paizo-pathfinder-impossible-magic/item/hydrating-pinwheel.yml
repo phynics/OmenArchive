@@ -1,0 +1,35 @@
+---
+name: hydrating pinwheel
+level: 7
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+- water
+physical:
+  bulk: '0'
+  price: 350 gp
+  usage: affixed-to-armor-or-weapon
+description: "Clear streams of water have been magically solidified into a glimmering,
+  iridescent pinwheel that looks as fragile as glass. When affixed, it spins gently
+  without a breeze.\n\t•\t**Armor** You gain resistance 3 to persistent acid damage
+  and persistent fire damage.\n\t•\t**Weapon** After you cast a water spell by Activating
+  the enduring helix, your Strikes with the weapon deal 1d4 persistent cold damage
+  until the end of your next turn.\n**Activate** Cast a Spell\n**Effect** You cast
+  Rousing Splash."
+mechanicsScope: builder
+foundryID: 6KSvDOocytrgkRDb
+rules:
+- key: resistance-persistent-acid
+  effect: core/add-resistance@4
+  inputs:
+    type: acid
+    value: 3
+    when: against persistent damage while affixed to armor
+- key: resistance-persistent-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 3
+    when: against persistent damage while affixed to armor

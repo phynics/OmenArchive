@@ -1,0 +1,35 @@
+---
+name: bellows pipes
+level: 5
+rarity: uncommon
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 140 gp
+  usage: held-in-two-hands
+description: 'Smaller than breath-powered bagpipes, the uilleann pipes are worked
+  using a set of elbow bellows, and the pipes are made from finely carved bone. This
+  bagpipe grants you a +1 item bonus to Performance checks while playing music with
+  the instrument.
+
+  **Activate—Hand Chords** [two-actions] \(auditory, concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You execute a complex set of complementary arpeggios for dramatic effect.
+  You and all allies within a 15-foot emanation gain a +1 status bonus to the next
+  attack roll, Perception check, saving throw, or skill check you attempt before the
+  end of your next turn. Each target chooses which roll to use the bonus on before
+  rolling.'
+mechanicsScope: builder
+foundryID: rpJkRikW4wYibApn
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: item
+    when: while playing music with the instrument

@@ -1,0 +1,49 @@
+---
+name: dragon rune bracelet
+level: 11
+rarity: common
+type: equipment
+traits:
+- focused
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 1400 gp
+  usage: worn
+description: 'A dragon rune bracelet is a gold bangle formed around the scale of a
+  famous dragon. The bracelet is etched with esoteric symbols or words in Draconic
+  that indicate kinship with dragons. As many types of dragon rune bracelet exist
+  as there are types of dragons, though bracelets associated with uncommon or rare
+  dragons have the same rarity as the dragon.
+
+  While wearing a dragon rune bracelet, you gain a +2 item bonus to Diplomacy checks
+  while interacting with dragons of the same type as the bracelet''s scale \(such
+  as red dragons or cloud dragons\). You also gain a +2 item bonus to saving throws
+  against fear effects from any kind of dragon.
+
+  **Activate** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** You gain 1 Focus Point, which you can spend only to cast a sorcerer draconic
+  bloodline spell. If not used by the end of your turn, this Focus Point is lost.
+
+  **Craft Requirements** You are a sorcerer of a draconic bloodline.'
+mechanicsScope: builder
+foundryID: BagxmaKWmG5SYdFV
+rules:
+- key: saving-throws-item-bonus-against-fear-from-dragon
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: against a fear effect from a dragon
+- key: diplomacy-item-bonus-against-dragon-using-same
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: while interacting with a dragon of the scale's type

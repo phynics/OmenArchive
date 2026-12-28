@@ -1,0 +1,46 @@
+---
+name: taleteller's ring
+level: 9
+rarity: rare
+type: equipment
+traits:
+- cursed
+- invested
+- magical
+physical:
+  bulk: '0'
+  usage: worn-ring
+description: Smiling faces are inscribed about this silver band. You become a fluent
+  weaver of fictions, gaining a +2 item bonus to Deception checks to [Lie](omen://action/lie?source=paizo-pathfinder-player-core),
+  Deception DCs against [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core),
+  and Performance checks for storytelling. Whenever you're under suspicion or being
+  questioned by an authority figure, you find yourself compulsively spinning absurd,
+  tall tales that are so unconvincing that they make you look guilty even when you're
+  innocent. The ring's bonuses vanish, and any listener can quickly determine you're
+  lying. Nevertheless, you're completely unable to be honest in such situations.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 item bonus to your Deception DC is a note on Deception;
+  the DC doesn't include it.
+foundryID: XQFEjwQUCXl68Pva
+rules:
+- key: deception-item-bonus-lie
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: item
+    when: to Lie
+- key: performance-item-bonus-tell-story
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: to tell a story
+- key: deception-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You have a +2 item bonus to your Deception DC against Sense Motive. The
+      ring's bonuses vanish while an authority figure suspects or questions you.

@@ -1,0 +1,43 @@
+---
+name: jyoti's feather (greater)
+level: 14
+rarity: common
+type: equipment
+traits:
+- healing
+- magical
+- spellheart
+- vitality
+physical:
+  bulk: '0'
+  price: 4100 gp
+  usage: affixed-to-armor-or-weapon
+description: "A jyoti's feather is a shimmering red-and-gold feather that seems almost
+  metallic, although it's delicate and flexible to the touch. Though most aren't made
+  from true jyoti feathers, as the reclusive outsiders avoid visitors from the Universe,
+  the creatures' connection to life energy lent these spellhearts their name.\n\t•\t**Armor**
+  You gain a +3 item bonus to saving throws against death effects and void energy.\n\t•\t**Weapon**
+  The weapon has the [Vitalizing](omen://item/vitalizing?source=paizo-pathfinder-gm-core)
+  rune while the feather is affixed.\n**Activate** Cast a Spell\n**Effect** You cast
+  [Stabilize](omen://spell/stabilize?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 5th-rank [Vital Beacon](omen://spell/vital-beacon?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Healing Well](omen://spell/healing-well?source=paizo-pathfinder-impossible-magic)"
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: GtSPUCDpIMUEq9B0
+rules:
+- key: saving-throws-item-bonus-against-death-effect-void-energy
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 3
+    type: item
+    when: against a death effect or void energy while affixed to armor
+- key: strike-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The weapon has the vitalizing rune.
+    when: while affixed to a weapon

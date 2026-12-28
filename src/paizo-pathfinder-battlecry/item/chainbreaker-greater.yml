@@ -1,0 +1,46 @@
+---
+name: chainbreaker (greater)
+level: 12
+rarity: uncommon
+type: weapon
+traits:
+- fatal-d10
+- magical
+physical:
+  bulk: '1'
+  price: 1750 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: pick
+    category: martial
+    damage: 1d6 piercing
+    group: pick
+    runes:
+      potency: 2
+      striking: 1
+    specific: true
+description: 'The head of this +2 striking pick is adorned with a detailed etching
+  of an eagle with outstretched wings. When you use it to Strike an unattended object
+  whose intended purpose is to restrain or confine, such as a pair of manacles or
+  the bars of a prison cell, you ignore the first 10 points of the object''s Hardness.
+
+  **Activate—Liberating Strike** [two-actions]
+
+  **Frequency** once per day
+
+  **Effect** You Strike a creature with the chainbreaker. If you hit and deal damage,
+  one [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core) or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core)
+  ally within 60 feet of the target can use a reaction to attempt to [Escape](omen://action/escape?source=paizo-pathfinder-player-core).'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: hgyktS6n2t5MztjW
+rules:
+- key: strike-damage-note-against-unattended-object-meant-to-restrain
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The chainbreaker ignores the first 10 points of the object's Hardness.
+    when: against an unattended object meant to restrain or confine

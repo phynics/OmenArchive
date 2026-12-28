@@ -1,0 +1,45 @@
+---
+name: jug of fond remembrance
+level: 4
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '0'
+  price: 75 gp
+  usage: held-in-one-hand
+description: 'This large jug always seems to contain just enough of the holder''s
+  favorite alcohol to share with a friend. As long as you''re holding the jug, you
+  gain a +1 circumstance bonus to Diplomacy checks. If you share a sip of the liquor
+  from the jug with a creature, you gain a +2 circumstance bonus to your next Diplomacy
+  check to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  or [Request](omen://action/request?source=paizo-pathfinder-player-core) something
+  from that creature any time within the next month.
+
+  **Activate** [one-action] \(manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** You take a long swig on the jug and then [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about a creature you can see, with a +2 circumstance bonus to the check. If you
+  fail but don''t critically fail this check, you get a success instead. You''re then
+  [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core) for
+  3 rounds.'
+mechanicsScope: builder
+foundryID: jOulX8kWlCF5Dveg
+rules:
+- key: diplomacy-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+- key: diplomacy-circumstance-bonus-make-impression-request-from-someone
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to your next Make an Impression or Request with someone who shared the jug,
+      within a month

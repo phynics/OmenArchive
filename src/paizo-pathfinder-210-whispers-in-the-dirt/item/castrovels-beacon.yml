@@ -1,0 +1,63 @@
+---
+name: castrovel's beacon
+level: 14
+rarity: unique
+type: weapon
+traits:
+- deadly-d8
+- disarm
+- finesse
+- magical
+physical:
+  bulk: '1'
+  price: 4500 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: rapier
+    category: martial
+    damage: 1d6 piercing
+    group: sword
+    runes:
+      potency: 2
+      property:
+      - '@item.brilliant?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: 'The tip of this +2 greater striking brilliant standard-grade cold iron
+  rapier shines with a flickering sheen of green light that mimics the glittering
+  appearance of Castrovel in the night sky. The carrier of Castrovel''s Beacon instinctively
+  knows Castrovel''s position in the sky even if it hasn''t actually yet risen into
+  view, which grants the wielder a +2 item bonus to [Sense Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core)
+  when using the stars to orient themself. Additionally, the weapon grants a +2 item
+  bonus to all saving throws against effects that cause the [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  or [Blinded](omen://condition/blinded?source=paizo-pathfinder-player-core) conditions.
+
+  When its brilliant rune is activated, the counteract rank is 6 and the counteract
+  modifier is +21.
+
+  **Activate—Starlight Burst** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You cast [Vibrant Pattern](omen://spell/vibrant-pattern?source=paizo-pathfinder-player-core)
+  from Castrovel''s Beacon as a 6th-rank arcane spell with a DC 31 Will save. Creatures
+  with the elf trait are immune to Starlight Burst, and creatures with the demon trait
+  take a –2 item penalty on all Will saves against the effect.'
+mechanicsScope: builder
+foundryID: y5ibQXac9BbzrYoT
+rules:
+- key: survival-item-bonus-sense-direction
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 2
+    type: item
+    when: to Sense Direction using the stars
+- key: saving-throws-item-bonus-against-dazzled-or-blinded
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: against an effect that would make you dazzled or blinded

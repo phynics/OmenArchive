@@ -1,0 +1,43 @@
+---
+name: trudd's strength
+level: 5
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- magical
+physical:
+  bulk: L
+  price: 160 gp
+  usage: etched-onto-clan-dagger
+details:
+  equipment:
+    rune:
+      onto: weapon
+description: 'This filigree depiction of a warhammer in front of a kite-shaped shield
+  grants you a +1 item bonus to Athletics checks and to Intimidation checks to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core).
+  Additionally, once per day, the filigree symbol can be activated to protect your
+  allies.
+
+  **Activate—Protect the Clan\!** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** Protective energy releases in a 10-foot emanation, granting a +1 status
+  bonus to Armor Class to all allies within the area. The bonus lasts for 1 minute.'
+mechanicsScope: builder
+foundryID: I8XecIUYhwagAnXv
+rules:
+- key: athletics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+- key: intimidation-item-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: to Coerce

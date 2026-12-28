@@ -1,0 +1,37 @@
+---
+name: boozy bottle
+level: 5
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 140 gp
+  usage: tattooed-on-body
+description: 'This tattoo depicts a container of alcohol, traditionally a small, uncorked
+  brown bottle. You gain a +1 item bonus to saving throws against poison.
+
+  **Activate** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You fail \(but don''t critically fail\) an initial saving throw against
+  a poison, or you gain persistent poison damage
+
+  **Effect** You pick your poison. Calling out the name of a drink as though ordering
+  at a bar, you negate the triggering poison. Instead, you become slightly drunk.
+  For 10 minutes you''re [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  and gain a +1 item bonus to saving throws against fear.'
+mechanicsScope: builder
+foundryID: Lj6diNjoD5ilz7jd
+rules:
+- key: saving-throws-item-bonus-against-poison
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against a poison effect

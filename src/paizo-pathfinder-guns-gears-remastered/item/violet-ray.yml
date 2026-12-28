@@ -1,0 +1,45 @@
+---
+name: violet ray
+level: 12
+rarity: rare
+type: equipment
+physical:
+  bulk: '2'
+  price: 1893 gp
+  usage: held-in-two-hands
+description: 'One of the many wondrous devices brought into the world by Stasian technology
+  is the seemingly miraculous violet ray. Physicians claim it anything from headaches
+  to heartburn, or nausea to deafness, all with an easy and painless treatment. The
+  device is a glass vacuum with an insulated handle connected to a small Stasian coil.
+  When powered, the glass tube fills with purple light and becomes warm to the touch.
+  Pressing the tube to one''s body is said to increase blood flow, eliminate toxins,
+  and many other beneficial effects. A violet ray functions as a [Healer''s Toolkit](omen://item/healers-toolkit?source=paizo-pathfinder-player-core)
+  and provides a +2 item bonus to Medicine checks to [Administer First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core),
+  [Treat Disease](omen://action/treat-disease?source=paizo-pathfinder-player-core),
+  [Treat Poison](omen://action/treat-poison?source=paizo-pathfinder-player-core),
+  or [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core).
+
+  **Activate—Electric Love** [three-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You apply the violet ray to an adjacent creature and attempt to counteract
+  the [Blinded](omen://condition/blinded?source=paizo-pathfinder-player-core), [Clumsy](omen://condition/clumsy?source=paizo-pathfinder-player-core),
+  [Confused](omen://condition/confused?source=paizo-pathfinder-player-core), [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core),
+  [Drained](omen://condition/drained?source=paizo-pathfinder-player-core), [Enfeebled](omen://condition/enfeebled?source=paizo-pathfinder-player-core),
+  [Sickened](omen://condition/sickened?source=paizo-pathfinder-player-core), or [Stupefied](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  condition with a counteract rank of 6 and a counteract modifier of +22, using the
+  source of the condition to determine the condition''s counteract rank and DC. If
+  the condition was caused by an ongoing effect and you don''t remove that effect,
+  the condition returns after 1 minute. Each use of this ability can only counteract
+  a single condition.'
+mechanicsScope: builder
+foundryID: pXOPMJC9NAuwXz3w
+rules:
+- key: medicine-item-bonus-treat-wounds-administer-first
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 2
+    type: item
+    when: to Treat Wounds, Administer First Aid, Treat Disease or Treat Poison

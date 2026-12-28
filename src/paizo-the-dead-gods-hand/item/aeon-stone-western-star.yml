@@ -1,0 +1,34 @@
+---
+name: aeon stone (western star)
+level: 6
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 225 gp
+  usage: worn
+description: 'This blue crystal is cut in the shape of a five-pointed star. A western
+  star aeon stone must be activated to provide a benefit. The resonant power grants
+  you a +1 item bonus to Deception checks.
+
+  **Activate—Illusory Disguise** [two-actions] \(concentrate, illusion, manipulate,
+  visual\)
+
+  **Frequency** once per day
+
+  **Effect** The western star aeon stone casts a 1st-rank [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  to your specifications. If you so choose, the disguise obscures any aeon stones
+  orbiting your head, rendering them invisible until the activation ends.'
+mechanicsScope: builder
+foundryID: V5kv7e1r2qV2k3lf
+rules:
+- key: deception-item-bonus-while-slotted-in-wayfinder
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: item
+    when: while the stone is slotted in a wayfinder

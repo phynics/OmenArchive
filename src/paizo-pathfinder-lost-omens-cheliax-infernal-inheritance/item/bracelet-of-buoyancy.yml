@@ -1,0 +1,36 @@
+---
+name: bracelet of buoyancy
+level: 3
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 50 gp
+  usage: worn
+description: 'This bracelet resembles a string of pearls filled with swirling air,
+  making you more buoyant. While wearing the bracelet, you gain a +1 item bonus to
+  Athletics checks to Swim.
+
+  **Activate—Float** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Requirements** You''re submerged in water or another liquid
+
+  **Effect** You rapidly surface, rising 60 feet at the end of each of your turns.
+  Once you reach the liquid''s surface, you can''t dive or sink for the next 10 minutes,
+  and a creature that attempts to pull you beneath the surface must first succeed
+  at a DC 17 Athletics check.'
+mechanicsScope: builder
+foundryID: R1NuaPMcEP4rHBhU
+rules:
+- key: athletics-item-bonus-swim
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Swim

@@ -1,0 +1,41 @@
+---
+name: resonating fork (major)
+level: 12
+rarity: common
+type: equipment
+traits:
+- magical
+- sonic
+- spellheart
+physical:
+  bulk: '0'
+  price: 1800 gp
+  usage: affixed-to-armor-or-weapon
+description: "This two-pronged fork of metal emits a constant low hum, vibrating slightly
+  when touched. The spell attack modifier of any spell cast by activating this item
+  is +19, and the spell DC is 29.\n\t•\t**Armor** You gain resistance 10 to sonic
+  damage and a +2 item bonus to saving throws against effects with the auditory or
+  sonic trait.\n\t•\t**Weapon** After you cast a sonic spell by activating the fork,
+  the weapon reverberates with trapped sound waves. Your next Strike causes the target
+  to be [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core)
+  for 1 minute if it hits \\(or for 1 hour on a critical hit\\). If you don't make
+  a Strike by the end of your next turn, the sound waves dissipate with no effect.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Bullhorn](omen://spell/bullhorn?source=paizo-pathfinder-player-core-2).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Noise Blast](omen://spell/noise-blast?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Painful Vibrations](omen://spell/painful-vibrations?source=paizo-pathfinder-impossible-magic)."
+mechanicsScope: builder
+foundryID: Shbg6XeBx94DXbcd
+rules:
+- key: saving-throws-item-bonus-against-auditory-sonic-effect-affixed
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: against an auditory or sonic effect while affixed to armor
+- key: resistance-sonic
+  effect: core/add-resistance@4
+  inputs:
+    type: sonic
+    value: 10
+    when: while affixed to armor

@@ -1,0 +1,51 @@
+---
+name: mariner’s mien (lesser)
+level: 8
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 425 gp
+  usage: worn-mask
+description: 'The swirls on this wooden mask—often worn by Mordant Censors—move and
+  shift, reflecting the shape of the nearest currents. Wearing the mask grants you
+  a +1 item bonus to Sailing Lore and Survival checks. In addition, it allows you
+  to pilot a boat with simply a thought. When you pilot a vehicle, you can keep both
+  hands free and Drive from any location on the vehicle.
+
+  **Activate—Set the Course** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Requirements** You are aboard a vehicle
+
+  **Effect** You become [Quickened](omen://condition/quickened?source=paizo-pathfinder-player-core)
+  for 1 minute or until you leave the vehicle, whichever comes first, and can use
+  the extra action to Take Control of the vehicle or, if you''re already piloting
+  it, Drive or Stop the vehicle.'
+mechanicsScope: builder
+foundryID: KpXVjLp5JroHDz4v
+rules:
+- key: survival-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: item
+- key: skills-item-bonus-with-sailing-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: with Sailing Lore
+- key: skills-note-pilot-vehicle
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: When you pilot a vehicle, you can keep both hands free and Drive from any
+      location on it.
+    when: to pilot a vehicle

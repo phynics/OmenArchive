@@ -1,0 +1,30 @@
+---
+name: all-seeing eye
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 50 gp
+  usage: affixed-to-armor-or-weapon
+description: "This glass eyeball is slightly uncanny due to the two brightly colored
+  crystal irises it sports on opposing sides. It helps combatants see their foes even
+  in the darkest of situations.\n\t•\t**Armor** You gain resistance 2 to damage from
+  illusion effects.\n\t•\t**Weapon** \\(fortune\\) After you cast a light spell by
+  Activating the eye, your own eyesight sharpens until the end of your next turn.
+  If you fail the flat check to target a [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  or [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core) opponent
+  with a Strike with the weapon, you can reroll it and take the new result.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Light](omen://spell/light?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: 183Vw2yy4sRqYRe3
+rules:
+- key: resistance-illusion
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 2
+    when: against damage from illusion effects while affixed to armor

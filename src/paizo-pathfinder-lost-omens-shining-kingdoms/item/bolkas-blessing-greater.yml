@@ -1,0 +1,42 @@
+---
+name: bolka's blessing (greater)
+level: 11
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- magical
+physical:
+  bulk: L
+  price: 1400 gp
+  usage: etched-onto-clan-dagger
+details:
+  equipment:
+    base: bolka's blessing
+    rune:
+      onto: weapon
+description: 'This filigree grants you a +2 item bonus to Diplomacy checks and to
+  Perception checks to [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core).
+  Additionally, once per day, the filigree symbol can be activated for a healing effect.
+
+  **Activate—Gift of Life** [one-action] \(concentrate, healing, vitality\)
+
+  **Frequency** once per day
+
+  **Effect** You regain 6d10 Hit Points.'
+mechanicsScope: builder
+foundryID: mcBXIHJGVQrbDLxi
+rules:
+- key: diplomacy-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+- key: perception-item-bonus-sense-motive
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: item
+    when: to Sense Motive

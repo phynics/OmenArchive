@@ -1,0 +1,50 @@
+---
+name: laboratory coat
+level: 9
+rarity: common
+type: armor
+traits:
+- comfort
+- invested
+- magical
+physical:
+  bulk: L
+  price: 700 gp
+details:
+  armor:
+    acBonus: 0
+    base: explorer's clothing
+    category: unarmored
+    checkPenalty: 0
+    dexterityCap: 5
+    group: cloth
+    runes:
+      potency: 1
+      property:
+      - '@item.slick?source=paizo-pathfinder-gm-core'
+      resilient: 1
+    specific: true
+    speedPenalty: 0
+    strength: 0
+description: 'This off-white laboratory coat is +1 resilient slick explorer''s clothing
+  with many pockets and a stitched-on utility belt to hold useful tools. It was designed
+  by a scholarly inventor who had a penchant for risky experiments. This coat grants
+  the wearer a +2 item bonus to Crafting checks and an escape route should one''s
+  experiments go awry.
+
+  **Activate—Quick Escape** [two-actions] \(concentrate, manipulate, teleportation\)
+
+  **Frequency** once per day
+
+  **Effect** You tap a magical button and utter the code word to instantly transport
+  yourself and any items you''re wearing and holding from your current space to an
+  unoccupied space within 20 feet of you that you can see.'
+mechanicsScope: builder
+foundryID: 5Be4sNTgLQDKe7xm
+rules:
+- key: crafting-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: 2
+    type: item

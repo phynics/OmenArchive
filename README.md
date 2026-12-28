@@ -13,6 +13,7 @@ The archive contains comprehensive game records curated from official Paizo Rema
   - *Pathfinder Player Core 2* (`paizo-pathfinder-player-core-2`)
   - *Pathfinder GM Core* (`paizo-pathfinder-gm-core`)
   - *Pathfinder Howl of the Wild* (`paizo-pathfinder-howl-of-the-wild`)
+  - The equipment and spells of 49 more books, from *Treasure Vault (Remastered)* to the Adventure Paths. A book that lacks other kinds of record names them under `incompleteFamilies` in its `publication.yml`.
 - **13 Resource Families**:
   - `action`: Basic, skill, and specialized combat actions.
   - `ancestry`: Character ancestries, physical traits, features, and heritages.

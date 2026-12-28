@@ -1,0 +1,57 @@
+---
+name: runic skullcap
+level: 15
+rarity: rare
+type: equipment
+traits:
+- divine
+- focused
+- invested
+- mythic
+physical:
+  bulk: '0'
+  price: 6000 gp
+  usage: worn-headwear
+description: "This silver skullcap is etched with snake patterns and a single Sihedron
+  rune. The skullcap grants a +2 item bonus to Arcana and Religion checks. If a check
+  is attempted to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about rune magic or Lissala, the wearer treats the results of a failure or critical
+  failure as one degree of success better.\n**Activate—Rewards of Service** [free-action]
+  \\(concentrate\\)\n**Frequency** once per day\n**Effect** Gain 1 Focus Point, which
+  you can spend only to cast a cleric domain spell for a domain belonging to Lissala.
+  Lissala's domains are ambition, duty, fate, and knowledge. If you don't spend this
+  point by the end of this turn, it is lost.\n**Activate—Rewards of Rule** 1 minute
+  \\(concentrate\\)\n**Requirements** You have master or legendary proficiency in
+  Arcana\n**Effect** Spend 1 Mythic Point when you invest the runic skullcap. Until
+  the next time you invest the skullcap, you can also use the Focus Point granted
+  by Rewards of Service to cast a focus spell from the runelord wizard school.\n\t•\t**Envy:**
+  [Cutting Eye](omen://spell/cutting-eye?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Greed:**
+  [Precious Gleam](omen://spell/precious-gleam?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Sloth:**
+  [Reclined Apport](omen://spell/reclined-apport?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Gluttony:**
+  [All-Encompassing Hunger](omen://spell/all-encompassing-hunger?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Lust:**
+  [Heart's Hook](omen://spell/hearts-hook?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Pride:**
+  [Crescent Scepter](omen://spell/crescent-scepter?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t**Wrath:**
+  [Vengeful Glare](omen://spell/vengeful-glare?source=paizo-pathfinder-lost-omens-rival-academies)"
+mechanicsScope: builder
+foundryID: 5QE6CzD1DCnb6fLl
+rules:
+- key: arcana-and-religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [arcana, religion]
+    amount: 2
+    type: item
+- key: arcana-note-recall-knowledge-about-rune
+  effect: core/add-note
+  inputs:
+    target: arcana
+    text: If you fail or critically fail to Recall Knowledge about rune magic or Lissala,
+      you get one degree of success better.
+    when: to Recall Knowledge about rune magic or Lissala
+- key: religion-note-recall-knowledge-about-rune
+  effect: core/add-note
+  inputs:
+    target: religion
+    text: If you fail or critically fail to Recall Knowledge about rune magic or Lissala,
+      you get one degree of success better.
+    when: to Recall Knowledge about rune magic or Lissala

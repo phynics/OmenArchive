@@ -1,0 +1,41 @@
+---
+name: schematic scanner
+level: 6
+rarity: uncommon
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 230 gp
+  usage: held-in-one-hand
+description: 'A schematic scanner is a complex brass device featuring multiple mounted
+  lenses, clamps, and apertures. A schematic scanner can hold the formulas for items
+  as if it were a formula book with unlimited capacity. You can add a formula to the
+  schematic scanner using the Store Schematics activation. A schematic scanner grants
+  you a +2 item bonus to Crafting checks to craft an item whose formula is stored
+  in the schematic scanner.
+
+  **Activate—Store Schematics** [three-actions] \(manipulate\)
+
+  You place the written formula for an item into the schematic scanner and view it
+  through the mounted lenses, magically storing a copy of the formula inside the schematic
+  scanner.
+
+  **Activate—Reverse Engineer Schematics** \(manipulate\)
+
+  You place an item in front of the schematic scanner, then view the item through
+  the mounted lenses, magically learning the formula for the targeted item, without
+  disassembling or causing harm to the item, and storing the formula in the schematic
+  scanner. Reverse engineering a formula in this way takes 10 minutes and doesn''t
+  cost any gold.'
+mechanicsScope: builder
+foundryID: 0X1s1F8HmEXu3vEj
+rules:
+- key: crafting-item-bonus-craft-item-whose-formula-schematic-scanner
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: 2
+    type: item
+    when: to Craft an item whose formula the schematic scanner holds

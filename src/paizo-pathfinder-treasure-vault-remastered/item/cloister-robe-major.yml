@@ -1,0 +1,60 @@
+---
+name: cloister robe (major)
+level: 19
+rarity: common
+type: armor
+traits:
+- divine
+- focused
+- invested
+physical:
+  bulk: L
+  price: 32000 gp
+details:
+  armor:
+    acBonus: 0
+    base: explorer's clothing
+    category: unarmored
+    checkPenalty: 0
+    dexterityCap: 5
+    group: cloth
+    runes:
+      potency: 3
+      resilient: 2
+    specific: true
+    speedPenalty: 0
+description: 'The most devoted, cloistered clerics wear a cloister robe. Decorations
+  symbolic of a specific deity adorn the robe, and the robe''s colors and the complexity
+  of its construction fit the deity''s outlook. The robe serves as a religious symbol
+  of that deity, and it doesn''t need to be wielded to provide that benefit.
+
+  The robe is +3 greater resilient explorer''s clothing and grants a +2 item bonus
+  to Religion checks. The robe doesn''t grant any benefits to a wearer who doesn''t
+  worship the deity tied to the robe. In addition, when you cast a domain spell from
+  one of the deity''s domains, you gain resistance to damage from divine spells until
+  the end of your next turn. This resistance is equal to half the robe''s level.
+
+  **Activate—Domain Devotion** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** Gain 1 Focus Point, which you can spend only to cast a cleric domain
+  spell for a domain belonging to the deity the vestments are dedicated to. If you
+  don''t spend this point by the end of this turn, it is lost.
+
+  **Craft Requirements** You are a cleric who worships the deity tied to the robe.'
+mechanicsScope: builder
+foundryID: mhCLoihjfhoqpiVp
+rules:
+- key: religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 2
+    type: item
+- key: religion-note
+  effect: core/add-note
+  inputs:
+    target: religion
+    text: The robe gives you no benefit, its bonus to Religion included.
+    when: while you don't worship the robe's deity

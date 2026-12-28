@@ -1,0 +1,42 @@
+---
+name: tradecraft tattoo (greater)
+level: 17
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 13000 gp
+  usage: tattooed-on-body
+description: 'Crafters choose tattoos that represent their dedication and skill in
+  their chosen field. Such tattoos might adorn the arm, fingers, or eyes, and they
+  take the form of artistic patterns or depict tools of the trade, such as anvils,
+  paintbrushes, or trowels. You gain a +3 item bonus to Crafting checks. Furthermore,
+  when you roll a critical failure on a Crafting check to [Earn Income](omen://action/earn-income?source=paizo-pathfinder-player-core),
+  treat it as a failure instead.
+
+  **Activate** 1 minute \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** The tattoo casts [Creation](omen://spell/creation?source=paizo-pathfinder-player-core).
+  You choose the item and its appearance, and whether the spell is 4th or 5th rank.
+  This spell''s duration is unlimited but ends when you Activate the tattoo again.'
+mechanicsScope: builder
+foundryID: 0zBuCoOeNkIwi8bj
+rules:
+- key: crafting-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: 3
+    type: item
+- key: crafting-note
+  effect: core/add-note
+  inputs:
+    target: crafting
+    text: A critical failure is a failure.
+    when: to Earn Income

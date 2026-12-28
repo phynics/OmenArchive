@@ -1,0 +1,34 @@
+---
+name: backfire mantle (greater)
+level: 8
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 430 gp
+  usage: worn-cloak
+description: This vivid red cloak of sturdy fabric is favored by aggressive battle
+  alchemists and mages, as well as those cautious warriors who need to advance into
+  the fray ahead of the blast-happy back line. The mantle interposes to protect you
+  from your own and allies' magic, granting you a +2 circumstance bonus to Reflex
+  saves against your own spells, as well as those of your allies. You also gain resistance
+  10 to splash damage from your own alchemical items and those of your allies.
+mechanicsScope: builder
+foundryID: LD2cFdr3IntL71oP
+rules:
+- key: reflex-circumstance-bonus-against-spell
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 2
+    type: circumstance
+    when: against your own or your allies' spells
+- key: resistance-splash
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 10
+    when: against splash damage from your own or your allies' alchemical items

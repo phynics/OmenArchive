@@ -1,0 +1,52 @@
+---
+name: ghoul stiletto
+level: 3
+rarity: common
+type: weapon
+traits:
+- agile
+- finesse
+- magical
+- thrown-10
+- versatile-s
+physical:
+  bulk: L
+  price: 60 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: dagger
+    category: simple
+    damage: 1d4 piercing
+    group: knife
+    runes:
+      potency: 1
+    specific: true
+description: 'A ghoul stiletto is a +1 dagger wrapped in the still-undead skin of
+  a ghoul. While you wield the dagger, you gain a +1 status bonus to all saves against
+  curses and olfactory effects.
+
+  **Activate** [one-action] \(concentrate, divine, manipulate, olfactory\)
+
+  **Frequency** once per hour
+
+  **Effect** The ghoul stiletto afflicts the next living target struck by the dagger
+  with a terrible wound that emits the foul stench of the grave. The creature emits
+  a stench aura in a 10-foot emanation for 1 minute. During that time, the affected
+  creature, as well as any creature that starts or ends its turn in the aura, must
+  succeed at a DC 17 Fortitude save or become [Sickened 1](omen://condition/sickened?source=paizo-pathfinder-player-core)
+  \(plus [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core) as
+  long as it''s sickened on a critical failure\). A creature that succeeds at its
+  save is temporarily immune to all stench auras for 1 minute.
+
+  **Craft Requirements** The initial raw materials must include skin from a ghoul.'
+mechanicsScope: builder
+foundryID: VOmOhm3Rc3VUkIu0
+rules:
+- key: saving-throws-status-bonus-against-curse
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against a curse or olfactory effect

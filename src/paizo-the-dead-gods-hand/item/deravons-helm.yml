@@ -1,0 +1,40 @@
+---
+name: deravon's helm
+level: 4
+rarity: unique
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 90 gp
+  usage: worn-headwear
+description: 'Deravon''s helm is crafted with crown-like embellishments to give it
+  an unmistakable air of authority. Crafted of gold with silver filigree incorporating
+  images of swords, jewels, and most of all, the Eye of Aroden \(from which the tines
+  of the crown extend\), Deravon''s helm is much lighter than would be expected. Downward
+  swooping guards adorn the sides of the helm while leaving the face fully visible.
+  It grants you a +1 item bonus to Intimidation checks made to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core).
+
+  **Activate—Bow Before Aroden** [two-actions] \(auditory, concentrate, linguistic,
+  mental\)
+
+  **Frequency** once per day
+
+  **Effect** You issue a command to a humanoid within 30 feet to bow down before Aroden''s
+  glory. The targeted creature must make a DC 18 Will save to resist being compelled
+  to drop [Prone](omen://condition/prone?source=paizo-pathfinder-player-core) as its
+  first action on their next turn \(on a critical failure, the target must spend all
+  three actions on its next turn remaining prone\). If the target is a human, they
+  take a –1 status penalty to the save.'
+mechanicsScope: builder
+foundryID: lrqWKtJrjb55iHtw
+rules:
+- key: intimidation-item-bonus-demoralize
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: to Demoralize

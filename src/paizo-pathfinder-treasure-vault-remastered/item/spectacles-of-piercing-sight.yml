@@ -1,0 +1,34 @@
+---
+name: spectacles of piercing sight
+level: 18
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 24000 gp
+  usage: worn-eyepiece
+description: 'With lenses set in a silver frame, spectacles of piercing sight grant
+  you a +3 item bonus to visual Perception checks.
+
+  **Activate** [one-action] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Effect** You can see into and through solid matter for 1 minute. This vision can
+  pierce through solid materials up to 20 feet away as if looking at something in
+  normal light even if no illumination is available. You can see through up to 1 foot
+  of stone, 1 inch of metal, or 3 feet of wood or dirt. A thin sheet of lead blocks
+  this vision entirely.'
+mechanicsScope: builder
+foundryID: uHUQnRGSKy655bTt
+rules:
+- key: perception-item-bonus-for-checks-involve-sight
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 3
+    type: item
+    when: for checks that involve sight

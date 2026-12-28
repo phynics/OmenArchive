@@ -1,0 +1,51 @@
+---
+name: cloister robe (lesser)
+level: 9
+rarity: common
+type: armor
+traits:
+- divine
+- invested
+physical:
+  bulk: L
+  price: 600 gp
+details:
+  armor:
+    acBonus: 0
+    base: explorer's clothing
+    category: unarmored
+    checkPenalty: 0
+    dexterityCap: 5
+    group: cloth
+    runes:
+      potency: 1
+      resilient: 1
+    specific: true
+    speedPenalty: 0
+description: 'The most devoted, cloistered clerics wear a cloister robe. Decorations
+  symbolic of a specific deity adorn the robe, and the robe''s colors and the complexity
+  of its construction fit the deity''s outlook. The robe serves as a religious symbol
+  of that deity, and it doesn''t need to be wielded to provide that benefit.
+
+  The robe is +1 resilient explorer''s clothing and grants a +1 item bonus to Religion
+  checks. The robe doesn''t grant any benefits to a wearer who doesn''t worship the
+  deity tied to the robe. In addition, when you cast a domain spell from one of the
+  deity''s domains, you gain resistance to damage from divine spells until the end
+  of your next turn. This resistance is equal to half the robe''s level.
+
+  **Craft Requirements** You are a cleric who worships the deity tied to the robe.'
+mechanicsScope: builder
+foundryID: gawhJLVsVsUFAPd6
+rules:
+- key: religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 1
+    type: item
+- key: religion-note
+  effect: core/add-note
+  inputs:
+    target: religion
+    text: The robe gives you no benefit, its bonus to Religion included.
+    when: while you don't worship the robe's deity

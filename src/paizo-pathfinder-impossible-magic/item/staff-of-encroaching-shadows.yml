@@ -1,0 +1,37 @@
+---
+name: staff of encroaching shadows
+level: 6
+rarity: uncommon
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 230 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+description: "This obsidian staff is as black as ink, and tendrils of shadow writhe
+  around it. While wielding this staff, you gain a +2 circumstance bonus to Stealth
+  checks while in dim light or darkness.\n**Activate** Cast a Spell\n**Effect** You
+  expend a number of charges from the staff to cast a spell from its list.\n\t•\t**1st**
+  [Grim Tendrils](omen://spell/grim-tendrils?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Darkness](omen://spell/darkness?source=paizo-pathfinder-player-core), [Darkvision](omen://spell/darkvision?source=paizo-pathfinder-player-core),
+  [Feral Shades](omen://spell/feral-shades)\n**Craft Requirements** Supply one casting
+  of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: kC4GmC5IVxO24tbH
+rules:
+- key: stealth-circumstance-bonus-dim-light
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: in dim light or darkness

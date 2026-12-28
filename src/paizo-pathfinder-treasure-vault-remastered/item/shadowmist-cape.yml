@@ -1,0 +1,48 @@
+---
+name: shadowmist cape
+level: 19
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: L
+  price: 40000 gp
+  usage: worn-cloak
+description: 'This black cape flows more like a vaporous liquid than fabric. The cape
+  grants you a +3 item bonus to Stealth checks. When you invest the cape, you either
+  increase your Dexterity modifier by 1 or increase it to +4, whichever would give
+  you a higher value.
+
+  **Activate** [reaction] \(manipulate\)
+
+  **Frequency** once per hour
+
+  **Trigger** A creature misses you with an attack
+
+  **Effect** Attempt a Stealth check against the triggering creature''s Perception
+  DC. If you roll a success, you''re [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core)
+  from that creature until the end of your next turn or until right after you use
+  a hostile action against that creature. If you roll a critical success, you''re
+  hidden from that creature until the end of your next turn, even if you use hostile
+  actions against that creature.
+
+  **Activate** [two-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** With a twirl of the cape, you transform yourself into a puff of gray
+  smoke. You cast [Vapor Form](omen://spell/vapor-form?source=paizo-pathfinder-player-core)
+  on yourself.'
+apex: dexterity
+mechanicsScope: builder
+foundryID: 3HR6rJT9NrIRUwe2
+rules:
+- key: stealth-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 3
+    type: item

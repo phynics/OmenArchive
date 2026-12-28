@@ -1,0 +1,46 @@
+---
+name: bloodline robe
+level: 12
+rarity: common
+type: equipment
+traits:
+- focused
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 2000 gp
+  usage: worn-garment
+description: 'Each bloodline robe has a design that befits a particular sorcerer bloodline,
+  depicting creatures of that bloodline or using styles common among them. You gain
+  a +2 item bonus to each of your bloodline skills.
+
+  **Activate** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Requirements** You''re benefiting from your blood magic effect or gained its benefit
+  earlier this turn
+
+  **Effect** You''re [Quickened](omen://condition/quickened?source=paizo-pathfinder-player-core)
+  on your next turn. You can use the extra action only as part of casting a bloodline
+  spell.
+
+  **Activate** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** You gain 1 Focus Point, which you can use only to cast a sorcerer bloodline
+  spell. If not used by the end of your turn, this Focus Point is lost.
+
+  **Craft Requirements** You are a sorcerer of the bloodline tied to the robe.'
+mechanicsScope: builder
+foundryID: 07Nu4AC0B5CI3zpc
+rules:
+- key: skills-item-bonus-bloodline-skills
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: item
+    when: with your bloodline skills

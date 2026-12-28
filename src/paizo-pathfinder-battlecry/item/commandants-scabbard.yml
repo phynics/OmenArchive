@@ -1,0 +1,50 @@
+---
+name: commandant's scabbard
+level: 17
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: L
+  price: 15000 gp
+  usage: worn
+description: 'Only the leader of an army could wear this diamond and ruby-encrusted
+  scabbard that somehow always remains shiny no matter how terrible the conditions.
+  While wearing the scabbard, you feel exceptionally powerful, and you gain a +3 item
+  bonus to Athletics checks.
+
+  When you invest the scabbard, you either increase your Strength modifier by 1 or
+  increase it to +4, whichever would give you a higher value. The commandant''s scabbard
+  holds one melee weapon of 1 Bulk or lighter. Whenever a weapon is drawn from the
+  scabbard, it gains a +4 status bonus to damage for 1 round.
+
+  **Activate—Commanding Draw** [one-action] \(fortune\)
+
+  **Frequency** once per hour
+
+  **Requirements** You have a weapon sheathed in your commandant''s scabbard
+
+  **Effect** You Interact to draw your weapon from your scabbard and Strike with it.
+  On that Strike, you can roll twice and take the better result.'
+apex: strength
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: Dk7cs7rj82ORgxFg
+rules:
+- key: athletics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 3
+    type: item
+- key: melee-strike-damage-note
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: A weapon drawn from the scabbard gains a +4 status bonus to damage for 1
+      round.

@@ -1,0 +1,32 @@
+---
+name: jolt coil (major)
+level: 12
+rarity: common
+type: equipment
+traits:
+- electricity
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 1750 gp
+  usage: affixed-to-armor-or-weapon
+description: "Contained within this small glass tube is a twisted wire filament crackling
+  with electricity, sending static prickling through the hair of anyone holding it.
+  The spell DC of any spell cast by activating this item is 29.\n\t•\t**Armor** You
+  gain resistance 5 to electricity.\n\t•\t**Weapon** After you cast an electricity
+  spell by activating the coil, your Strikes with the weapon deal an additional 1d8
+  electricity damage until the end of your next turn.\n**Activate** Cast a Spell\n**Effect**
+  You cast [Electric Arc](omen://spell/electric-arc?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Lightning
+  Bolt](omen://spell/lightning-bolt?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Draw the Lightning](omen://spell/draw-the-lightning?source=paizo-pathfinder-impossible-magic)."
+mechanicsScope: builder
+foundryID: TucjFO5NQHvUUc7a
+rules:
+- key: resistance-electricity
+  effect: core/add-resistance@4
+  inputs:
+    type: electricity
+    value: 5
+    when: while affixed to armor

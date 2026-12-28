@@ -1,0 +1,37 @@
+---
+name: chair of inventions
+level: 8
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 875 gp
+  usage: other
+description: 'This wheelchair is outfitted with a variety of tools and devices to
+  assist with the creation and production of a number of mechanical implements. While
+  seated in a chair of inventions, you can use a [Superb Repair Toolkit](omen://item/repair-toolkit-superb?source=paizo-pathfinder-player-core)
+  as though you are wearing it; it doesn''t count against your Bulk limit or maximum
+  worn items.
+
+  **Activate** [one-action] \(concentrate, manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** The chair deploys a complete [Expanded Alchemist''s Lab](omen://item/alchemists-lab-expanded?source=paizo-pathfinder-player-core).
+  The chair is immobile while this lab is deployed, but levers and gears in the chair
+  allow you to easily retrieve and access everything you need from both the attached
+  superb repair toolkit and the deployed lab to Craft. This setup is highly efficient
+  and gives you a +2 circumstance bonus to [Earn Income](omen://action/earn-income?source=paizo-pathfinder-player-core)
+  using Crafting.'
+mechanicsScope: builder
+foundryID: mb59fHB9IPExjqam
+rules:
+- key: crafting-item-bonus-repair-seated-chair
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: 1
+    type: item
+    when: to Repair while seated in the chair

@@ -1,0 +1,50 @@
+---
+name: pilferer's gloves
+level: 17
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: L
+  price: 15000 gp
+  usage: worn-gloves
+description: 'Made of soft and subtle black leather, these gloves fit tightly but
+  aren''t uncomfortable and don''t impede your sense of touch. As long as you''re
+  trained in Thievery while wearing these gloves, you''re always considered one skill
+  rank higher than your actual rank. If you possess a Legendary skill rank in Thievery,
+  you gain a +2 item bonus to Thievery checks instead. When you invest the gloves,
+  you either increase your Dexterity modifier by 1 or increase it to +4, whichever
+  would give you a higher value.
+
+  **Activate** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You fail or critically fail a Thievery skill check
+
+  **Effect** If you failed the Thievery skill check, you succeed at that check instead.
+  If you critically failed, you fail instead.'
+apex: dexterity
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The higher Thievery rank it gives you is a note on Thievery; your
+  Thievery modifier doesn't include it.
+foundryID: JnNZjAk32269e8VO
+rules:
+- key: thievery-note
+  effect: core/add-note
+  inputs:
+    target: thievery
+    text: You're considered one skill rank higher than your actual rank.
+    requires: (and (gte $.skills.thievery.rank trained) (lt $.skills.thievery.rank
+      legendary))
+- key: thievery-item-bonus-legendary
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: 2
+    type: item
+    requires: (gte $.skills.thievery.rank legendary)

@@ -1,0 +1,35 @@
+---
+name: token of salt and earth
+level: 6
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 225 gp
+  usage: worn
+description: 'This charm is usually worn around the neck or hanging from a belt. It
+  consists of a three-part hourglass with individual glass bulbs filled with sea salts,
+  charcoal ash, and minute slivers of silver. It grants the wearer a +1 item bonus
+  to Stealth checks to Hide and Sneak from creatures with the unholy trait.
+
+  **Activate—Hide from the Hateful** [two-actions] \(illusion, manipulate, occult,
+  subtle\)
+
+  **Frequency** once per day
+
+  **Effect** By rotating the charm along one of its concentric rings, you become [Invisible](omen://condition/invisible?source=paizo-pathfinder-player-core)
+  to creatures with the fiend, fey, or undead trait \(your choice\) for 1 minute.
+  If you use a hostile action, you''re no longer invisible after the action is completed.'
+mechanicsScope: builder
+foundryID: OXZHwDQVxDXxEYTv
+rules:
+- key: stealth-item-bonus-hide-sneak-from-creatures-with-unholy
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: item
+    when: to Hide or Sneak from creatures with the unholy trait

@@ -1,0 +1,49 @@
+---
+name: drumish pearl token
+level: 11
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 1200 gp
+  usage: worn
+description: 'This silver brooch features an enormous freshwater pearl pulled from
+  the depths of Lake Encarthan. They are often given to trading partners among Drumish
+  merchants as a sign of favor—not as favored as a fellow Kalistocrat, but nonetheless
+  worth treating well. Openly wearing a Drumish pearl token can work wonders when
+  traveling through Druma, whether on legitimate mercantile business or not, but those
+  who flaunt the token inappropriately must beware of repercussions from the Drumish
+  government\! The wearer of a Drumish pearl token benefits from a +2 item bonus to
+  Diplomacy checks to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  and to their Perception DC when someone attempts to Lie to them.
+
+  **Activate—Subversive Friendship** [reaction] \(concentrate, emotion, mental\)
+
+  **Frequency** once per day
+
+  **Trigger** You succeed at [Making an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+
+  **Effect** You automatically increase the target''s attitude to helpful. If the
+  target''s initial attitude was unfriendly or hostile, they revert to this attitude
+  after 10 minutes and realize they''ve been manipulated by you. Afterward, they might
+  decide to act against you.'
+mechanicsScope: builder
+foundryID: RpGBzy2OpdfgJmpo
+rules:
+- key: diplomacy-item-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: item
+    when: to Make an Impression
+- key: perception-item-bonus-against-lie
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: item
+    when: against an attempt to Lie to you

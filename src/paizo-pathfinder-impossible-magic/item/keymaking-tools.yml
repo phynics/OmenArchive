@@ -1,0 +1,30 @@
+---
+name: keymaking tools
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 55 gp
+  usage: held-in-two-hands
+description: This [Thieves' Toolkit](omen://item/thieves-toolkit?source=paizo-pathfinder-player-core)
+  provides its owner the ability to have continued control over a lock while leaving
+  it in place. It grants a +1 item bonus to Thievery checks to [Pick A Lock](omen://action/pick-a-lock?source=paizo-pathfinder-player-core).
+  Upon completely opening a lock by picking it with this toolkit, the toolkit produces
+  a temporary copy of the key for the picked lock. This phantom key can lock or unlock
+  the lock just like the original key. The key appears attached to the thieves' toolkit
+  by a fine silver chain and lasts for 12 hours before it fades into nothing. The
+  keymaking tools can only create and maintain one key at a time in this way; creating
+  a new key replaces the previous one.
+mechanicsScope: builder
+foundryID: spqcRLBsMOC9WTcd
+rules:
+- key: thievery-item-bonus-pick-lock-disable-devices
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: 1
+    type: item
+    when: to Pick a Lock

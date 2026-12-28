@@ -1,0 +1,41 @@
+---
+name: fanged staff
+level: 10
+rarity: common
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 925 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+description: "Carved of the finest bloodwood, this staff is an elegant walking stick
+  with a sharp metal point at its base. Fanged staves are popular among favored mortal
+  retainers of vampires. While wielding a fanged staff, you gain a +2 circumstance
+  bonus to saving throws against void effects.\n**Activate** Cast a Spell\n**Effect**
+  You expend a number of charges from the staff to cast a spell from its list.\n\t•\t**Cantrip**
+  [Daze](omen://spell/daze?source=paizo-pathfinder-player-core)\n\t•\t**1st** [Command](omen://spell/command?source=paizo-pathfinder-player-core),
+  [Grim Tendrils](omen://spell/grim-tendrils?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Blood Vendetta](omen://spell/blood-vendetta?source=paizo-pathfinder-player-core),
+  [Draw Blood](omen://spell/draw-blood)\n\t•\t**3rd** [Enthrall](omen://spell/enthrall?source=paizo-pathfinder-player-core),
+  [Vampiric Feast](omen://spell/vampiric-feast?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Sanguine Mist](omen://spell/sanguine-mist), [Vampiric Maiden](omen://spell/vampiric-maiden?source=paizo-pathfinder-player-core-2)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: OzX0dVe3C50xJAm6
+rules:
+- key: saving-throws-circumstance-bonus-against-void
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a void effect

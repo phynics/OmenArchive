@@ -1,0 +1,43 @@
+---
+name: magical medal (gorilla's might)
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 25 gp
+  usage: worn
+description: 'Military leaders or heads of state award these special medals to commend
+  exemplary performance by their top soldiers. They''re typically worn on a special
+  strip of fabric near the lapel, but soldiers from different countries sometimes
+  wear them in other places. No matter how many magical medals you have, they collectively
+  count as one invested item.
+
+  This steel medal resembles the head and upper body of a gorilla. It''s typically
+  given in recognition of physical prowess, and it grants you a +1 item bonus to Athletics
+  checks to [Climb](omen://action/climb?source=paizo-pathfinder-player-core), [Force
+  Open](omen://action/force-open?source=paizo-pathfinder-player-core), [High Jump](omen://action/high-jump?source=paizo-pathfinder-player-core),
+  and [Long Jump](omen://action/long-jump?source=paizo-pathfinder-player-core).
+
+  **Activate—Gorilla''s Second Leap** [reaction] \(concentrate, fortune\)
+
+  **Frequency** once per day
+
+  **Trigger** You would fail but not critically fail an Athletics check to High Jump
+  or Long Jump
+
+  **Effect** The gorilla on the medal beats its chest, giving you another chance.
+  You reroll the failed check.'
+mechanicsScope: builder
+foundryID: vcq8mSC6518uTTAi
+rules:
+- key: athletics-item-bonus-climb-force-open-high
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Climb, Force Open, High Jump or Long Jump

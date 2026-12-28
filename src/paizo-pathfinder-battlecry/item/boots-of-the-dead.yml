@@ -1,0 +1,51 @@
+---
+name: boots of the dead
+level: 2
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 35 gp
+  usage: worn-shoes
+description: 'Perhaps you had no other choice than to steal the boots off a fallen
+  soldier. Yours may have been worn out, full of holes, or even coming apart. Did
+  you take them from a fallen ally or adversary? Everyone looks the same after war
+  has its way. Nevertheless, the guilt you feel weighs you down. You gain a +1 item
+  bonus to saving throws and DCs against forced movement.
+
+  **Activate—One of You** [one-action] \(manipulate\)
+
+  **Frequency** once per hour
+
+  **Effect** You shuffle your boots, which still stink of the dead, causing one undead
+  creature of your choice to think that you too are undead. The target is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  against the next melee attack you attempt against it before the end of your current
+  turn.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 item bonus to your DCs against forced movement is a note
+  on your saves; the DCs don't include it.
+foundryID: VaBeln7Uy8wHiQVW
+rules:
+- key: saving-throws-item-bonus-against-forced-movement
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against forced movement
+- key: fortitude-note-against-forced-movement
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: Your Fortitude DC against forced movement has a +1 item bonus.
+    when: against forced movement
+- key: reflex-note-against-forced-movement
+  effect: core/add-note
+  inputs:
+    target: reflex
+    text: Your Reflex DC against forced movement has a +1 item bonus.
+    when: against forced movement

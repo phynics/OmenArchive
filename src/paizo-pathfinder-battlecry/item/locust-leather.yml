@@ -1,0 +1,48 @@
+---
+name: locust leather
+level: 8
+rarity: common
+type: armor
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 500 gp
+details:
+  armor:
+    acBonus: 2
+    base: studded leather armor
+    category: light
+    checkPenalty: -1
+    dexterityCap: 3
+    group: leather
+    runes:
+      potency: 1
+    specific: true
+    speedPenalty: 0
+    strength: 1
+description: 'This +1 studded leather armor was specially designed for removing locusts
+  and similar vermin that had swarmed over portions of the battlefield. It''s fully
+  sealed along all of its seams with extra stitching and care, granting a +1 item
+  bonus to Reflex saving throws against Swarming Bites, Swarming Stings, and similar
+  abilities from swarms. In addition, you can create a cloud of smoke that can drive
+  swarms from the area.
+
+  **Activate—Poison Fumes** [two-actions] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** You emit a quickly fading toxic cloud around you in a 5-foot emanation.
+  All creatures within the emanation take 5d6 poison damage \(DC 24 basic Fortitude
+  save\). Swarms that fail this save also take 1d6 persistent poison damage.'
+mechanicsScope: builder
+foundryID: 5sBRskeiJgEBtcJw
+rules:
+- key: reflex-item-bonus-against-swarming-bites-swarming-stings-similar
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 1
+    type: item
+    when: against Swarming Bites, Swarming Stings and similar abilities of swarms

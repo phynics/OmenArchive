@@ -1,0 +1,50 @@
+---
+name: constricting meteor
+level: 8
+rarity: uncommon
+type: weapon
+traits:
+- backswing
+- disarm
+- magical
+- reach
+- trip
+physical:
+  bulk: '2'
+  price: 450 gp
+  usage: held-in-two-hands
+details:
+  weapon:
+    base: meteor hammer
+    category: martial
+    damage: 1d8 bludgeoning
+    group: flail
+    runes:
+      potency: 1
+      striking: 1
+    specific: true
+description: 'The weights of this +1 striking meteor hammer are shaped like snake
+  heads, and anaconda scales adorn the chain.
+
+  **Activate—Coiling Chain** [one-action] \(concentrate\)
+
+  **Requirements** Your last action was a successful melee Strike or [Trip](omen://action/trip?source=paizo-pathfinder-player-core)
+  with the constricting meteor
+
+  **Effect** The chain of the meteor hammer wraps around the target and squeezes.
+  Attempt an Athletics check to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  the creature with a +1 item bonus. In addition to being [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+  on a success, the target takes 1d10 + 7 bludgeoning damage.
+
+  **Craft Requirements** The initial raw materials must include the scales of a giant
+  anaconda.'
+mechanicsScope: mixed
+foundryID: oYsyrS2hNqnAR4uy
+rules:
+- key: athletics-item-bonus-grapple-coiling-chain
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Grapple with Coiling Chain

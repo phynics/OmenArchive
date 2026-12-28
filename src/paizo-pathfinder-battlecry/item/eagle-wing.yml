@@ -1,0 +1,46 @@
+---
+name: eagle wing
+level: 10
+rarity: uncommon
+type: armor
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 950 gp
+details:
+  armor:
+    acBonus: 1
+    base: leather armor
+    category: light
+    checkPenalty: -1
+    dexterityCap: 4
+    group: leather
+    runes:
+      potency: 1
+      resilient: 1
+    specific: true
+    speedPenalty: 0
+    strength: 0
+description: 'Long black feathers cover the leather pieces of this +1 resilient leather
+  armor. The armor gives you the ability to glide safely to earth from high above
+  the battlefield. It also grants you a +2 item bonus to Stealth checks you attempt
+  while in the air.
+
+  **Activate—Soar** [one-action] \(manipulate\)
+
+  **Effect** You glide slowly toward the ground, 5 feet down and 30 feet forward through
+  the air. Provided you spend at least 1 action gliding on your turn and haven''t
+  yet reached the ground, you remain in the air at the end of your turn. Otherwise,
+  you fall.'
+mechanicsScope: builder
+foundryID: lGzS7hBXNrbzSbrj
+rules:
+- key: stealth-item-bonus-while-in-air
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: item
+    when: while in the air

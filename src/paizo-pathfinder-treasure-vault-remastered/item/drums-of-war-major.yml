@@ -1,0 +1,49 @@
+---
+name: drums of war (major)
+level: 12
+rarity: common
+type: equipment
+traits:
+- coda
+- occult
+- staff
+physical:
+  bulk: '1'
+  price: 1900 gp
+  usage: held-in-two-hands
+description: "This handheld snare drum is adorned with garish scenes of battle and
+  triumph. When played, no matter what rhythm, it always gives the impression of a
+  marching beat, invoking armies on the move. While playing the drums, you gain a
+  +2 item bonus to Performance checks and a +5-foot status bonus to your Speed.\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from this instrument to
+  cast a spell from its list.\n\t•\t**Cantrip** [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Force Barrage](omen://spell/force-barrage?source=paizo-pathfinder-player-core),
+  [Mystic Armor](omen://spell/mystic-armor?source=paizo-pathfinder-player-core), [Sure
+  Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [False Vitality](omen://spell/false-vitality?source=paizo-pathfinder-player-core),
+  [Noise Blast](omen://spell/noise-blast?source=paizo-pathfinder-player-core), [Spiritual
+  Armament](omen://spell/spiritual-armament?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Haste](omen://spell/haste?source=paizo-pathfinder-player-core), [Heroism](omen://spell/heroism?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Dispelling Globe](omen://spell/dispelling-globe?source=paizo-pathfinder-player-core),
+  [Tortoise and the Hare](omen://spell/tortoise-and-the-hare?source=paizo-pathfinder-impossible-magic)\n\t•\t**5th**
+  [Dispelling Globe](omen://spell/dispelling-globe?source=paizo-pathfinder-player-core),
+  [Quicken Time](omen://spell/quicken-time?source=paizo-pathfinder-dark-archive-remastered),
+  [Synaptic Pulse](omen://spell/synaptic-pulse?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: nXq9pxB3RVnGb0rB
+rules:
+- key: performance-item-bonus-while-playing-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing the instrument
+- key: speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: status
+    when: while playing the drums

@@ -1,0 +1,35 @@
+---
+name: sunweave (greater)
+level: 11
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '0'
+  price: 1200 gp
+  usage: etched-onto-armor
+details:
+  equipment:
+    base: sunweave
+    rune:
+      onto: armor
+description: 'Your armor glows softly, granting you a +2 item bonus to Perception
+  checks.
+
+  **Activate—Glint of Ambition** [free-action] \(concentrate, fortune\)
+
+  **Frequency** once per day
+
+  **Trigger** You''re about to attempt a Perception check for initiative
+
+  **Effect** You roll the check twice and take the better result.'
+mechanicsScope: builder
+foundryID: mDEkOSueuDOFW6V2
+rules:
+- key: perception-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: item

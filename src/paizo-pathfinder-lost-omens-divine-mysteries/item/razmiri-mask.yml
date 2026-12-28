@@ -1,0 +1,36 @@
+---
+name: razmiri mask
+level: 2
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  usage: worn-mask
+description: 'This mask is made of iron, though more potent versions crafted by powerful
+  Razmiran priests can be made of silver, gold, or even porcelain. The wearer of this
+  mask gains a +1 item bonus to Deception checks to [Lie](omen://action/lie?source=paizo-pathfinder-player-core)
+  or [Feint](omen://action/feint?source=paizo-pathfinder-player-core).
+
+  **Activate—Call Upon Razmir''s Benevolence** [two-actions] \(concentrate, manipulate,
+  occult\)
+
+  **Frequency** once per minute
+
+  **Effect** You bend "divine" power to your will using the techniques taught you
+  by the Razmiri priesthood. You grant a single target you touch a number of temporary
+  Hit Points equal to twice your level that last for 24 hours. If the target was [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core),
+  it regains consciousness and doesn''t lose consciousness again due to Hit Point
+  loss as long as it has temporary Hit Points from this effect remaining.'
+mechanicsScope: builder
+foundryID: UaOrOGrjcXgSeBvr
+rules:
+- key: deception-item-bonus-lie-or-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: item
+    when: to Lie or Feint

@@ -1,0 +1,31 @@
+---
+name: dawnfire beacon (major)
+level: 13
+rarity: uncommon
+type: equipment
+traits:
+- aura
+- light
+- magical
+physical:
+  bulk: L
+  price: 2600 gp
+  usage: affixed-or-held-in-one-hand
+description: 'The warm, caring light of the sun glows from the center of this magical
+  banner, mirroring the dawn. This magical banner exudes bright light in the banner''s
+  aura \(and dim light in an area equal to twice the banner''s aura\). This effect
+  is suppressed when you aren''t holding the banner or wielding the weapon it is affixed
+  to.
+
+  This magical banner also grants a +1 status bonus to saving throws against unholy
+  effects to all creatures within the banner''s aura.'
+mechanicsScope: builder
+foundryID: a0qkmzbhgq6o1eSU
+rules:
+- key: saving-throws-status-bonus-against-unholy-effect-while-hold-dawnfire
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against an unholy effect while you hold the dawnfire beacon

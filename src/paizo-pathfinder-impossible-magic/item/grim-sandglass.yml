@@ -1,0 +1,28 @@
+---
+name: grim sandglass
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 55 gp
+  usage: affixed-to-armor-or-weapon
+description: "One bulb of this tiny hourglass contains black sand, the other white.
+  After even a few grains pass from one side to the other, it reverses its flow to
+  keep the two sides in equilibrium. The spell DC of any spell cast by Activating
+  this item is 17.\n\t•\t**Armor** You gain resistance 2 to void.\n\t•\t**Weapon**
+  After you Cast a Spell by Activating the hourglass, your Strikes with the weapon
+  deal an additional 1d4 void damage until the end of your next turn.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Void Warp](omen://spell/void-warp?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: OjOpj9u1EdEUhKuX
+rules:
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: 2
+    when: while affixed to armor

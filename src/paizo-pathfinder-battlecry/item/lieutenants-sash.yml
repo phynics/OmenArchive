@@ -1,0 +1,45 @@
+---
+name: lieutenant's sash
+level: 6
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 240 gp
+  usage: worn-belt
+description: 'You wear a brightly colored sash around your waist as a symbol of your
+  new position. You''re bound to make mistakes in this role, but if you can learn
+  from them, perhaps you''ll live long enough to become an officer. If you trigger
+  a reaction from an enemy or a hazard, you gain a +1 circumstance bonus to saving
+  throws you attempt as a result of that reaction and a +1 circumstance bonus to your
+  AC against attacks made during that reaction.
+
+  **Activate—Heads Up\!** [reaction] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Trigger** One of your allies triggers a reaction from an enemy or a hazard
+
+  **Effect** You share your hard-earned experience with your ally, giving them a +1
+  circumstance bonus to saving throws they attempt as a result of that reaction and
+  a +1 circumstance bonus to their AC against attacks made during that reaction.'
+mechanicsScope: builder
+foundryID: BByeaBDXWdmQgzz0
+rules:
+- key: armor-class-circumstance-bonus-against-attacks-made-during-reaction-triggered
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against attacks made during a reaction you triggered
+- key: saving-throws-circumstance-bonus-on-saves-attempt-because-reaction-triggered
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: for saves you attempt because of a reaction you triggered

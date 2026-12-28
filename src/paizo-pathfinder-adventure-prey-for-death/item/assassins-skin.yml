@@ -1,0 +1,48 @@
+---
+name: assassin's skin
+level: 15
+rarity: rare
+type: armor
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 6500 gp
+details:
+  armor:
+    acBonus: 1
+    base: leather armor
+    category: light
+    checkPenalty: -1
+    dexterityCap: 4
+    group: leather
+    runes:
+      potency: 2
+      resilient: 2
+    specific: true
+    speedPenalty: 0
+    strength: 0
+description: 'This +2 greater resilient leather armor was made from the flayed hide
+  of an Elysian pegasus, then dyed a bright crimson so that it appears slick with
+  fresh blood. The wearer of assassin''s skin gains a +3 item bonus to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  checks.
+
+  **Activate—Blood Revitalization** [free-action] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Trigger** You would take persistent bleed damage
+
+  **Effect** You don''t take the persistent bleed damage and instead regain Hit Points
+  equal to the bleed damage. The persistent bleed damage ends.'
+mechanicsScope: builder
+foundryID: txBx1I37esf3IgqM
+rules:
+- key: attack-rolls-and-acrobatics-and-athletics-item-bonus-escape
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    amount: 3
+    type: item
+    when: to Escape

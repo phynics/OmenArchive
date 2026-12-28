@@ -1,0 +1,35 @@
+---
+name: trickster's mandolin
+level: 4
+rarity: common
+type: equipment
+traits:
+- coda
+- occult
+- staff
+physical:
+  bulk: L
+  price: 90 gp
+  usage: held-in-two-hands
+description: "Sought after by many unscrupulous bards, this instrument is surprisingly
+  light and easy to carry, but also empowered with a number of spells carefully selected
+  to help with fooling others or making a hasty retreat. While playing the mandolin,
+  you gain a +1 item bonus to Deception and Performance checks.\n**Activate** [one-action]
+  \\(concentrate\\)\n**Effect** You change the instrument's color and shape to one
+  you prefer, and you can turn it into a different handheld string instrument that
+  takes two hands to play.\n**Activate** Cast a Spell\n**Effect** You expend a number
+  of charges from this instrument to cast a spell from its list.\n\t•\t**Cantrip**
+  [Prestidigitation](omen://spell/prestidigitation?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core),
+  [Item Facade](omen://spell/item-facade?source=paizo-pathfinder-player-core), [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: mixed
+foundryID: kILYXCczAc6ZfArJ
+rules:
+- key: deception-and-performance-item-bonus-while-playing
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, performance]
+    amount: 1
+    type: item
+    when: while playing the instrument

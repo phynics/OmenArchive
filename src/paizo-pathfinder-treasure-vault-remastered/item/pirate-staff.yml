@@ -1,0 +1,53 @@
+---
+name: pirate staff
+level: 12
+rarity: common
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 2000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+    runes:
+      potency: 2
+      property:
+      - '@item.fearsome?source=paizo-pathfinder-gm-core'
+      striking: 1
+    specific: true
+description: "Carved of salt-stained driftwood white with the salt of the sea, a pirate
+  staff has jewels and gold pieces embedded in the wood. A skull and crossbones sit
+  on top. When used as a weapon, the staff is a +2 striking fearsome staff. While
+  wielding the staff, you gain a +2 circumstance bonus to Intimidation checks to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from the staff to cast a
+  spell from its list.\n\t•\t**Cantrip** [Gale Blast](omen://spell/gale-blast?source=paizo-pathfinder-player-core-2),
+  [Know the Way](omen://spell/know-the-way?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Seashell of Stolen Sound](omen://spell/seashell-of-stolen-sound?source=paizo-pathfinder-impossible-magic)\n\t•\t**2nd**
+  [Mist](omen://spell/mist?source=paizo-pathfinder-player-core), [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core),
+  [Water Walk](omen://spell/water-walk?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Mind of Menace](omen://spell/mind-of-menace?source=paizo-pathfinder-impossible-magic),
+  [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Coral Eruption](omen://spell/coral-eruption?source=paizo-pathfinder-impossible-magic),
+  [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core),
+  [Water Walk](omen://spell/water-walk?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Flowing Strike](omen://spell/flowing-strike?source=paizo-pathfinder-impossible-magic),
+  [Mariner's Curse](omen://spell/mariners-curse?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: MSzFbb4Jswvrqjru
+rules:
+- key: intimidation-circumstance-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: to Coerce

@@ -1,0 +1,37 @@
+---
+name: coral aspect
+level: 4
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 80 gp
+  usage: worn-mask
+description: 'Made of petrified wood, this mask evokes the form of a coral reef. When
+  you wear it, you gain a +1 item bonus to Athletics checks to Swim, and any armor
+  you''re wearing gains the aquadynamic trait.
+
+  **Activate—Cohabitate** [two-actions] \(concentrate, manipulate, polymorph\)
+
+  **Frequency** once per day
+
+  **Effect** For 1 minute, your body becomes a mobile coral reef, letting much smaller
+  creatures pass through or shelter in it. Creatures at least one size category smaller
+  than you can share your space. Allies that share your space gain a +2 circumstance
+  bonus to their AC, and you gain resistance 5 to any damage caused by a creature
+  sharing the same space as you.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The aquadynamic trait it gives your armor is not added yet.
+foundryID: fvtbXlaadwtnTLnL
+rules:
+- key: athletics-item-bonus-swim
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Swim

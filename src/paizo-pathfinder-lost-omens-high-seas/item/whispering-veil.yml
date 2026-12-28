@@ -1,0 +1,57 @@
+---
+name: whispering veil
+level: 13
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+- mythic
+physical:
+  bulk: L
+  price: 2600 gp
+  usage: worn-mask
+description: 'Carved concentric circles surround the eye and ear holes on this dark
+  wooden mask, which lets you hear the whispers that fill the Mordant Spire. The barely
+  audible susurrus that fills your ears advises you of peril, granting you a +1 item
+  bonus to Perception checks for initiative and to [Seek](omen://action/seek?source=paizo-pathfinder-player-core),
+  [Search](omen://action/search?source=paizo-pathfinder-player-core), or [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
+  against things that intend harm to you, at the GM''s discretion, such as hostile
+  creatures and haunts. If you tie a foe''s initiative roll, you go first.
+
+  **Activate—Spire Power** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You are about to attempt a check that your mythic calling would allow
+  you to spend a Mythic Point on
+
+  **Effect** You draw on the power of the Mordant Spire. You gain 1 Mythic Point,
+  which you can spend to attempt the check. If you don''t spend this point by the
+  end of this turn, it is lost. You do not regain a Mythic Point if you critically
+  succeed on the check, even if it''s the first time you did so that day, but still
+  do so on the subsequent critical success, as usual.
+
+  **Activate—Unforeseen Alert** [free-action]
+
+  **Requirements** A creature or hazard you aren''t aware of targets you or includes
+  you in an area effect, and you aren''t [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core)
+
+  **Effect** The whispers warn you of the impending danger. You immediately gain a
+  reaction that you can use only to respond to the triggering action or effect.'
+mechanicsScope: builder
+foundryID: cXXclq5ejIieBONp
+rules:
+- key: perception-item-bonus-for-initiative-seek-search-sense-motive
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: for initiative, and to Seek, Search or Sense Motive, against things that
+      intend you harm
+- key: initiative-tie-note
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: If you tie a foe's initiative roll, you go first.

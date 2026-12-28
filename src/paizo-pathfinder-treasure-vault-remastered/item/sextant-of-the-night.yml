@@ -1,0 +1,36 @@
+---
+name: sextant of the night
+level: 4
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 95 gp
+  usage: held-in-one-hand
+description: This finely wrought sextant is made from silver with several onyx mirrors
+  and shades made from thin sets of crystal glass. A fine spyglass made of silver
+  is affixed to the frame; removing the spyglass destroys the sextant. By all appearances,
+  the sextant shouldn't function, as the shades and mirrors are swapped, but when
+  you look through the spyglass, you see a night sky during the day and the sun during
+  the night, as if day and night were inverted. When you use the sextant, you gain
+  a +1 item bonus to Survival checks, which increases to a +2 item bonus when you
+  [Sense Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core).
+mechanicsScope: builder
+foundryID: XtYQFNEDlEVOr831
+rules:
+- key: survival-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: item
+    when: while using the sextant
+- key: survival-item-bonus-sense-direction
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 2
+    type: item
+    when: to Sense Direction with the sextant

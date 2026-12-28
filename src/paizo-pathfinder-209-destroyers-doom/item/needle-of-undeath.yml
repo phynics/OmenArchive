@@ -1,0 +1,34 @@
+---
+name: needle of undeath
+level: 10
+rarity: rare
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 1150 gp
+  usage: held-in-one-hand
+description: 'This thin, wand-like implement is carved from bone and scrimshawed with
+  depictions of battle. While holding the needle of undeath, mindless undead creatures
+  see you as one of their own and are indifferent to you until you take hostile actions
+  against them, and you have a +2 item bonus to Deception and Diplomacy checks against
+  intelligent undead. This does not affect a summoned undead''s attitude.
+
+  **Activate—Speak with Undead** [one-action]
+
+  **Frequency** once per hour
+
+  **Effect** You can use Diplomacy to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on mindless undead or make simple requests of them with a +2 item bonus. You cannot
+  make this request of someone else''s summoned undead.'
+mechanicsScope: builder
+foundryID: AavhMzpW5KBIB2DV
+rules:
+- key: deception-and-diplomacy-item-bonus-undead-doesn-t
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy]
+    amount: 2
+    type: item
+    when: against intelligent undead

@@ -1,0 +1,38 @@
+---
+name: pickled demon tongue (major)
+level: 12
+rarity: uncommon
+type: equipment
+traits:
+- acid
+- divine
+- spellheart
+physical:
+  bulk: L
+  price: 1750 gp
+  usage: affixed-to-armor-or-weapon
+description: "This small crystal vial contains the forked end of a demon's tongue,
+  preserved in brine. The spell attack roll of any spell cast by Activating this item
+  is +19, and the spell DC is 29.\n\t•\t**Armor** You gain resistance 10 to acid and
+  attacks by demons.\n\t•\t**Weapon** After you cast an acid spell by Activating the
+  pickled demon tongue, your Strikes with the weapon deal an additional 1d8 acid damage
+  until end of your next turn.\n**Activate** Cast a Spell\n**Effect** You cast [Caustic
+  Blast](omen://spell/caustic-blast?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Acid Grip](omen://spell/acid-grip?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Acidic Burst](omen://spell/acidic-burst?source=paizo-pathfinder-lost-omens-divine-mysteries)
+  \\(DC 29 basic Reflex save\\)."
+mechanicsScope: builder
+foundryID: Ug0lQVTJlGKrHQgQ
+rules:
+- key: resistance-acid
+  effect: core/add-resistance@4
+  inputs:
+    type: acid
+    value: 10
+    when: while affixed to armor
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 10
+    when: while affixed to armor, against attacks by demons

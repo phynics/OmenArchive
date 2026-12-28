@@ -1,0 +1,35 @@
+---
+name: devilwing badge (greater)
+level: 8
+rarity: uncommon
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 425 gp
+  usage: affixed-to-armor-or-weapon
+description: "This small tearing of a devil's wing has been cleansed with holy water
+  before being mounted onto a silver badge. The spell attack modifier of any spell
+  cast by Activating this item is +14, and the spell DC is 24.\n\t•\t**Armor** You
+  gain resistance 5 to fire and unholy.\n\t•\t**Weapon** After you cast a spell by
+  Activating the devilwing badge, your Strikes with the weapon deal an additional
+  1d6 spirit damage until the end of your next turn.\n**Activate** Cast a Spell\n**Effect**
+  You cast [Divine Lance](omen://spell/divine-lance?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Crisis of Faith](omen://spell/crisis-of-faith?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: G6njXf4pRdYsE7E7
+rules:
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 5
+    when: while affixed to armor
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: while affixed to armor, against damage from unholy effects

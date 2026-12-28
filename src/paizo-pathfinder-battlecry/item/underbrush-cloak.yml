@@ -1,0 +1,32 @@
+---
+name: underbrush cloak
+level: 5
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 90 gp
+  usage: worn-cloak
+description: 'This hooded cloak is lined with rough foliage, vines, and bark that
+  never wilts or rots away. When wearing this cloak, you gain a +1 item bonus to Stealth
+  checks when in heavily forested areas.
+
+  **Activate—One with the Woods** [two-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** For the next minute, you ignore any difficult terrain caused by plants
+  and fungi, such as bushes, vines, and undergrowth.'
+mechanicsScope: builder
+foundryID: vxUKhnRhTSGT19aq
+rules:
+- key: stealth-item-bonus-in-heavily-forested-areas
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: item
+    when: in heavily forested areas

@@ -1,0 +1,36 @@
+---
+name: gas mask of clean air
+level: 4
+rarity: common
+type: equipment
+traits:
+- air
+- invested
+- magical
+physical:
+  bulk: L
+  price: 85 gp
+  usage: worn-mask
+description: 'This black canvas mask covers your mouth and nose, with thick tubes
+  coming from the sides. While wearing this mask, you gain a +1 item bonus to saves
+  against inhaled poisons, inhaled diseases, and olfactory effects.
+
+  **Activate—Breathe Clean** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** Your mask springs to life, pumping clean air into your nose and mouth.
+  For 1 round, you are immune to inhaled poisons, inhaled diseases, and olfactory
+  effects. If you have ongoing effects due to such an effect from before activating
+  the mask, those effects continue as normal. If the air around you is unbreathable,
+  you are underwater, or you are in a vacuum, you can breathe normally.'
+mechanicsScope: builder
+foundryID: cRmTTrgGzaACo7R3
+rules:
+- key: saving-throws-item-bonus-against-inhaled-poisons-inhaled-diseases-olfactory
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against inhaled poisons, inhaled diseases and olfactory effects

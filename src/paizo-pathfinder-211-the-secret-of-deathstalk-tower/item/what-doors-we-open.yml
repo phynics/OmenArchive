@@ -1,0 +1,48 @@
+---
+name: what doors we open
+level: 14
+rarity: unique
+type: equipment
+traits:
+- grimoire
+- magical
+physical:
+  bulk: L
+  price: 4500 gp
+  usage: held-in-one-hand
+description: 'What Doors We Open is the culmination of Aravashnial''s research. Before
+  he was captured, he performed a 1-minute ritual to erase his spells from this book
+  and then hid it at his campsite to prevent his demonic foes from learning too many
+  of his secrets. A spellcaster can transfer their own spells to this grimoire using
+  a similar 1-minute ritual. When a spellcaster prepares their spells from it, they
+  gain the ability to Activate the grimoire until their next daily preparations and
+  gain a +2 item bonus to checks made to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about demons. A grimoire''s benefits apply only to spells cast via spell slots.
+  No one can use more than one grimoire per day, nor can a grimoire be used by more
+  than one person per day.
+
+  **Activate—Cast Out** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** If the next activity you take this round is to cast banishment prepared
+  from this grimoire, it counts as the extra cost of adding an object that is anathema
+  to the creature and gives the creature a –2 circumstance penalty to its save. If
+  the targeted creature is a demon, increase this to a –3 circumstance penalty.
+
+  **Activate—Open the Door Within** [one-action] \(manipulate\)
+
+  The inside back cover of What Doors We Open features a realistic depiction of a
+  bejeweled door set in a stone wall. When you Open the Door Within, you open that
+  door to reveal an extradimensional space that otherwise functions identically to
+  a [Spacious Pouch \(Type II\)](omen://item/spacious-pouch-type-ii?source=paizo-pathfinder-gm-core).'
+mechanicsScope: builder
+foundryID: tL5pYmT9KUwxL2fn
+rules:
+- key: skills-item-bonus-recall-knowledge-demon
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: item
+    when: to Recall Knowledge about a demon

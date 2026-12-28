@@ -1,0 +1,33 @@
+---
+name: foxglove token (major)
+level: 12
+rarity: uncommon
+type: equipment
+traits:
+- magical
+- poison
+- spellheart
+physical:
+  bulk: L
+  price: 1750 gp
+  usage: affixed-to-armor-or-weapon
+description: "This small piece of wood is finely carved to depict a foxglove. The
+  spell DC of any spell cast by Activating this item is 29.\n\t•\t**Armor** You gain
+  resistance 10 to poison damage.\n\t•\t**Weapon** After you cast a plant spell by
+  activating the foxglove token, your Strikes with the weapon it's attached to deal
+  an additional 1d8 poison damage until the end of your next turn.\n**Activate** Cast
+  a Spell\n**Effect** You cast [Puff of Poison](omen://spell/puff-of-poison?source=paizo-pathfinder-player-core-2).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 3rd-rank [Noxious
+  Vapors](omen://spell/noxious-vapors?source=paizo-pathfinder-player-core-2).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Petal Storm](omen://spell/petal-storm?source=paizo-pathfinder-impossible-magic).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Wall of
+  Thorns](omen://spell/wall-of-thorns?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: GakendMciczlPLHQ
+rules:
+- key: resistance-poison
+  effect: core/add-resistance@4
+  inputs:
+    type: poison
+    value: 10
+    when: while affixed to armor

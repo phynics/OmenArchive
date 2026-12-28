@@ -1,0 +1,79 @@
+---
+name: whispering staff
+level: 20
+rarity: common
+type: weapon
+traits:
+- apex
+- invested
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 70000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+description: "This gnarled wooden staff is carved with humanoid faces in various emotional
+  states. When the staff is activated, the faces begin to whisper a variety of languages
+  in sibilant tones, creating what seems to be nonsense to all but the staff's wielder
+  or those they choose to affect. The staff functions as a [Major Staff of the Unblinking
+  Eye](omen://item/staff-of-the-unblinking-eye-major?source=paizo-pathfinder-gm-core).
+  While using the staff, you gain a +3 item bonus to Decipher Writing, Identify Magic,
+  and Recall Knowledge checks, regardless of the skill. When you invest the staff,
+  you either increase your Intelligence modifier by 1 or increase it to +4, whichever
+  would give you a higher value. You must select the skills and languages the first
+  time you invest the item, and whenever you invest the same whispering staff, you
+  get the same skills and languages you chose the first time.\n**Activate** [one-action]
+  \\(concentrate, mental\\)\n**Frequency** once per round\n**Effect** Through the
+  staff's strange whispering, you gain a glimpse into the mind and desires of one
+  creature you can see within 30 feet. Until the end of your next turn, that creature
+  is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core) to
+  you and takes a –2 circumstance penalty to saving throws against your spells.\n**Activate**
+  [two-actions] \\(manipulate, mental, misfortune\\)\n**Frequency** once per hour\n**Effect**
+  You point the staff at one creature you can see within 30 feet of you, causing the
+  whispers to howl in that creature's mind. The target must attempt a DC 43 Will save.
+  If it fails, whenever the creature attempts an attack roll, skill check, or saving
+  throw, it must roll twice and take the worse roll. This lasts until the start of
+  your next turn.\n**Activate** [two-actions] \\(concentrate, fortune, mental\\)\n**Frequency**
+  once per day\n**Effect** You twirl the staff in three consecutive circles and call
+  for the whispers to speak up. For the next minute, you and all allies within a 30-foot
+  emanation around you can hear your staff's whispers clearly and distinctly, gaining
+  benefit from their advice and mental protection. Whenever you and your affected
+  allies attempt to Recall Knowledge or attempt a saving throw against a mental effect,
+  you roll twice and take the better result. This is a fortune effect.\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from the staff to cast a
+  spell from its list.\n\t•\t**Cantrip** [Detect Magic](omen://spell/detect-magic?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Darkvision](omen://spell/darkvision?source=paizo-pathfinder-player-core), [See
+  the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core), [Translate](omen://spell/translate?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Darkvision](omen://spell/darkvision?source=paizo-pathfinder-player-core), [Mind
+  Reading](omen://spell/mind-reading?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Clairvoyance](omen://spell/clairvoyance?source=paizo-pathfinder-player-core), [Detect
+  Scrying](omen://spell/detect-scrying?source=paizo-pathfinder-player-core), [Telepathy](omen://spell/telepathy?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Mind Probe](omen://spell/mind-probe?source=paizo-pathfinder-player-core), [Scouting
+  Eye](omen://spell/scouting-eye?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Telepathy](omen://spell/telepathy?source=paizo-pathfinder-player-core), [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)"
+apex: intelligence
+mechanicsScope: builder
+foundryID: WrNHmsU8ZaBY3V9S
+rules:
+- key: skills-circumstance-bonus-decipher-writing-identify
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 3
+    type: item
+    when: to Decipher Writing, Identify Magic or Recall Knowledge
+- key: perception-status-bonus-initiative
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: status
+    when: for initiative

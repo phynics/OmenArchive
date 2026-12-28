@@ -1,0 +1,45 @@
+---
+name: crushing bough bracers
+level: 13
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 2500 gp
+  usage: worn-bracers
+description: 'Carved from the heartwood of some impossibly large tree on the Plane
+  of Wood or First World, crushing bough bracers enable wearers to cling to and shape
+  plant material with ease. The pine cone designs appear to open and bare their seeds
+  when the bracers are in especially verdant areas.
+
+  The bracers grant you a 20-foot climb Speed while climbing plants or fungi. Your
+  Strikes deal damage to fungus, plant, and wood creatures as though their resistances
+  were 5 lower \(minimum 0\). In addition, the bracers allow you to cast Timber as
+  an innate primal cantrip. When you cast timber on a plane with the wood planar essence
+  trait \(or a supernaturally verdant area, at the GM''s discretion\), you can modify
+  the spell in one of the following two ways: increase the spell''s area to 20 feet,
+  to 25 feet if your proficiency rank for spell attack modifier and spell DC is expert,
+  or to 30 feet if your proficiency is legendary; or increase the cantrip''s damage
+  die size to d6.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The timber cantrip it lets you cast is not added to your spells.
+  Its change to the character's Strikes is a note on their attack or damage rolls;
+  the sheet's numbers don't include it.
+foundryID: tF3DzH1vOBEC8syP
+rules:
+- key: strike-damage-plant-resistance-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your Strikes deal damage to fungus, plant, and wood creatures as though
+      their resistances were 5 lower (minimum 0).
+- key: speed-climb
+  effect: core/add-speed@2
+  inputs:
+    movement: climb
+    speed: 20
+    when: while climbing plants or fungi

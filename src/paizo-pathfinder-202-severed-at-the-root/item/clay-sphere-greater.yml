@@ -1,0 +1,39 @@
+---
+name: clay sphere (greater)
+level: 6
+rarity: uncommon
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: L
+  price: 225 gp
+  usage: affixed-to-armor-or-weapon
+description: "This dry clay ball becomes malleable when activated, shifting into a
+  variety of forms. The spell attack roll of any spell cast by Activating this item
+  is +10 and the spell DC 20.\n\t•\t**Armor** You gain resistance 5 to precision damage
+  and a +2 item bonus to saving throws against effects with the morph or polymorph
+  traits.\n\t•\t**Weapon** After you cast a morph or polymorph spell by activating
+  the clay sphere, the weapon becomes malleable, shifting its form to your whims.
+  Your Strikes with the affixed weapon have the versatile bludgeoning, versatile piercing,
+  and versatile slashing trait for 1 minute. Until the end of your next turn, Strikes
+  with the affixed weapon have their damage dice increase by one step.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Gouging Claw](omen://spell/gouging-claw?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: OksiiEBiiGatAM9e
+rules:
+- key: saving-throws-item-bonus-against-morph-or-polymorph
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: against a morph or polymorph effect while affixed to armor
+- key: resistance-precision
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: 5
+    when: while affixed to armor

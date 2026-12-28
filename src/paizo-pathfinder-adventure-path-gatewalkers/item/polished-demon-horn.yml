@@ -1,0 +1,28 @@
+---
+name: polished demon horn
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- spellheart
+physical:
+  bulk: L
+  price: 55 gp
+  usage: affixed-to-armor-or-weapon
+description: "This spellheart is fashioned from the tip of a demon's horn that's been
+  polished until smooth and shiny. The spell DC of any spell cast by Activating this
+  item is 17.\n\t•\t**Armor** You gain resistance 2 to unholy.\n\t•\t**Weapon** After
+  you cast an enchantment spell by Activating the horn, your Strikes with the weapon
+  deal an additional 1d4 mental damage until end of your next turn.\n**Activate**
+  Cast a Spell\n**Effect** You cast [Daze](omen://spell/daze?source=paizo-pathfinder-player-core)
+  \\(DC 17 basic Will save\\)."
+mechanicsScope: builder
+foundryID: rtfpj9WJHMnMtfuG
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 2
+    when: while affixed to armor, against damage from unholy effects

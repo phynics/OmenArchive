@@ -1,0 +1,43 @@
+---
+name: medic's shield
+level: 14
+rarity: uncommon
+type: shield
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 4000 gp
+details:
+  shield:
+    acBonus: 2
+    base: steel shield
+    hardness: 5
+    hitPoints: 20
+    specific: true
+    speedPenalty: 0
+description: 'This standard-grade dawnsilver shield \(Hardness 5, HP 20, BT 10\) is
+  inscribed with the symbol of a deity dedicated to healing and medicine. The shield
+  is designed for combat medics to aid combatants or adventurers in the midst of battle.
+  [Healer''s tools](omen://item/healers-toolkit?source=paizo-pathfinder-player-core)
+  can be stored on the backside of this shield. This shield grants a +2 item bonus
+  to Medicine checks.
+
+  **Activate—Adrenaline Boost** [two-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You grant a medicinal boost to bring someone back into the fray. You
+  Administer First Aid to stabilize an adjacent ally with the dying condition. On
+  a success, they gain 6d6 + 20 Hit Points, can immediately [Stand](omen://action/stand?source=paizo-pathfinder-player-core)
+  as a free action, and become [Quickened](omen://condition/quickened?source=paizo-pathfinder-player-core)
+  for 1 round. They can use this extra action only to Stride or Strike.'
+mechanicsScope: builder
+foundryID: w1AuKvQ3ikJSMQNu
+rules:
+- key: medicine-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 2
+    type: item

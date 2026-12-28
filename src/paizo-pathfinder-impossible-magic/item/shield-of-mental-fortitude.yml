@@ -1,0 +1,43 @@
+---
+name: shield of mental fortitude
+level: 10
+rarity: common
+type: shield
+traits:
+- magical
+physical:
+  bulk: L
+  price: 1000 gp
+details:
+  shield:
+    acBonus: 1
+    base: buckler
+    hardness: 6
+    hitPoints: 24
+    specific: true
+    speedPenalty: 0
+description: 'This small steel buckler \(Hardness 6, HP 24, BT 12\) is engraved with
+  an unbroken golden circle. While you have this shield raised, you gain resistance
+  5 to mental damage.
+
+  **Activate—Mind Backlash** [reaction] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Trigger** You succeed at a Will save against a mental effect while the shield
+  of mental fortitude is raised
+
+  **Effect** You return a wave of psychic energy to the creature. The creature that
+  caused the triggering mental effect must succeed at a DC 27 Will save or become
+  [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core) \([Stupefied
+  2](omen://condition/stupefied?source=paizo-pathfinder-player-core) on a critical
+  failure\).'
+mechanicsScope: builder
+foundryID: RdVXWMxgvs8WmrXH
+rules:
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: 5
+    when: while your shield is raised

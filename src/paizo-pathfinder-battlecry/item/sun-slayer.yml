@@ -1,0 +1,42 @@
+---
+name: sun slayer
+level: 10
+rarity: uncommon
+type: shield
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 1000 gp
+details:
+  shield:
+    acBonus: 2
+    base: wooden shield
+    hardness: 3
+    hitPoints: 12
+    runes:
+      reinforcing: 2
+    specific: true
+    speedPenalty: 0
+description: 'This lesser reinforced wooden shield \(Hardness 6, HP 64, BT 32\) is
+  painted with intricate, pale-blue knots. The wood has been magically enhanced against
+  solar energy and heat. While you have this shield raised, you gain fire resistance
+  5.
+
+  **Activate—Sunset** [one-action] \(darkness, manipulate\)
+
+  **Frequency** once per day
+
+  **Requirements** You are in sunlight
+
+  **Effect** You raise your shield in the air toward the sunlight, eclipsing it. The
+  area in a 60-foot emanation becomes dim light for 1 minute.'
+mechanicsScope: builder
+foundryID: RwR9FgjXRowrADqS
+rules:
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 5
+    when: while Sun Slayer is raised

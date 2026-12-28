@@ -1,0 +1,37 @@
+---
+name: sleuth's pipe
+level: 3
+rarity: unique
+type: equipment
+traits:
+- magical
+- relic
+physical:
+  bulk: L
+  usage: held-in-one-hand
+description: A famed detective once owned the long, curved sleuth's pipe, taking it
+  with them on investigations, keeping it in hand or mouth while cogitating. The pipe
+  might have passed down through generations. Or, when an owner dies without heirs,
+  it could go up for auction, be given to family friends, or remain at the scene of
+  a crime to be found later. The sleuth's pipe has sapience that eventually awakens,
+  allowing the relic to act as a helpful assistant in investigations. Even while this
+  sapience sleeps within the pipe, it grants you a +1 item bonus to Perception checks
+  to [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core),
+  and if you're an investigator, any checks you make to [Pursue a Lead](omen://action/pursue-a-lead?source=paizo-pathfinder-player-core-2).
+mechanicsScope: builder
+foundryID: JNOKoVNCwRT1aIhm
+rules:
+- key: perception-item-bonus-sense-motive
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: to Sense Motive
+- key: perception-and-skills-item-bonus-pursue-lead-youre-investigator
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, skills]
+    amount: 1
+    type: item
+    when: to Pursue a Lead, if you're an investigator

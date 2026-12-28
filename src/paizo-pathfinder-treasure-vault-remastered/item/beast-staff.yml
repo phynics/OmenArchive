@@ -1,0 +1,48 @@
+---
+name: beast staff
+level: 7
+rarity: common
+type: weapon
+traits:
+- magical
+- staff
+- two-hand-d8
+physical:
+  bulk: '1'
+  price: 340 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: staff
+    category: simple
+    damage: 1d4 bludgeoning
+    group: club
+    runes:
+      potency: 1
+      striking: 1
+    specific: true
+description: "The visages of beasts are carved into the painted wood of a beast staff,
+  with a large head on top. When used as a weapon, the staff is a +1 striking staff.
+  While wielding the staff while you have it prepared, you're affected by [Speak with
+  Animals](omen://spell/speak-with-animals?source=paizo-pathfinder-player-core). If
+  you have [Animal Empathy](omen://feat/animal-empathy?source=paizo-pathfinder-player-core),
+  you gain a +1 circumstance bonus on checks using it.\n**Activate** Cast a Spell\n**Effect**
+  You expend a number of charges from the staff to cast a spell from its list.\n\t•\t**Cantrip**
+  [Gouging Claw](omen://spell/gouging-claw?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Pest Form](omen://spell/pest-form?source=paizo-pathfinder-player-core), [Runic
+  Body](omen://spell/runic-body?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Animal Form](omen://spell/animal-form?source=paizo-pathfinder-player-core), [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The Speak with Animals effect you are under while you wield it
+  is not applied.
+foundryID: HoxkzrS7jhqmWpla
+rules:
+- key: diplomacy-circumstance-bonus-animal-empathy
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: with Animal Empathy

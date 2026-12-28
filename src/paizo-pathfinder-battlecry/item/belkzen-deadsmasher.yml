@@ -1,0 +1,47 @@
+---
+name: belkzen deadsmasher
+level: 13
+rarity: uncommon
+type: weapon
+traits:
+- magical
+- versatile-p
+physical:
+  bulk: '1'
+  price: 2800 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: morningstar
+    category: simple
+    damage: 1d6 bludgeoning
+    group: club
+    runes:
+      potency: 2
+      property:
+      - '@item.vitalizing?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: 'The head of this imposing steel +2 greater striking vitalizing morningstar
+  is shaped to resemble a cluster of snarling orc faces, their sharpened tusks serving
+  as the spikes. Forged deep in the Hold of Belkzen and wielded by elite warriors
+  tasked with protecting their lands from the servants of the Whispering Tyrant, this
+  brutal weapon grants void resistance 5 to any living creature who wields it.
+
+  **Activate—Untouchable Spirit** [reaction] \(fortune\)
+
+  **Frequency** once per day
+
+  **Trigger** You fail or critically fail a saving throw against an effect originating
+  from an undead creature that would inflict void damage
+
+  **Effect** Reroll the saving throw and take the better result.'
+mechanicsScope: builder
+foundryID: VDyPNtcxDbVGQ613
+rules:
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: 5
+    when: while you are a living creature

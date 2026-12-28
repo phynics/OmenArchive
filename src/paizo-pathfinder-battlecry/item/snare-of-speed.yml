@@ -1,0 +1,51 @@
+---
+name: snare of speed
+level: 15
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 7000 gp
+  usage: held-in-two-hands
+description: 'This snare drum and sticks are made from dark wood, and the skin is
+  fine antelope hide. This drum grants you a +2 item bonus to Performance checks while
+  playing music with the instrument.
+
+  **Activate—Prestissimo** [two-actions] \(auditory, concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You play the snare with an extreme cadence. You and all allies within
+  a 30-foot emanation gain the [Quickened](omen://condition/quickened?source=paizo-pathfinder-player-core)
+  condition until the end of your next turn and can use the extra action each round
+  for only Step and Stride actions.
+
+  **Activate—Larghissimo** [two-actions] \(auditory, concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You play the snare with a lassitude that drains the speed from your foes.
+  Enemies within a 30-foot emanation must attempt a DC 34 Fortitude save.
+
+  **Critical Success** The creature is unaffected.
+
+  **Success** The creature [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core)
+  for 1 round.
+
+  **Failure** The creature is [Slowed 2](omen://condition/slowed?source=paizo-pathfinder-player-core)
+  for 1 round.
+
+  **Critical Failure** The creature is slowed 2 and [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  for 1 round.'
+mechanicsScope: builder
+foundryID: yUSrm2I9aygMeME6
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing music with the instrument

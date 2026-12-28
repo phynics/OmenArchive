@@ -1,0 +1,27 @@
+---
+name: confabulator
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- illusion
+- magical
+physical:
+  bulk: L
+  price: 55 gp
+  usage: affixed-to-instrument
+description: This device attaches to any non-percussive musical instrument, allowing
+  a non-verbal character to shape the sounds of the instrument into speech. The speech
+  can be any language the character understands, and the sound of the speech resembles
+  the instrument the device is attached to. You also gain a +1 item bonus to Performance
+  checks made with the instrument.
+mechanicsScope: mixed
+foundryID: gSf5aYA9D8MSolc9
+rules:
+- key: performance-item-bonus-using-confabulator-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: item
+    when: with the instrument the confabulator is attached to

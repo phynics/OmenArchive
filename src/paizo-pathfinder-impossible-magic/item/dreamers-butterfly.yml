@@ -1,0 +1,47 @@
+---
+name: dreamer's butterfly
+level: 5
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 150 gp
+  usage: tattooed-on-body
+description: 'These twin tattoos, each depicting the ornate wing of a butterfly or
+  moth, are usually placed upon your palms or wrists. While sleeping, this tattoo
+  crafts lucid dreams that don''t disturb your rest; However, when danger arises,
+  these dreams shift to alert you to trouble and shroud you in camouflaging dream-stuff.
+  As a result, you do not take any penalty to Perception checks when asleep. When
+  asleep, you also gain a +2 circumstance to your Will saves against effects with
+  the dream or sleep traits.
+
+  **Activate—Wake the Dream** [one-action] \(illusion, manipulate, mental\)
+
+  **Effect** By touching the two halves of the tattoo together, the wings expand to
+  show a small illusory rendition of any effects with the dream or sleep traits you
+  are currently subject to. Onlookers \(including yourself\) gain a +1 status bonus
+  to checks to Identify Magic of any spells or magical effects with the dream or sleep
+  traits for 1 round.
+
+  **Special** An adjacent ally can also Activate this effect by touching the two halves
+  of your tattoo together if you are willing or [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core).'
+mechanicsScope: builder
+foundryID: Rnn0Kk8apKXXxc5s
+rules:
+- key: perception-asleep-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You take no penalty to Perception checks while asleep.
+    when: while asleep
+- key: will-circumstance-bonus-dream
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 2
+    type: circumstance
+    when: against a dream or sleep effect while asleep

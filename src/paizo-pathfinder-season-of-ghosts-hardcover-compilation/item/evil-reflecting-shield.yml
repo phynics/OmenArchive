@@ -1,0 +1,46 @@
+---
+name: evil-reflecting shield
+level: 11
+rarity: uncommon
+type: shield
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 1250 gp
+details:
+  shield:
+    acBonus: 2
+    base: steel shield
+    hardness: 5
+    hitPoints: 20
+    specific: true
+    speedPenalty: 0
+description: 'A bright, octagonal frame surrounds this circular dawnsilver shield,
+  which itself is polished to a mirrorlike sheen that reflects clear and true. While
+  you have this standard-grade dawnsilver shield \(Hardness 5, HP 20 \[BT 10\]\) raised,
+  you gain its circumstance bonus to saving throws against spells with the unholy
+  or void trait.
+
+  **Activate—Reflect Evil** [reaction] \(concentrate, fortune\)
+
+  **Frequency** once per day
+
+  **Trigger** You attempt a saving throw against an effect with the unholy or void
+  traits
+
+  **Effect** Your saving throw result is considered one degree better than the actual
+  result. If this effect turns a success into a critical success, you can reflect
+  some of the effect''s power as a wave of magical backlash back to the source of
+  the triggering effect, as long as the source is within 30 feet. When you do so,
+  the target must succeed at a DC 28 Fortitude save or become [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core).'
+mechanicsScope: builder
+foundryID: eZximo6owpLhQPZ7
+rules:
+- key: saving-throws-circumstance-bonus-against-spell-with-unholy-void-trait
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a spell with the unholy or void trait while the shield is raised

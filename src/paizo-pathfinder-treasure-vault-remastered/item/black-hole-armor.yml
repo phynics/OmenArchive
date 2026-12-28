@@ -1,0 +1,65 @@
+---
+name: black hole armor
+level: 16
+rarity: common
+type: armor
+traits:
+- bulwark
+- entrench-ranged
+- invested
+- magical
+- ponderous
+physical:
+  bulk: '5'
+  price: 8500 gp
+details:
+  armor:
+    acBonus: 6
+    base: fortress plate
+    category: heavy
+    checkPenalty: -3
+    dexterityCap: 0
+    group: plate
+    runes:
+      potency: 2
+      property:
+      - '@item.fortification?source=paizo-pathfinder-gm-core'
+      resilient: 2
+    specific: true
+    speedPenalty: -10
+    strength: 4
+description: 'The joints of this black +2 greater resilient fortification fortress
+  plate look like swirling vortices of silver. Non-magical ammunition and thrown weapons
+  aimed at you are destroyed after they hit you and deal damage or miss you. You also
+  have resistance 10 to physical damage from ranged attacks.
+
+  When an enemy''s ranged attack misses you or hits you and deals no damage, the armor
+  absorbs the projectile. When it has absorbed six projectiles, the armor glows at
+  the joints.
+
+  **Activate** [reaction] \(manipulate\)
+
+  **Frequency** once per minute
+
+  **Trigger** A ranged weapon Strike targets a creature within 20 feet of you and
+  the attacker hasn''t yet rolled its attack
+
+  **Effect** The triggering Strike targets you instead of its intended target.
+
+  **Activate** [one-action] \(manipulate\)
+
+  **Requirements** The black hole armor has absorbed six or more projectiles
+
+  **Effect** All the projectiles absorbed by the armor appear out of thin air, as
+  though transported there, falling in a 10-foot burst within 120 feet of you. Each
+  creature in the burst takes 10d8 piercing with a DC 35 Reflex save. The absorbed
+  projectiles are all expended, and the armor''s joints stop glowing.'
+mechanicsScope: builder
+foundryID: DUTKrSu5iJMktfZI
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 10
+    when: against ranged attacks

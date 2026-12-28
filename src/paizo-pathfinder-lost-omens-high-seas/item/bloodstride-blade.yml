@@ -1,0 +1,52 @@
+---
+name: bloodstride blade
+level: 13
+rarity: rare
+type: weapon
+traits:
+- agile
+- finesse
+- occult
+- teleportation
+- twin
+physical:
+  bulk: L
+  price: 3000 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: sawtooth saber
+    category: advanced
+    damage: 1d6 slashing
+    group: sword
+    runes:
+      potency: 2
+      property:
+      - '@item.wounding?source=paizo-pathfinder-gm-core'
+      striking: 2
+    specific: true
+description: 'This +2 greater striking cunning wounding sawtooth saber appears rusty
+  but never loses its edge. It''s drawn to the blood of your targets. You gain a +2
+  item bonus to [Seek](omen://action/seek?source=paizo-pathfinder-player-core) or
+  [Track](omen://action/track?source=paizo-pathfinder-player-core) creatures that
+  have blood.
+
+  **Activate—Call of the Bloodthirst** [reaction]
+
+  **Frequency** once per hour
+
+  **Trigger** A creature within 60 feet takes bleed damage
+
+  **Effect** You cast translocate, appearing adjacent to the triggering creature,
+  then Strike it with this weapon. The creature is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  to the attack.'
+mechanicsScope: builder
+foundryID: i85kL5rLaZ2KvKuA
+rules:
+- key: perception-and-survival-item-bonus-seek-or-track
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, survival]
+    amount: 2
+    type: item
+    when: to Seek or Track creatures that have blood

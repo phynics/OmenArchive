@@ -1,0 +1,32 @@
+---
+name: magnifying scope (greater)
+level: 9
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 800 gp
+  usage: attached-to-crossbow-or-firearm-scope
+description: 'These scopes use magically enhanced lenses to extend the range of your
+  weapon and help spot distant foes. The scope grants you a +2 item bonus to visual
+  Perception checks to [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  creatures through the scope.
+
+  **Activate—Zoom In** [one-action] \(manipulate\)
+
+  **Effect** You zoom in on your targets to make it easier to hit them at a distance.
+  You increase the range increment of the weapon to which the scope is attached by
+  10 feet until the beginning of your next turn or until you''re no longer wielding
+  the weapon, whichever comes first.'
+mechanicsScope: mixed
+foundryID: BR2vQLRif2Pgq5eN
+rules:
+- key: perception-item-bonus-using-seeking-through-scope
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: item
+    when: to Seek through the scope

@@ -1,0 +1,34 @@
+---
+name: guangu of the steppe
+level: 6
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 225 gp
+  usage: held-in-two-hands
+description: 'This large drum is made of hardwood and horse hide, with white silhouettes
+  of coursing stallions along its circumference. This drum grants you a +1 item bonus
+  to Performance checks while playing music with the instrument.
+
+  **Activate—The Hammer of Hooves** [two-actions] \(auditory, concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You hammer a thundering beat on the guangu. For 10 minutes, mounted allies
+  within a 60-foot emanation gain a +10-foot status bonus to their mount''s Speeds.
+  They also gain a +1 status bonus to Nature checks to Command an Animal and automatically
+  succeed when they Command an Animal they''re mounted on to take a move action \(such
+  as Stride\).'
+mechanicsScope: builder
+foundryID: c2Uo8HZng1Ne5yV2
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: item
+    when: while playing music with the instrument

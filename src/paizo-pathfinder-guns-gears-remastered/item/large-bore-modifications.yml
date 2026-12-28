@@ -1,0 +1,43 @@
+---
+name: large bore modifications
+level: 5
+rarity: uncommon
+type: equipment
+physical:
+  bulk: '1'
+  price: 120 gp
+  usage: attached-to-firearm
+description: 'These modifications include a heavier stock and larger replacement barrel
+  designed to increase the stopping power of firearms. Large bore modifications can
+  only be applied to firearms with the kickback or scatter traits, and attaching large
+  bore modifications takes 1 hour, though this time can overlap with the standard
+  time required to maintain and clean your firearm to prevent misfires.
+
+  When you attach large bore modifications to a kickback weapon, the bonus to damage
+  granted by the kickback trait increases from 1 to 2 additional Damage and the Strength
+  requirement to fire the weapon without penalty increases to +4.
+
+  When you attach large bore modifications to a weapon with the scatter trait, the
+  radius of the scatter effect increases by 5 feet, but the weapon imposes a -2 penalty
+  on attack rolls if the wielder''s Strength modifier is less than +2. If the weapon
+  has both the kickback and scatter traits, apply both sets of modifications with
+  the Strength requirement raised to +4 to avoid penalties when firing.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: N9bhBhJ6JawzVitu
+rules:
+- key: strike-damage-kickback-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: On a kickback firearm with large bore modifications, kickback adds 2 damage
+      instead of 1, and the Strength needed to fire without penalty rises to +4.
+- key: attack-rolls-scatter-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: On a scatter firearm with large bore modifications, the scatter radius is
+      5 feet larger, and you take a -2 penalty to attack rolls if your Strength modifier
+      is less than +2.

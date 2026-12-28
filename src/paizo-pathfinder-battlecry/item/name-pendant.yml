@@ -1,0 +1,37 @@
+---
+name: name pendant
+level: 2
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 25 gp
+  usage: worn
+description: 'Many soldiers wear this metal pendant engraved with their name and critical
+  details. Sadly, they also ascertain the identity of fallen soldiers. Many soldiers
+  find that the pendant helps them stay grounded. When you wear your name pendant,
+  you gain a +1 bonus to saving throws against spells and magical effects with the
+  mental trait.
+
+  **Activate—Alert Superior Officer** [free-action]
+
+  **Frequency** once per day
+
+  **Trigger** You gain the [Dying](omen://condition/dying?source=paizo-pathfinder-player-core)
+  condition
+
+  **Effect** The pendent alerts all other allies within 500 feet who are also wearing
+  a name pendant.'
+mechanicsScope: builder
+foundryID: K1sodTXiNV4NumOS
+rules:
+- key: saving-throws-item-bonus-against-spells-magical-effects-with-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against spells and magical effects with the mental trait

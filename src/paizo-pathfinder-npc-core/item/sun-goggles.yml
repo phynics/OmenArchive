@@ -1,0 +1,27 @@
+---
+name: sun goggles
+level: 3
+rarity: common
+type: equipment
+physical:
+  bulk: '0'
+  price: 20 gp
+  usage: worn-eyepiece
+description: 'These goggles are usually fitted with a polished piece of yellowtoned
+  crystal, allowing the wearer some protection against the brightness of the sun.
+  Near the Crown of the World, a version of these goggles exists where the crystal
+  is replaced by thin slits, mitigating the effects of the sun''s reflection on snow.
+
+  When wearing these goggles, you gain a +1 item bonus to saving throws against effects
+  that could inflict the [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  condition.'
+mechanicsScope: builder
+foundryID: kK0ClM2NkZYKVs2Z
+rules:
+- key: saving-throws-item-bonus-against-effects-inflict
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against an effect that could make you dazzled

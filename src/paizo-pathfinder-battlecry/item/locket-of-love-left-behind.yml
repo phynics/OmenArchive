@@ -1,0 +1,39 @@
+---
+name: locket of love left behind
+level: 11
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 1200 gp
+  usage: worn
+description: 'There''s a tiny picture of a beloved partner, child, or even place nestled
+  inside this small gold locket with a heart on the front. The locket reminds you
+  that no matter how terrible the ravages of war are, you have something very important
+  to live for. While wearing the necklace, you gain a +5-foot status bonus to your
+  Speeds when you have the [Fleeing](omen://condition/fleeing?source=paizo-pathfinder-player-core)
+  condition. If you are dying, the DC of recovery checks is reduced by 1.
+
+  **Activate—True Love''s Power** [reaction]
+
+  **Trigger** You would die due to a death effect rather than the dying condition
+
+  **Effect** Your love pulls you back from the brink of death and the locket cracks.
+  You avoid dying and remain at 1 Hit Point. You cannot use the ability again until
+  you replace the casing of the locket, which typically takes around 1 month and costs
+  600 gp.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The lower DC of your recovery checks is not applied yet.
+foundryID: NHQJQK9aHA1AROsi
+rules:
+- key: speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: status
+    when: while you have the fleeing condition

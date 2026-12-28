@@ -1,0 +1,36 @@
+---
+name: crown of the master (greater)
+level: 13
+rarity: rare
+type: equipment
+traits:
+- invested
+- occult
+physical:
+  bulk: L
+  price: 2600 gp
+  usage: worn-headwear
+description: 'This crown, granted to favored azarketis by their alghollthu masters,
+  is made of coral sculpted into the shape of a tentacled creature clutching the wearer''s
+  temples. While wearing the crown, you gain a +2 item bonus to saving throws against
+  mental effects and can cast [Figment](omen://spell/figment?source=paizo-pathfinder-player-core)
+  as an occult innate spell.The crown gains the following activation.
+
+  **Activate—Imperative Order** [two-actions] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** You cast a 6th-rank dominate with a DC of 30. When you cast dominate
+  this way, its duration is reduced to 8 hours.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The Figment cantrip it lets you cast is not added yet.
+foundryID: StxHhiQ0FRWxJol6
+rules:
+- key: saving-throws-item-bonus-against-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: item
+    when: against a mental effect

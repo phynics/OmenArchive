@@ -1,0 +1,44 @@
+---
+name: jistkan colossus crusher
+level: 15
+rarity: rare
+type: weapon
+traits:
+- magical
+- shove
+physical:
+  bulk: '2'
+  price: 6250 gp
+  usage: held-in-two-hands
+details:
+  weapon:
+    base: maul
+    category: martial
+    damage: 1d12 bludgeoning
+    group: hammer
+    runes:
+      potency: 2
+      striking: 2
+    specific: true
+description: This +2 greater striking maul is a marvel of magical and mechanical engineering,
+  designed thousands of years ago by the mages of the Jistka Imperium for the express
+  purpose of disabling any of the Imperium's countless magical constructs and automatons
+  that might turn against their creators. When you damage a construct with a Strike
+  from the Jistkan colossus crusher, you deal an additional 1d6 persistent force damage.
+  Additionally, whenever you critically hit a construct with this weapon, the Jistkan
+  colossus crusher briefly disrupts the magical energy signature animating the construct;
+  it must succeed a DC 35 Fortitude save or become [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: vVVorEuulaPUDHM0
+rules:
+- key: strike-damage-note-against-construct
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Jistkan colossus crusher deals an extra 1d6 persistent force damage
+      to a construct. On a critical hit, the construct must succeed at a DC 35 Fortitude
+      save or become stunned 1.
+    when: against a construct

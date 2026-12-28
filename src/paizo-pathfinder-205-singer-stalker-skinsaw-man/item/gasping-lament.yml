@@ -1,0 +1,46 @@
+---
+name: gasping lament
+level: 12
+rarity: rare
+type: equipment
+traits:
+- coda
+- invested
+- magical
+- staff
+physical:
+  bulk: '0'
+  price: 2000 gp
+  usage: worn-collar
+description: "This collar is a silken cord from which hangs a small silver amulet
+  that bears the likeness of a woman with her hand at her throat. A gasping lament
+  is a powerful coda instrument that's worn rather than held. While you sing, you
+  gain a +2 item bonus to Intimidation checks to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  and to Performance checks.\n**Activate** Cast a Spell\n**Effect** You expend a number
+  of charges from the collar to cast a spell from its list.\n\t•\t**Cantrip** [Message](omen://spell/message?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Charm](omen://spell/charm?source=paizo-pathfinder-player-core), [Command](omen://spell/command?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Sonata Span](omen://spell/sonata-span?source=paizo-pathfinder-impossible-magic),
+  [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Enthrall](omen://spell/enthrall?source=paizo-pathfinder-player-core), [Shatter](omen://spell/shatter?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Honeyed Words](omen://spell/honeyed-words?source=paizo-pathfinder-player-core),
+  [Infectious Melody](omen://spell/infectious-melody?source=paizo-pathfinder-impossible-magic)\n\t•\t**5th**
+  [Command](omen://spell/command?source=paizo-pathfinder-player-core), [Concordant
+  Choir](omen://spell/concordant-choir?source=paizo-pathfinder-player-core-2)\n**Craft
+  Requirements** Supply one casting of all listed levels of all listed spells."
+mechanicsScope: builder
+foundryID: eCJ8mXA9VQH2P8x7
+rules:
+- key: performance-item-bonus-while-singing
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while you sing
+- key: intimidation-item-bonus-demoralize-while-singing
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: item
+    when: to Demoralize while you sing

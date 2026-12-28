@@ -1,0 +1,50 @@
+---
+name: pike of the monster slayer
+level: 13
+rarity: uncommon
+type: weapon
+traits:
+- magical
+- reach
+physical:
+  bulk: '2'
+  price: 3000 gp
+  usage: held-in-two-hands
+details:
+  weapon:
+    base: longspear
+    category: simple
+    damage: 1d8 piercing
+    group: spear
+    runes:
+      potency: 2
+      striking: 2
+    specific: true
+description: 'This +2 greater striking longspear has the skull of a horned beast mounted
+  to the crossbar. During your daily preparations, you can douse the skull in the
+  blood of a monster; the weapon gains the effects of a bane rune until your next
+  daily preparations, targeting a trait of the creature which supplied the blood.
+
+  **Activate—Blood of the Beast** [reaction] \(manipulate\)
+
+  **Trigger** You reduce a non-humanoid creature or giant to 0 Hit Points
+
+  **Effect** You impale the creature''s heart, thrusting it through the beast''s back
+  and exploding it in a shower of blood. Creatures within a 15-foot cone originating
+  from the creature take 10d6 acid damage with a DC 30 basic Reflex save. On a critical
+  failure, they''re also [Blinded](omen://condition/blinded?source=paizo-pathfinder-player-core)
+  until the end of their next turn as they''re coated in blood.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 9a7WqELEyOYloaJu
+rules:
+- key: strike-damage-note-against-creatures-with-chosen-trait
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: If you doused the skull in a monster's blood during your daily preparations,
+      the pike has the effects of a bane rune and deals an extra 1d6 damage, until
+      your next daily preparations.
+    when: against creatures with the trait you chose from that monster

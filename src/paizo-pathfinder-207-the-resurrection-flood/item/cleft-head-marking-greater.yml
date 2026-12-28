@@ -1,0 +1,38 @@
+---
+name: cleft head marking (greater)
+level: 10
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 850 gp
+  usage: tattooed-on-body
+description: 'Caution and misdirection are the hallmarks of your hold. You''ve encountered
+  more travelers than most of Belkzen''s holds ever see, and you need to understand
+  how to deal with them. You''re a proud member of the Cleft Head Hold or have been
+  found worthy of wearing their mark. This tattoo is a crooked line that begins high
+  above one eye and zigzags toward your mouth. The tattoo''s grim appearance can help
+  mask your true motivations. You gain a +2 item bonus to Deception checks to [Feint](omen://action/feint?source=paizo-pathfinder-player-core).
+
+  **Activate—Unexpected Strike** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You Strike a creature that has the [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  condition with a weapon attack
+
+  **Effect** You deal an extra 2d6 precision damage to the target.'
+mechanicsScope: builder
+foundryID: 6Vg2ugx0hdazJ57g
+rules:
+- key: deception-item-bonus-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: item
+    when: to Feint

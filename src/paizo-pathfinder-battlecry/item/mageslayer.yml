@@ -1,0 +1,48 @@
+---
+name: mageslayer
+level: 8
+rarity: uncommon
+type: weapon
+traits:
+- forceful
+- magical
+- sweep
+physical:
+  bulk: '1'
+  price: 500 gp
+  usage: held-in-one-hand
+details:
+  weapon:
+    base: scimitar
+    category: martial
+    damage: 1d6 slashing
+    group: sword
+    runes:
+      potency: 1
+      striking: 1
+    specific: true
+description: This roughly forged +1 striking scimitar is a favorite instrument of
+  battlefield operatives seeking to weaken an enemy's forces by strategically eliminating
+  their magical support. A mageslayer deals an additional 1d6 spirit damage to any
+  creature it Strikes that's capable of casting spells from the arcane tradition.
+  When wearing or wielding a mageslayer, you gain resistance 5 to damage from spells
+  from the arcane tradition.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: lSnYM1j5C4A9a3Mn
+rules:
+- key: strike-damage-note-against-creature-that-can
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The mageslayer deals an extra 1d6 spirit damage to a creature that can cast
+      arcane spells.
+    when: against a creature that can cast arcane spells
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: against damage from arcane spells

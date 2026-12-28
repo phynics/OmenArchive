@@ -1,0 +1,33 @@
+---
+name: mask of mercy
+level: 4
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 100 gp
+  usage: worn-mask
+description: 'This porcelain or alabaster mask portrays an angelic visage of kindness
+  and mercy. The mask grants a +1 item bonus to Medicine checks.
+
+  **Activate** [one-action] \(concentrate, fortune\)
+
+  **Frequency** once per day
+
+  **Trigger** You are about to roll a variable number of Hit Points you restore from
+  an action with the healing trait
+
+  **Effect** Roll twice to determine the number of Hit Points you restore and take
+  the higher result.'
+mechanicsScope: builder
+foundryID: NUEwFlFb7RJnLD4w
+rules:
+- key: medicine-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 1
+    type: item

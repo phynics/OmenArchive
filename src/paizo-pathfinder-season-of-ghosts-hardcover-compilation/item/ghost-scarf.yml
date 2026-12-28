@@ -1,0 +1,47 @@
+---
+name: ghost scarf
+level: 7
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 360 gp
+  usage: worn-belt
+description: 'This 6-foot-long scarf shimmers with the silvery light of the River
+  of Souls while worn, providing illumination equivalent to that of a candle. You
+  can deactivate or activate this radiance as an Interact action. The dangling lengths
+  of a ghost scarf softly billow in the presence of haunts, granting the wearer a
+  +1 item bonus to all Perception checks and Perception DCs to resolve discovering
+  a haunt or rolling initiative when a haunt triggers.
+
+  **Activate—Ghost Slayer''s Caress** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** The scarf extends silvery threads that wrap around a weapon you carry,
+  granting the effects of a [Ghost Touch](omen://item/ghost-touch?source=paizo-pathfinder-gm-core)
+  property rune to that weapon for 5 minutes. If the weapon already bears a ghost
+  touch rune, you instead gain a +1 item bonus to Fortitude saves against effects
+  from incorporeal undead for 5 minutes.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 item bonus to your Perception DC against haunts is a note
+  on Perception; the DC doesn't include it.
+foundryID: VMYiP4xRd1hPa5ny
+rules:
+- key: perception-item-bonus-discover-haunt-roll-initiative-when-haunt
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: to discover a haunt, or to roll initiative when a haunt triggers
+- key: perception-note-against-haunt
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: Your Perception DC to discover a haunt has a +1 item bonus.
+    when: against a haunt

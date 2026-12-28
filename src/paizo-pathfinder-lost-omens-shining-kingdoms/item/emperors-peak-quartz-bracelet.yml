@@ -1,0 +1,49 @@
+---
+name: emperor's peak quartz bracelet
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 5 gp
+  usage: worn
+description: 'While most residents of—and travelers to—the Five Kings Mountains live
+  underground, a significant number of people explore the regions'' awe-inspiring
+  peaks. Among their many discoveries on Emperor''s Peak is a deposit of rainbow-colored
+  rock crystal quartz with inherent magical properties that aid in survival, especially
+  in the mountains. Dwarven artisans fashion chunks of this translucent quartz into
+  fashionable bracelets.
+
+  Wearing such a bracelet grants you a +1 item bonus to Survival checks to [Sense
+  Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core) and
+  [Subsist](omen://action/subsist?source=paizo-pathfinder-player-core). This bonus
+  increases to +3 when in mountainous terrain. If you attempt a Survival check to
+  Subsist after 8 hours or less of exploration, you take only a –2 penalty instead
+  of a –5 penalty.'
+mechanicsScope: builder
+foundryID: um6HjOHNXNux6WQu
+rules:
+- key: survival-item-bonus-sense-direction-subsist
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: item
+    when: to Sense Direction or Subsist
+- key: survival-item-bonus-sense-direction-subsist-in-mountainous-terrain
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 3
+    type: item
+    when: to Sense Direction or Subsist in mountainous terrain
+- key: survival-note-subsist
+  effect: core/add-note
+  inputs:
+    target: survival
+    text: If you Subsist after 8 hours or less of exploration, you take only a -2
+      penalty instead of -5.
+    when: to Subsist

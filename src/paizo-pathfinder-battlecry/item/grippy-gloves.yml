@@ -1,0 +1,37 @@
+---
+name: grippy gloves
+level: 4
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 90 gp
+  usage: worn-gloves
+description: 'A good pair of gloves is a critical item for any soldier, particularly
+  if you plan to get up close to your enemy. When you wear these black leather gloves
+  with fine silver stitching, you gain a +1 item bonus to Athletics checks to [Climb](omen://action/climb?source=paizo-pathfinder-player-core),
+  [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core), and [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core).
+
+  **Activate—Sticky Grip** [one-action] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Requirements** You have an enemy [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+  or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core)
+
+  **Effect** Your gloves help you squeeze even more tightly, keeping your opponent
+  from moving freely. The enemy you have grabbed or restrained is [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core)
+  for 1 round.'
+mechanicsScope: builder
+foundryID: CFIAFefybUC27v9I
+rules:
+- key: athletics-item-bonus-climb-grapple-or-reposition
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Climb, Grapple or Reposition

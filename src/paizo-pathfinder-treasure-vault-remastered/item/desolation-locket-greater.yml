@@ -1,0 +1,36 @@
+---
+name: desolation locket (greater)
+level: 13
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 2800 gp
+  usage: affixed-to-armor-or-weapon
+description: "The surface of this golden, heart-shaped locket is nearly worn through
+  with cracks. If opened, it reveals a portrait of someone the bearer loved dearly
+  and has lost. The spell DC of any spell cast by activating this item is 30.\n\t•\t**Armor**
+  The desolation locket numbs you to further despair, and you gain a +3 item bonus
+  to saving throws against emotion effects.\n\t•\t**Weapon**\\(emotion, mental\\)
+  After you cast a non-cantrip spell by activating the locket, you emanate an aura
+  of hopelessness in a 5-foot emanation until the start of your next turn. A creature
+  that ends its turn in the aura must succeed at a DC 30 Will saving throw against
+  the locket's spell DC or become [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core)
+  \\([Slowed 2](omen://condition/slowed?source=paizo-pathfinder-player-core) on a
+  critical failure\\) until the end of its next turn.\n**Activate** Cast a Spell\n**Effect**
+  You cast [Haunting Hymn](omen://spell/haunting-hymn?source=paizo-pathfinder-player-core-2).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast 4th-rank [Fear](omen://spell/fear?source=paizo-pathfinder-player-core)\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** You cast [Wave of Despair](omen://spell/wave-of-despair?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: WC0MDw9oLnAtLmh5
+rules:
+- key: saving-throws-item-bonus-against-emotion-effect-affixed-armor
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 3
+    type: item
+    when: against an emotion effect while affixed to armor

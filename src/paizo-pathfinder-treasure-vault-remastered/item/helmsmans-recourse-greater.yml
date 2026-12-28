@@ -1,0 +1,52 @@
+---
+name: helmsman's recourse (greater)
+level: 7
+rarity: common
+type: shield
+traits:
+- magical
+- shield-throw-30
+physical:
+  bulk: '1'
+  price: 625 gp
+details:
+  shield:
+    acBonus: 2
+    base: meteor shield
+    hardness: 8
+    hitPoints: 60
+    specific: true
+    speedPenalty: 0
+description: 'Shield throw 30 ft.
+
+  This standard-grade duskwood meteor shield \(Hardness 8, HP 60, BT 30\) is a wheel
+  from a ship. While wielding the shield, you gain a +1 item bonus to Sailing Lore
+  and to Athletics checks to Swim.
+
+  **Activate** [two-actions] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Requirements** You''re in a body of water
+
+  **Effect** For 10 minutes, you don''t sink if you haven''t succeeded at a Swim action
+  on a turn, and if you''re submerged, you automatically ascend 10 feet at the end
+  of your turn. When you Activate the shield, it casts [Water Walk](omen://spell/water-walk?source=paizo-pathfinder-player-core)
+  on you.'
+mechanicsScope: builder
+foundryID: 19T3MHwhB6Wk4AjV
+rules:
+- key: athletics-item-bonus-swim
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Swim
+- key: skills-item-bonus-sailing-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: with Sailing Lore

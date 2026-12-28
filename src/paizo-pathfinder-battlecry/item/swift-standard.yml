@@ -1,0 +1,29 @@
+---
+name: swift standard
+level: 12
+rarity: rare
+type: equipment
+traits:
+- air
+- aura
+- magical
+physical:
+  bulk: L
+  price: 2000 gp
+  usage: affixed-or-held-in-one-hand
+description: As this magical banner sways in the breeze, the horses embroidered across
+  the fabric seem to gallop at unnatural speeds, racing across the field. You and
+  allies that start your turn within the banner's aura gain a +5-foot status bonus
+  to land Speeds for 1 round. This bonus is doubled while traveling.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: That its bonus is doubled while traveling is not applied yet.
+foundryID: 5dM1ysuBsLj0OWIv
+rules:
+- key: speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: status
+    when: when you start your turn within the banner's aura

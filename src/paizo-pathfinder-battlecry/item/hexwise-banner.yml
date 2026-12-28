@@ -1,0 +1,27 @@
+---
+name: hexwise banner
+level: 10
+rarity: rare
+type: equipment
+traits:
+- aura
+- magical
+physical:
+  bulk: L
+  price: 1000 gp
+  usage: affixed-or-held-in-one-hand
+description: Multicolored threads are woven through this magical banner, causing it
+  to appear purple in some light and green in others. The shimmering light offers
+  hope and safety in the face of powerful magic wielders. You and allies within the
+  banner's aura gain resistance 5 to damage from spells; for spells that apply multiple
+  instances of damage, such as [Force Barrage](omen://spell/force-barrage?source=paizo-pathfinder-player-core),
+  this applies only to the first instance of damage.
+mechanicsScope: builder
+foundryID: VGsfKBMHnz1gDPdg
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: against damage from spells

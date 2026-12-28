@@ -1,0 +1,39 @@
+---
+name: mantis embrace (greater)
+level: 17
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 13000 gp
+  usage: worn-gloves
+description: 'These stylized red gloves are constructed from plates of leather that
+  have been treated to resemble insect chitin. The gloves grant the wearer a +3 item
+  bonus to Athletics checks to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  or [Shove](omen://action/shove?source=paizo-pathfinder-player-core).
+
+  **Activate—Crushing Embrace** [one-action] \(manipulate\)
+
+  **Frequency** once per hour
+
+  **Requirements** You are grappling a creature
+
+  **Effect** You Strike the creature you are grappling with a melee weapon or unarmed
+  attack. This Strike deals an additional 5d6 precision damage and gains the death
+  trait. The body of a creature that is slain by Crushing Embrace is so gruesomely
+  damaged that the creature''s body cannot be affected by any effect that requires
+  an intact body to function, such as the [Talking Corpse](omen://spell/talking-corpse?source=paizo-pathfinder-player-core)
+  spell.'
+mechanicsScope: builder
+foundryID: oHjCgL1SoVheJwAo
+rules:
+- key: athletics-item-bonus-grapple-or-shove
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 3
+    type: item
+    when: to Grapple or Shove

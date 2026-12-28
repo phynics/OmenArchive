@@ -1,0 +1,42 @@
+---
+name: vaultbreaker's harness
+level: 6
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 230 gp
+  usage: worn-backpack
+description: 'A vaultbreaker''s harness has four pockets across the chest. The pockets
+  contain a set of [Thieves'' Toolkit \(Infiltrator\)](omen://item/thieves-toolkit-infiltrator?source=paizo-pathfinder-player-core),
+  [Thieves'' Toolkit \(Infiltrator Picks\)](omen://item/thieves-toolkit-infiltrator-picks?source=paizo-pathfinder-player-core),
+  a [Crowbar \(Levered\)](omen://item/crowbar-levered?source=paizo-pathfinder-player-core),
+  and a Glass Cutter. These items are magically bound to the harness; if they are
+  more than 1 foot away from you, they disappear, then reappear in the harness at
+  the next sunset. Broken or destroyed items similarly reappear, restored, in their
+  proper pockets at sunset.
+
+  **Activate** [one-action] \(manipulate\)
+
+  **Effect** You cinch the harness to prepare for mischief. You gain a +1 item bonus
+  to Stealth checks and a +10-foot item bonus to your Speed for 1 minute.'
+mechanicsScope: builder
+foundryID: LmveO9fSuEnkMKAH
+rules:
+- key: thievery-item-bonus-disable-device-pick-lock
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: 1
+    type: item
+    when: to Disable a Device or Pick a Lock
+- key: athletics-item-bonus-force-open
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: item
+    when: to Force Open

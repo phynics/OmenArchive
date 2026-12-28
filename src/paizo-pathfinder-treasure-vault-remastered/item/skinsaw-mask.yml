@@ -1,0 +1,41 @@
+---
+name: skinsaw mask
+level: 3
+rarity: uncommon
+type: equipment
+traits:
+- divine
+- invested
+- unholy
+physical:
+  bulk: L
+  price: 50 gp
+  usage: worn-mask
+description: A patchwork of humanoid flesh makes up a skinsaw mask, which is stitched
+  together with black silk or wire. It is distinctive for its bulbous orange eye—crafted
+  from a magical glass bauble—and wide row of teeth. When worn, the mask amplifies
+  your ability to sense fear in other creatures. You know the value of the frightened
+  condition of any observed creature, and you gain a +1 item bonus to Perception checks
+  to [Seek](omen://action/seek?source=paizo-pathfinder-player-core) frightened creatures.
+  Whenever you deal precision damage to a frightened creature, you deal 1 additional
+  precision damage. If you aren't unholy, you are [Drained 2](omen://condition/drained?source=paizo-pathfinder-player-core)
+  while wearing a skinsaw mask.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: sgH9U2fKqWCedKNO
+rules:
+- key: perception-item-bonus-seek-frightened
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: to Seek a frightened creature
+- key: strike-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you deal precision damage to a frightened creature, you deal 1 additional
+      precision damage.

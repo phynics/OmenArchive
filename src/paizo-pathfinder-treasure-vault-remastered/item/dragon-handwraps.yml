@@ -1,0 +1,65 @@
+---
+name: dragon handwraps
+level: 20
+rarity: common
+type: weapon
+traits:
+- agile
+- apex
+- finesse
+- invested
+- magical
+- nonlethal
+- unarmed
+physical:
+  bulk: '0'
+  price: 80000 gp
+  usage: worn-gloves
+details:
+  weapon:
+    bonus: 1
+    category: unarmed
+    damage: 1d4 bludgeoning
+    group: brawling
+    runes:
+      potency: 3
+      property:
+      - '@item.flaming-greater?source=paizo-pathfinder-gm-core'
+      striking: 3
+    specific: true
+description: 'These silken handwraps feature intricate embroidery of a serpentine
+  red dragon adorned with golden thread. The handwraps function as +3 major striking
+  greater flaming handwraps of mighty blows. You also gain a +4 item bonus to Athletics
+  checks made to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  or [Shove](omen://action/shove?source=paizo-pathfinder-player-core). When you invest
+  the handwraps, you either increase your Strength modifier by 1 or increase it to
+  +4, whichever would give you a higher value.
+
+  **Activate** [two-actions] \(manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You slap the bottom of your palms with hands splayed outward, casting
+  a 7th-rank [Breathe Fire](omen://spell/breathe-fire?source=paizo-pathfinder-player-core)
+  spell \(DC 41 basic Reflex save\).
+
+  **Activate** [free-action] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Trigger** You succeed or critically succeed with a Grapple
+
+  **Effect** You gain a +2 status bonus to your Athletics DC against any checks made
+  to [Escape](omen://action/escape?source=paizo-pathfinder-player-core) your grapple
+  until the end of your next turn.'
+apex: strength
+mechanicsScope: builder
+foundryID: BzVwQ0Go1GFp9R0U
+rules:
+- key: athletics-item-bonus-grapple-or-shove
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 4
+    type: item
+    when: to Grapple or Shove

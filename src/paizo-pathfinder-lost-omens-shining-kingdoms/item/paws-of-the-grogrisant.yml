@@ -1,0 +1,45 @@
+---
+name: paws of the grogrisant
+level: 17
+rarity: unique
+type: equipment
+traits:
+- apex
+- invested
+- primal
+physical:
+  bulk: L
+  price: 15000 gp
+  usage: worn-shoes
+description: 'Princess Eutropia commissioned Taldor''s Imperial College of Heralds
+  to preserve the paws that fell off the Mantle of the Grogrisant. A few weeks later,
+  the college presented this pair of boots. You gain a +3 item bonus to Athletics
+  checks and saves against forced movement. When you invest in the boots, you either
+  increase your Strength modifier by 1 or increase it to +4, whichever would give
+  you a higher value.
+
+  **Activate—Grogrisant Leap** [one-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** The Grogrisant''s legendary strength and reflexes empower your movement.
+  You Leap, doubling the vertical and horizontal distance of your Leap action. If
+  you land adjacent to a creature, you can Strike that creature once as part of this
+  action.'
+apex: strength
+mechanicsScope: builder
+foundryID: BifEA6ixOdQ6a0yw
+rules:
+- key: athletics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 3
+    type: item
+- key: saving-throws-item-bonus-against-effect-that-would-move
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 3
+    type: item
+    when: against an effect that would move you

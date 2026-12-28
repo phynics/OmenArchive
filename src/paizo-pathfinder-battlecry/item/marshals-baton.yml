@@ -1,0 +1,33 @@
+---
+name: marshal's baton
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 60 gp
+  usage: held-in-one-hand
+description: 'This short, thick, stick-like object is crafted of wood and steel. Precious
+  metals decorate the grip, and fine filigree marks the caps on each end. A marshal''s
+  baton grants you a +1 item bonus to Diplomacy and Intimidation checks against troops,
+  individual soldiers, and military leaders.
+
+  **Activate—Stentorian Order** [two-actions] \(auditory, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You issue a command in a booming voice while gesturing with the marshal''s
+  baton and cast a [Command](omen://spell/command?source=paizo-pathfinder-player-core)
+  spell \(DC 18\). This spell affects troops and swarms as if they were a single creature.'
+mechanicsScope: builder
+foundryID: jBj8aKoQlS8ZCjXi
+rules:
+- key: diplomacy-and-intimidation-item-bonus-against-troops-individual-soldiers-military-leaders
+  effect: core/add-modifier@2
+  inputs:
+    target: [diplomacy, intimidation]
+    amount: 1
+    type: item
+    when: against troops, individual soldiers and military leaders

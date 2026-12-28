@@ -1,0 +1,29 @@
+---
+name: helping hand
+level: 3
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 45 gp
+  usage: affixed-to-armor-or-weapon
+description: "This miniature wooden hand has fully articulated fingers with brass
+  joints. The tiny hand twitches infrequently of its own accord, especially if scrutinized
+  for too long.\n\t•\t**Armor** You increase your maximum and encumbered Bulk limit
+  by 1.\n\t•\t**Weapon** You gain a +1 item bonus to skill checks to Aid when wielding
+  the weapon.\n**Activate** Cast a Spell\n**Effect** You cast [Telekinetic Hand](omen://spell/telekinetic-hand?source=paizo-pathfinder-player-core)."
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its change to Bulk limits is not applied yet.
+foundryID: YaeCWcCqWUOi8n1y
+rules:
+- key: skills-item-bonus-aid
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: to Aid while wielding the affixed weapon

@@ -1,0 +1,39 @@
+---
+name: timpani of panic
+level: 9
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 650 gp
+  usage: held-in-two-hands
+description: 'This fine copper kettledrum has a dark skin stretched over it, and the
+  tension rods are stained a dark red. This drum grants you a +2 item bonus to Performance
+  checks while playing music with the instrument.
+
+  **Activate—Sustain Dread** [one-action] \(auditory, emotion, fear, manipulate, mental\)
+
+  **Frequency** once per day
+
+  **Effect** You beat a march on the timpani that continuously increases in tempo.
+  Enemies within a 30-foot emanation must attempt a DC 26 Will save.
+
+  **Critical Success** The creature is unaffected.
+
+  **Success** The target can''t reduce its frightened value below 1 for 1 round.
+
+  **Failure** The target can''t reduce its frightened value below 1 for 1 minute.
+
+  **Critical Failure** As failure, and it becomes [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core).'
+mechanicsScope: builder
+foundryID: bEJqfbnM5QOEXXdR
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing music with the instrument

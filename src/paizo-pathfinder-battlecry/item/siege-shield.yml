@@ -1,0 +1,36 @@
+---
+name: siege shield
+level: 3
+rarity: uncommon
+type: shield
+traits:
+- magical
+physical:
+  bulk: '4'
+  price: 60 gp
+details:
+  shield:
+    acBonus: 2
+    base: tower shield
+    hardness: 5
+    hitPoints: 20
+    speedPenalty: -5
+description: 'This massive tower shield \(Hardness 5, HP 20, BT 10\) is crafted from
+  the toughest steel. It''s not ideal for single combat, but it can be used to defend
+  soldiers during a siege. While this shield is raised, you gain resistance to damage
+  from siege weapons equal to half this shield''s Hardness.
+
+  **Activate—Plant Cover** [one-action] \(manipulate\)
+
+  **Effect** You unequip the shield and prop it on the ground. The shield grants standard
+  cover for one Medium or smaller creature in its square and lesser cover for a Large
+  one.'
+mechanicsScope: builder
+foundryID: idcfnKHZvJTSCdWK
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 2
+    when: while the siege shield is raised, against damage from siege weapons

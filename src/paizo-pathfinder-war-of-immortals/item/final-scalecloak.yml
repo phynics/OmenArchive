@@ -1,0 +1,71 @@
+---
+name: final scalecloak
+level: 20
+rarity: unique
+type: equipment
+traits:
+- artifact
+- invested
+- magical
+- mythic
+physical:
+  bulk: L
+  usage: worn-cloak
+description: 'Fashioned from a swath of Mogaru''s red-and-black hide and trimmed with
+  Agyra''s rough scales in green, blue, and white, this cloak draws upon the power
+  of both kaiju, but at considerable cost. Any kaiju within a 5-mile radius of the
+  Final Scalecloak can sense the presence and nature of the item, and can also determine
+  whether it''s being worn by a mortal. This sense grows stronger as the item and
+  kaiju near one another, until the kaiju can pinpoint exactly where the cloak is
+  and who currently possesses it.
+
+  When worn, the Final Scalecloak grants you resistance 15 to physical and precision
+  damage, immunity to electricity, and a Fly speed of 60 feet. You are unaffected
+  by strong winds while flying.
+
+  **Activate—Commune with Kaiju** [two-actions] \(concentrate, manipulate, primal\)
+
+  **Frequency** once per day
+
+  **Effect** Spend a Mythic Point; you gain the effects of a 6th-rank [Telepathy](omen://spell/telepathy?source=paizo-pathfinder-player-core)
+  spell but can use it only to communicate with Gargantuan animals and beasts. Most
+  kaiju are hostile toward you for wearing the Final Scalecloak, however, requiring
+  great effort to calm them enough to have a conversation.
+
+  **Activate—Embody the Storm** [two-actions] \(concentrate, manipulate, primal\)
+
+  **Frequency** once per hour
+
+  **Effect** Spend a Mythic Point; a nimbus of crackling electricity surrounds you
+  for 1 minute. You gain a +4 status bonus to AC against ranged projectiles that are
+  at least partly made of metal. If a foe attempts to Strike you with an unarmed attack
+  or melee attack with a weapon at least partly made of metal, that creature takes
+  3d10 electricity damage \(DC 40 basic Reflex save\).
+
+  **Destruction** The Final Scalecloak is torn to shreds if the wearer is struck by
+  an attack or effect from both Agyra and Mogaru within the same round.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: That strong winds don't affect you while flying is in its text.
+foundryID: 6EVDEQmvDnaaKQhR
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 15
+- key: resistance-precision
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: 15
+- key: immunity-electricity
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: electricity
+- key: speed-fly
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: 60

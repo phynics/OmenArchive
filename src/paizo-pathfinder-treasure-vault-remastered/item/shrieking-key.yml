@@ -1,0 +1,31 @@
+---
+name: shrieking key
+level: 5
+rarity: rare
+type: equipment
+traits:
+- cursed
+- magical
+physical:
+  bulk: '0'
+  price: 125 gp
+  usage: held-in-one-hand
+description: A skull-topped metal shrieking key appears to be a [Skeleton Key](omen://item/skeleton-key?source=paizo-pathfinder-gm-core),
+  useful in place of [Thieves' Tools](omen://item/thieves-toolkit?source=paizo-pathfinder-player-core)
+  when attempting to Pick a Lock. A shrieking key has no activation, however. When
+  you use it to Pick a Lock, the key emits a loud shriek audible for 500 feet despite
+  ambient noise. Physical barriers still block or muffle the shriek as normal. You
+  also take a –2 circumstance penalty to the Thievery check rather than enjoying a
+  bonus. After you attempt such a check with the key the first time, it fuses to you,
+  returning to your possession if discarded. To use another device to Pick a Lock,
+  you must first succeed at a DC 20 Will save.
+mechanicsScope: builder
+foundryID: rcJwqJ88ubcRDFJH
+rules:
+- key: thievery-circumstance-penalty-pick-lock
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: -2
+    type: circumstance
+    when: to Pick a Lock with the key

@@ -1,0 +1,31 @@
+---
+name: nostalgic pot
+level: 7
+rarity: uncommon
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 300 gp
+  usage: held-in-one-hand
+description: 'This small pot filled with pebbles is imbued with the nostalgia of its
+  owner. While this pot is on your person, you get a +1 item bonus to saves against
+  emotion effects.
+
+  **Jingling Memories** [one-action] \(concentrate, emotion\)
+
+  **Frequency** once per day
+
+  **Effect** You shake the pot, granting a +1 item bonus to an ally to save against
+  an emotion effect.'
+mechanicsScope: builder
+foundryID: 0meS8SH8y3qvf6PN
+rules:
+- key: saving-throws-item-bonus-against-emotion
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: item
+    when: against an emotion effect

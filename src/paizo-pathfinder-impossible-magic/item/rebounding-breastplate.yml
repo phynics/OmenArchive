@@ -1,0 +1,68 @@
+---
+name: rebounding breastplate
+level: 20
+rarity: common
+type: armor
+traits:
+- force
+- invested
+- magical
+physical:
+  bulk: '2'
+  price: 70000 gp
+details:
+  armor:
+    acBonus: 4
+    base: breastplate
+    category: medium
+    checkPenalty: -2
+    dexterityCap: 1
+    group: plate
+    runes:
+      potency: 3
+      property:
+      - '@item.fortification-greater?source=paizo-pathfinder-gm-core'
+      resilient: 2
+    specific: true
+    speedPenalty: -5
+    strength: 3
+description: 'This +3 greater resilient greater fortification breastplate absorbs
+  impacts for later release. While wearing the armor, you gain resistance 5 to bludgeoning,
+  piercing, and slashing damage and resistance 10 to force damage. Keep track of how
+  much damage the armor prevents from enemy attacks, as the armor absorbs that damage.
+  After 1 minute, the absorbed damage disperses harmlessly and resets to 0. Only damage
+  caused by foes or hazards powers the armor, not damage you take from yourself, allies,
+  or the environment.
+
+  **Activate—Kinetic Pulse** [one-action] \(force, manipulate\)
+
+  **Requirements** Your armor has absorbed at least 30 damage
+
+  **Effect** The absorbed energy explodes from your armor in a pulse of force. Creatures
+  in a 30-foot emanation take 12d6 force damage with a DC 43 basic Fortitude save.
+  On a failure, they''re also pushed 10 feet away from you; on a critical failure,
+  they''re instead pushed 20 feet away from you and fall [Prone](omen://condition/prone?source=paizo-pathfinder-player-core).
+  The armor''s absorbed damage resets to 0.'
+mechanicsScope: builder
+foundryID: FKNgrFDIRBumr6P5
+rules:
+- key: resistance-bludgeoning
+  effect: core/add-resistance@4
+  inputs:
+    type: bludgeoning
+    value: 5
+- key: resistance-piercing
+  effect: core/add-resistance@4
+  inputs:
+    type: piercing
+    value: 5
+- key: resistance-slashing
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: 5
+- key: resistance-force
+  effect: core/add-resistance@4
+  inputs:
+    type: force
+    value: 10

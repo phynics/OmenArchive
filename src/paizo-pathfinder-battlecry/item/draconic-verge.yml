@@ -1,0 +1,37 @@
+---
+name: draconic verge
+level: 7
+rarity: rare
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 370 gp
+  usage: held-in-one-hand
+description: 'This scepter is made from dragon bone, with minute runes carved along
+  its length, a dragonskin leather grip, and caps of gold on each end. The scepter
+  grants you a +1 item bonus to Intimidation checks to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core).
+  Such items are considered particularly gruesome and vile by dragons, and they''re
+  invariably hostile to any creature they discover carrying a draconic verge, going
+  so far as to single out that individual for destruction.
+
+  **Activate—Dragon''s Eminence** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You hold the verge aloft, tapping into the majesty of the dragon from
+  whom the verge was made. All enemies in a 60-foot emanation must succeed a DC 23
+  Will save or become [Frightened 2](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  \([Frightened 3](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  on a critical failure\).'
+mechanicsScope: builder
+foundryID: EeTbJQpWGPm7EFlQ
+rules:
+- key: intimidation-item-bonus-demoralize
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: to Demoralize

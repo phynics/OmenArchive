@@ -1,0 +1,39 @@
+---
+name: triangular teeth
+level: 2
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+- tattoo
+physical:
+  bulk: '0'
+  price: 33 gp
+  usage: tattooed-on-body
+description: 'Rows of triangles symbolizing shark teeth protect you from danger and
+  enable you to take fierce retaliation against those who try to harm you. Seafarers,
+  especially those on the seas of Minata, wear these tattoos in patterns, with multiple
+  rows of regular triangles. You gain a +1 item bonus to Survival checks to navigate
+  bodies of water.
+
+  **Activate** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You would be hit by an attack against your AC
+
+  **Effect** You gain a +1 circumstance bonus to AC against the attack, or a +2 circumstance
+  bonus if the attacker is in water or has the amphibious, aquatic, or water trait.
+  Whether the attack hits or misses, you gain a +2 status bonus to damage with the
+  next Strike you make against the attacker before the end of your next turn.'
+mechanicsScope: mixed
+foundryID: ZIs2lAIDasxshMCf
+rules:
+- key: survival-item-bonus-using-navigate-water
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: item
+    when: to navigate bodies of water

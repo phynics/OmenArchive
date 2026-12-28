@@ -1,0 +1,32 @@
+---
+name: menacing (greater)
+level: 10
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: '0'
+  price: 900 gp
+  usage: applied-to-any-visible-article-of-clothing
+description: 'Common among brutes who use the magic to scare others into compliance,
+  menacing runes lend you a formidable appearance, granting you a +2 item bonus to
+  Intimidation checks to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core)
+  others.
+
+  **Activate** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** The rune casts a 3rd-rank [Fear](omen://spell/fear?source=paizo-pathfinder-player-core)
+  spell \(DC 25\).'
+mechanicsScope: builder
+foundryID: kkFVSqaefWrVs50t
+rules:
+- key: intimidation-item-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: item
+    when: to Coerce

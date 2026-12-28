@@ -1,0 +1,40 @@
+---
+name: stormshard (major)
+level: 18
+rarity: uncommon
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 19000 gp
+  usage: held-in-one-hand
+description: 'These shards of coalesced necromantic essence are sometimes found in
+  the wake of an ancestor storm. Howling spirits are faintly visible, trapped inside
+  the jagged, dark-green glass.
+
+  You can use the shard to cow the undead or briefly release the tormented souls from
+  inside the glass. While you hold the stormshard, you gain a +3 item bonus to Intimidation
+  checks to influence the undead. In addition, you can [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  undead creatures, even if those creatures are mindless or otherwise immune to emotion,
+  fear, or mental effects.
+
+  **Activate—Free the Spirits** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You briefly release the spirits from the stormshard before drawing them
+  back into the glass. Each creature in a 10-foot emanation takes 13d8 void damage
+  \(DC 38 basic Fortitude save\). You treat the result of your saving throw as one
+  degree of success better than its outcome. You can choose to increase the radius
+  of the emanation by up to 20 feet.'
+mechanicsScope: builder
+foundryID: NrzzXDhoWZdJvhVG
+rules:
+- key: intimidation-item-bonus-against-undead
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 3
+    type: item
+    when: to influence the undead

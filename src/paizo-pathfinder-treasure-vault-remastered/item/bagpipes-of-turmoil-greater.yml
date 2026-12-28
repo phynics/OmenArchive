@@ -1,0 +1,41 @@
+---
+name: bagpipes of turmoil (greater)
+level: 8
+rarity: common
+type: equipment
+traits:
+- coda
+- occult
+- staff
+physical:
+  bulk: '1'
+  price: 460 gp
+  usage: held-in-two-hands
+description: "While those who appreciate bagpipes may like the sound of this gray
+  reed and black leather instrument, its real purpose is to sow turmoil against a
+  performer's enemies, spreading discord with each note. While playing the bagpipes,
+  you gain a +1 item bonus to Performance checks and to Intimidation checks made to
+  [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core).\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from this instrument to
+  cast a spell from its list.\n\t•\t**Cantrip** [Daze](omen://spell/daze?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Bane](omen://spell/bane?source=paizo-pathfinder-player-core)\n\t•\t**2nd** [Deafness](omen://spell/deafness?source=paizo-pathfinder-player-core),
+  [Knock](omen://spell/knock?source=paizo-pathfinder-player-core), [Shatter](omen://spell/shatter?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Paralyze](omen://spell/paralyze?source=paizo-pathfinder-player-core), Shift Blame\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: mixed
+foundryID: 7eggb7exEAbZABrd
+rules:
+- key: performance-item-bonus-while-playing-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: item
+    when: while playing the instrument
+- key: intimidation-item-bonus-demoralize-playing
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: item
+    when: to Demoralize while playing the bagpipes

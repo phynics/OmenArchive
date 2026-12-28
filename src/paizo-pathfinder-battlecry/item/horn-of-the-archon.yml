@@ -1,0 +1,45 @@
+---
+name: horn of the archon
+level: 16
+rarity: uncommon
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 8500 gp
+  usage: held-in-one-hand
+description: 'Crafted by archons for mortal use, this trumpet is made of luminous
+  gold and ivory, giving off a soft glow that warms the soul. This trumpet grants
+  you a +2 item bonus to Performance checks while playing music with the instrument.
+
+  **Activate—Archon''s Note** [one-action] \(auditory, incapacitation, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You blast a note on the horn so clear and pure that its grandeur stuns
+  your enemies and inspires your allies. Allies in the area gain a +1 status bonus
+  to attack rolls and saving throws for 1 round. Enemies within a 60-foot emanation
+  must attempt a DC 35 Fortitude saving throw. They''re then temporarily immune for
+  1 day.
+
+  **Critical Success** The creature is unaffected.
+
+  **Success** The creature is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  for 1 round.
+
+  **Failure** The creature is [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core)
+  and off-guard for 1 round.
+
+  **Critical Failure** The creature is [Stunned 2](omen://condition/stunned?source=paizo-pathfinder-player-core)
+  and off-guard for 1 round.'
+mechanicsScope: builder
+foundryID: eNogefkPJCWDjMyo
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+    when: while playing music with the instrument

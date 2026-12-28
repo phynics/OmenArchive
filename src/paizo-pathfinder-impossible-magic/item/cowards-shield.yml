@@ -1,0 +1,41 @@
+---
+name: coward's shield
+level: 6
+rarity: common
+type: shield
+traits:
+- magical
+physical:
+  bulk: '1'
+  price: 225 gp
+details:
+  shield:
+    acBonus: 2
+    base: steel shield
+    hardness: 6
+    hitPoints: 36
+    specific: true
+    speedPenalty: 0
+description: 'This eerie, blackened steel shield \(Hardness 6, HP 36, BT 18\) seems
+  to actively reject light that touches it. You gain a +1 circumstance bonus to Stealth
+  checks to [Hide](omen://action/hide?source=paizo-pathfinder-player-core) while this
+  shield is raised.
+
+  **Activate—Shadow Slip** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You would take damage while this shield is raised
+
+  **Effect** Shadows swallow you. You become [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  until the end of your next turn.'
+mechanicsScope: builder
+foundryID: CyziWjcM1NaAgTFa
+rules:
+- key: stealth-circumstance-bonus-hide
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: circumstance
+    when: to Hide while your shield is raised

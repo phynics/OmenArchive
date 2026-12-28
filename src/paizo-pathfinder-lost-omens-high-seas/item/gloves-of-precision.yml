@@ -1,0 +1,41 @@
+---
+name: gloves of precision
+level: 10
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 900 gp
+  usage: worn-gloves
+description: 'These fingerless gloves increase the agility and sensitivity of the
+  hands, enabling the wearer to perform more delicate, precise work. While wearing
+  the gloves of precision, you gain a +2 item bonus to Athletics checks to [Climb](omen://action/climb?source=paizo-pathfinder-player-core),
+  and to Thievery checks to Disable Device and [Pick A Lock](omen://action/pick-a-lock?source=paizo-pathfinder-player-core).
+
+  **Activate—Nimble Fingers** [free-action] \(fortune, manipulate\)
+
+  **Frequency** once per day
+
+  **Trigger** You attempt a skill check to Climb, Disable a Device, or Pick a Lock
+
+  **Effect** You roll the skill check twice and take the better result.'
+mechanicsScope: builder
+foundryID: Pa7wOKJfdSgMCtMg
+rules:
+- key: athletics-item-bonus-climb
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: item
+    when: to Climb
+- key: thievery-item-bonus-disable-device-pick-lock
+  effect: core/add-modifier@2
+  inputs:
+    target: thievery
+    amount: 2
+    type: item
+    when: to Disable a Device or Pick a Lock

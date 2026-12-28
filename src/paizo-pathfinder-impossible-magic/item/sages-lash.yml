@@ -1,0 +1,43 @@
+---
+name: sage's lash
+level: 18
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 24000 gp
+  usage: worn-belt
+description: "The thin, glittering strands of rope that comprise this thick belt appear
+  to be spun gold. Strung along the front of the belt are a collection of four multicolored,
+  perfectly spherical beads: jade, turquoise, quartz, and amethyst. While wearing
+  the lash, you gain a +3 item bonus to Religion.\nWhen you invest the belt, you either
+  increase your Wisdom modifier by 1 or increase it to +4, whichever would give you
+  a higher value.\n**Activate—Jewel of the Mind** [two-actions] \\(concentrate, manipulate\\)\n**Effect**
+  You touch one of the jewels affixed to the sage's lash and think the associated
+  command word. Depending on the jewel, a different effect is produced that affects
+  you and all living creatures in a 30-foot emanation. After the effect occurs, all
+  four jewels disappear from the lash, reappearing at the next dawn.\n\t•\t**Amethyst**
+  \\(light, revelation\\) Think \"verity\" to emit a magical trail of light from the
+  lash that reveals the location of each creature in the emanation. For 1 round, if
+  they would be invisible, they become [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  instead, and if they would be undetected or unnoticed by a creature, they're hidden
+  instead. A creature can attempt a DC 43 Stealth check to avoid the lash's detection.\n\t•\t**Jade**
+  \\(healing\\) Think \"purity\" to produce a wave of green light that ends any sickened
+  condition and any persistent poison damage affecting creatures in the emanation.\n\t•\t**Quartz**
+  \\(healing, vitality\\) Think \"lenity\" to have each creature regain 30 Hit Points.\n\t•\t**Turquoise**
+  Think \"clarity\" to grant all affected creatures a +2 status bonus to their next
+  Will save for 1 minute."
+apex: wisdom
+mechanicsScope: builder
+foundryID: aQEQkwuAabZG8wY1
+rules:
+- key: religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 3
+    type: item

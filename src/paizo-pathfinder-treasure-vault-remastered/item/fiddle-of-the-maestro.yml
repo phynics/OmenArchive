@@ -1,0 +1,64 @@
+---
+name: fiddle of the maestro
+level: 16
+rarity: rare
+type: equipment
+traits:
+- coda
+- occult
+- staff
+physical:
+  bulk: L
+  price: 10000 gp
+  usage: held-in-two-hands
+description: "This exquisite fiddle is perfectly carved and balanced to produce the
+  purest sound while granting its player perfect balance and poise. It grants a +2
+  item bonus to Performance checks. If you're a master in Performance, while playing
+  it you also gain a +1 status bonus to Reflex saves and a +1 item bonus to Dexterity-based
+  skill checks. If you're legendary in Performance, the bonuses are +2.\nWhen you
+  [Perform](omen://action/perform?source=paizo-pathfinder-player-core) with the fiddle,
+  you can choose to create a harsh and discordant note. You critically fail the Performance
+  check, shred the strings of the fiddle, and create an 8th-rank [Noise Blast](omen://spell/noise-blast?source=paizo-pathfinder-player-core),
+  with a 40-foot emanation around you instead of a 10-foot burst. The fiddle can't
+  be played again until the strings are replaced at a cost of 200 gp.\n**Activate**
+  Cast a Spell\n**Effect** You expend a number of charges from this instrument to
+  cast a spell from its list.\n\t•\t**Cantrips** [Figment](omen://spell/figment?source=paizo-pathfinder-player-core),
+  [Light](omen://spell/light?source=paizo-pathfinder-player-core), [Message](omen://spell/message?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Command](omen://spell/command?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Calm](omen://spell/calm?source=paizo-pathfinder-player-core), [Revealing Light](omen://spell/revealing-light?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Enthrall](omen://spell/enthrall?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Honeyed Words](omen://spell/honeyed-words?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Sending](omen://spell/sending?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Calm](omen://spell/calm?source=paizo-pathfinder-player-core), [Dominate](omen://spell/dominate?source=paizo-pathfinder-player-core),
+  [Vibrant Pattern](omen://spell/vibrant-pattern?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Dominate](omen://spell/dominate?source=paizo-pathfinder-player-core), [Mask of
+  Terror](omen://spell/mask-of-terror?source=paizo-pathfinder-player-core), [True
+  Target](omen://spell/true-target?source=paizo-pathfinder-player-core), [Vibrant
+  Pattern](omen://spell/vibrant-pattern?source=paizo-pathfinder-player-core), [Visions
+  of Danger](omen://spell/visions-of-danger?source=paizo-pathfinder-player-core-2)\n**Craft
+  Requirements** Supply one casting of all listed ranks of all listed spells."
+mechanicsScope: builder
+foundryID: 2smAtaNAi2fIVTLF
+rules:
+- key: performance-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: item
+- key: reflex-status-bonus-playing
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: (add 1 (gte $.skills.performance.rank legendary))
+    type: status
+    when: while playing it
+    requires: (gte $.skills.performance.rank master)
+- key: acrobatics-and-stealth-and-thievery-item-bonus-playing
+  effect: core/add-modifier@2
+  inputs:
+    target: [acrobatics, stealth, thievery]
+    amount: (add 1 (gte $.skills.performance.rank legendary))
+    type: item
+    when: while playing it
+    requires: (gte $.skills.performance.rank master)

@@ -1,0 +1,38 @@
+---
+name: shining hackle
+level: 4
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 80 gp
+  usage: worn-headwear
+description: 'Some troops wear this plume of short feathers in their hats as part
+  of a formal uniform, but the soft glow emanating from it can be useful elsewhere.
+  While wearing the shining hackle, you gain a +1 item bonus to Perception checks
+  based on sight, but you also take a –1 item penalty to your Stealth checks.
+
+  **Activate—Glowing Hackle** [one-action] \(concentrate, light\)
+
+  **Effect** Your shining hackle glows even brighter, shedding bright light in a 20-foot
+  radius \(and dim light for the next 20 feet\). This effect lasts until you Dismiss
+  it.'
+mechanicsScope: builder
+foundryID: obtuYCjovpcVaaHQ
+rules:
+- key: perception-item-bonus-on-checks-based-on-sight
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: for checks based on sight
+- key: stealth-item-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: -1
+    type: item

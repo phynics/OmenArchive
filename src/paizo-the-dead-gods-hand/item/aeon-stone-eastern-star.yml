@@ -1,0 +1,34 @@
+---
+name: aeon stone (eastern star)
+level: 7
+rarity: rare
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 350 gp
+  usage: worn
+description: 'This red crystal is cut in the shape of a five-pointed star. An eastern
+  star aeon stone must be activated to provide a benefit. The resonant power grants
+  you a +1 item bonus to Diplomacy checks.
+
+  **Activate—Absorb Language** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You touch a creature who spoke a common language in your presence within
+  the previous minute. The eastern star aeon stone becomes infused with this language,
+  granting you the ability to understand, speak, and write that language. This activation
+  persists until you activate it again.'
+mechanicsScope: builder
+foundryID: WvZkoHotuLzcoxrL
+rules:
+- key: diplomacy-item-bonus-while-slotted-in-wayfinder
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: item
+    when: while the stone is slotted in a wayfinder

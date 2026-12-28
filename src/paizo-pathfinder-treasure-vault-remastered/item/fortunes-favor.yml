@@ -1,0 +1,39 @@
+---
+name: fortune's favor
+level: 3
+rarity: unique
+type: equipment
+traits:
+- fortune
+- invested
+- magical
+- relic
+physical:
+  bulk: '0'
+  usage: worn
+description: Blessed by Nivi Rhombodazzle, this striking silver necklace is adorned
+  with sparkling sapphires that draw the eye of any who see it. Over the years, this
+  necklace has appeared in many paintings and illustrations, usually around the neck
+  of a carefree and daring adventurer or a stylish rake gambling vast sums of coin.
+  Finding this relic is always seen as a sign of great fortune to come, but when that
+  luck runs out, the necklace is lost just as quickly. Wearing the relic, you quickly
+  realize how distracting it can be, granting you a +1 item bonus on Deception checks
+  made to [Feint](omen://action/feint?source=paizo-pathfinder-player-core) and on
+  Games Lore checks made to gamble or determine the outcome of a game of chance.
+mechanicsScope: builder
+foundryID: soKrw4q93V0ePsgj
+rules:
+- key: deception-item-bonus-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: item
+    when: to Feint
+- key: skills-item-bonus-games-lore-gamble-decide-game
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: with Games Lore to gamble or decide a game of chance

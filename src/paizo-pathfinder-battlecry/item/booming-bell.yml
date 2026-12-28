@@ -1,0 +1,33 @@
+---
+name: booming bell
+level: 6
+rarity: common
+type: equipment
+traits:
+- magical
+physical:
+  bulk: L
+  price: 230 gp
+  usage: held-in-one-hand
+description: 'This large bronze bell has a fine ash handle, and the clapper is made
+  of blackened iron. It grants you a +1 item bonus to Performance checks while playing
+  music with the instrument.
+
+  **Activate—Clarion Crescendo** [two-actions] \(manipulate, sonic\)
+
+  **Frequency** once per day
+
+  **Effect** You ring a blasting note on the bell that sends shock waves through the
+  air. The blast deals 4d6 sonic damage to each creature in a 15-foot emanation \(DC
+  22 basic Fortitude save\). On a failure, the target is also [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core)
+  for 1 round.'
+mechanicsScope: builder
+foundryID: 9jnzgwNZMs5GbaRn
+rules:
+- key: performance-item-bonus-while-playing-music-with-instrument
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: item
+    when: while playing music with the instrument

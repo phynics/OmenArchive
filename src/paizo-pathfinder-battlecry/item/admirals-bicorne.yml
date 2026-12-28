@@ -1,0 +1,41 @@
+---
+name: admiral's bicorne
+level: 10
+rarity: common
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 900 gp
+  usage: worn-headwear
+description: 'This ostentatious hat is trimmed with gold thread and tiny jewels, all
+  proclaiming your position of authority on the high seas. While wearing the bicorne,
+  you gain a +2 item bonus to Intimidation and Sailing Lore checks.
+
+  **Activate—Fight On** [reaction] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Trigger** You take damage from an enemy''s Strike or spell attack roll
+
+  **Effect** Despite your wounds, your troops are inspired to fight on. For 1 minute,
+  all allies in a 30-foot emanation gain a +2 status bonus to saving throws against
+  fear effects.'
+mechanicsScope: builder
+foundryID: Hrz5Uv7wG4UZCR4F
+rules:
+- key: intimidation-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: item
+- key: skills-item-bonus-with-sailing-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: item
+    when: with Sailing Lore

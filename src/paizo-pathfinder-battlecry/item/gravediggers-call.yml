@@ -1,0 +1,60 @@
+---
+name: gravedigger's call
+level: 12
+rarity: common
+type: weapon
+traits:
+- deadly-d8
+- forceful
+- magical
+- occult
+- reach
+physical:
+  bulk: '2'
+  price: 1700 gp
+  usage: held-in-two-hands
+details:
+  weapon:
+    base: glaive
+    category: martial
+    damage: 1d8 slashing
+    group: polearm
+    runes:
+      potency: 2
+      property:
+      - '@item.decaying?source=paizo-pathfinder-gm-core'
+      striking: 1
+    specific: true
+description: 'This rusted shovel functions as a +2 striking decaying glaive when wielded
+  as a weapon, but it more closely resembles a neglected tool. Its haft was carved
+  from the trunk of a long-dead tree that once grew among the broken stones of an
+  abandoned cemetery, and its blade was forged from shattered remnants of the armor
+  that failed to protect those buried there. When you carry or wield a gravedigger''s
+  call, you gain a +1 item bonus to Perception checks to [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  haunts and to skill checks to determine the reasons for a haunt or spirit''s existence.
+
+  **Activate—Call the Fallen** [two-actions] \(concentrate, manipulate\)
+
+  **Frequency** once per day
+
+  **Effect** You cast [Rouse Skeletons](omen://spell/rouse-skeletons?source=paizo-pathfinder-player-core-2)
+  as a 5th-rank occult spell. The DC is 30.
+
+  **Craft Requirements** Supply one casting of rouse skeletons \(5th rank\).'
+mechanicsScope: builder
+foundryID: GQHPI84ilXlglr27
+rules:
+- key: perception-item-bonus-seek-haunts
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: item
+    when: to Seek haunts
+- key: skills-item-bonus-determine-reasons-for-haunt-spirits-existence
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: to determine the reasons for a haunt or spirit's existence

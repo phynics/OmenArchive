@@ -1,0 +1,40 @@
+---
+name: amulet of kinship's strength
+level: 12
+rarity: uncommon
+type: equipment
+traits:
+- invested
+- magical
+physical:
+  bulk: L
+  price: 2000 gp
+  usage: worn
+description: 'This weighty brass disk is inscribed with the ancestral names of its
+  previous owners and now includes your own. When worn, it rests against your chest
+  with a heavy warmth, a reminder of the strength of those who came before you. While
+  worn and invested, you gain a +2 item bonus to Will saves. This bonus increases
+  to +3 if the effect has the fear trait.
+
+  **Activate—Strengthen Resolve** [one-action]
+
+  **Frequency** once per day
+
+  **Effect** You extend your resolve to your allies, casting [Strength of Mind](omen://spell/strength-of-mind)
+  on up to three willing targets.'
+mechanicsScope: builder
+foundryID: P9v4lpVpLlL7AGnw
+rules:
+- key: will-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 2
+    type: item
+- key: will-item-bonus-against-fear
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 3
+    type: item
+    when: against a fear effect

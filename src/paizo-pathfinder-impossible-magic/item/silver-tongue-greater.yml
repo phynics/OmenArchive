@@ -1,0 +1,33 @@
+---
+name: silver tongue (greater)
+level: 15
+rarity: common
+type: equipment
+traits:
+- magical
+- spellheart
+physical:
+  bulk: '0'
+  price: 2600 gp
+  usage: affixed-to-armor-or-weapon
+description: "This tongue-shaped silver trinket typically dangles from a silver chain.
+  It seems to catch the light wherever it is affixed. When affixed to armor or a weapon
+  with any metal components, it makes those pieces gleam brightly. The spell DC of
+  any spell cast by Activating this item is 34.\n\t•\t**Armor** You gain a +3 item
+  bonus to saving throws against auditory and linguistic effects.\n\t•\t**Weapon**
+  After you cast a mental spell by Activating the silver tongue, you gain a +3 item
+  bonus to Intimidation checks to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  until the end of your next turn.\n**Activate** Cast a Spell\n**Effect** You cast
+  [Daze](omen://spell/daze?source=paizo-pathfinder-player-core).\n**Activate** Cast
+  a Spell\n**Frequency** once per day\n**Effect** you cast 6th-rank [Biting Words](omen://spell/biting-words).\n**Activate**
+  Cast a Spell\n**Frequency** once per day\n**Effect** you cast 6th-rank [Charm](omen://spell/charm?source=paizo-pathfinder-player-core)."
+mechanicsScope: builder
+foundryID: JeDblE7P3ITCsjcV
+rules:
+- key: saving-throws-item-bonus-against-auditory
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 3
+    type: item
+    when: against an auditory or linguistic effect while affixed to armor

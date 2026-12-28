@@ -1,0 +1,46 @@
+---
+name: avalanche boots
+level: 17
+rarity: common
+type: equipment
+traits:
+- apex
+- invested
+- magical
+physical:
+  bulk: '1'
+  price: 15000 gp
+  usage: worn-shoes
+description: 'While the insides of these boots are comfortable, fur-lined leather,
+  the outsides are a jumble of slate plates, giving the impression of a rockslide.
+  You gain a +3 item bonus to Athletics checks and a +2 circumstance bonus to [Force
+  Open](omen://action/force-open?source=paizo-pathfinder-player-core) and [Shove](omen://action/shove?source=paizo-pathfinder-player-core).
+  When you invest the boots, you either increase your Strength modifier by 1 or increase
+  it to +4, whichever would give you a higher value.
+
+  **Activate** [free-action] \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Trigger** You succeed or critically succeed with a Shove
+
+  **Effect** If the Shove was a success, you push your opponent up to 10 feet instead
+  of 5 feet. If the Shove was a critical success, you push your opponent up to 20
+  feet, and you can then choose to knock them [Prone](omen://condition/prone?source=paizo-pathfinder-player-core).'
+apex: strength
+mechanicsScope: builder
+foundryID: 755XG3gP2MWYBXy5
+rules:
+- key: athletics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 3
+    type: item
+- key: athletics-circumstance-bonus-force-open-or-shove
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: circumstance
+    when: to Force Open or Shove

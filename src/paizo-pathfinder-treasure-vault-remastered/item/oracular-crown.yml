@@ -1,0 +1,47 @@
+---
+name: oracular crown
+level: 11
+rarity: common
+type: equipment
+traits:
+- divine
+- focused
+- invested
+physical:
+  bulk: L
+  price: 1200 gp
+  usage: worn-headwear
+description: 'Patterns themed to your curse cover your oracular crown. As your curse
+  worsens, the appearance of the crown changes, introducing extreme angles, stronger
+  colors, or other indications of the intensity of your curse. Similarly, it gets
+  closer to its natural form when you reduce the effects of your curse. You gain a
+  +2 item bonus to Religion checks.
+
+  **Activate** [free-action] \(concentrate\)
+
+  **Frequency** once per day
+
+  **Effect** You gain 1 Focus Point, which you can use only to cast an oracle revelation
+  spell. If not used by the end of your turn, this Focus Point is lost.
+
+  **Activate** [one-action] \(concentrate, healing, vitality\)
+
+  **Frequency** once per day
+
+  **Requirements** Your cursebound value is 1 or higher
+
+  **Effect** You regain 3d8 Hit Points. The amount of healing increases to 5d8 if
+  you''re cursebound 2, 7d8 if you''re cursebound 3, or 9d8 if you''re cursebound
+  4. If you have the void healing ability, this activation has the void trait instead
+  of the healing and vitality traits.
+
+  **Craft Requirements** You are an oracle.'
+mechanicsScope: builder
+foundryID: boQHr2Z0W6TQCJo3
+rules:
+- key: religion-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 2
+    type: item
