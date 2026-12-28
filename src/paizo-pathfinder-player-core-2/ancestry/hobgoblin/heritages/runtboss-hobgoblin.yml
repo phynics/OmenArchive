@@ -8,9 +8,16 @@ description: You come from a long line of hobgoblins who commanded goblins. You 
   skill feat. If you roll a success on an Intimidation check to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core)
   a goblin, you get a critical success instead; if you roll a critical failure, you
   get a failure instead.
-mechanicsScope: mixed
+mechanicsScope: builder
 rules:
 - key: group-coercion-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.group-coercion?source=paizo-pathfinder-player-core'
+- key: coerce-note
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: When you roll a success, you get a critical success instead. When you roll
+      a critical failure, you get a failure instead.
+    when: to Coerce a goblin

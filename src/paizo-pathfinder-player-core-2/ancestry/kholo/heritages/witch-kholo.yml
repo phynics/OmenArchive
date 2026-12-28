@@ -8,7 +8,7 @@ description: You're a shaggy, dark-furred kholo capable of making some truly unc
   equal to half your level rounded up. In addition, you gain a +1 circumstance bonus
   to checks to [Create a Diversion](omen://action/create-a-diversion?source=paizo-pathfinder-player-core)
   and Impersonate when using only your voice.
-mechanicsScope: mixed
+mechanicsScope: builder
 rules:
 - key: deception-circumstance-bonus-create-diversion
   effect: core/add-modifier@2
@@ -17,3 +17,13 @@ rules:
     amount: 1
     type: circumstance
     when: to Create a Diversion or Impersonate using only your voice
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: witch-kholo
+    sourceName: Witch Kholo
+    spell: '@spell.figment?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
