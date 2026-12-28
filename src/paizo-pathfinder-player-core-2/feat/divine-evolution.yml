@@ -8,26 +8,7 @@ traits:
 - sorcerer
 prerequisites:
 - text: bloodline that grants divine spells
-  anyOf:
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-  - allOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-    - hasChoice:
-        name: $.sorcerer.draconic-tradition
-        equals: {type: core/string, value: divine}
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
+  hasChoice: {name: $.sorcerer.traditions, contains: divine}
 description: The divine might provided by your bloodline flows through you. You gain
   an additional spell slot of your highest rank, which you can use only to cast your
   choice of [Heal](omen://spell/heal?source=paizo-pathfinder-player-core) or [Harm](omen://spell/harm?source=paizo-pathfinder-player-core).

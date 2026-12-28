@@ -25,7 +25,9 @@ description: 'Fey whimsy or a tryst in a moonlit grove put the bewitching magic 
   **Blood Magic—Cloak of Ribbons** Colorful fey ribbons dance around you. Either you
   gain a +2 status bonus to Performance checks for 1 round, or you can become [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
   for 1 round. Such obvious concealment can''t be used to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)'
-facts: {advanced-bloodline-spell: '@spell.fey-disappearance', greater-bloodline-spell: '@spell.fey-glamour'}
+facts: {advanced-bloodline-spell: '@spell.fey-disappearance', bloodline-skill: deception,
+  bloodline-tradition: primal, greater-bloodline-spell: '@spell.fey-glamour', initial-bloodline-spell: '@spell.faerie-dust',
+  second-bloodline-skill: nature}
 mechanicsScope: builder
 foundryID: eW3cfCH7Wpx2vik2
 rules:
@@ -37,6 +39,11 @@ rules:
     castingKind: spontaneous
     tradition: primal
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: primal}
 - key: deception-trained
   effect: core/add-skill-increase@3
   inputs:

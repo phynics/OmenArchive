@@ -26,6 +26,11 @@ description: 'Choose a [Bloodline](omen://class/sorcerer/features/bloodline). Yo
 mechanicsScope: builder
 foundryID: 5UQagWB13Z8xR5Z6
 rules:
+- key: sorcerer-traditions
+  effect: core/declare-list@2
+  inputs:
+    list: $.sorcerer.traditions
+    valueType: core/string
 - key: choice-sorcerer-bloodline
   choice:
     name: $.sorcerer.bloodline
@@ -62,6 +67,23 @@ rules:
     castingKind: spontaneous
     tradition: arcane
     attribute: charisma
+- key: bloodline-tradition-arcane
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.sorcerer.bloodline
+        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
+    - allOf:
+      - hasChoice:
+          name: $.sorcerer.bloodline
+          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
+      - hasChoice:
+          name: $.sorcerer.draconic-tradition
+          equals: {type: core/string, value: arcane}
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: arcane}
 - key: archetype-source-divine
   effect: spellcasting/configure-source
   prerequisites:
@@ -86,6 +108,27 @@ rules:
     castingKind: spontaneous
     tradition: divine
     attribute: charisma
+- key: bloodline-tradition-divine
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.sorcerer.bloodline
+        oneOf:
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
+    - allOf:
+      - hasChoice:
+          name: $.sorcerer.bloodline
+          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
+      - hasChoice:
+          name: $.sorcerer.draconic-tradition
+          equals: {type: core/string, value: divine}
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
 - key: archetype-source-occult
   effect: spellcasting/configure-source
   prerequisites:
@@ -108,6 +151,25 @@ rules:
     castingKind: spontaneous
     tradition: occult
     attribute: charisma
+- key: bloodline-tradition-occult
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.sorcerer.bloodline
+        oneOf:
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
+    - allOf:
+      - hasChoice:
+          name: $.sorcerer.bloodline
+          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
+      - hasChoice:
+          name: $.sorcerer.draconic-tradition
+          equals: {type: core/string, value: occult}
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: occult}
 - key: archetype-source-primal
   effect: spellcasting/configure-source
   prerequisites:
@@ -130,6 +192,25 @@ rules:
     castingKind: spontaneous
     tradition: primal
     attribute: charisma
+- key: bloodline-tradition-primal
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.sorcerer.bloodline
+        oneOf:
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
+        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
+    - allOf:
+      - hasChoice:
+          name: $.sorcerer.bloodline
+          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
+      - hasChoice:
+          name: $.sorcerer.draconic-tradition
+          equals: {type: core/string, value: primal}
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: primal}
 - key: bloodline-skill-arcana
   effect: core/add-skill-increase@3
   prerequisites:

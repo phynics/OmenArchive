@@ -25,39 +25,8 @@ rules:
     lockedReason: You aren't a member of that order.
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.druid.orders'}}
-- key: order-magic-spell-animal
+- key: order-magic-spell
   effect: spellcasting/grant-focus-spell@2
-  prerequisites:
-  - hasChoice:
-      name: $.feats.order-magic.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.animal'}
   inputs:
     source: druid-focus-spells
-    spell: '@spell.heal-animal'
-- key: order-magic-spell-leaf
-  effect: spellcasting/grant-focus-spell@2
-  prerequisites:
-  - hasChoice:
-      name: $.feats.order-magic.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.leaf'}
-  inputs:
-    source: druid-focus-spells
-    spell: '@spell.cornucopia'
-- key: order-magic-spell-storm
-  effect: spellcasting/grant-focus-spell@2
-  prerequisites:
-  - hasChoice:
-      name: $.feats.order-magic.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.storm'}
-  inputs:
-    source: druid-focus-spells
-    spell: '@spell.tempest-surge'
-- key: order-magic-spell-untamed
-  effect: spellcasting/grant-focus-spell@2
-  prerequisites:
-  - hasChoice:
-      name: $.feats.order-magic.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.untamed'}
-  inputs:
-    source: druid-focus-spells
-    spell: '@spell.untamed-shift'
+    spell: $.feats.order-magic.order.order-spell
