@@ -79,6 +79,7 @@ source:
 | Item | `spell`, on a consumable, equipment or weapon: the `rank` of the spell it holds, and the `record` it is sold with |
 | Item | `material` in `details.weapon`, `details.armor` and `details.shield`: what the item is made of |
 | Item | `material` in `details.equipment`: a material that is put on another item. The block has a `rune` or a `material` |
+| Item | `uses` in `details.consumable` goes up to 10,000. It was 1,000 |
 
 [Family Conventions](../reference/family-conventions.md) has an example of each.
 
