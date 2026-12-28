@@ -140,6 +140,16 @@
         "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
       }
     },
+    "incompleteFamilies": {
+      "type": "array",
+      "description": "The kinds of record the archive holds only a part of, or none of, although the book has them. Left out when the book is complete. From format 8.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["action", "ancestry", "archetype", "background", "class", "companion", "condition", "domain", "feat", "feature", "heritage", "item", "rule", "spell"]
+      }
+    },
     "optionLists": {
       "type": "array",
       "description": "The option lists the publication's classes have, such as a witch's patrons. A list's options are features in class/<class>/<list>/, of this publication or of one that requires it. Each list is declared once, by the publication that holds the class. From format 7.",
