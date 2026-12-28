@@ -4,7 +4,7 @@ This document details the structure of `rules:` blocks, effect invocations, bare
 
 ## Overview
 
-The `rules:` array is used on feats, features, ancestries, heritages, and backgrounds to modify character game state or prompt player selections.
+The `rules:` array is used on feats, features, ancestries, heritages, backgrounds, items, and companions to modify character game state or prompt player selections.
 
 - **Classes**: Classes never define inline `rules:`. All class mechanics reside in dedicated feature files under `features/` or the class's option list directories.
 - **Ancestries, Heritages, Backgrounds**: Apply inline rules at 1st level.
@@ -27,11 +27,63 @@ rules:
 ```
 
 - **`key`**: Unique kebab-case string within the record. A rule's identity UUID is deterministically derived from its enclosing record path and key: `uuid5("<record-path>#rule/<key>")`. Renaming a key constitutes creating a new rule. A key says what the rule gives, noun first (`cold-resistance`, `arcana-trained`, `martial-weapons-legendary`, `gale-blast-known-spell`); a subject that comes from a choice is `chosen-…` (`chosen-skill-trained`). Rules with one name in a record are told apart by the choice they depend on, then by level, then by a numeric suffix. Do not write a counter key (`generated-3`, `annotation-2`, `add-feat-1`): the writer replaces one with a name, and the archive check warns on one.
+- **`companion`**: Optional, from format 8. The companion whose rule it is. See [A companion's rules](#a-companions-rules).
+- **`asked`**: Optional, from format 8. `on-gain` judges the prerequisites once. See [Conditions judged once](#conditions-judged-once).
 - **`effect`**: `<module-alias>/<effect-name>`, optionally with `@<revision>` if different from 1 (e.g. `core/add-feat@3`). Module aliases are declared in `publication.yml`.
 - **`level`**: The level at which the rule takes effect (defaults to 1 if omitted).
 - **`forEach`**: Optional, from format 6. The `$` path of a declared list: the rule runs once for each item of it. See [Rules for each item](character-lists.md#rules-for-each-item).
-- **`prerequisites`**: Optional list of typed prerequisite conditions. They never say `not`.
+- **`prerequisites`**: Optional list of typed prerequisite conditions. They say `not` only in a rule with `asked: on-gain`.
 - **`inputs`**: Map of input parameter names to their values as declared by the effect's descriptor.
+
+## A Companion's Rules
+
+A rule in a character's record is the character's. With `companion` it is a companion's:
+
+<!-- docs-check: not a whole example — two rules on their own, with records that the archive doesn't have -->
+```yaml
+- key: wolf
+  companion: animal-companion            # the companion in one slot
+  effect: core/add-feature@2
+  inputs: {feature: '@companion.wolf'}
+- key: mature
+  companion: {trait: animal-companion}   # every companion whose creature has the trait
+  effect: core/add-feature@2
+  inputs: {feature: '@companion.mature'}
+```
+
+- **A slot** is a kebab-case word that the data chooses. Each source of a companion has its own, because a character can
+  have several: `animal-companion`, `cavalier-mount`, `eidolon`. A rule for a slot waits until the slot has a creature.
+- **A creature or a stage.** A `companion` record with `traits` is a creature, and `core/add-feature` puts it in a slot. A
+  record without `traits` is a stage, such as Mature, and joins a slot that has a creature.
+- **Everything in the rule means the companion**: its level, ranks, lists, answers, `prerequisites` and expressions. The
+  master's values are read under `$.master`, followed by the path the master itself reads: `$.master.level`,
+  `{choice: $.master.summoner.tradition-skill}`. `has` asks only the companion. A companion never changes its master.
+- **In a `companion` record** every rule is that companion's, without the key.
+- **On a question**, the answer is the companion's, and so is what its cases give. In a character's question, the effect of
+  a case can name its own `companion`.
+- **Refused:** a slot that no rule of the book, or of a book it requires, puts a creature in; a trait that no creature has;
+  a companion record given without `companion`; a creature given to `{trait: …}`; `companion` in a companion record, and in
+  a case of a question that has it; `$.master` in the character's rule; a question named, or a list written, under
+  `$.master`.
+
+## Conditions Judged Once
+
+The prerequisites of a rule are judged at each level, so a feat taken at level 6 can change what a level 2 rule gives.
+`asked: on-gain` judges them once, at the later of the level the record was gained and the rule's `level`:
+
+<!-- docs-check: not a whole example — one rule on its own -->
+```yaml
+- key: enhanced-familiar-feat
+  asked: on-gain
+  prerequisites:
+  - has: '@feat.pet'
+  effect: core/add-feat@3
+  inputs: {feat: '@feat.enhanced-familiar'}
+```
+
+Such a rule can say `not`, because nothing gained later changes the answer. `not` never holds an `unsupported`. On a
+question, the condition decides whether the question is asked at all. The key needs `prerequisites`. It is refused with
+`forEach`, with a daily question, on the effect of a case, and with a prerequisite that reads a question of the same record.
 
 ## Derived Identity Inputs
 
@@ -157,7 +209,7 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
 - **A feat's prerequisite can say `not`.** `not: {hasClassWithName: rogue}` is met by a character of any other class,
   whichever book the class is in. `not` holds one condition, which can be an `allOf` or an `anyOf`, and it can stand
   inside either. A condition that can't be worked out yet stays unchecked under `not`: a class exclusion is unchecked
-  until the character has a class. Only the prerequisites of a feat take it. A rule's `prerequisites` don't, because a
+  until the character has a class. Only the prerequisites of a feat take it, and those of a rule [judged once](#conditions-judged-once). Any other rule's don't, because a
   later rule could add what the condition says is missing, and `not` never holds an `unsupported`, at any depth.
   `hasClassWithName` takes a name, not a reference; the archive check warns when no class in the archive has it.
 - **Record inputs** are named by their role, not their type: `feat:`, `feature:`, `heritage:`, `spell:`, `item:`,
@@ -216,7 +268,9 @@ absent when the rule doesn't use it (`add-sense`'s `acuity` and `range`, `add-sp
   source key. A map that merely has a `type` key (`numeric: {amount: 1, type: item}`) is written bare.
 - `{ type: core/skill, … }`: names the input's value type where it isn't the one the descriptor declares.
 
-- `{ entry: { rank: { type: core/int, value: 1 } } }`: one entry of an entry list, each field a value with its type.
+- `{ entry: { rank: { type: core/int, value: 1 } } }`: one entry of an entry list, each field a value with its type. From
+  format 8 a field can read an answer: `{choice: $.path}`, or `{choiceList: $.path}` for a field that holds a list. A read
+  has no `type`, because the list's declaration has it. The rule waits until every answer is there.
 
 An input that names a character list (`declare-list` and `add-to-list`'s `list`) is written as its plain `$` path:
 `list: $.feats.assurance.skills`. It needs no backslash, and `[]` is refused there. An item added to a list is
@@ -256,7 +310,29 @@ rules:
 - **`distinct`**: Leaves out the value of one or more `$` paths: another choice or a built-in. One path is bare, `distinct: $.ancestry.name`; several are a list, `distinct: [$.bard.muse, $.feats.other]`. It is one-way: the choice it names keeps its own options. An unanswered path leaves out nothing. `{list: $.path}` leaves out the items on a [character list](character-lists.md), and `distinct: false` goes with `addTo`.
 - **`addTo`**: Names the character list the answer goes to (`addTo: $.feats.assurance.skills`). The reader expands it into an `add-to-list` rule keyed `<question key>-add` and a `distinct` over the same list; the wire form carries only those rules. See [Character lists](character-lists.md#addto-on-a-question).
 - **`optional: true`**: Marks the choice as optional, excluding it from blocking open-question counts.
+- **`until: daily-preparations`**: The answer holds for a day. See [Daily questions](#daily-questions).
 
 The reader refuses the older spellings: `records: { filter: …, type: … }`, `freeText: core/string` (a type in place of `true`), and `optionsFrom` beside `records`. Write `type:` on the choice, `freeText: true`, and `records: { filter: …, from: … }`. A field of every item of a list is not an input source either: read the list with `{ choiceList: $.list }`, or one item's field with a field read.
+
+### Daily Questions
+
+`until: daily-preparations`, from format 8, makes a question that the player answers in play and not while building the
+character. The answer holds until the next daily preparations:
+
+<!-- docs-check: not a whole example — one rule on its own -->
+```yaml
+- key: combat-flexibility
+  choice:
+    name: $.fighter.combat-flexibility
+    until: daily-preparations
+    label: Combat Flexibility Feat
+    type: core/feat-id
+    records: {filter: {all: [{type: feat}, {feat.type: class}, {trait: fighter}, {maxLevel: 8}]}}
+```
+
+A rule that reads the answer waits for it. The key goes with `optional`, `cases`, `records`, `distinct` and `addTo`.
+Several picks a day are several questions. It is refused under a root that records share (`$.deity`, `$.qi`). A question
+without `until` can't read a daily answer, or a list that a daily question adds to: its own answer would outlive what it
+was chosen from.
 
 For complete documentation on all registered effects, see the native DocC catalog in `docs/mechanics.docc/`.

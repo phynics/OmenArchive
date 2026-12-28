@@ -20,6 +20,27 @@ A trait is the word the book prints: `wizard`, `gnome`, `skill`, `two-hand-d8`. 
 (`classTrait-wizard`, `ancestryTrait-gnome`, `systemTrait-skill`) is refused, in a record and in a filter.
 To ask for class feats or ancestry feats, filter on the feat's type: `{ feat.type: class }`.
 
+## Status
+
+From format 8 any record can say how it stands. A record without `status` is current.
+
+<!-- docs-check: not a whole example — one key of a record -->
+```yaml
+status:
+  state: deprecated
+  reason: The remastered version replaces it.
+  replacedBy: '@feat.fleet'
+```
+
+- **`state`** is `unconfirmed` (its rules wait for an answer from the publisher), `deprecated` (another record replaces it,
+  or it is no longer recommended) or `disabled` (it can't be chosen). A class, ancestry, heritage or background can't be
+  `disabled`.
+- **`reason`** is required, and written for a player.
+- **`replacedBy`** is optional, and refused on an `unconfirmed` record. It names a record of the same family that is neither
+  deprecated nor disabled itself.
+
+A refresh keeps the key. A rule that gives a disabled record is a warning.
+
 ---
 
 ## 1. Actions
@@ -42,7 +63,7 @@ criticalFailure: |
   If you were trying to stabilize...
 ```
 
-Action fields include: `count` (`one_action`, `two_actions`, `three_actions`, `reaction`, `free_action`), `requirements`, `trigger`, `frequency`, `success`, `criticalSuccess`, `failure`, and `criticalFailure`.
+Action fields include: `count` (`one_action`, `two_actions`, `three_actions`, `reaction`, `free_action`), `requirements`, `trigger`, `frequency`, `success`, `criticalSuccess`, `failure`, and `criticalFailure`. From format 8, `specialText` holds the printed Special entry.
 
 The Learn a Spell action also has `learning`, the printed Learning a Spell table: what one more spell costs, by spell rank.
 
@@ -311,6 +332,10 @@ description: |
 
 A heritage that gives hit points in place of its ancestry's writes `hitPoints:` (`hitPoints: 10`).
 
+From format 8 a heritage can state its `traits`. They describe the record, and a trait that the character gets is still a rule.
+
+A book can hold a heritage for an ancestry of another book: it puts the file in its own `ancestry/{ancestry}/heritages/` folder and names the ancestry's book under `requires`. Exactly one of the books it requires has the ancestry. Only heritages can be added this way, not ancestry features.
+
 For versatile heritages, set `ancestry: versatile` and use inline rules to grant ancestry traits (`add-trait` with `as: ancestry`) and senses.
 
 ---
@@ -374,7 +399,7 @@ description: |
 
 Equipment uses a single canonical `item/` family. `type` designates `equipment`, `weapon`, `armor`, `shield`, `consumable`, `container`, `treasure`, or `kit`.
 
-- **`details`** has one block, the one named by the item's `type`. An `equipment` item has one only when it is a rune. A `treasure` or `kit` item leaves `details` out when the block would be empty.
+- **`details`** has one block, the one named by the item's `type`. An `equipment` item has one only when it is a rune or a precious material. A `treasure` or `kit` item leaves `details` out when the block would be empty.
 - **`physical.quantity`** is how many the price buys, when that isn't 1. **`physical.size`** is `tiny`, `small`, `large`, `huge` or `gargantuan`, when the item isn't `medium`.
 - **`physical.hardness`** and **`physical.hitPoints`** are for an item that isn't a shield. Leave them out when the book gives none; a zero is refused. A shield states them in `details.shield`.
 - **`physical.usage`** is a term of the core module's `item-usage` vocabulary: `held-in-two-hands`, `worn-cloak`, `etched-onto-weapon`. Its terms leave out articles. A book adds one in its `publication.yml`: `vocabularies: {item-usage: {extends: core/item-usage, terms: [worn-epaulets]}}`. A usage that is `worn` or starts with `worn-` is worn, and one that starts with `held-` is held: an app offers to equip an item by that start, so a new term keeps it.
@@ -386,6 +411,9 @@ Equipment uses a single canonical `item/` family. `type` designates `equipment`,
 - **`runes`** are the runes built into the item. A weapon has `potency` and `striking` (1 to 4), armor `potency` and `resilient` (1 to 4), and a shield `reinforcing` (1 to 6). `property` lists the property runes of a weapon or armor by reference: `property: ['@item.ghost-touch?source=paizo-pathfinder-gm-core']`. Leave out a rune the item doesn't have.
 - **`bonus`**, **`splash`** and **`persistent`** (weapons) are the item bonus to attack rolls, the splash damage, and the persistent damage in the form of `damage` (`3d6 acid`, `1 bleed`).
 - **`details.equipment.rune`** says what a loose rune is, and every item whose usage starts with `etched-onto-` has one. `onto` is `weapon`, `armor` or `shield`. A fundamental rune adds its one rank: `rune: {onto: weapon, striking: 1}`. A reinforcing rune also says what it adds and the most the shield can then have: `hardness: {add: 3, most: 8}` and `hitPoints: {add: 44, most: 64}`. A property rune has only `onto`. A stronger version of a property rune names the plain one beside its rune, `details: {equipment: {base: flaming, rune: {onto: weapon}}}`: only the version with the highest `level` applies, and etching it replaces a weaker one. The base has no `base`, a lower `level` and the same `onto`. Leave `base` out when the book lets an item have both, as for the energy-resistant runes. What a rune does is in its `rules`: a weapon rune's reach only the Strikes of the weapon it is on, and an armor or shield rune's reach the whole character, while the item is equipped and, if it must be, invested.
+- **`spell`**, at the top of a `consumable`, `equipment` or `weapon` record, is the spell the item holds, from format 8. `rank` (1 to 10) is the rank it is cast at, and `record` the spell the item is sold with: `spell: {rank: 5, record: '@spell.fireball'}`. Without a `record`, the player puts a spell of that rank in it. The spell has that rank or a lower one, and is no cantrip, focus spell or ritual.
+- **`material`**, in the block of a weapon, armor or shield, is the precious material the item is made of, from format 8: `material: {type: cold-iron, grade: standard}`. `type` is a term of the open `precious-material` vocabulary, and `grade` is `low`, `standard` or `high`.
+- **`details.equipment.material`** is a material that is put on another item, and `onto` says which: `weapon`, `armor` or `shield`. On a shield it states the `hardness` and `hitPoints` that it gives, and `base` when it fits only one shield: `material: {onto: shield, base: buckler, type: silver, grade: low, hardness: 1, hitPoints: 4}`. On armor it can have `adjustments`, `strength` and `speedPenalty`, which are added to the armor's own numbers: a penalty is negative, so `speedPenalty: 5` makes it smaller. No result passes 0. An `equipment` block has a `rune` or a `material`, not both.
 - **`apex`**, at the top of the record, is the attribute an apex item raises while it is invested: `apex: constitution`.
 
 ---
@@ -413,7 +441,26 @@ From format 6 a domain's two spells are facts of the record, written under `fact
 - **Path**: `src/{pub}/companion/{slug}.yml`
 - **Schema**: [`schemas/character-companion.schema.json`](../../schemas/character-companion.schema.json)
 
-Describes animal companion and familiar templates, basic statistics, attacks, and support benefits.
+Describes animal companion and familiar templates, basic statistics, attacks, and support benefits. The archive holds no companion records yet.
+
+```yaml
+name: cat
+traits:
+- animal-companion
+description: |
+  Your companion is a big cat, such as a leopard or tiger.
+mechanicsScope: builder
+rules:
+- key: speed
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 35
+```
+
+From format 8 a companion can state `foundryID`, `rarity`, `traits`, `rules`, `mechanicsScope`, `unsupportedReason` and `unsupportedCategory`, as other records do. `foundryID` is left out for a record written by hand.
+
+`traits` tells two kinds of companion record apart. One with `traits` is a creature. One without is a stage, such as Mature, that changes a creature. The record's rules are the companion's, and a character's record gives it with `companion`: see [A Companion's Rules](rules-and-inputs.md#a-companions-rules).
 
 ---
 
@@ -424,6 +471,8 @@ Describes animal companion and familiar templates, basic statistics, attacks, an
 - **Schema**: [`schemas/character-feature.schema.json`](../../schemas/character-feature.schema.json)
 
 Features represent innate, progressing, or granted abilities belonging to an ancestry, class, or custom class group.
+
+From format 8 a feature can state its `rarity`, which is left out when common.
 
 A feature lists the spells it grants under `grantedSpells`, and a wizard school its spells by rank under `curriculum`. Both name spells by reference:
 

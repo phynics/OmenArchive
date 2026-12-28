@@ -9,3 +9,94 @@ schemas stay in [format-7-schemas](format-7-schemas/) for one release, so you ca
 Format 8 adds optional keys. It removes and renames nothing, so a format 7 record is a format 8 record
 as it stands. A reader accepts exactly the version it was written for: a format 7 reader refuses a
 format 8 archive, and a format 8 reader refuses a format 7 archive.
+
+A reader that knows only format 7 can't read a record that uses a new key, and must not ignore one: a
+rule with `companion` is not the character's, and a `disabled` record can't be chosen.
+
+## Rules
+
+| Key | Where | What it says |
+|---|---|---|
+| `companion` | A rule, and the effect of a case | The rule is a companion's: `companion: animal-companion`, or `companion: {trait: animal-companion}` |
+| `asked: on-gain` | A rule | Its prerequisites are judged once, when the record is gained |
+| `until: daily-preparations` | A `choice` | The answer holds until the next daily preparations |
+
+- **`$.master`** is new as the root of a read: a companion's rule reads its master's level as
+  `$.master.level`. Nothing is defined or written under it.
+- **`not`** is accepted in the prerequisites of a rule with `asked: on-gain`. It is still refused in a
+  rule without the key.
+- **`addTo`** on a question with `companion` gives the `companion` to the rule it expands into.
+
+On the wire the three keys stand where they are written, with the same values: `companion` and `asked`
+on the rule, `companion` on a case's effect, and `until` in the choice.
+
+[A Companion's Rules](../reference/rules-and-inputs.md#a-companions-rules),
+[Conditions Judged Once](../reference/rules-and-inputs.md#conditions-judged-once) and
+[Daily Questions](../reference/rules-and-inputs.md#daily-questions) have the details.
+
+## Entries That Read Answers
+
+A field of an entry can read an answer in place of a value:
+
+<!-- docs-check: not a whole example — one input on its own -->
+```yaml
+value:
+  entry:
+    name: {choice: $.feats.beak.attack}
+    damageDice: {type: core/string, value: 1d8}
+    traits: {choiceList: $.feats.beak.traits}
+```
+
+On the wire, an entry with such a field has the source `entry`. Each field is a value of its own, with a
+`valueTypeID` and a `source`. The `valueTypeID` of a field that reads an answer is `list-item`, because the
+list's declaration has the type. An entry of literals stays one literal, as in format 7:
+
+<!-- docs-check: not a whole example — the wire form -->
+```yaml
+valueTypeID: me.atkn.omen.pf2e.playercore/value/list-entry
+source:
+  kind: entry
+  fields:
+    name:
+      valueTypeID: me.atkn.omen.pf2e.playercore/value/list-item
+      source: {kind: choice, name: $.feats.beak.attack}
+    damageDice:
+      valueTypeID: me.atkn.omen.pf2e.playercore/value/string
+      source:
+        kind: literal
+        value: {typeID: me.atkn.omen.pf2e.playercore/value/string, revision: 1, payload: 1d8}
+```
+
+## Records
+
+| Record | New |
+|---|---|
+| Every record | `status`: `state` (`unconfirmed`, `deprecated` or `disabled`), `reason`, and an optional `replacedBy` |
+| Companion | `foundryID`, `rarity`, `traits`, `rules`, `mechanicsScope`, `unsupportedReason`, `unsupportedCategory` |
+| Heritage | `traits` |
+| Feature | `rarity`, left out when common |
+| Action | `specialText` |
+| Item | `spell`, on a consumable, equipment or weapon: the `rank` of the spell it holds, and the `record` it is sold with |
+| Item | `material` in `details.weapon`, `details.armor` and `details.shield`: what the item is made of |
+| Item | `material` in `details.equipment`: a material that is put on another item. The block has a `rune` or a `material` |
+
+[Family Conventions](../reference/family-conventions.md) has an example of each.
+
+Ten records use the new keys: seven versatile heritages state their `traits`, two champion causes are
+`uncommon`, and Gain Contact's special text moved out of its `description`.
+
+## Publications
+
+- **`incompleteFamilies`** is optional and lists the kinds of record that the book doesn't have all of
+  yet: `incompleteFamilies: [class, feat]`.
+- **Heritages for another book's ancestry.** A book that names the ancestry's book in `requires` can hold
+  `ancestry/<ancestry>/heritages/<name>.yml` without the ancestry itself. The path is
+  `omen://ancestry/<ancestry>/heritages/<name>?source=<book>`, with the heritage's own book. A reader that
+  looks for each ancestry's heritages inside the ancestry's book has to look in the other books too.
+
+## The Core Mechanics Descriptor
+
+- **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
+  `duskwood`, `orichalcum` and `silver`. A book can add terms.
+- **`companion-id`** is a new value type, a reference to a companion record. The `feature` input of
+  `add-feature` accepts it, as it accepts a `heritage-id`. The effect's revision didn't change.

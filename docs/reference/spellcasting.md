@@ -67,7 +67,7 @@ spellcasting:
     from: curriculum
 ```
 
-The block's `source` is one of three things: a map (`{kind, tradition, attribute}`) that defines the source, `patron` (the source belongs to a class whose patrons configure it), or the key of a source defined elsewhere.
+The block's `source` is one of three things: a map (`{kind, tradition, attribute}`) that defines the source, `patron` (another record completes the source with `spellcasting/configure-source`; the word isn't tied to the witch, and the sorcerer, whose bloodline completes it, uses it too), or the key of a source defined elsewhere.
 
 ## Source Keys
 

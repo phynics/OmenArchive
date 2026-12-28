@@ -56,6 +56,8 @@ that type ([the full rules](docs/reference/rules-and-inputs.md)):
   spelled `{ type: core/terrain, value: underground }`. `{ from: [...] }` and `{ choice: $.path }` are the other two.
 - A choice lists its cases as words (`cases: [air, earth]`), names its answer `type:` on the choice, and writes
   `freeText: true` and `records: { filter: …, from: $.path }`.
+- A rule that is a companion's says so with `companion:`, a condition judged once has `asked: on-gain`, and a question answered each day has `until: daily-preparations` ([rules](docs/reference/rules-and-inputs.md)).
+- A record that is unconfirmed, deprecated or disabled says so in `status:` ([status](docs/reference/family-conventions.md#status)).
 - A list is named by its plain `$` path (`list: $.feats.assurance.skills`), with no backslash, and an item added to it is `{choice: $.path}` or a value with its type (`{type: core/skill, literal: athletics}`). [Character lists](docs/reference/character-lists.md) have the rest.
 - An input equal to its default, an empty string, an empty list and a null are left out, and the reader puts them back.
   The check rejects an empty array.

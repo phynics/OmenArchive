@@ -86,6 +86,7 @@ spellcastingSources:
 - **`vocabularies`**: Optional, from format 6. A map from a vocabulary's name to its `terms` (kebab-case words). With `extends: <module alias>/<vocabulary>` the entry adds terms to a vocabulary a mechanics module declares; without it, the entry declares a vocabulary of the book's own. A vocabulary is closed to other books when it is ordered, or when the rules engine acts on every one of its words (`movement`, `modifier-type`, `pool-refresh`, `trait-kind`, `lasts-until`, `roll-target`), unless its module marks it open. For example, `vocabularies: {weapon-group: {extends: core/weapon-group, terms: [harpoon]}}` adds one term to the weapon groups.
 - **`facts`**: Optional, from format 6. The facts the publication's records state under `facts:`, each declared once for a collection with its type (`- {collection: '@domain', name: domain-spell, type: '@spell'}`). See [Facts](filters.md#facts-from-format-6).
 - **`license`**: Optional, from format 7. The licence of the publication's rules text. The only accepted value is `ORC`.
+- **`incompleteFamilies`**: Optional, from format 8. The kinds of record that the archive doesn't have all of yet for this publication: `incompleteFamilies: [class, feat]`. The words are `action`, `ancestry`, `archetype`, `background`, `class`, `companion`, `condition`, `domain`, `feat`, `feature`, `heritage`, `item`, `rule` and `spell`. Leave the key out when the publication is complete.
 - **`optionLists`**: Optional, from format 7. The option lists of the publication's classes. See [Option Lists of a Class](#option-lists-of-a-class).
 
 ## Resource Families: Flat vs. Bundle Layouts
@@ -106,6 +107,10 @@ The archive classifies records into 13 distinct families:
 | `ancestry` | Bundle | `src/{pub}/ancestry/{name}/{name}.yml`<br>`src/{pub}/ancestry/{name}/features/{slug}.yml`<br>`src/{pub}/ancestry/{name}/heritages/{slug}.yml` | `character-ancestry.schema.json`<br>`character-feature.schema.json`<br>`character-heritage.schema.json` |
 | `class` | Bundle | `src/{pub}/class/{name}/{name}.yml`<br>`src/{pub}/class/{name}/features/{slug}.yml`<br>`src/{pub}/class/{name}/{list}/{slug}.yml` | `character-class.schema.json`<br>`character-feature.schema.json`<br>`character-feature.schema.json` |
 | `archetype` | Bundle | `src/{pub}/archetype/{name}/{name}.yml`<br>`src/{pub}/archetype/{name}/feats/{slug}.yml` | `character-archetype.schema.json`<br>`character-feat.schema.json` |
+
+### Heritages for Another Publication's Ancestry
+
+From format 8, a publication can hold `ancestry/{ancestry}/heritages/{slug}.yml` for an ancestry that it doesn't hold. Exactly one publication in its `requires` holds the ancestry. The heritage keeps its own publication's `?source=`. An ancestry's `features/` folder is never split this way.
 
 ### Option Lists of a Class
 
