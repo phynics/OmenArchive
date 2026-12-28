@@ -101,5 +101,8 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
   `duskwood`, `orichalcum` and `silver`. A book can add terms.
+- **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
+- **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
+  ancestry's, or `step`, a number of sizes larger, with an optional `max`.
 - **`companion-id`** is a new value type, a reference to a companion record. The `feature` input of
   `add-feature` accepts it, as it accepts a `heritage-id`. The effect's revision didn't change.

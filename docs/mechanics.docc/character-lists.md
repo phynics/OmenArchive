@@ -83,3 +83,4 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 | `$.languages.picks` | `int` | `core` |
 | `$.languages.granted` | `language` | `core` |
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`), `when` (`string`, optional) | `core` |
+| `$.size.changes` | entries of `max` (`size`, optional), `size` (`size`, optional), `step` (`int`, optional) | `core` |
