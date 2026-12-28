@@ -62,7 +62,7 @@ A rule in a character's record is the character's. With `companion` it is a comp
 - **On a question**, the answer is the companion's, and so is what its cases give. In a character's question, the effect of
   a case can name its own `companion`.
 - **Refused:** a slot that no rule of the book, or of a book it requires, puts a creature in; a trait that no creature has;
-  a companion record given without `companion`; a creature given to `{trait: …}`; `companion` in a companion record, and in
+  a companion record given without `companion`; a creature, or a chosen companion, given to `{trait: …}`; `companion` in a companion record, and in
   a case of a question that has it; `$.master` in the character's rule; a question named, or a list written, under
   `$.master`.
 

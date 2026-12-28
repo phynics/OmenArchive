@@ -5,7 +5,7 @@ This document describes the repository layout, publication structures, manifest 
 ## Format Version
 
 OmenArchive adheres to the format declared in [`schemas/archive-format.json`](../../schemas/archive-format.json):
-- **`version`**: `7`
+- **`version`**: `8`
 
 Every reader and validator requires exactly this version. Every breaking change increments it.
 

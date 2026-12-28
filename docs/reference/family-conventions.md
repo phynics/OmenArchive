@@ -37,7 +37,8 @@ status:
   `disabled`.
 - **`reason`** is required, and written for a player.
 - **`replacedBy`** is optional, and refused on an `unconfirmed` record. It names a record of the same family that is neither
-  deprecated nor disabled itself.
+  deprecated nor disabled itself. A versatile heritage can replace an ancestry's heritage, and a class's option counts as a
+  feature.
 
 A refresh keeps the key. A rule that gives a disabled record is a warning.
 

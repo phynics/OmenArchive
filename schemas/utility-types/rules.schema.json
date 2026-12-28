@@ -306,7 +306,7 @@
         },
         "addTo": {
           "description": "The list the answer goes to, as a plain $ path. The reader expands it into a rule keyed <question key>-add that adds the answer with core/add-to-list, and into a distinct over the same list unless distinct is false. The wire form carries only the expanded rules. A question that takes several answers can't add to a list.",
-          "$ref": "#/$defs/listPath"
+          "$ref": "#/$defs/writtenListPath"
         }
       },
       "required": [
@@ -424,6 +424,11 @@
       "description": "A character list: a plain $ path with at least two steps, without [] or #. No built-in value is a list a record declares.",
       "type": "string",
       "pattern": "^\\$\\.(?!level(?:\\.|$)|attributes(?:\\.|$))(?:[a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "writtenListPath": {
+      "description": "A character list that a rule adds to: a list path that isn't under $.master, whose values a companion only reads.",
+      "type": "string",
+      "pattern": "^\\$\\.(?!level(?:\\.|$)|attributes(?:\\.|$)|master\\.)(?:[a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z0-9]+(-[a-z0-9]+)*$"
     },
     "listRead": {
       "description": "One field of every item of a list: $.list[].field, or $.list[].field.recordField for a field of the record an entry's field holds. Read-only and typed by the list's declaration; there is no [n].",
