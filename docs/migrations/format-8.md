@@ -88,6 +88,8 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 
 ## Publications
 
+- **`kind`** is optional and says what sort of book it is: `rulebook`, `setting`, `adventure` or
+  `players-guide`. The four books of the archive are each a `rulebook`.
 - **`incompleteFamilies`** is optional and lists the kinds of record that the book doesn't have all of
   yet: `incompleteFamilies: [class, feat]`.
 - **Heritages for another book's ancestry.** A book that names the ancestry's book in `requires` can hold
