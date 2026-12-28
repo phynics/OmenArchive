@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phynics/OmenArchive/refs/heads/main/schemas/utility-types/status.schema.json",
+  "title": "Record Status",
+  "description": "What a player should know about the record's standing. A record without it is current.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "description": "unconfirmed (its rules wait for an answer from the publisher), deprecated (another record replaces it, or it is no longer recommended) or disabled (it can't be chosen).",
+      "type": "string",
+      "enum": ["unconfirmed", "deprecated", "disabled"]
+    },
+    "reason": {
+      "description": "Why, written for a player.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "replacedBy": {
+      "description": "The record of the same family to use in its place, which is neither deprecated nor disabled.",
+      "$ref": "rules.schema.json#/$defs/recordReference"
+    }
+  },
+  "required": ["state", "reason"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": ["state"],
+        "properties": {
+          "state": {
+            "const": "unconfirmed"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": ["replacedBy"]
+        }
+      }
+    }
+  ]
+}

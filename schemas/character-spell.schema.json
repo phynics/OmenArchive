@@ -116,6 +116,10 @@
     "x-omen-ownership": "archive", "type": "string", "enum": ["builder", "encounter", "mixed"] },
     "unsupportedReason": {
   "x-omen-ownership": "archive", "type": "string", "minLength": 1, "pattern": "\\S" },
+    "status": {
+      "x-omen-ownership": "archive",
+      "$ref": "utility-types/status.schema.json"
+    },
     "facts": {
       "type": "object",
       "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
