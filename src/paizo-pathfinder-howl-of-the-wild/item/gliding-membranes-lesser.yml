@@ -14,5 +14,15 @@ physical:
 description: Membranes that stretch between your arms and torso help you convert a
   fall into a glide. Treat falls as 25 feet shorter. Even if you take fall damage,
   you can land on your feet by succeeding at a DC 15 Acrobatics check.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: You treat falls as 25 feet shorter; the sheet doesn't show it.
 foundryID: bKnEt5fSc0Swz1p5
+rules:
+- key: acrobatics-land-on-feet-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: If you succeed at a DC 15 check, you land on your feet, even if you take
+      damage from the fall.
+    when: when you fall

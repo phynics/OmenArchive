@@ -17,6 +17,17 @@ description: Some of your teeth have been replaced with those of a larger meat-e
   target takes 1 persistent bleed damage per weapon damage die.
 mechanicsScope: mixed
 unsupportedCategory: benefit
-unsupportedReason: Its unarmed attack is not added yet. The persistent bleed damage
-  of its critical hits is in its text.
+unsupportedReason: The persistent bleed damage of its critical hits is in its text.
 foundryID: HSrZ0rm4GOPLmUNK
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}

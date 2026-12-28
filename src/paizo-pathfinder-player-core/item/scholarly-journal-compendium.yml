@@ -6,7 +6,7 @@ type: equipment
 physical:
   bulk: L
   price: 30 gp
-  usage: held-in-one-hand
+  usage: held-in-two-hands
 description: Scholarly journals are uncommon. Each scholarly journal is a folio on
   a very specific topic, such as vampires or the history of a single town or neighborhood
   of a city. If you spend 1 minute referencing an academic journal before attempting
@@ -17,3 +17,12 @@ description: Scholarly journals are uncommon. Each scholarly journal is a folio 
   what scholarly journals are available in any location.
 mechanicsScope: builder
 foundryID: 5rkGXSbaqBbY4MiR
+rules:
+- key: skills-item-bonus-recall-knowledge-compendium
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: to Recall Knowledge about the compendium's topic after you reference it
+      for 1 minute

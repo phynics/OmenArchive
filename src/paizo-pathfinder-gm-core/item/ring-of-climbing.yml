@@ -14,7 +14,11 @@ description: Claw-like prongs on this thick golden band bears extend to dig deep
   sheer surfaces when you are Climbing. This ring grants you a climb Speed equal to
   half your land Speed. Penalties to your Speed \(including those from your armor\)
   apply before halving.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to movement is not applied yet.
+mechanicsScope: builder
 foundryID: GpuzMoZYehYvZ50E
+rules:
+- key: speed-climb
+  effect: core/add-speed@2
+  inputs:
+    movement: climb
+    speed: (floor (divide $.speed.land 2))

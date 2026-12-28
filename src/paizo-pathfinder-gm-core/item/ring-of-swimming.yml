@@ -12,7 +12,11 @@ physical:
   usage: worn
 description: This blue metal ring grants you a swim Speed equal to half your land
   Speed. Penalties to your Speed \(including from your armor\) apply before halving.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to movement is not applied yet.
+mechanicsScope: builder
 foundryID: fFx6SEyZlHZtcLGX
+rules:
+- key: speed-swim
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: (floor (divide $.speed.land 2))

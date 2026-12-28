@@ -14,7 +14,12 @@ physical:
 description: You can sense your surroundings using sonic pings rather than relying
   on your vision. You gain echolocation at 40 feet, allowing you to use hearing as
   a precise sense.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The echolocation it gives is not added to your senses.
+mechanicsScope: builder
 foundryID: TXANyCI2y2PsaoxJ
+rules:
+- key: echolocation
+  effect: core/add-sense@3
+  inputs:
+    sense: echolocation
+    acuity: precise
+    range: 40

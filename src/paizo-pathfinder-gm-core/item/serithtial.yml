@@ -75,9 +75,9 @@ description: '**Perception** +28; normal vision and hearing within 60 feet
   melts into a pool of mundane iron.'
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: A condition on its +4 status bonus to saving throws is only in
-  its text. Its change to the character's Strikes is not applied yet. Its sense, resistance
-  or immunity is not applied yet.
+unsupportedReason: Its extra damage against worshippers of Zon-Kuthon is not applied
+  yet. Its unfettered movement and relief from doomed against their followers' effects
+  are in its text.
 foundryID: emGyagWNmjvtjiGK
 rules:
 - key: saving-throws-status-bonus-against-death-or-void
@@ -86,4 +86,10 @@ rules:
     target: saving-throws
     amount: 4
     type: status
-    when: against a death or void effect
+    when: against a death or void effect created by a follower of Zon-Kuthon
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: 10
+    when: against effects created by followers of Zon-Kuthon

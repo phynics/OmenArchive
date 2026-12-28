@@ -28,5 +28,14 @@ description: 'The blade of this +1 greataxe bears a design of a human skull.
 
   Because the face reshapes each time you''re damaged, you get the additional damage
   only if you attack the creature that damaged you most recently.'
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: q6ZvspNDkzJSP6dg
+rules:
+- key: strike-damage-circumstance-bonus-last-attacker
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 2
+    type: circumstance
+    when: against the creature that damaged you most recently with an attack, on your
+      next damage roll before the end of your next turn

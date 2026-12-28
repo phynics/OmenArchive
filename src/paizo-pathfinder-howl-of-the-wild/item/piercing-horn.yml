@@ -14,7 +14,17 @@ physical:
 description: A beast's horn or horns have been grafted onto your skull. You gain a
   horn unarmed attack that deals 1d8 piercing damage. This horn is in the brawling
   group.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its unarmed attack is not added yet.
+mechanicsScope: builder
 foundryID: ovXO1mVLO1Y3H5Oc
+rules:
+- key: unarmed-attack-horn
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: horn}
+        traits: {type: core/trait-list, value: [unarmed]}

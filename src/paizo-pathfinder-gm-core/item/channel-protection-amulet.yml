@@ -15,7 +15,18 @@ description: This nugget of polished tektite is trapped in a cage of braided wir
   damage from [Harm](omen://spell/harm?source=paizo-pathfinder-player-core) spells
   if you're living, or against [Heal](omen://spell/heal?source=paizo-pathfinder-player-core)
   spells if you're undead.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its sense, resistance or immunity is not applied yet.
+mechanicsScope: builder
 foundryID: 3vxoffA4slKHXtj2
+rules:
+- key: resistance-all-damage-harm
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: against damage from Harm spells if you're living
+- key: resistance-all-damage-heal
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: 5
+    when: against damage from Heal spells if you're undead

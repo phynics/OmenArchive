@@ -14,7 +14,17 @@ physical:
 description: Some of your teeth have been replaced with those of a larger meat-eating
   predator. You gain a jaws unarmed attack that deals 1d6 piercing damage. These jaws
   are in the brawling group.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its unarmed attack is not added yet.
+mechanicsScope: builder
 foundryID: CWoEVroYgXBYtYaU
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}
