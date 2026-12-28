@@ -9,9 +9,7 @@ description: Your ancestors' exposure to the Netherworld wrought great physical 
   skill feat, and a +1 circumstance bonus to Acrobatics checks to [Tumble Through](omen://action/tumble-through?source=paizo-pathfinder-player-core).
   If you would automatically become trained in Acrobatics \(from your background or
   class, for example\), you instead become trained in a skill of your choice.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its change to the character's size is not applied yet.
+mechanicsScope: builder
 rules:
 - key: acrobatics-trained
   effect: core/add-skill-increase@3
@@ -29,3 +27,10 @@ rules:
     amount: 1
     type: circumstance
     when: to Tumble Through
+- key: size-small
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}

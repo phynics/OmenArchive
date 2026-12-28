@@ -24,7 +24,7 @@ description: "Your patron's power continues to enhance your natural offensive ca
 mechanicsScope: mixed
 unsupportedCategory: numbers
 unsupportedReason: The extra damage from Eldritch Nails and Iron Teeth's save are
-  only notes, and the quills Strike doesn't show its range.
+  only notes. The sheet shows the quills' range of 15 feet as a range increment.
 foundryID: Pw2YVi2eJU0GapXN
 rules:
 - key: eldritch-nails-note
@@ -64,6 +64,7 @@ rules:
         damageType: {type: core/damage-type, value: piercing}
         group: {type: core/weapon-group, value: dart}
         name: {type: core/string, value: quills}
+        range: {type: core/int, value: 15}
         traits: {type: core/trait-list, value: [unarmed]}
 - key: quills-range-note
   effect: core/add-note
@@ -73,5 +74,5 @@ rules:
       contains: {type: core/string, value: hair}
   inputs:
     target: strike-damage
-    text: Your quills are a ranged unarmed Strike with a range of 15 feet.
+    text: Your quills reach no farther than 15 feet.
     when: with your quills

@@ -7,5 +7,11 @@ description: Some bugbears are just built bigger. You've learned how to use your
   usual for Large ancestries, this does not increase your reach\). Enemies within
   your reach take a –1 circumstance penalty to saves against your fear effects.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its change to the character's size is not applied yet.
+rules:
+- key: size-large
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: large}

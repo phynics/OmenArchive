@@ -8,10 +8,15 @@ description: You were chosen for your smaller size that allows you to move betwe
   Medium. You gain one cantrip from the occult spell list. You can cast this spell
   as an occult innate spell at will. A cantrip is heightened to a spell rank equal
   to half your level rounded up.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its change to the character's size is not applied yet.
+mechanicsScope: builder
 rules:
+- key: size-medium
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: medium}
 - key: choice-jotunborn-plane-hopper-cantrip
   choice:
     name: $.jotunborn.plane-hopper-cantrip

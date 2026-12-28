@@ -25,10 +25,7 @@ description: You once enjoyed the simple and boundless pleasures of nature with 
   with the wild. Then came the event that changed everything. You drank from a glowing
   lake, someone pulled a magical prank, a druid sought to elevate your mind. You were
   pulled out of the present moment of the wild and into a land of thought.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: The size you choose sets your Hit Points but not your character's
-  size.
+mechanicsScope: builder
 rules:
 - key: choice-awakened-animal-size
   choice:
@@ -36,8 +33,26 @@ rules:
     label: Size
     type: core/string
     cases:
-    - {value: tiny}
-    - {value: small}
+    - key: tiny
+      value: tiny
+      effects:
+      - key: size-tiny
+        effect: core/add-to-list
+        inputs:
+          list: $.size.changes
+          value:
+            entry:
+              size: {type: core/size, value: tiny}
+    - key: small
+      value: small
+      effects:
+      - key: size-small
+        effect: core/add-to-list
+        inputs:
+          list: $.size.changes
+          value:
+            entry:
+              size: {type: core/size, value: small}
     - key: medium
       value: medium
       effects:
@@ -48,6 +63,13 @@ rules:
     - key: large
       value: large
       effects:
+      - key: size-large
+        effect: core/add-to-list
+        inputs:
+          list: $.size.changes
+          value:
+            entry:
+              size: {type: core/size, value: large}
       - key: hit-points-large
         effect: core/add-hit-points@2
         inputs:

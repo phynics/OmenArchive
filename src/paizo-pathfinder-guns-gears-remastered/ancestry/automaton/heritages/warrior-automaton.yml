@@ -8,17 +8,6 @@ description: Sporting a bulkier, powerful design, your body has been designed fo
   your fist or any other unarmed attack.
 mechanicsScope: builder
 rules:
-- key: unarmed-attack-fist
-  effect: core/add-to-list
-  inputs:
-    list: $.strikes.unarmed
-    value:
-      entry:
-        damageDice: {type: core/string, value: 1d6}
-        damageType: {type: core/damage-type, value: bludgeoning}
-        group: {type: core/weapon-group, value: brawling}
-        name: {type: core/string, value: fist}
-        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
 - key: lethal-attack-note
   effect: core/add-note
   inputs:
@@ -26,3 +15,7 @@ rules:
     text: You don't take the –2 penalty for a lethal attack with your fist or any
       other unarmed attack.
     when: to make a lethal attack with your fist or any other unarmed attack
+- key: fist-die-step
+  effect: core/add-weapon-die-step
+  inputs:
+    weapon: fist
