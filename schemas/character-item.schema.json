@@ -39,6 +39,19 @@
       },
       "additionalProperties": false
     },
+    "spell": {
+      "type": "object",
+      "description": "The spell the item holds, which a player casts from it: a scroll, a wand or an item that works as one. Without a record, the player puts a spell of that rank in it.",
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "record": {
+          "$ref": "utility-types/rules.schema.json#/$defs/spellReference",
+          "description": "The spell the item is sold with: a spell of its rank or lower that is no cantrip, focus spell or ritual."
+        }
+      },
+      "required": ["rank"],
+      "additionalProperties": false
+    },
     "details": {
       "type": "object",
       "description": "One block, named by the item's type. Equipment, treasure and a kit leave details out when their block would say nothing.",
@@ -99,9 +112,59 @@
                   "additionalProperties": false
                 }
               ]
+            },
+            "material": {
+              "description": "A precious material that is put on another item. The one put on a shield states the Hardness and Hit Points it gives, and base when it fits only one shield. Armor adjustments are added to the armor's own numbers: a penalty is negative, so 5 makes a Speed penalty of -5 or -10 smaller. No result passes 0.",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "weapon" },
+                    "type": { "$ref": "#/$defs/materialType" },
+                    "grade": { "$ref": "#/$defs/materialGrade" }
+                  },
+                  "required": ["onto", "type", "grade"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "armor" },
+                    "type": { "$ref": "#/$defs/materialType" },
+                    "grade": { "$ref": "#/$defs/materialGrade" },
+                    "adjustments": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "properties": {
+                        "strength": { "type": "integer", "minimum": -20, "maximum": 20, "not": { "const": 0 } },
+                        "speedPenalty": { "type": "integer", "minimum": -100, "maximum": 100, "not": { "const": 0 } }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["onto", "type", "grade"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "shield" },
+                    "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the one shield it fits, as that record's name spells it." },
+                    "type": { "$ref": "#/$defs/materialType" },
+                    "grade": { "$ref": "#/$defs/materialGrade" },
+                    "hardness": { "type": "integer", "minimum": 1, "maximum": 100 },
+                    "hitPoints": { "type": "integer", "minimum": 1, "maximum": 1000 }
+                  },
+                  "required": ["onto", "type", "grade", "hardness", "hitPoints"],
+                  "additionalProperties": false
+                }
+              ]
             }
           },
-          "required": ["rune"],
+          "oneOf": [
+            { "required": ["rune"] },
+            { "required": ["material"], "properties": { "base": false } }
+          ],
           "additionalProperties": false
         },
         "weapon": {
@@ -133,6 +196,7 @@
               },
               "additionalProperties": false
             },
+            "material": { "$ref": "#/$defs/material" },
             "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
           },
           "additionalProperties": false
@@ -165,6 +229,7 @@
               },
               "additionalProperties": false
             },
+            "material": { "$ref": "#/$defs/material" },
             "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
           },
           "additionalProperties": false
@@ -187,6 +252,7 @@
               },
               "additionalProperties": false
             },
+            "material": { "$ref": "#/$defs/material" },
             "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
           },
           "additionalProperties": false
@@ -312,9 +378,30 @@
     {
       "if": { "properties": { "type": { "const": "shield" } }, "required": ["type"] },
       "then": { "properties": { "physical": { "properties": { "hardness": false, "hitPoints": false } } } }
+    },
+    {
+      "if": { "required": ["spell"] },
+      "then": { "properties": { "type": { "enum": ["consumable", "equipment", "weapon"] } } }
     }
   ],
   "$defs": {
+    "materialType": {
+      "type": "string",
+      "description": "A term of the precious-material vocabulary.",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "materialGrade": { "type": "string", "enum": ["low", "standard", "high"] },
+    "material": {
+      "type": "object",
+      "description": "The precious material the item is made of.",
+      "properties": {
+        "type": { "$ref": "#/$defs/materialType" },
+        "grade": { "$ref": "#/$defs/materialGrade" }
+      },
+      "required": ["type", "grade"],
+      "additionalProperties": false
+    },
     "runeGain": {
       "type": "object",
       "description": "What a reinforcing rune adds to a shield, and the most the shield can then have.",
