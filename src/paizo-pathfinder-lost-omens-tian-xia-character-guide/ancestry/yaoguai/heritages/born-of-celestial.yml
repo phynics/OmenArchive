@@ -1,0 +1,56 @@
+---
+name: born of celestial
+ancestry: yaoguai
+rarity: common
+traits:
+- yaoguai
+description: "You were once a powerful celestial before an escape or great punishment
+  left you trapped in a mortal shell, with only vague memories and limited power.
+  Due to your residual divine power, the tradition of any spells or magical abilities
+  you gain from a yaoguai heritage or ancestry feat is divine instead of its normal
+  tradition \\(usually occult\\).\n\t•\t**Humanoid Form** Fragments of divine memory
+  still litter your mind. You gain a +1 circumstance bonus to Religion checks.\n\t•\t**Yaoguai
+  Form** Celestial power flows through you. Choose one cantrip from the divine spell
+  list. You can cast this spell as an innate divine cantrip at will. A cantrip is
+  heightened to a spell rank equal to half your level rounded up."
+mechanicsScope: mixed
+rules:
+- key: religion-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 1
+    type: circumstance
+    when: while in humanoid form
+- key: choice-yaoguai-celestial-cantrip
+  choice:
+    name: $.yaoguai.celestial-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: divine}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: born-of-celestial
+    sourceName: Born Of Celestial
+    spell: {choice: $.yaoguai.celestial-cantrip}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: modify-innate-sources
+  effect: spellcasting/modify-innate-sources
+  inputs:
+    grantedBy:
+      all:
+      - {type: feat}
+      - {feat.type: ancestry}
+      - {trait: yaoguai}
+    tradition: occult
+    setTradition: divine

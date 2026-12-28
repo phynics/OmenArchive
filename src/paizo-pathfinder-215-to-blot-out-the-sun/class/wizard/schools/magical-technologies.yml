@@ -1,0 +1,113 @@
+---
+name: school of magical technologies
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: 'At the height of ancient Azlant, the study of magical technologies—better
+  known as magitech—was considered among the most prestigious of arcane specializations,
+  and practitioners were both well regarded and well paid. While some magitech specialists
+  trained in academies or as apprentices, others studied at religious cloisters dedicated
+  to the worship of Amaznen, a now-dead god of invention and magic. Today, practitioners
+  are more likely to learn from scraps of ancient spellbooks, forgotten lore unearthed
+  in Azlanti ruins, or from a time-displaced graduate like Anoreth Zorillen. Modern
+  magitech schools exist today, divorced from their ancient Azlanti origins but no
+  less prestigious, including the famed Clockwork Cathedral in Absalom and temples
+  of Brigh, goddess of clockwork and invention.
+
+  As a student of magical technologies, you''ve learned the art of fusing magic with
+  mundane technology to create something truly unique.
+
+  **Curriculum**
+
+  **cantrips:** Needle Darts, [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)
+
+  **1st:** [Mending](omen://spell/mending?source=paizo-pathfinder-player-core), [Runic
+  Weapon](omen://spell/runic-weapon?source=paizo-pathfinder-player-core), [Summon
+  Construct](omen://spell/summon-construct?source=paizo-pathfinder-player-core)
+
+  **2nd:** [Animated Assault](omen://spell/animated-assault?source=paizo-pathfinder-player-core-2),
+  [Dismantle](omen://spell/dismantle?source=paizo-pathfinder-player-core-2)
+
+  **3rd:** [Shrink Item](omen://spell/shrink-item?source=paizo-pathfinder-player-core-2),
+  Wooden Double
+
+  **4th:** [Creation](omen://spell/creation?source=paizo-pathfinder-player-core),
+  [Weapon Storm](omen://spell/weapon-storm?source=paizo-pathfinder-player-core)
+
+  **5th:** [Impaling Spike](omen://spell/impaling-spike?source=paizo-pathfinder-player-core),
+  [Wall of Stone](omen://spell/wall-of-stone?source=paizo-pathfinder-player-core)
+
+  **6th:** Field of Razors, [Petrify](omen://spell/petrify?source=paizo-pathfinder-player-core)
+
+  **7th:** Beheading Buzz Saw, [Lifewood Cage](omen://spell/lifewood-cage?source=paizo-pathfinder-player-core-2)
+
+  **8th:** Ferrous Form, [Quandary](omen://spell/quandary?source=paizo-pathfinder-player-core)
+
+  **9th:** [Resplendent Mansion](omen://spell/resplendent-mansion?source=paizo-pathfinder-player-core-2)
+
+  **School Spells** initial: [Augmented Body](omen://spell/augmented-body) advanced:
+  [Conjured Clockwork](omen://spell/conjured-clockwork)'
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.shield?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.mending?source=paizo-pathfinder-player-core'
+  - '@spell.runic-weapon?source=paizo-pathfinder-player-core'
+  - '@spell.summon-construct?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.animated-assault?source=paizo-pathfinder-player-core-2'
+  - '@spell.dismantle?source=paizo-pathfinder-player-core-2'
+- rank: 3
+  spells:
+  - '@spell.shrink-item?source=paizo-pathfinder-player-core-2'
+- rank: 4
+  spells:
+  - '@spell.creation?source=paizo-pathfinder-player-core'
+  - '@spell.weapon-storm?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.impaling-spike?source=paizo-pathfinder-player-core'
+  - '@spell.wall-of-stone?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.petrify?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.lifewood-cage?source=paizo-pathfinder-player-core-2'
+- rank: 8
+  spells:
+  - '@spell.quandary?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2'
+facts: {advanced-school-spell: '@spell.conjured-clockwork', initial-school-spell: '@spell.augmented-body'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.augmented-body'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Needle Darts, Wooden Double, Field of Razors, Beheading Buzz Saw
+  and Ferrous Form are not offered as curriculum spells, because no book in the archive
+  holds them.
+foundryID: dPAwM9IdabdH68mW
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: augmented-body-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.augmented-body'

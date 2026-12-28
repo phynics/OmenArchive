@@ -1,0 +1,69 @@
+---
+name: decay instinct
+level: 1
+traits:
+- barbarian
+description: 'Your rage is intrinsically tied to the decomposition of organic beings,
+  and the new growth that decay allows. You may have meddled with ancient relics created
+  by Ghorus, been infected by exposure to Ayrzul''s Blight or the Tanglebriar, or
+  been blessed by the green man Zibik. As you unleash your rage, you rot, becoming
+  riddled with mold and flesh-eating fungi. Though this rot recedes when you let your
+  emotions settle, it doesn''t go away completely, and the scars left behind spread
+  bit by bit throughout your lifetime, multiplying with every rage.
+
+  **Anathema** Preventing the decomposition of dead creatures or plants is anathema
+  to your instinct, as is destroying or interfering with the growth of molds or fungi
+  in a natural setting. This doesn''t prevent you from defending yourself against
+  fungus creatures or hazards or harvesting fungi or molds solely for sustenance.
+
+  **Instinct Ability—Rotting Rage** When you rage, you can choose to increase the
+  additional damage from Rage from 2 to 6 and change its damage type to poison, instead
+  of the damage type for your weapon or unarmed attack. If you do this, your Rage
+  action gains the primal and poison traits, and you take 1 damage at the end of each
+  of your turns as your flesh decays. This damage can''t be reduced or avoided by
+  any means. You may make this choice only when your rage begins, and it remains in
+  effect until your rage ends.
+
+  **Specialization Ability \(7th\)** When you use rotting rage, increase the additional
+  damage from Rage from 6 to 10, but the damage you take at the end of your turn increases
+  to 5. If you have greater weapon specialization, instead increase the damage from
+  Rage when using rotting rage from 10 to 18, but the damage you take increases to
+  10.
+
+  **Raging Resistance \(9th\)** You resist poison damage, as well as damage dealt
+  by the attacks and abilities of creatures with the fungus trait, regardless of the
+  damage type.'
+mechanicsScope: mixed
+foundryID: znxs0soGlusvRP39
+rules:
+- key: rage-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract (divide (add 6 (multiply 4 (gte $.level 7)) (multiply 8 (gte
+      $.level 15))) (add 1 (contains $.strike.traits agile))) (subtract 2 (contains
+      $.strike.traits agile)))
+    type: untyped
+    when: while raging with Rotting Rage
+- key: strike-note-poison
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: Rage's additional damage is poison damage instead of the damage type of
+      your weapon or unarmed attack.
+    when: while raging with Rotting Rage
+- key: poison-resistance
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: poison
+    value: (add 3 $.attributes.con)
+    when: while raging
+- key: fungus-creature-resistance
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: all-damage
+    value: (add 3 $.attributes.con)
+    when: against the attacks and abilities of creatures with the fungus trait while
+      raging

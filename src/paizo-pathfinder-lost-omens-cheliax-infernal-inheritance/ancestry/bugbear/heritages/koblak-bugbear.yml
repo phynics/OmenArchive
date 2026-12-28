@@ -1,0 +1,21 @@
+---
+name: koblak bugbear
+ancestry: bugbear
+rarity: common
+description: You were born dead, and somehow returned to life, which has left you
+  teetering between life and undeath, and less able to feel or care. You gain void
+  resistance equal to half your level \(minimum 1\). When you roll a success on a
+  saving throw against an emotion effect, you get a critical success instead.
+mechanicsScope: builder
+rules:
+- key: resistance-1
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: (max 1 (divide $.level 2))
+- key: success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, you get a critical success instead.
+    when: against an emotion effect

@@ -1,0 +1,18 @@
+---
+name: mountaineer samsaran
+ancestry: samsaran
+rarity: common
+traits:
+- samsaran
+description: Your past incarnations dwelled in the caves on the snowcapped mountains
+  of Tian Xia, so your body has become adept at surviving frigid storms. You gain
+  cold resistance equal to half your level \(minimum 1\). You treat environmental
+  cold effects as if they were one step less extreme \(incredible cold becomes extreme,
+  extreme cold becomes severe, and so on\).
+mechanicsScope: mixed
+rules:
+- key: resistance-1
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: (max 1 (divide $.level 2))

@@ -1,0 +1,41 @@
+---
+name: professional letter writer
+rarity: rare
+attributes:
+  chooseFrom:
+  - charisma
+  - intelligence
+  freeBoosts: 1
+loreSkill: scribing lore
+description: 'You make a living out of reading and writing letters for people who
+  are eager to keep in touch with their loved ones over long distances. Many of these
+  people are semiliterate and can''t afford magical communication, such as sending
+  or dream message spells. You aren''t always fluent in the many disparate languages
+  you''re asked to record, but with your many books and dictionaries, you get by.
+  Your services are important to the community, despite your craft being a rarity
+
+  Choose two attribute boosts. One must be to Intelligence or Charisma, and one is
+  a free attribute boost.
+
+  You''re trained in Scribing Lore. You gain one skill feat of your choice between
+  the Specialty Crafting or Multilingual skill feat. During your daily preparations,
+  you can choose one additional language that you know. You can change this language
+  the next time you make your daily preparations.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The additional language it gives each day is not asked for.
+rules:
+- key: choice-professional-letter-writer-skill-feat
+  choice:
+    name: $.professional-letter-writer.skill-feat
+    label: Skill feat
+    type: core/feat-id
+    records:
+      filter:
+        any:
+        - {id: '@feat.multilingual?source=paizo-pathfinder-player-core'}
+        - {id: '@feat.specialty-crafting?source=paizo-pathfinder-player-core'}
+- key: chosen-skill-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.professional-letter-writer.skill-feat}

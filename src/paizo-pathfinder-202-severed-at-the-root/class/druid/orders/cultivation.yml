@@ -1,0 +1,63 @@
+---
+name: cultivation order
+level: 1
+traits:
+- druid
+description: 'You believe that nature is best tended, pruned, and maintained. Nature
+  is inherently random and chaotic out of necessity of survival—the flower spreads
+  its seeds far and wide, hoping that some might sprout, but you believe that plants
+  truly thrive in orderly environments. Thus, you lend a hand, decluttering that which
+  is stagnant, planting in ideal locations, replanting that which grows in suboptimal
+  locations, mulching the soil, and performing other maintenance. While many druids
+  might consider your approach "meddling" or "unnatural," you know that the work you
+  do is vital for the overall health of the environment you tend.
+
+  You''re trained in Crafting. You also gain the Leshy Familiar druid feat. You gain
+  the cornucopia order spell. Committing wanton cruelty to plants or fungi or neglecting
+  to nurture plants in need of tending is anathema to your order. This doesn''t prevent
+  you from killing plants or fungi and it doesn''t prevent you from defending yourself
+  against plants or fungi.
+
+  **Order Skill** Crafting
+
+  **Druid Feat** [Leshy Familiar](omen://feat/leshy-familiar?source=paizo-pathfinder-player-core)
+
+  **Order Spell** [Cornucopia](omen://spell/cornucopia?source=paizo-pathfinder-player-core)
+
+  **Anathema** Commit wanton cruelty to plants or fungi or kill them unnecessarily.
+  \(This doesn''t prevent you from defending yourself or harvesting them for survival.\)
+
+  **Special**: The cultivation order is a variant of the leaf order. If you have the
+  cultivation order, you count as a member of the leaf order, and you qualify for
+  leaf order feats.'
+facts: {order-skill: crafting, order-spell: '@spell.cornucopia?source=paizo-pathfinder-player-core'}
+mechanicsScope: builder
+foundryID: IiYUhFGqq2Nw0b5Y
+rules:
+- key: druid-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: druid-focus-spells
+    sourceName: Druid Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: wisdom
+- key: cornucopia-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.cornucopia?source=paizo-pathfinder-player-core'
+- key: crafting-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: crafting
+    rank: trained
+- key: leshy-familiar-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.leshy-familiar?source=paizo-pathfinder-player-core'
+- key: counts-as-leaf-order
+  effect: core/add-to-list
+  inputs:
+    list: $.druid.orders
+    value: {type: core/feature-id, literal: '@class.druid.orders.leaf?source=paizo-pathfinder-player-core'}

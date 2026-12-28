@@ -1,0 +1,22 @@
+---
+name: weaver jotunborn
+ancestry: jotunborn
+rarity: common
+description: You've mastered the art of iivlar silk weaving, a technique that requires
+  a fine attention to detail. You are trained in Crafting. You gain a +1 circumstance
+  bonus to Perception checks to [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  when searching for hidden details like secret doors or traps.
+mechanicsScope: builder
+rules:
+- key: crafting-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: crafting
+    rank: trained
+- key: perception-circumstance-bonus-hidden-details
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: circumstance
+    when: to Seek when searching for hidden details, such as a secret door or a trap

@@ -1,0 +1,48 @@
+---
+name: kijimuna gnome
+ancestry: gnome
+rarity: uncommon
+traits:
+- gnome
+description: "Your ancestors lived in the trees and fished in all the waters of Tian
+  Xia. You gain your choice of the following benefits. Once made, this choice can't
+  be changed.\n\t•\tYou can climb any banyan. You gain the [Combat Climber](omen://feat/combat-climber?source=paizo-pathfinder-player-core)
+  feat, and if you roll a success on the Athletics check to Climb, you get a critical
+  success instead.\n\t•\tYou can catch any fish. You gain a swim Speed of 15 feet."
+mechanicsScope: builder
+rules:
+- key: choice-gnome-kijimuna-benefit
+  choice:
+    name: $.gnome.kijimuna-benefit
+    label: Kijimuna benefit
+    type: core/string
+    cases:
+    - {label: You can climb any banyan, value: banyan}
+    - {label: You can catch any fish, value: fish}
+- key: combat-climber-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.gnome.kijimuna-benefit
+      equals: {type: core/string, value: banyan}
+  inputs:
+    feat: '@feat.combat-climber?source=paizo-pathfinder-player-core'
+- key: success-note
+  effect: core/add-note
+  prerequisites:
+  - hasChoice:
+      name: $.gnome.kijimuna-benefit
+      equals: {type: core/string, value: banyan}
+  inputs:
+    target: athletics
+    text: When you roll a success, you get a critical success instead.
+    when: to Climb
+- key: swim-speed
+  effect: core/add-speed@2
+  prerequisites:
+  - hasChoice:
+      name: $.gnome.kijimuna-benefit
+      equals: {type: core/string, value: fish}
+  inputs:
+    movement: swim
+    speed: 15

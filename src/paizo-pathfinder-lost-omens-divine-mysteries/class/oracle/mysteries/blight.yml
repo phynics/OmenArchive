@@ -1,0 +1,91 @@
+---
+name: blight
+level: 1
+traits:
+- oracle
+description: "A spring bud will wither, a mighty oak will crash to the forest floor,
+  and a callow youth will grow into maturity, then decline into old age. You know
+  none of these things are cause for alarm or sadness. Decay is an essential part
+  of nature's cycle, as the old pass away to make room for, or to nourish, the new.
+  After all, the flower must fall for the seed to grow, and the toppled tree not only
+  makes room for new saplings to flourish, but also forms a home for many types of
+  flora, fauna, and fungi. Disease, poison, and rot—these are all tools to dispose
+  of creatures that have come to the end of their usefulness that rest in your hands.
+  You might wield them to bring an end to lingering suffering or to spread contagion
+  over once-thriving lands. Well-meaning doctors, persistent healers, or zealous adventurers
+  may try to stand in your way, but blight will spread in the end.\nIf you follow
+  a deity, you might work toward the sinister ends of Rider of Disease Apollyon, the
+  demon lord Cyth-V'sug, or the parasitic Ghlaunder. You might find allies among followers
+  of Groetus or the cults of the Outer Gods. If you see your calling as part of the
+  cycle of existence, you might venerate monitor demigods such as Mother Vulture or
+  commune with nature.\n**Granted Spells**\n\t•\t**cantrip:** [Caustic Blast](omen://spell/caustic-blast?source=paizo-pathfinder-player-core)\n\t•\t**1st:**
+  [Noxious Vapors](omen://spell/noxious-vapors?source=paizo-pathfinder-player-core-2)\n\t•\t**2nd:**
+  [Fungal Infestation](omen://spell/fungal-infestation?source=paizo-pathfinder-player-core-2)\n\t•\t**5th:**
+  [Toxic Cloud](omen://spell/toxic-cloud?source=paizo-pathfinder-player-core)\n**Revelation
+  Spells**\n\t•\t**initial:** [Ulcerous Canker](omen://spell/ulcerous-canker)\n\t•\t**advanced:**
+  [Purging Toxins](omen://spell/purging-toxins)\n\t•\t**greater:** [Accelerated Decomposition](omen://spell/accelerated-decomposition)\n**Related
+  Domains** death, decay, disorientation, plague\n**Mystery Skill** Nature\n**Oracle
+  Feat** [Whispers of Weakness](omen://feat/whispers-of-weakness?source=paizo-pathfinder-player-core-2)\n[Curse
+  of Inevitable Rot](omen://class/oracle/curses/curse-of-inevitable-rot)"
+facts: {advanced-revelation-spell: '@spell.purging-toxins', greater-revelation-spell: '@spell.accelerated-decomposition',
+  initial-revelation-spell: '@spell.ulcerous-canker', mystery-curse: '@class.oracle.curses.curse-of-inevitable-rot',
+  mystery-skill: nature}
+mechanicsScope: builder
+foundryID: 1PHDn7WJFtR3NgTr
+rules:
+- key: oracle-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oracle-spellcasting
+    sourceName: Oracle Spellcasting
+    castingKind: spontaneous
+    tradition: divine
+    attribute: charisma
+- key: nature-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: nature
+    rank: trained
+- key: oracle-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oracle-focus-spells
+    sourceName: Oracle Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: ulcerous-canker-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: '@spell.ulcerous-canker'
+- key: curse-of-inevitable-rot-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.oracle.curses.curse-of-inevitable-rot'
+- key: whispers-of-weakness-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.whispers-of-weakness?source=paizo-pathfinder-player-core-2'
+- key: caustic-blast-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.caustic-blast?source=paizo-pathfinder-player-core']
+- key: noxious-vapors-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.noxious-vapors?source=paizo-pathfinder-player-core-2']
+- key: fungal-infestation-known-spell
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.fungal-infestation?source=paizo-pathfinder-player-core-2']
+- key: toxic-cloud-known-spell
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.toxic-cloud?source=paizo-pathfinder-player-core']

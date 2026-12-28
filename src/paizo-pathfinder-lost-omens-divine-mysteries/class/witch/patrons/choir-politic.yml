@@ -1,0 +1,83 @@
+---
+name: choir politic
+level: 1
+traits:
+- witch
+description: 'When your patron speaks, it is a chorus of voices sounding as one. They
+  first appeared to you in the faces of your neighbors in the middle of a town festival
+  or council meeting, when the success of an endeavor hinged on everyone working together.
+  With the strength of your patron behind you, you then rallied the community together
+  for a common goal. Your patron might be a single entity gathering a coterie of subjects
+  together for an unknown cause or a like-minded covenant of deities and spirits.
+  Whatever the case, your patron—and by extension, you—understands that mortals are
+  stronger together.
+
+  **Spell List** divine
+
+  **Patron Skill** Society
+
+  **Lesson of Community Knowledge** Your patron taught you the importance of pooling
+  information to help a group with a common cause. You gain the [Share Vision](omen://spell/share-vision)
+  hex cantrip and your familiar learns [Share Lore](omen://spell/share-lore).
+
+  **Familiar of Bolstering Aid** Your familiar knows all manner of tricks that can
+  help\! When you Cast or Sustain a hex, and your familiar is adjacent to an ally,
+  that ally gains a +2 status bonus to the next non-attack skill check that ally attempts
+  before the start of your next turn.'
+facts: {patron-skill: society, patron-tradition: divine}
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.share-vision'
+- grant: known
+  spell: '@spell.share-lore'
+mechanicsScope: builder
+foundryID: v2JQB6j3VIKWqPpQ
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: intelligence
+- key: share-vision-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.share-vision'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: share-lore-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.share-lore']
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: divine
+    attribute: intelligence
+- key: society-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: society
+    rank: trained

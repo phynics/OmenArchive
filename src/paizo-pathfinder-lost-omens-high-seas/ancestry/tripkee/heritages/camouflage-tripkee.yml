@@ -1,0 +1,22 @@
+---
+name: camouflage tripkee
+ancestry: tripkee
+rarity: common
+description: The pattern of your skin naturally mimics natural terrain and foliage.
+  Choose either aquatic, forest, or swamp terrain. In your selected terrain, you can
+  [Hide](omen://action/hide?source=paizo-pathfinder-player-core) or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core)
+  without cover or being [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core).
+mechanicsScope: builder
+rules:
+- key: choice-tripkee-camouflage-terrain
+  choice:
+    name: $.tripkee.camouflage-terrain
+    label: Terrain
+    type: core/terrain
+    cases: [aquatic, forest, swamp]
+- key: camouflage-note
+  effect: core/add-note
+  inputs:
+    target: stealth
+    text: You can Hide or Sneak without cover and without being concealed.
+    when: in {$.tripkee.camouflage-terrain} terrain

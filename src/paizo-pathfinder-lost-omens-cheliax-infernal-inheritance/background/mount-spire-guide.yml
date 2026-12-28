@@ -1,0 +1,28 @@
+---
+name: mount spire guide
+rarity: common
+attributes:
+  chooseFrom:
+  - constitution
+  - strength
+  freeBoosts: 1
+skillOption: survival
+loreSkill: mountain lore
+description: 'You''ve served for many years as a guide who leads expeditions up Mount
+  Spire. As a result, you are inured to high altitudes and know the mountain like
+  the back of your hand.
+
+  Choose two attribute boosts. One must be to Strength or Constitution, and one is
+  a free attribute boost.
+
+  You''re trained in the Survival skill and the Mountain Lore skill. You gain the
+  [Terrain Expertise](omen://feat/terrain-expertise?source=paizo-pathfinder-player-core)
+  skill feat with mountain terrain.'
+mechanicsScope: builder
+rules:
+- key: terrain-expertise-mountain-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.terrain-expertise?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.terrain-expertise.terrain: {type: core/terrain, value: mountain}

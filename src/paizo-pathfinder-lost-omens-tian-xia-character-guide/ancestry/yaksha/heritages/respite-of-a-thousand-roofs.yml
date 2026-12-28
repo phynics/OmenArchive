@@ -1,0 +1,29 @@
+---
+name: respite of a thousand roofs
+ancestry: yaksha
+rarity: common
+traits:
+- yaksha
+description: 'You swore a vow to shelter and feed the poor. Your vow grants you adroitness
+  with carpentry, cook pot, and cloth; you become trained in Crafting and Cooking
+  Lore, and you gain the [Improvise Tool](omen://feat/improvise-tool?source=paizo-pathfinder-player-core-2)
+  skill feat.
+
+  **Additional Edict** help the impoverished to the extent you''re able by repairing
+  their abodes and clothing or by feeding them'
+mechanicsScope: builder
+rules:
+- key: crafting-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: crafting
+    rank: trained
+- key: improvise-tool-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.improvise-tool?source=paizo-pathfinder-player-core-2'
+- key: cooking-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: cooking}
+    rank: trained

@@ -1,0 +1,91 @@
+---
+name: ashes
+level: 1
+traits:
+- oracle
+description: "You see all things in the world as fleeting and temporary, waiting to
+  be purified into their base essence: the ash left behind after a burning fire. While
+  you understand fire as a necessary part of this process, you see it mostly as a
+  tool to achieve final purity, not the true goal. You have much in common with oracles
+  with the flames mystery, but you may consider them to be shortsighted, or at best,
+  simply lacking in understanding of the truths that their burning fires impart.\nYou
+  might see ash as the only true representation of the impermanent nature of life
+  and its pointless existence. Alternatively, you may see the benefit ash can have
+  on soils and farmlands as part of a larger cycle of death and rebirth. Perhaps you
+  see the phoenix, with its life cycle of being reduced to ash and reborn, as a sacred
+  creature that has achieved a higher state of being and is worthy of imitation, or
+  perhaps you see it as a tragic creature that can never reach the goal of perfection.
+  If you follow a deity, you might follow gods of fire like Sarenrae, those who burn
+  impurities to ash such as Brigh or Torag, or those who strive to burn all things
+  to ash, such as the archdevil Moloch or the demon lord Flauros.\n**Granted Spells**\n\t•\t**cantrip:**
+  [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core)\n\t•\t**1st:**
+  [Breathe Fire](omen://spell/breathe-fire?source=paizo-pathfinder-player-core)\n\t•\t**2nd:**
+  [Mist](omen://spell/mist?source=paizo-pathfinder-player-core) \\(takes the form
+  of ash\\)\n\t•\t**6th:** [Disintegrate](omen://spell/disintegrate?source=paizo-pathfinder-player-core)\n**Revelation
+  Spells**\n\t•\t**initial:** [Ashen Wind](omen://spell/ashen-wind)\n\t•\t**advanced:**
+  [Incendiary Ashes](omen://spell/incendiary-ashes)\n\t•\t**greater:** [Ash Form](omen://spell/ash-form)\n**Related
+  Domains** destruction, dust, fire, nothingness\n**Mystery Skill** Occultism\n**Oracle
+  Feat** [Whispers of Weakness](omen://feat/whispers-of-weakness?source=paizo-pathfinder-player-core-2)\n[Curse
+  of Creeping Ashes](omen://class/oracle/curses/curse-of-creeping-ashes)"
+facts: {advanced-revelation-spell: '@spell.incendiary-ashes', greater-revelation-spell: '@spell.ash-form',
+  initial-revelation-spell: '@spell.ashen-wind', mystery-curse: '@class.oracle.curses.curse-of-creeping-ashes',
+  mystery-skill: occultism}
+mechanicsScope: builder
+foundryID: g3HTg0z3doXZZzAV
+rules:
+- key: oracle-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oracle-spellcasting
+    sourceName: Oracle Spellcasting
+    castingKind: spontaneous
+    tradition: divine
+    attribute: charisma
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: oracle-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oracle-focus-spells
+    sourceName: Oracle Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: ashen-wind-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: '@spell.ashen-wind'
+- key: curse-of-creeping-ashes-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.oracle.curses.curse-of-creeping-ashes'
+- key: whispers-of-weakness-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.whispers-of-weakness?source=paizo-pathfinder-player-core-2'
+- key: ignition-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.ignition?source=paizo-pathfinder-player-core']
+- key: breathe-fire-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.breathe-fire?source=paizo-pathfinder-player-core']
+- key: mist-known-spell
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.mist?source=paizo-pathfinder-player-core']
+- key: disintegrate-known-spell
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: oracle-spellcasting
+    spells: ['@spell.disintegrate?source=paizo-pathfinder-player-core']

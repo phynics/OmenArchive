@@ -1,0 +1,134 @@
+---
+name: 'bloodline: aesir'
+level: 1
+traits:
+- sorcerer
+description: 'One of your ancestors was touched by an aesir, and now the ringing of
+  steel against steel and the constant call to battle echo through your blood.
+
+  **Tradition** divine
+
+  **Bloodline Skills** Intimidation, Religion
+
+  **Sorcerous Gifts** cantrip: [Shield](omen://spell/shield?source=paizo-pathfinder-player-core);
+  1st: [Mystic Armor](omen://spell/mystic-armor?source=paizo-pathfinder-player-core);
+  2nd: [Spiritual Armament](omen://spell/spiritual-armament?source=paizo-pathfinder-player-core);
+  3rd: [Heroism](omen://spell/heroism?source=paizo-pathfinder-player-core); 4th: [Seal
+  Fate](omen://spell/seal-fate?source=paizo-pathfinder-player-core-2); 5th: [Invoke
+  Spirits](omen://spell/invoke-spirits?source=paizo-pathfinder-player-core); 6th:
+  [Blinding Fury](omen://spell/blinding-fury?source=paizo-pathfinder-player-core-2);
+  7th: [Execute](omen://spell/execute?source=paizo-pathfinder-player-core); 8th: [Spirit
+  Song](omen://spell/spirit-song?source=paizo-pathfinder-player-core-2); 9th: [Massacre](omen://spell/massacre?source=paizo-pathfinder-player-core)
+
+  **Bloodline Spells** initial: [Barbed Spear](omen://spell/barbed-spear); advanced:
+  [Wings of the Valkyrie](omen://spell/wings-of-the-valkyrie); greater: [Let Not the
+  Fallen Rest](omen://spell/let-not-the-fallen-rest)
+
+  **Blood Magic—Call the Storm** You bring down a bolt of lightning to damage a foe
+  or energize yourself. Either you gain a +2 status bonus to Reflex saving throws
+  for 1 round, or a target takes 1 electricity damage per spell rank \(if the spell
+  already deals initial electricity damage, combine this with the spell''s initial
+  damage before determining weaknesses and resistances\).'
+facts: {advanced-bloodline-spell: '@spell.wings-of-the-valkyrie', bloodline-skill: intimidation,
+  bloodline-tradition: divine, greater-bloodline-spell: '@spell.let-not-the-fallen-rest',
+  initial-bloodline-spell: '@spell.barbed-spear', second-bloodline-skill: religion}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: With Sorcerer Dedication, this bloodline gives you no tradition
+  and no skills yet.
+foundryID: TFihgf3jDhmKd0fa
+rules:
+- key: sorcerer-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: sorcerer-spellcasting
+    sourceName: Sorcerer Spellcasting
+    castingKind: spontaneous
+    tradition: divine
+    attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
+- key: intimidation-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: trained
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained
+- key: sorcerer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: sorcerer-focus-spells
+    sourceName: Sorcerer Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: barbed-spear-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: sorcerer-focus-spells
+    spell: '@spell.barbed-spear'
+- key: shield-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.shield?source=paizo-pathfinder-player-core']
+- key: mystic-armor-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.mystic-armor?source=paizo-pathfinder-player-core']
+- key: spiritual-armament-known-spell
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.spiritual-armament?source=paizo-pathfinder-player-core']
+- key: heroism-known-spell
+  effect: spellcasting/add-known-spell
+  level: 5
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.heroism?source=paizo-pathfinder-player-core']
+- key: seal-fate-known-spell
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.seal-fate?source=paizo-pathfinder-player-core-2']
+- key: invoke-spirits-known-spell
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.invoke-spirits?source=paizo-pathfinder-player-core']
+- key: blinding-fury-known-spell
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.blinding-fury?source=paizo-pathfinder-player-core-2']
+- key: execute-known-spell
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.execute?source=paizo-pathfinder-player-core']
+- key: spirit-song-known-spell
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.spirit-song?source=paizo-pathfinder-player-core-2']
+- key: massacre-known-spell
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: sorcerer-spellcasting
+    spells: ['@spell.massacre?source=paizo-pathfinder-player-core']

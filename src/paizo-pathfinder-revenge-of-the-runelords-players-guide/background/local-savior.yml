@@ -1,0 +1,95 @@
+---
+name: local savior
+rarity: rare
+attributes:
+  chooseFrom:
+  - strength
+  - wisdom
+  freeBoosts: 1
+skillOption: religion
+loreSkill: art lore
+description: "Some may be born into a situation that locks them into a heroic destiny
+  or forced into an adventurous lifestyle from an early age through tragic events
+  beyond their control. In your case, you're an entirely self-made hero. You had no
+  childhood trauma or birthright that compelled you into the adventurer's lifestyle,
+  but the small town in which you grew up needed someone to stand up for those in
+  need. Be it an unwavering loyalty to your fellow townsfolk, an inborn conviction
+  that compels you toward the defense of others, or simply a desire to make the world
+  a better place, you volunteered time and again to help the community. This often
+  had you working alongside local churches, faiths, or artisans, and whether or not
+  you became a person of faith or an accomplished artist yourself, your knowledge
+  of all matters faith and art is impressive. Eventually, this led you to join with
+  your fellow PCs, and with their aid, you went from a local savior to an increasingly
+  renowned hero. Yet even if you haven't been back to your hometown, your heart and
+  soul never really left, and the lessons you learned in those formative years of
+  triumphs \\(and perhaps failures\\) have made you into the famous adventurer you
+  are today. Queen Sorshen even complimented your early accomplishments in her invitation
+  to you to attend the opening ceremonies for the Circle of Open Hands and mentioned
+  how she'd like you to help inspire the people of Xin-Eurythnia to follow in your
+  footsteps in making the capital city of New Thassilon a safe place to thrive.\nChoose
+  two attribute boosts. One must be to Strength or Wisdom, and the other is a free
+  attribute boost.\nYou're trained in Religion and Art Lore. In addition, choose one
+  of the following small towns as your hometown. As part of your heroic services to
+  your hometown, one of the deities whose presence is strong there has granted you
+  a divine cantrip that you can cast as a divine innate spell at will. This cantrip
+  is heightened to a spell rank equal to half your level rounded up. With your GM's
+  permission, you can select a different small town from somewhere outside of the
+  Saga Lands or even make up a small town of your own design, in which case you should
+  work with your GM to decide which of the following five boons best match the theme
+  and flavor of your hometown.\n\t•\t**Ilsurian** Located in south-central Varisia,
+  the inhabitants of the riverside-town of Ilsurian have always been fiercely independent
+  and self-sufficient in nature. Choose either [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)
+  or [Stabilize](omen://spell/stabilize?source=paizo-pathfinder-player-core) as your
+  divine innate cantrip. Ilsurian is detailed in Towns of the Inner Sea.\n\t•\t**Osprey
+  Cove** Located on the southern shore of Chakikoth Isle in the Ironbound Archipelago,
+  Osprey Cove was founded by two siblings who fled servitude to crime lords in the
+  pirate city of Riddleport. Today, Osprey Cove struggles to maintain its independence
+  as Runelord Belimarius continues to expand her control over the region. Choose either
+  [Message](omen://spell/message?source=paizo-pathfinder-player-core) or [Read Aura](omen://spell/read-aura?source=paizo-pathfinder-player-core)
+  as your divine innate cantrip. Osprey Cove is detailed in Rusthenge.\n\t•\t**Roderic's
+  Cove** Located on the west coast of Varisia, Roderic's Cove has long struggled to
+  remain self-sufficient in the shadow of the crime lords of nearby Riddleport. Choose
+  either [Forbidding Ward](omen://spell/forbidding-ward?source=paizo-pathfinder-player-core)
+  or [Guidance](omen://spell/guidance?source=paizo-pathfinder-player-core) as your
+  divine innate cantrip. Roderic's Cove is detailed in Secrets of Roderic's Cove.\n\t•\t**Sandpoint**
+  Located in the heart of Varisia's Lost Coast not far north from the city of Magnimar,
+  Sandpoint has faced all manner of supernatural and physical threats over the past
+  few decades, yet has never lost sight of the value of comfort and entertainment
+  for those who live there. Choose either [Haunting Hymn](omen://spell/haunting-hymn?source=paizo-pathfinder-player-core-2)
+  or [Summon Instrument](omen://spell/summon-instrument?source=paizo-pathfinder-player-core)
+  as your divine innate cantrip. Sandpoint is detailed most recently in Seven Dooms
+  for Sandpoint but more fully in Sandpoint: Light of the Lost Coast.\n\t•\t**Turtleback
+  Ferry** Situated near the Storval Rise not far from the looming presence of the
+  Thassilonian dam known as Skull's Crossing, the people of Turtleback Ferry have
+  embraced their remote home despite the struggles of frontier life where giants and
+  capricious fey are a constant threat. Choose either [Daze](omen://spell/daze?source=paizo-pathfinder-player-core)
+  or [Prestidigitation](omen://spell/prestidigitation?source=paizo-pathfinder-player-core)
+  as your divine innate cantrip. Turtleback Ferry is detailed in Rise of the Runelords."
+mechanicsScope: builder
+rules:
+- key: choice-local-savior-cantrip
+  choice:
+    name: $.local-savior.cantrip
+    label: Hometown cantrip
+    type: spellcasting/spell-id
+    cases:
+    - {key: shield, label: Shield (Ilsurian), value: '@spell.shield?source=paizo-pathfinder-player-core'}
+    - {key: stabilize, label: Stabilize (Ilsurian), value: '@spell.stabilize?source=paizo-pathfinder-player-core'}
+    - {key: message, label: Message (Osprey Cove), value: '@spell.message?source=paizo-pathfinder-player-core'}
+    - {key: read-aura, label: Read Aura (Osprey Cove), value: '@spell.read-aura?source=paizo-pathfinder-player-core'}
+    - {key: forbidding-ward, label: Forbidding Ward (Roderic's Cove), value: '@spell.forbidding-ward?source=paizo-pathfinder-player-core'}
+    - {key: guidance, label: Guidance (Roderic's Cove), value: '@spell.guidance?source=paizo-pathfinder-player-core'}
+    - {key: haunting-hymn, label: Haunting Hymn (Sandpoint), value: '@spell.haunting-hymn?source=paizo-pathfinder-player-core-2'}
+    - {key: summon-instrument, label: Summon Instrument (Sandpoint), value: '@spell.summon-instrument?source=paizo-pathfinder-player-core'}
+    - {key: daze, label: Daze (Turtleback Ferry), value: '@spell.daze?source=paizo-pathfinder-player-core'}
+    - {key: prestidigitation, label: Prestidigitation (Turtleback Ferry), value: '@spell.prestidigitation?source=paizo-pathfinder-player-core'}
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: local-savior
+    sourceName: Local Savior
+    spell: {choice: $.local-savior.cantrip}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

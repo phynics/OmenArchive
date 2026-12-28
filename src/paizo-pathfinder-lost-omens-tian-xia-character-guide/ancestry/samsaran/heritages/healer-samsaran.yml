@@ -1,0 +1,29 @@
+---
+name: healer samsaran
+ancestry: samsaran
+rarity: common
+traits:
+- samsaran
+description: 'In seeking enlightenment, your past incarnations have wandered away
+  from the ancestral homelands of Zi Ha, exploring the different nations of Tian Xia
+  and elsewhere in Golarion. Your past incarnations had dangerous encounters while
+  traveling, and you frequently have flashbacks to healing wounds. You become trained
+  in Medicine. If you would automatically become trained in Medicine \(from your background
+  or class, for example\), you instead become trained in a skill of your choice.
+
+  When you use Medicine to [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core)
+  on yourself, you can use your special techniques to add your level to the Hit Points
+  you regain from the treatment.'
+mechanicsScope: builder
+rules:
+- key: medicine-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: medicine
+    rank: trained
+- key: treat-wounds-note
+  effect: core/add-note
+  inputs:
+    target: medicine
+    text: Add your level to the Hit Points you regain.
+    when: to Treat Wounds on yourself

@@ -1,0 +1,27 @@
+---
+name: even-tempered tanuki
+ancestry: tanuki
+rarity: common
+traits:
+- tanuki
+description: You're possessed of a serenity uncommon to other tanuki, who always seem
+  to be flying off the handle. You gain a +1 circumstance bonus to saving throws against
+  emotion effects. If you roll a success at a saving throw against an emotion effect,
+  you get a critical success instead, but when you roll a failure at a saving throw
+  against an emotion effect, you get a critical failure instead.
+mechanicsScope: builder
+rules:
+- key: saving-throws-circumstance-bonus-against-emotion
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against an emotion effect
+- key: saving-throws-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, you get a critical success instead. When you roll
+      a failure, you get a critical failure instead.
+    when: against an emotion effect

@@ -1,0 +1,99 @@
+---
+name: palatine detective
+level: 1
+traits:
+- investigator
+description: 'Whether at the invitation of a senior member of the Esoteric Order of
+  the Palatine Eye, after going through a rigorous sorting process, or by a twist
+  of fate, you recently underwent a secret ritual involving The Lost Gospels of Tabris
+  that granted you a greater understanding of both the divine and the occult. Not
+  even you are certain of the origin or purpose of the forces that have granted you
+  these abilities, but you know the key to answering that question and expanding your
+  power lies hidden behind the cryptic words of the many ancient texts still waiting
+  to be discovered and examined. If you choose this class archetype, you must select
+  Palatine Detective Dedication as your 2nd-level class feat.
+
+  **Prerequisites:** You must be an investigator. You are affiliated with the Esoteric
+  Order of the Palatine Eye.
+
+  **Palatine Detective Adjustments:** Instead of choosing a methodology from others
+  available to the investigator class, you have the esoterica methodology \(see below\).
+
+  Esoterica Methodology
+
+  You become trained in Occultism or Religion, and you gain the [Quick Identification](omen://feat/quick-identification?source=paizo-pathfinder-player-core)
+  skill feat. In addition, choose one common cantrip from the divine spell list and
+  one common cantrip from the occult spell list. You can cast those spells as innate
+  spells at will. You become trained in the spell attack modifier and spell DCs statistics.
+  Intelligence is your spellcasting attribute.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The dedication feat that you select at 2nd level is not in the
+  archive yet.
+foundryID: ppGGpc3Iv2NpAhys
+rules:
+- key: choice-investigator-palatine-skill
+  choice:
+    name: $.investigator.palatine-skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: esoterica-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.investigator.palatine-skill}
+    rank: trained
+- key: quick-identification-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.quick-identification?source=paizo-pathfinder-player-core'
+- key: choice-investigator-palatine-divine-cantrip
+  choice:
+    name: $.investigator.palatine-divine-cantrip
+    label: Divine cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: divine}
+- key: divine-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: palatine-detective-divine
+    sourceName: Palatine Detective (Divine)
+    spell: {choice: $.investigator.palatine-divine-cantrip}
+    tradition: divine
+    attribute: intelligence
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: choice-investigator-palatine-occult-cantrip
+  choice:
+    name: $.investigator.palatine-occult-cantrip
+    label: Occult cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+- key: occult-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: palatine-detective-occult
+    sourceName: Palatine Detective (Occult)
+    spell: {choice: $.investigator.palatine-occult-cantrip}
+    tradition: occult
+    attribute: intelligence
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: esoterica-spell-proficiency
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

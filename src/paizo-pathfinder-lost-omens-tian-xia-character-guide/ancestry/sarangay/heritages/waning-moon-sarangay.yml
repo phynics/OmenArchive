@@ -1,0 +1,41 @@
+---
+name: waning moon sarangay
+ancestry: sarangay
+rarity: common
+traits:
+- sarangay
+description: 'Your ancestors were named for the moon in transition, ever-changing
+  and ephemeral. They''re the keepers of secret arts, just as the waning moon hides
+  its face, and their communities were highly regarded for their storytellers, performers,
+  and artists. You lived among your community on the outskirts of forests or rivers,
+  where many answers came as riddles, and you learned to see the world from different
+  perspectives. Your people are often red or fawn colored, with prominent eyes and
+  flat, compact horns. You become trained in your choice of Acrobatics, Crafting,
+  or Performance.
+
+  Once per day, when you roll a critical failure with the chosen skill, you can reroll
+  the check, taking the new result, even if it''s worse. Rerolling in this way is
+  a fortune effect.'
+mechanicsScope: builder
+rules:
+- key: choice-sarangay-waning-moon-skill
+  choice:
+    name: $.sarangay.waning-moon-skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: crafting, value: crafting}
+    - {key: performance, value: performance}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.sarangay.waning-moon-skill}
+    rank: trained
+- key: critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: Once per day, when you roll a critical failure, you can reroll the check
+      and take the new result, even if it is worse. This is a fortune effect.
+    when: with {$.sarangay.waning-moon-skill}

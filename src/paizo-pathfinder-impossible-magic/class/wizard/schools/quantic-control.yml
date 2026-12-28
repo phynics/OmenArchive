@@ -1,0 +1,74 @@
+---
+name: school of quantic control
+level: 1
+traits:
+- wizard
+description: You're an architect, but not merely of buildings. You call upon elemental
+  forces to control the building blocks of reality itself, reshaping the environment
+  and moving creatures like the world is a diorama for you to perfect. Your curriculum
+  draws heavily upon the experience of the geniekin of Quantium's Wish, who maintain
+  the infrastructure of Nex's capital in seeming defiance of physics itself.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.gale-blast?source=paizo-pathfinder-player-core-2'
+  - '@spell.scatter-scree?source=paizo-pathfinder-player-core-2'
+- rank: 1
+  spells:
+  - '@spell.cradle-aloft'
+  - '@spell.gentle-landing?source=paizo-pathfinder-player-core'
+  - '@spell.pummeling-rubble?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.dismantle?source=paizo-pathfinder-player-core-2'
+  - '@spell.unrelenting-gravity'
+- rank: 3
+  spells:
+  - '@spell.chosen-gravity'
+  - '@spell.inertia-lock'
+- rank: 4
+  spells:
+  - '@spell.containment?source=paizo-pathfinder-player-core-2'
+  - '@spell.living-terrain'
+- rank: 5
+  spells:
+  - '@spell.control-water?source=paizo-pathfinder-player-core'
+  - '@spell.wall-of-stone?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.repulsion?source=paizo-pathfinder-player-core'
+  - '@spell.wall-of-force?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.infinitesimal-collapse-field'
+  - '@spell.planar-seal?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.arctic-rift?source=paizo-pathfinder-player-core'
+  - '@spell.earthbreaker-stride'
+- rank: 9
+  spells:
+  - '@spell.implosion?source=paizo-pathfinder-player-core'
+facts: {advanced-school-spell: '@spell.quantic-dampening', initial-school-spell: '@spell.circle-of-weakness'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.circle-of-weakness'
+mechanicsScope: builder
+foundryID: X8BINW8OLQpIPpys
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: circle-of-weakness-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.circle-of-weakness'

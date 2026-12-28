@@ -1,0 +1,38 @@
+---
+name: stargazer
+rarity: rare
+attributes:
+  chooseFrom:
+  - intelligence
+  - wisdom
+  freeBoosts: 1
+skillOption:
+- arcana
+- nature
+- occultism
+loreSkill: astronomy lore
+description: 'Ever since you were a child, you''ve looked up at the night sky and
+  been filled with wonder by the host of celestial bodies that populate the cosmos.
+  Whether you approach your observations from a mystical perspective or through a
+  more scientific lens, when the opportunity to apprentice under the famed astronomer
+  Inizkar presented itself, you booked passage on the first boat to Ancorato. Once
+  you arrive in Talmandor''s Bounty, you hope to continue your studies and perhaps
+  even view the heavens from an observatory built by the ancient Azlanti themselves.
+
+  Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a
+  free attribute boost.
+
+  You''re trained in your choice of the Arcana, Nature, or Occultism skill, and gain
+  the [Assurance](omen://feat/assurance?source=paizo-pathfinder-player-core) skill
+  feat in your chosen skill. You''re also trained in the Astronomy Lore skill.
+
+  In addition, you have an innate sense of time. You can ascertain the time accurate
+  to within the hour even without being able to see the sky.'
+mechanicsScope: builder
+rules:
+- key: assurance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.assurance?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.assurance.skill: {from: [arcana, nature, occultism]}

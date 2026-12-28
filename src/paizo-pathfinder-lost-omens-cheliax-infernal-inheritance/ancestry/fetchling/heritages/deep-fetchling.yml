@@ -1,0 +1,29 @@
+---
+name: deep fetchling
+ancestry: fetchling
+rarity: common
+description: Your predecessors dwelled in the Netherworld's deepest, most treacherous
+  regions. You might cast a denser shadow, have a slower pulse, or find comfort in
+  the embrace of darkness. You gain cold or void resistance equal to half your level
+  \(minimum 1\), chosen when you gain this heritage.
+mechanicsScope: builder
+rules:
+- key: choice-fetchling-deep-resistance
+  choice:
+    name: $.fetchling.deep-resistance
+    label: Resistance
+    cases:
+    - key: cold
+      effects:
+      - key: resistance-cold
+        effect: core/add-resistance@4
+        inputs:
+          type: cold
+          value: (max 1 (divide $.level 2))
+    - key: void
+      effects:
+      - key: resistance-void
+        effect: core/add-resistance@4
+        inputs:
+          type: void
+          value: (max 1 (divide $.level 2))

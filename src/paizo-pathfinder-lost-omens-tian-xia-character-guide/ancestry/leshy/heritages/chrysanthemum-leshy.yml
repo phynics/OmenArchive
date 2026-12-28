@@ -1,0 +1,25 @@
+---
+name: chrysanthemum leshy
+ancestry: leshy
+rarity: uncommon
+traits:
+- leshy
+description: 'You look like a human child, though with a grand crown of chrysanthemums
+  growing from your head, ornate as an emperor''s. These petals have medicinal properties,
+  granting you a +1 circumstance bonus to saving throws against poison.
+
+  Furthermore, during your daily preparations, you can harmlessly pluck a few petals
+  from your head and steep them in fresh water to create a single [Lesser Antidote](omen://item/antidote-lesser?source=paizo-pathfinder-gm-core),
+  which takes the form of a tea. At level 6, you instead create a [Moderate Antidote](omen://item/antidote-moderate?source=paizo-pathfinder-gm-core);
+  at level 10, a [Greater Antidote](omen://item/antidote-greater?source=paizo-pathfinder-gm-core);
+  and at level 14, a [Major Antidote](omen://item/antidote-major?source=paizo-pathfinder-gm-core).
+  The tea loses its effectiveness if not consumed before your next daily preparations.'
+mechanicsScope: mixed
+rules:
+- key: saving-throws-circumstance-bonus-against-poison
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against a poison effect

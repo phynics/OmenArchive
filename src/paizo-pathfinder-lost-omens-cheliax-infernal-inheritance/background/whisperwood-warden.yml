@@ -1,0 +1,28 @@
+---
+name: whisperwood warden
+rarity: common
+attributes:
+  chooseFrom:
+  - dexterity
+  - wisdom
+  freeBoosts: 1
+skillOption: stealth
+loreSkill: forest lore
+description: 'Few forests are as foreboding and perilous as the Whisperwood. Devils
+  dwell within, and, at its center, it''s said that there''s a gate to Hell itself.
+  You''ve spent much of your life learning to navigate the woods'' dangers and how
+  to both protect travelers from the forest and the forest from travelers.
+
+  Choose two attribute boosts. One must be to Dexterity or Wisdom, and one is a free
+  attribute boost.
+
+  You''re trained in the Stealth skill and the Forest Lore skill. You gain the Terrain
+  Stalker skill feat for underbrush.'
+mechanicsScope: builder
+rules:
+- key: terrain-stalker-underbrush-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.terrain-stalker?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.terrain-stalker.terrain: {type: core/string, value: underbrush}

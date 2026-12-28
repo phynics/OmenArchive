@@ -1,0 +1,28 @@
+---
+name: deny the traitor's rebirth
+ancestry: yaksha
+rarity: common
+traits:
+- yaksha
+description: 'You swore a vow to deliver others from rakshasas and asuras, whom yaksha
+  legends have condemned as corrupted kin. To counter their shadowy schemes, your
+  vow grants you darkvision and a +1 circumstance bonus to Perception checks to [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  or [Sense the Motives](omen://action/sense-motive?source=paizo-pathfinder-player-core)
+  of rakshasas and asuras.
+
+  **Additional Edict** confront rakshasas and asuras you come across \(as long as
+  you have a reasonable chance of success\); in the unlikely event you find a benevolent
+  rakshasa or asura, you don''t have to confront them'
+mechanicsScope: builder
+rules:
+- key: darkvision
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision
+- key: perception-circumstance-bonus-seek-or-sense-motive
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: circumstance
+    when: to Seek or Sense the Motives of a rakshasa or an asura

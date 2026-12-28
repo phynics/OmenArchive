@@ -1,0 +1,27 @@
+---
+name: keeper jotunborn
+ancestry: jotunborn
+rarity: common
+description: Your work as an iivlar keeper has granted you a greater understanding
+  of these sacred creatures and the ability to track them, as elusive as they may
+  be. You are trained in Survival, and you gain the [Survey Wildlife](omen://feat/survey-wildlife?source=paizo-pathfinder-player-core)
+  skill feat. You gain a +1 circumstance bonus to [Track](omen://action/track?source=paizo-pathfinder-player-core)
+  animals.
+mechanicsScope: builder
+rules:
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: survey-wildlife-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.survey-wildlife?source=paizo-pathfinder-player-core'
+- key: survival-circumstance-bonus-track-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: circumstance
+    when: to Track an animal

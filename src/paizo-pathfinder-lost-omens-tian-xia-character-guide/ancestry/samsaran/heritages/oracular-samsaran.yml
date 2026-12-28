@@ -1,0 +1,41 @@
+---
+name: oracular samsaran
+ancestry: samsaran
+rarity: common
+traits:
+- samsaran
+description: Your past lives have provided heightened insight to the spiritual world
+  and current and future events, as history repeats itself. Choose arcane, divine,
+  or occult. You gain one cantrip from that magical tradition's spell list. You can
+  Cast this Spell as an innate spell at will, as a spell of your chosen tradition.
+  A cantrip is heightened to a spell rank equal to half your level rounded up.
+mechanicsScope: builder
+rules:
+- key: choice-samsaran-oracular-tradition
+  choice:
+    name: $.samsaran.oracular-tradition
+    label: Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult]
+- key: choice-samsaran-oracular-cantrip
+  choice:
+    name: $.samsaran.oracular-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {hasChoiceTradition: $.samsaran.oracular-tradition}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: oracular-samsaran
+    sourceName: Oracular Samsaran
+    spell: {choice: $.samsaran.oracular-cantrip}
+    tradition: {choice: $.samsaran.oracular-tradition}
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

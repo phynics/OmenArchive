@@ -1,0 +1,25 @@
+---
+name: homing drake
+ancestry: dragonet
+rarity: common
+description: 'You have a short, stubby nose, and tiny spines that resemble hairs.
+  You might have vividly colored scales or be a dun brown. You can cast the [Know
+  the Way](omen://spell/know-the-way?source=paizo-pathfinder-player-core) cantrip
+  as an arcane innate spell at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up.
+
+  In addition, you always know the distance and direction to your home. You can designate
+  a new location as your home after you spend 1 week there, but you can have only
+  a single designated home at a time.'
+mechanicsScope: mixed
+rules:
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: homing-drake
+    sourceName: Homing Drake
+    spell: '@spell.know-the-way?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

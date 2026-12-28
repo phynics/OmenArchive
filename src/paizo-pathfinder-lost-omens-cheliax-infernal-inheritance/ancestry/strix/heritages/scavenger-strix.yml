@@ -1,0 +1,26 @@
+---
+name: scavenger strix
+ancestry: strix
+rarity: common
+description: Your ancestors originated from a land where food was scarce and threats
+  were many. You are trained in Survival. You gain the [Forager](omen://feat/forager?source=paizo-pathfinder-player-core)
+  skill feat as a bonus feat. Your thoroughness when gathering food provides you a
+  +1 circumstance bonus to Survival checks to Subsist.
+mechanicsScope: builder
+rules:
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: forager-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.forager?source=paizo-pathfinder-player-core'
+- key: survival-circumstance-bonus-subsist
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: circumstance
+    when: to Subsist

@@ -1,0 +1,28 @@
+---
+name: warrior automaton
+ancestry: automaton
+rarity: common
+description: Sporting a bulkier, powerful design, your body has been designed for
+  combat. You have a bulky, humanoid shape. The damage die for your fist increases
+  to 1d6 instead of 1d4. You don't take a penalty when making a lethal attack with
+  your fist or any other unarmed attack.
+mechanicsScope: builder
+rules:
+- key: unarmed-attack-fist
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: fist}
+        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
+- key: lethal-attack-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You don't take the –2 penalty for a lethal attack with your fist or any
+      other unarmed attack.
+    when: to make a lethal attack with your fist or any other unarmed attack

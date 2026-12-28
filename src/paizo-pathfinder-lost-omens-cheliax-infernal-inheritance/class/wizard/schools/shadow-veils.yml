@@ -1,0 +1,70 @@
+---
+name: school of shadow veils
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: You've received brutal instruction in shadow and illusion magic from
+  the shadowcallers of the Duskhall.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.figment?source=paizo-pathfinder-player-core'
+  - '@spell.frostbite?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.disguise-magic?source=paizo-pathfinder-player-core'
+  - '@spell.gloom-mantle'
+  - '@spell.illusory-object?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.darkness?source=paizo-pathfinder-player-core'
+  - '@spell.illusory-creature?source=paizo-pathfinder-player-core'
+- rank: 3
+  spells:
+  - '@spell.shadow-projectile?source=paizo-pathfinder-impossible-magic'
+  - '@spell.shared-invisibility?source=paizo-pathfinder-player-core-2'
+- rank: 4
+  spells:
+  - '@spell.liminal-doorway?source=paizo-pathfinder-player-core'
+  - '@spell.mirage?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.shadow-blast?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.mislead?source=paizo-pathfinder-player-core'
+  - '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.mask-of-terror?source=paizo-pathfinder-player-core'
+  - '@spell.shadow-form'
+- rank: 8
+  spells:
+  - '@spell.disappearance?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.phantasmagoria?source=paizo-pathfinder-player-core'
+facts: {advanced-school-spell: '@spell.tenebrous-freedom', initial-school-spell: '@spell.the-night-is-mine'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.the-night-is-mine'
+mechanicsScope: builder
+foundryID: 0QAFC61tpP63GUQa
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: the-night-is-mine-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.the-night-is-mine'

@@ -1,0 +1,85 @@
+---
+name: paradox of opposites
+level: 1
+traits:
+- witch
+description: 'Life and death, good and evil, light and shadow, vitality and void energy—these
+  diametrically opposed concepts exist everywhere, and your patron walks the line
+  between them. You first encountered your patron in a place or situation of such
+  duality, such as witnessing a baby being born in a cemetery or feeling the natural
+  light of a sunbeam in an otherwise dark cavern. There is power to be derived from
+  the interplay between seemingly antithetical ideas and striking a balance between
+  the two. Your patron could be a monitor demigod interested in cultivating a cosmic
+  balance or an entity that plays fast and loose with morality. They are the difference
+  between the two sides of the same coin while also being the entirety of the coin.
+
+  **Spell List** divine
+
+  **Patron Skill** Religion
+
+  **Lesson of the Twilit Soul** For your patron, life and death and sleeping and waking
+  have the same meaning. You gain the [Trade Death for Life](omen://spell/trade-death-for-life)
+  hex cantrip and your familiar learns [Sleep](omen://spell/sleep?source=paizo-pathfinder-player-core).
+
+  **Familiar of Paired Perplexity** Your familiar has twice as many of a small feature
+  than a normal creature would have, such a second tail or an extra pair of whiskers.
+  When you Cast or Sustain a hex, your familiar seems to double and be in two places
+  at once. One creature you choose within 20 feet of it is [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  until the start of your next turn; this is a visual effect.'
+facts: {patron-skill: religion, patron-tradition: divine}
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.trade-death-for-life'
+- grant: known
+  spell: '@spell.sleep?source=paizo-pathfinder-player-core'
+mechanicsScope: builder
+foundryID: RdOzBNPKLTMUWrJs
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: intelligence
+- key: trade-death-for-life-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.trade-death-for-life'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: sleep-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.sleep?source=paizo-pathfinder-player-core']
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: divine
+    attribute: intelligence
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained

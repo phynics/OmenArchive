@@ -1,0 +1,21 @@
+---
+name: horns (sarangay)
+traits:
+- sarangay
+description: Your powerful horns are formidable weapons. You have a horns unarmed
+  attack that deals 1d6 piercing damage and has the shove trait. Your horns are in
+  the brawling group.
+mechanicsScope: builder
+foundryID: LhgVj9GhPsXGfwAM
+rules:
+- key: unarmed-attack-horns
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: horns}
+        traits: {type: core/trait-list, value: [shove, unarmed]}

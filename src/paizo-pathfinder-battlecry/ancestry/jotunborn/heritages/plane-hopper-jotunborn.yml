@@ -1,0 +1,36 @@
+---
+name: plane-hopper jotunborn
+ancestry: jotunborn
+rarity: common
+description: You were chosen for your smaller size that allows you to move between
+  planar thresholds with ease. You generally serve as a messenger or scout, and planar
+  exposure has granted you a spark of magical power. Instead of Large, your size is
+  Medium. You gain one cantrip from the occult spell list. You can cast this spell
+  as an occult innate spell at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Its change to the character's size is not applied yet.
+rules:
+- key: choice-jotunborn-plane-hopper-cantrip
+  choice:
+    name: $.jotunborn.plane-hopper-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: plane-hopper-jotunborn
+    sourceName: Plane Hopper Jotunborn
+    spell: {choice: $.jotunborn.plane-hopper-cantrip}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

@@ -1,0 +1,38 @@
+---
+name: distant traveler
+rarity: rare
+attributes:
+  chooseFrom:
+  - charisma
+  - constitution
+  freeBoosts: 1
+skillOption: diplomacy
+loreSkill: mercantile lore
+description: 'You hail from a distant land, such as Iblydos or Tian Xia, and you''ve
+  brought new ways of thinking about the Saga Lands'' problems—methods and tactics
+  that have served you well in carving out a heroic legacy that''s attracted attention
+  from the region''s elite. Your association with the other PCs, your comrades-in-arms,
+  certainly helped bolster your reputation. Queen Sorshen, in particular, has noticed
+  you, and in her invitation to attend the opening ceremonies of the Circle of Open
+  Hands in Xin-Eurythnia, she mentions that she''d like to speak to you about potentially
+  establishing trade agreements with your homeland.
+
+  Choose two attribute boosts. One must be to Charisma or Constitution, and the other
+  is a free attribute boost.
+
+  You''re trained in Diplomacy and Mercantile Lore. Long journeys invigorate you.
+  When you make your daily preparations after spending the previous day traveling
+  in exploration mode or the first time after using magic to travel a distance of
+  at least 100 miles \(or to another plane\), your excitement and anticipation about
+  what you might encounter next gives you a +1 status bonus to Will saves for the
+  next 8 hours after your daily preparations.'
+mechanicsScope: builder
+rules:
+- key: will-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: status
+    when: for 8 hours after daily preparations that follow a day of travel in exploration
+      mode, or magical travel of 100 miles or to another plane

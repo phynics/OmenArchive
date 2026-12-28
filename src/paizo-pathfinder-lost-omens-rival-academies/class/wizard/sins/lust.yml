@@ -1,0 +1,96 @@
+---
+name: lust
+level: 1
+rarity: rare
+traits:
+- wizard
+description: "The Heart's Hook drowns rationality in desires, twisting its targets'
+  thoughts until they gladly serve the runelord's wishes.\n**Anathema** Use your magic
+  to meddle with physical forms or invoke the void.\n**Sin Spells**\n\t•\t**cantrips:**
+  [Daze](omen://spell/daze?source=paizo-pathfinder-player-core), [Message](omen://spell/message?source=paizo-pathfinder-player-core)\n\t•\t**1st:**
+  [Charm](omen://spell/charm?source=paizo-pathfinder-player-core), [Command](omen://spell/command?source=paizo-pathfinder-player-core)\n\t•\t**2nd:**
+  [Charitable Urge](omen://spell/charitable-urge?source=paizo-pathfinder-player-core-2),
+  [Stupefy](omen://spell/stupefy?source=paizo-pathfinder-player-core)\n\t•\t**3rd:**
+  [Dream Message](omen://spell/dream-message?source=paizo-pathfinder-player-core),
+  [Enthrall](omen://spell/enthrall?source=paizo-pathfinder-player-core)\n\t•\t**4th:**
+  [Confusion](omen://spell/confusion?source=paizo-pathfinder-player-core), [Suggestion](omen://spell/suggestion?source=paizo-pathfinder-player-core)\n\t•\t**5th:**
+  [Mind Probe](omen://spell/mind-probe?source=paizo-pathfinder-player-core), [Subconscious
+  Suggestion](omen://spell/subconscious-suggestion?source=paizo-pathfinder-player-core)\n\t•\t**6th:**
+  [Dominate](omen://spell/dominate?source=paizo-pathfinder-player-core), [Never Mind](omen://spell/never-mind?source=paizo-pathfinder-player-core)\n\t•\t**7th:**
+  [Love's Sacrifice](omen://spell/loves-sacrifice), [Warp Mind](omen://spell/warp-mind?source=paizo-pathfinder-player-core)\n\t•\t**8th:**
+  [Uncontrollable Dance](omen://spell/uncontrollable-dance?source=paizo-pathfinder-player-core)\n\t•\t**9th:**
+  [Telepathic Demand](omen://spell/telepathic-demand?source=paizo-pathfinder-player-core-2)\n**Initial
+  School Spell** [Heart's Hook](omen://spell/hearts-hook)"
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.detect-magic?source=paizo-pathfinder-player-core'
+  - '@spell.sigil?source=paizo-pathfinder-player-core'
+  - '@spell.daze?source=paizo-pathfinder-player-core'
+  - '@spell.message?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.mystic-armor?source=paizo-pathfinder-player-core'
+  - '@spell.runic-body?source=paizo-pathfinder-player-core'
+  - '@spell.runic-weapon?source=paizo-pathfinder-player-core'
+  - '@spell.sure-strike?source=paizo-pathfinder-player-core'
+  - '@spell.charm?source=paizo-pathfinder-player-core'
+  - '@spell.command?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.darkvision?source=paizo-pathfinder-player-core'
+  - '@spell.see-the-unseen?source=paizo-pathfinder-player-core'
+  - '@spell.charitable-urge?source=paizo-pathfinder-player-core-2'
+  - '@spell.stupefy?source=paizo-pathfinder-player-core'
+- rank: 3
+  spells:
+  - '@spell.clairaudience?source=paizo-pathfinder-player-core'
+  - '@spell.veil-of-privacy?source=paizo-pathfinder-player-core'
+  - '@spell.dream-message?source=paizo-pathfinder-player-core'
+  - '@spell.enthrall?source=paizo-pathfinder-player-core'
+- rank: 4
+  spells:
+  - '@spell.clairvoyance?source=paizo-pathfinder-player-core'
+  - '@spell.fly?source=paizo-pathfinder-player-core'
+  - '@spell.confusion?source=paizo-pathfinder-player-core'
+  - '@spell.suggestion?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.mind-probe?source=paizo-pathfinder-player-core'
+  - '@spell.sending?source=paizo-pathfinder-player-core'
+  - '@spell.subconscious-suggestion?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.scrying?source=paizo-pathfinder-player-core'
+  - '@spell.truesight?source=paizo-pathfinder-player-core'
+  - '@spell.dominate?source=paizo-pathfinder-player-core'
+  - '@spell.never-mind?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.contingency?source=paizo-pathfinder-player-core'
+  - '@spell.spell-riposte?source=paizo-pathfinder-player-core-2'
+  - '@spell.loves-sacrifice'
+  - '@spell.warp-mind?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.unrelenting-observation?source=paizo-pathfinder-player-core'
+  - '@spell.hidden-mind?source=paizo-pathfinder-gm-core'
+  - '@spell.uncontrollable-dance?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.foresight?source=paizo-pathfinder-player-core'
+  - '@spell.telepathic-demand?source=paizo-pathfinder-player-core-2'
+grantedSpells:
+- grant: focus
+  spell: '@spell.hearts-hook'
+mechanicsScope: builder
+foundryID: MpZ0sdwMJ8fdZmtR
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: hearts-hook-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.hearts-hook'

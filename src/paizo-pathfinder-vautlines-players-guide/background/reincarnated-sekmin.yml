@@ -1,0 +1,40 @@
+---
+name: reincarnated sekmin
+rarity: rare
+attributes:
+  chooseFrom:
+  - intelligence
+  - strength
+  freeBoosts: 1
+skillOption:
+- arcana
+- athletics
+loreSkill: sekmin lore
+description: 'For whatever reason, the souls of deceased sekmins \(or serpentfolk,
+  as they''re more commonly known\) tend to enter the cycle of reincarnation more
+  frequently than those of other ancestries. You''ve come to believe that your soul
+  might be one of these, and that in a past life you weren''t a member of your current
+  ancestry, but a sekmin. Regardless of how you feel about this revelation, the suspicion
+  that you might be a serpentfolk reborn in a different skin convinced your captors
+  to lock you up and throw away the key.
+
+  Choose two attribute boosts. One must be to Strength or Intelligence, and one is
+  a free attribute boost.
+
+  You''re trained in your choice of the Arcana or Athletics skill, as well as the
+  Sekmin Lore skill. Serpentfolk are a common creature to you; as a result, the DC
+  of any skill check you make to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about serpentfolk isn''t increased because serpentfolk are uncommon. In addition,
+  you gain the [Sibilant Whispers](omen://action/sibilant-whispers) action.'
+mechanicsScope: builder
+rules:
+- key: sibilant-whispers-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.sibilant-whispers'
+- key: serpentfolk-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: The DC is not higher because serpentfolk are uncommon.
+    when: to Recall Knowledge about serpentfolk

@@ -1,0 +1,34 @@
+---
+name: shadow of the hermit
+ancestry: wayang
+rarity: common
+traits:
+- wayang
+description: Your shadow seems somehow full of secrets and mysteries—secrets that
+  it shares with you. Choose one cantrip from the occult spell list. You can cast
+  this spell as an occult innate spell at will. A cantrip is heightened to a spell
+  rank equal to half your level rounded up.
+mechanicsScope: builder
+rules:
+- key: choice-wayang-hermit-cantrip
+  choice:
+    name: $.wayang.hermit-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: shadow-of-the-hermit
+    sourceName: Shadow Of The Hermit
+    spell: {choice: $.wayang.hermit-cantrip}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

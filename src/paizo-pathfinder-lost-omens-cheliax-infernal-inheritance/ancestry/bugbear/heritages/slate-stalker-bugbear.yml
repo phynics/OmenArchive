@@ -1,0 +1,27 @@
+---
+name: slate-stalker bugbear
+ancestry: bugbear
+rarity: common
+description: You come from the boldest bugbears, those who hide within the streets
+  and alleys of larger settlements. Your fur is mottled gray, black, and brown, perfect
+  for blending with urban environments and especially useful for climbing down chimneys
+  and smokestacks. You gain a +1 circumstance bonus to Fortitude saves against inhaled
+  effects \(such as inhaled poisons\). Additionally, you gain a +2 circumstance bonus
+  to [Hide](omen://action/hide?source=paizo-pathfinder-player-core) or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core)
+  in urban environments.
+mechanicsScope: builder
+rules:
+- key: stealth-circumstance-bonus-hide-or-sneak-urban
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: to Hide or Sneak in urban terrain
+- key: fortitude-circumstance-bonus-inhaled
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: circumstance
+    when: against an inhaled effect

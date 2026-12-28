@@ -1,0 +1,27 @@
+---
+name: tidepool dragonet
+ancestry: dragonet
+rarity: common
+traits:
+- amphibious
+description: 'You have a slender, eel-like body with azure scales. Your wings sweep
+  along your body like massive fins, making you well suited for watery terrain.
+
+  You gain the amphibious trait, and a swim Speed of 15 feet. You add Thalassic to
+  your list of known languages.'
+mechanicsScope: builder
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 15
+- key: amphibious-trait
+  effect: core/add-trait
+  inputs:
+    trait: amphibious
+- key: language-thalassic
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.granted
+    value: {type: core/language, literal: thalassic}

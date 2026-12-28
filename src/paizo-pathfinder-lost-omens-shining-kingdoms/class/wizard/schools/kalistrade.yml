@@ -1,0 +1,77 @@
+---
+name: school of kalistrade
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: Power and money are closely intertwined, and you recognize the potential
+  for magic to assist in your pursuit of wealth and influence. Though you might study
+  this school without joining the Prophets of Kalistrade, most who do so are either
+  a part of the organization or local to Kerse and therefore used to the customs and
+  culture of the Kalistocrats. You deploy magic to help you see through the illusions
+  and trickery of others. At the same time, you push boundaries and exploit loopholes
+  to get ahead of your competitors.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.prestidigitation?source=paizo-pathfinder-player-core'
+  - '@spell.read-aura?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.alarm?source=paizo-pathfinder-player-core'
+  - '@spell.charm?source=paizo-pathfinder-player-core'
+  - '@spell.item-facade?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.ghostly-carrier?source=paizo-pathfinder-player-core'
+  - '@spell.invisibility?source=paizo-pathfinder-player-core'
+- rank: 3
+  spells:
+  - '@spell.clairaudience?source=paizo-pathfinder-player-core'
+  - '@spell.veil-of-privacy?source=paizo-pathfinder-player-core'
+- rank: 4
+  spells:
+  - '@spell.outcasts-curse?source=paizo-pathfinder-player-core'
+  - '@spell.suggestion?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.imaginary-lockbox?source=paizo-pathfinder-player-core-2'
+  - '@spell.subconscious-suggestion?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.repulsion?source=paizo-pathfinder-player-core'
+  - '@spell.scrying?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.project-image?source=paizo-pathfinder-player-core'
+  - '@spell.retrocognition?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.disappearance?source=paizo-pathfinder-player-core'
+  - '@spell.hidden-mind?source=paizo-pathfinder-gm-core'
+- rank: 9
+  spells:
+  - '@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2'
+facts: {advanced-school-spell: '@spell.capital-dividend', initial-school-spell: '@spell.unexpected-windfall'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.unexpected-windfall'
+mechanicsScope: builder
+foundryID: jtAqb5rnhQblZuM8
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: unexpected-windfall-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.unexpected-windfall'

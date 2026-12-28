@@ -1,0 +1,74 @@
+---
+name: red mantis magic school
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: While any thug can commit a murder, proper assassination requires finesse
+  and guile. Deep within the Crimson Citadel, the Red Mantis assassins have developed
+  a specific selection of spells they teach to all magically capable members. These
+  spells complement the assassins' clandestine and deadly methods.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.figment?source=paizo-pathfinder-player-core'
+  - '@spell.gouging-claw?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.fleet-step?source=paizo-pathfinder-player-core'
+  - '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+  - '@spell.sure-strike?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.invisibility?source=paizo-pathfinder-player-core'
+  - '@spell.mist?source=paizo-pathfinder-player-core'
+- rank: 3
+  spells:
+  - '@spell.clairaudience?source=paizo-pathfinder-player-core'
+  - '@spell.paralyze?source=paizo-pathfinder-player-core'
+- rank: 4
+  spells:
+  - '@spell.clairvoyance?source=paizo-pathfinder-player-core'
+  - '@spell.translocate?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.hallucination?source=paizo-pathfinder-player-core'
+  - '@spell.illusory-scene?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.mislead?source=paizo-pathfinder-player-core'
+  - '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.duplicate-foe?source=paizo-pathfinder-player-core'
+  - '@spell.project-image?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.disappearance?source=paizo-pathfinder-player-core'
+  - '@spell.unrelenting-observation?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.phantasmagoria?source=paizo-pathfinder-player-core'
+facts: {advanced-school-spell: '@spell.shroud-of-the-mantis', initial-school-spell: '@spell.debilitating-terror'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.debilitating-terror'
+mechanicsScope: builder
+foundryID: srcPBNjhq7FBSmi3
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: debilitating-terror-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.debilitating-terror'
