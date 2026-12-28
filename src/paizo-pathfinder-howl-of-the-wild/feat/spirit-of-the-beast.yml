@@ -11,5 +11,23 @@ prerequisites:
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 description: You imbue your companion with the aspect of another animal. You gain
   the [Spirit of the Beast](omen://spell/spirit-of-the-beast) focus spell.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: GTKzA1rfUtQwxvgz
+rules:
+- key: beastmaster-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: beastmaster-focus-spells
+    sourceName: Beastmaster Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: charisma
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: spirit-of-the-beast-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: beastmaster-focus-spells
+    spell: '@spell.spirit-of-the-beast'

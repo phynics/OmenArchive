@@ -11,5 +11,16 @@ grantedSpells:
   spell: '@spell.blood-in-the-water'
 - grant: known
   spell: '@spell.feet-to-fins?source=paizo-pathfinder-player-core'
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: LP6PfKqwyRJmWqOJ
+rules:
+- key: blood-in-the-water-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.blood-in-the-water'
+- key: feet-to-fins-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.feet-to-fins?source=paizo-pathfinder-player-core']
