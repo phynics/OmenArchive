@@ -1,0 +1,42 @@
+---
+name: you don't smell right
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+description: You can sniff out fellow werecreatures and master impersonators alike.
+  You gain scent as an imprecise sense with a range of 30 feet or extend the range
+  of your scent by 30 feet. When a creature that's transformed into another form or
+  is [Impersonating](omen://action/impersonate?source=paizo-pathfinder-player-core)
+  a specific creature passes within range of your scent ability, the GM rolls a secret
+  Perception check for you to realize that the creature is transformed, even if you
+  didn't spend an action to [Seek](omen://action/seek?source=paizo-pathfinder-player-core).
+  When you actively Seek a creature within range of your scent, you gain a +2 circumstance
+  bonus to your Perception check to determine if it's disguised.
+mechanicsScope: mixed
+foundryID: pog3LJUEhSeGikl3
+rules:
+- key: perception-circumstance-bonus-don-t-smell-right
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: You Don't Smell Right
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 60
+    when: you have the Feral Senses feat; change shape animal or change shape hybrid
+- key: scent-2
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30

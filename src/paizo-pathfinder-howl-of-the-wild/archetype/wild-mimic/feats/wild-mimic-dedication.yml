@@ -1,0 +1,35 @@
+---
+name: wild mimic dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Nature
+  hasSkillProficiency: {skill: nature, rank: trained}
+description: Fighting in the wilds has honed your understanding of the unique abilities
+  many creatures have. You're trained in Wild Mimic Lore, a special Lore skill that
+  can be used only to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about creatures to learn their abilities. If you have legendary proficiency in Nature,
+  you gain expert proficiency in Wild Mimic Lore, but you can't increase your proficiency
+  in Wild Mimic Lore by any other means. When you succeed at a Wild Mimic Lore to
+  Recall Knowledge, you gain a +1 circumstance bonus to your saving throws against
+  the next attack or ability that the subject of your Recall Knowledge targets you
+  with.
+mechanicsScope: builder
+foundryID: U9mK9TXbGriGeMOW
+rules:
+- key: trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: wild-mimic}
+    rank: trained
+- key: active-effect-like-1-2
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: legendary}
+  inputs:
+    skill: {lore: wild-mimic}
+    rank: expert

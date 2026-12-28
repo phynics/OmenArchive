@@ -1,0 +1,29 @@
+---
+name: pouncing transformation
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- flourish
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape has a land Speed only
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: werebear}
+    - {type: core/string, value: wereboar}
+    - {type: core/string, value: weremoose}
+    - {type: core/string, value: wererat}
+    - {type: core/string, value: weretiger}
+    - {type: core/string, value: werewolf}
+action:
+  count: one_action
+description: By transforming as you move, you attack from odd angles. You Change Shape
+  or Dismiss the change then Stride. Any creature adjacent to you at the end of your
+  movement is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  until the end of your turn and is then temporarily immune for 1 hour.
+mechanicsScope: mixed
+foundryID: tCKme98RHrTZ8QdS

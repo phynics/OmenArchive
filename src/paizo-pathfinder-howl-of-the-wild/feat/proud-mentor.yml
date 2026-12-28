@@ -1,0 +1,27 @@
+---
+name: proud mentor
+level: 5
+rarity: common
+type: ancestry
+traits:
+- centaur
+description: You enjoy mentoring others and take pride in your students' accomplishments.
+  If you get a critical failure on an attempt to Aid, you get a failure instead. Whenever
+  you successfully [Aid](omen://action/aid?source=paizo-pathfinder-player-core) an
+  ally who critically succeeds on the check you Aided them on, you feel a rush of
+  pride, gaining temporary Hit Points equal to your level, which last for 1 minute.
+mechanicsScope: mixed
+foundryID: vD3l0Xn4hb7xnQic
+rules:
+- key: attack-rolls-aid-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you roll a critical failure, the result is one degree better.
+    when: to Aid
+- key: skills-aid-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: When you roll a critical failure, the result is one degree better.
+    when: to Aid

@@ -1,0 +1,83 @@
+---
+name: speaker's defense
+level: 9
+rarity: common
+type: ancestry
+traits:
+- centaur
+prerequisites:
+- text: budding speaker centaur heritage or Speaker in Training
+  anyOf: [{has: '@ancestry.centaur.heritages.budding-speaker-centaur'}, {has: '@feat.speaker-in-training'}]
+description: As a Speaker, you've forged a deep bond with powerful spirits who you
+  can urge to rise up to defend you and your people. If you're a Faithspeaker, you
+  can call on gods or powerful planar beings to cast [Share Life](omen://spell/share-life?source=paizo-pathfinder-player-core)
+  and [Status](omen://spell/status?source=paizo-pathfinder-player-core), each once
+  per day as innate divine spells; if you're a Greenspeaker, you can call on the forces
+  of nature to cast [Entangling Flora](omen://spell/entangling-flora?source=paizo-pathfinder-player-core)
+  and [Environmental Endurance](omen://spell/environmental-endurance?source=paizo-pathfinder-player-core),
+  each once per day as innate primal spells.
+mechanicsScope: builder
+foundryID: J7j6sSIdkwMwoZTx
+rules:
+- key: choice-centaur-speaker-tradition
+  choice:
+    name: $.centaur.speaker-tradition
+    label: Speaker (divine Faithspeaker or primal Greenspeaker)
+    type: spellcasting/tradition
+    cases: [divine, primal]
+- key: share-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: divine}
+  inputs:
+    source: speakers-defense
+    sourceName: Speaker's Defense
+    spell: '@spell.share-life?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: status-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: divine}
+  inputs:
+    source: speakers-defense
+    sourceName: Speaker's Defense
+    spell: '@spell.status?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: entangling-flora-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  inputs:
+    source: speakers-defense
+    sourceName: Speaker's Defense
+    spell: '@spell.entangling-flora?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: environmental-endurance-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  inputs:
+    source: speakers-defense
+    sourceName: Speaker's Defense
+    spell: '@spell.environmental-endurance?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

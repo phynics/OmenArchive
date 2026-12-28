@@ -1,0 +1,30 @@
+---
+name: pack attack
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: werewolf
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: werewolf}
+description: You have mastered techniques for hunting alongside your pack. Your Strikes
+  deal an additional 1d4 precision damage to creatures within reach of at least two
+  of your allies.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their damage
+  rolls; the sheet's numbers don't include it.
+foundryID: Mq6wjHaaqBnfScYe
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your Strikes deal an additional 1d4 precision damage to creatures within
+      reach of at least two of your allies.
+    when: against creatures within reach of at least two of your allies

@@ -1,0 +1,30 @@
+---
+name: learn by watching
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+description: Before your awakening, you watched humanoids performing some skill near
+  you frequently. You didn't know it at the time, but your curiosity led to you picking
+  up the skill. You become trained in your choice of Crafting, Medicine, or Performance.
+  In addition, when you [Follow the Expert](omen://action/follow-the-expert?source=paizo-pathfinder-player-core)
+  in exploration mode, you add 2 + your level as your proficiency bonus if you're
+  untrained instead of adding your level alone.
+mechanicsScope: builder
+foundryID: Z3zahFC7SzzkX6Cs
+rules:
+- key: choice-skill
+  choice:
+    name: $.feats.learn-by-watching.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: crafting, value: crafting}
+    - {key: medicine, value: medicine}
+    - {key: performance, value: performance}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.learn-by-watching.skill}
+    rank: trained

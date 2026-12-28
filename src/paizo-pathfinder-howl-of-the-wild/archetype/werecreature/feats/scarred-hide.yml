@@ -1,0 +1,23 @@
+---
+name: scarred hide
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+description: Your hide is an impenetrable mass of scars, accrued over countless bloody
+  conflicts. When in your hybrid or animal shape, you gain resistance to non-silver
+  slashing damage equal to half your level.
+mechanicsScope: builder
+foundryID: 95VqyEvnxcee8XBS
+rules:
+- key: resistance-slashing
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: (floor (divide $.level 2))
+    exceptions: silver
+    when: change shape animal or change shape hybrid

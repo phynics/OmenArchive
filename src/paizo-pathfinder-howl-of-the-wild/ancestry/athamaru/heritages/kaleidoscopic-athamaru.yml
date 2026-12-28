@@ -1,0 +1,20 @@
+---
+name: kaleidoscopic athamaru
+ancestry: athamaru
+rarity: common
+description: Your scales are a spectrum of color that shimmers in the light. In areas
+  of bright light or dim light, you gain a +1 circumstance bonus to Performance checks.
+  You also gain the [Dazzle Seeker](omen://action/dazzle-seeker) reaction.
+mechanicsScope: mixed
+rules:
+- key: performance-circumstance-bonus-bright-or-dim-light
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: circumstance
+    when: in areas of bright light or dim light
+- key: dazzle-seeker-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.dazzle-seeker'

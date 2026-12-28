@@ -1,0 +1,71 @@
+---
+name: swimming animal
+ancestry: awakened animal
+rarity: common
+description: "You are an aquatic animal who is most comfortable in the water. You
+  may spend much of your time in the water like an alligator, seal, whale, or dolphin,
+  or you may require the water to breathe like a fish or some crustaceans.\nYou have
+  one animal attack of your choice \\(typically claw, jaws, or tail; see the sidebar\\).
+  Choose if you are aquatic or water-dwelling.\n\t•\t**Aquatic:** You gain the aquatic
+  trait and you have a swim Speed of 30 feet. The aquatic trait means you breathe
+  water but not air, and your bludgeoning and slashing unarmed Strikes don't take
+  the usual –2 penalty for being underwater.\n\t•\t**Water-dwelling:** You can hold
+  your breath underwater for 10 minutes before needing air. You have a swim Speed
+  of 20 feet, and if you can move on land, you have base Speed of 20 feet."
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: A water-dwelling animal that cannot move on land still shows the
+  land Speed.
+rules:
+- key: choice-swimming-animal-mode
+  choice:
+    name: $.awakened-animal.swimming-animal-mode
+    label: Swimming Animal Type
+    type: core/string
+    cases: [aquatic, water-dwelling]
+- key: aquatic-trait
+  effect: core/add-trait
+  prerequisites:
+  - hasChoice:
+      name: $.awakened-animal.swimming-animal-mode
+      equals: {type: core/string, value: aquatic}
+  inputs:
+    trait: aquatic
+- key: swim-speed-aquatic
+  effect: core/add-speed@2
+  prerequisites:
+  - hasChoice:
+      name: $.awakened-animal.swimming-animal-mode
+      equals: {type: core/string, value: aquatic}
+  inputs:
+    movement: swim
+    speed: 30
+- key: swim-speed-water-dwelling
+  effect: core/add-speed@2
+  prerequisites:
+  - hasChoice:
+      name: $.awakened-animal.swimming-animal-mode
+      equals: {type: core/string, value: water-dwelling}
+  inputs:
+    movement: swim
+    speed: 20
+- key: land-speed-water-dwelling
+  effect: core/add-speed@2
+  prerequisites:
+  - hasChoice:
+      name: $.awakened-animal.swimming-animal-mode
+      equals: {type: core/string, value: water-dwelling}
+  inputs:
+    movement: land
+    speed: 20
+- key: aquatic-underwater-strikes-note
+  effect: core/add-note
+  prerequisites:
+  - hasChoice:
+      name: $.awakened-animal.swimming-animal-mode
+      equals: {type: core/string, value: aquatic}
+  inputs:
+    target: attack-rolls
+    text: Your bludgeoning and slashing unarmed Strikes don't take the usual –2 penalty
+      for being underwater.
+    when: underwater

@@ -1,0 +1,32 @@
+---
+name: mottle-coat centaur
+ancestry: centaur
+rarity: common
+description: 'Your coat is mottled or striped, granting you natural camouflage in
+  your home environment. Select a terrain from the following: arctic, desert, forest,
+  mountain, plains, or swamp. In your selected terrain, you gain a +1 circumstance
+  bonus to Stealth checks to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core) and to Deception
+  checks to [Feint](omen://action/feint?source=paizo-pathfinder-player-core).'
+mechanicsScope: mixed
+rules:
+- key: choice-centaur-mottle-coat-terrain
+  choice:
+    name: $.centaur.mottle-coat-terrain
+    label: Mottle-Coat Terrain
+    type: core/terrain
+    cases: [arctic, desert, forest, mountain, plains, swamp]
+- key: stealth-circumstance-bonus-hide-sneak
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: circumstance
+    when: in your selected terrain to Hide or Sneak
+- key: deception-circumstance-bonus-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: in your selected terrain to Feint

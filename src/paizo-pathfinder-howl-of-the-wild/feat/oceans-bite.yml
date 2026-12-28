@@ -1,0 +1,27 @@
+---
+name: ocean's bite
+level: 1
+rarity: common
+type: ancestry
+traits:
+- merfolk
+prerequisites:
+- text: abyssal or carcharodon merfolk heritage
+  anyOf: [{has: '@ancestry.merfolk.heritages.abyssal-merfolk'}, {has: '@ancestry.merfolk.heritages.carcharodon-merfolk'}]
+description: Your jaws open wider than a humanoid mouth should, showing off multiple
+  rows of serrated shark teeth or a viperfish-like nest of needles. You gain a jaws
+  unarmed attack that deals 1d8 piercing damage. Your jaws are in the brawling group.
+mechanicsScope: builder
+foundryID: vLFA0hxCCwINsDL9
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}

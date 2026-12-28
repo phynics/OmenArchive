@@ -1,0 +1,32 @@
+---
+name: eye for masonry
+level: 1
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: 'Your familiarity with architecture allows you to easily spot subtle
+  stonework. You gain a +2 circumstance bonus to Perception checks to notice unusual
+  stonework. This bonus applies to checks to discover mechanical traps made of stone
+  or hidden within stone, as well as secret doors in stone.
+
+  When using Athletics to [Force Open](omen://action/force-open?source=paizo-pathfinder-player-core)
+  a stone door or Thievery to [Disable a Device](omen://action/disable-a-device?source=paizo-pathfinder-player-core)
+  made primarily of stone, you gain a +1 circumstance bonus to that check.'
+mechanicsScope: mixed
+foundryID: ULa46pgES3yWw3NJ
+rules:
+- key: perception-circumstance-bonus-against-unusual
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: against unusual stonework
+- key: athletics-and-thievery-circumstance-bonus-force-open
+  effect: core/add-modifier@2
+  inputs:
+    target: [athletics, thievery]
+    amount: 1
+    type: circumstance
+    when: to Force Open or Disable a Device with Stonework

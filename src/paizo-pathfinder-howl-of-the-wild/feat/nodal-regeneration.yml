@@ -1,0 +1,33 @@
+---
+name: nodal regeneration
+level: 17
+rarity: common
+type: ancestry
+traits:
+- surki
+prerequisites:
+- text: Nodal Healing
+  has: '@feat.nodal-healing'
+description: Your body processes magic so effectively that you can induce true regeneration,
+  replacing limbs and restoring organs. You can cast [Regenerate](omen://spell/regenerate?source=paizo-pathfinder-player-core)
+  once per day as an innate spell. Instead of being deactivated by acid or fire, your
+  regeneration from the spell is deactivated by cold, which slows your metabolism.
+  You can target only yourself with the spell, but you can Cast the Spell as a reaction
+  if you're reduced to 0 Hit Points by a non-cold effect.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The changes that cold deactivates the regeneration, that you can
+  target only yourself, and that you can cast it as a reaction at 0 Hit Points are
+  not applied.
+foundryID: qGJ9vZbDpYPdD1UR
+rules:
+- key: regenerate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: nodal-regeneration
+    sourceName: Nodal Regeneration
+    spell: '@spell.regenerate?source=paizo-pathfinder-player-core'
+    tradition: {choice: $.surki.magiphage-tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

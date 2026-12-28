@@ -1,0 +1,28 @@
+---
+name: battering wings
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Winged Warrior Dedication
+  has: '@archetype.winged-warrior.feats.winged-warrior-dedication'
+description: Though not powerful enough for flight, your wings can deliver a thrashing
+  to anyone who gets close. You gain a wing unarmed attack that deals 1d4 bludgeoning
+  damage. Your wing attack is in the brawling group and has the agile, finesse, and
+  unarmed traits
+mechanicsScope: builder
+foundryID: cJNRNyZbwVofYiUS
+rules:
+- key: unarmed-attack-wing
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: wing}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}

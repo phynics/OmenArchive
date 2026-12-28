@@ -1,0 +1,97 @@
+---
+name: grand metamorphosis
+level: 9
+rarity: common
+type: ancestry
+traits:
+- surki
+repeatPolicy: {}
+description: One of your nodes has adapted into a new magic-emitting organ. You gain
+  one of the evolutions from your surki heritage. If you have multiple heritages,
+  you choose one to evolve.
+specialText: You can take this feat multiple times, gaining a new evolution each time.
+  The evolution can be for a heritage you've already evolved or a different one.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The digging wedge's change to your claw is only a note, and an
+  evolution you already have is not left out.
+foundryID: Ds4MuyTe7t2Xosks
+rules:
+- key: choice-feats-grand-metamorphosis-evolution
+  choice:
+    name: $.feats.grand-metamorphosis.evolution
+    label: Evolution
+    optionsFrom: $.surki.evolutions
+    type: core/string
+    cases:
+    - key: digging-wedge
+      value: digging-wedge
+      effects:
+      - key: digging-wedge-note
+        effect: core/add-note
+        inputs:
+          target: strike-damage
+          text: Interact to raise your claw unarmed attack's damage to 1d6, give it
+            the magical, razing and versatile force traits and remove agile; another
+            action returns it to normal.
+          when: while the digging wedge is active
+    - key: claw-spikes
+      label: Grounding Claw Spikes
+      value: claw-spikes
+      effects:
+      - key: trench-digging-action
+        effect: core/add-action@2
+        inputs:
+          action: '@action.trench-digging'
+    - key: glowing-wings
+      value: glowing-wings
+      effects:
+      - key: glowing-wings-innate-spell
+        effect: spellcasting/grant-innate-spell@2
+        inputs:
+          source: grand-metamorphosis
+          sourceName: Grand Metamorphosis
+          spell: '@spell.fly?source=paizo-pathfinder-player-core'
+          tradition: {choice: $.surki.magiphage-tradition}
+          attribute: charisma
+          rankPolicy: {fixed: 4}
+          castFrequency: {perDay: 1}
+          grantId: 9f0c6a3e-2b7d-4e51-8a14-6d2f7c9b4a58
+    - key: resonating-membranes
+      value: resonating-membranes
+      effects:
+      - key: stridulating-song-action
+        effect: core/add-action@2
+        inputs:
+          action: '@action.stridulating-song'
+    - key: strengthened-carapace
+      value: strengthened-carapace
+      effects:
+      - key: strengthened-carapace-note
+        effect: core/add-note
+        inputs:
+          target: armor-class
+          text: You can use your reaction to attempt a DC 17 flat check; on a success
+            the critical hit becomes a normal hit.
+          when: when critically hit by an attack that deals physical damage
+    - key: dampening-field
+      value: dampening-field
+      effects:
+      - key: dampening-harmonics-action
+        effect: core/add-action@2
+        inputs:
+          action: '@action.dampening-harmonics'
+    - key: lantern-beam
+      value: lantern-beam
+      effects:
+      - key: lantern-beam-action
+        effect: core/add-action@2
+        inputs:
+          action: '@action.lantern-beam'
+    - key: lantern-strobe
+      value: lantern-strobe
+      effects:
+      - key: lantern-strobe-action
+        effect: core/add-action@2
+        inputs:
+          action: '@action.lantern-strobe'

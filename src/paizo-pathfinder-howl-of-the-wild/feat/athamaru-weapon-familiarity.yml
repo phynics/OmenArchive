@@ -1,0 +1,55 @@
+---
+name: athamaru weapon familiarity
+level: 1
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: 'You wield weapons designed to work underwater with ease. You have familiarity
+  with weapons with the athamaru trait and with crossbows, heavy crossbows, longspears,
+  spears, and tridents—for the purposes of proficiency, you treat any of these that
+  are martial weapons as simple weapons.
+
+  At 5th level, whenever you get a critical hit with one of these weapons, you get
+  its critical specialization effect.'
+mechanicsScope: builder
+foundryID: gtUU8CmyUMzsU5eX
+rules:
+- key: athamaru-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {trait: athamaru}
+    familiar: true
+- key: crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: crossbow}}
+    familiar: true
+- key: heavy-crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: heavy
+          crossbow}}
+    familiar: true
+- key: longspear
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: longspear}}
+    familiar: true
+- key: spear
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: spear}}
+    familiar: true
+- key: trident
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: trident}}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with an athamaru weapon, crossbow, heavy
+      crossbow, longspear, spear or trident, you get its critical specialization effect.

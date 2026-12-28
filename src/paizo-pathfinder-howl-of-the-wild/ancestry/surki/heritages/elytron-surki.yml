@@ -1,0 +1,28 @@
+---
+name: elytron surki
+ancestry: surki
+rarity: common
+description: "The top layer of your carapace is especially mobile, and you can unfurl
+  it to catch the air gracefully as you fall. You take no damage from falling, regardless
+  of the distance you fall.\n\t•\t**Evolution** Your shoulder nodes have evolved into
+  a pair of spines that you can energize to project a pair of glowing wings. You can
+  cast [Fly](omen://spell/fly?source=paizo-pathfinder-player-core) as an innate spell
+  once per day, targeting yourself; while your wings are energized, you shed bright
+  light in a 20-foot radius and dim light for the next 20 feet.\n\t•\t**Evolution**
+  Your shoulder nodes have evolved into a fan of thin membranes that resonate when
+  magic is coursed through them. You gain the [Stridulating Song](omen://action/stridulating-song)
+  action."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: You take no damage from falling; the sheet doesn't show it.
+rules:
+- key: evolution-glowing-wings
+  effect: core/add-to-list
+  inputs:
+    list: $.surki.evolutions
+    value: {type: core/string, literal: glowing-wings}
+- key: evolution-resonating-membranes
+  effect: core/add-to-list
+  inputs:
+    list: $.surki.evolutions
+    value: {type: core/string, literal: resonating-membranes}

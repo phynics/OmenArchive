@@ -1,0 +1,24 @@
+---
+name: stubborn defiance
+level: 9
+rarity: common
+type: ancestry
+traits:
+- centaur
+description: You're brave and stubborn and refuse to back down or bow to the wishes
+  of another. You gain a +1 status bonus to saves against mental effects. Additionally,
+  you gain the [I Defy You\!](omen://action/i-defy-you) reaction.
+mechanicsScope: mixed
+foundryID: XluSn2ejNkvFMuB6
+rules:
+- key: saving-throws-status-bonus-against-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against a mental effect
+- key: i-defy-you-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.i-defy-you'

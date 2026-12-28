@@ -1,0 +1,31 @@
+---
+name: healing flesh
+level: 5
+rarity: common
+type: ancestry
+traits:
+- merfolk
+description: 'Some legends claim that the flesh of a merfolk, if consumed, can grant
+  health, longevity, and even immortality. For obvious reasons, merfolk prefer to
+  discourage these rumors \(with violence, if necessary\), but you''re living proof
+  that there''s at least a fraction of truth to such claims. When [Administering First
+  Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core), [Treating
+  Disease](omen://action/treat-disease?source=paizo-pathfinder-player-core), or [Treating
+  Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core), you can
+  take 1 damage to give someone a drop of your blood. When you do so, you don''t need
+  healer''s tools, and you gain a +1 item bonus to your Medicine check.
+
+  If someone were to eat your heart and liver within an hour of your death, they would
+  be healed of all physical injuries \(regaining Hit Points up to their maximum\)
+  and would cease to age for 8 years.'
+mechanicsScope: mixed
+foundryID: nMtcYj1DpE2V86Gt
+rules:
+- key: medicine-item-bonus-healing-flesh
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 1
+    type: item
+    when: to Administer First Aid, Treat Disease or Treat Wounds after taking 1 damage
+      to give a drop of your blood with Healing Flesh

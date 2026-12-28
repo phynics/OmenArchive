@@ -1,0 +1,32 @@
+---
+name: natural ambassador
+level: 5
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+prerequisites:
+- text: awakened mind
+  has: '@ancestry.awakened-animal.features.awakened-mind'
+description: You remember what it was like to speak easily with other animals, using
+  old, familiar ways of communication to learn what they want and ask for favors in
+  return. You can ask questions of, receive answers from, and use the Diplomacy skill
+  with all animals, not just those of your kind. You gain a +1 circumstance bonus
+  to Diplomacy when you do, or a +2 circumstance bonus with animals of your kind.
+mechanicsScope: mixed
+foundryID: SEvwIS22R92vDDMk
+rules:
+- key: diplomacy-circumstance-bonus-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: when you use Diplomacy with an animal
+- key: diplomacy-circumstance-bonus-kindred-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: when you use Diplomacy with an animal of your kind

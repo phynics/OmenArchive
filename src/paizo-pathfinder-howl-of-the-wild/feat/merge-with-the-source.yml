@@ -1,0 +1,59 @@
+---
+name: merge with the source
+level: 17
+rarity: common
+type: ancestry
+traits:
+- centaur
+prerequisites:
+- text: budding speaker centaur heritage or Speaker in Training
+  anyOf: [{has: '@ancestry.centaur.heritages.budding-speaker-centaur'}, {has: '@feat.speaker-in-training'}]
+description: You're among the most powerful of Speakers and can adopt the form of
+  the spirits you entreat with. Select one of the following spells, which you can
+  cast once per day as a 7th-rank innate spell. If you're a Faithspeaker, select from
+  Angel Form, Daemon Form, Demon Form, or Devil Form, which you cast as a divine spell;
+  if you're a Greenspeaker, select from [Elemental Form](omen://spell/elemental-form?source=paizo-pathfinder-player-core)
+  or [Plant Form](omen://spell/plant-form?source=paizo-pathfinder-player-core), which
+  you cast as a primal spell.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The Faithspeaker forms (Angel, Daemon, Demon and Devil Form) are
+  not in the archive, so a Faithspeaker gets none.
+foundryID: Ekk2iEYMAXYT3EK2
+rules:
+- key: choice-centaur-speaker-tradition
+  choice:
+    name: $.centaur.speaker-tradition
+    label: Speaker (divine Faithspeaker or primal Greenspeaker)
+    type: spellcasting/tradition
+    cases: [divine, primal]
+- key: choice-feats-merge-with-the-source-spell
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  choice:
+    name: $.feats.merge-with-the-source.spell
+    label: Merge with the Source Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - any:
+          - {id: '@spell.elemental-form?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.plant-form?source=paizo-pathfinder-player-core'}
+- key: chosen-spell-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  inputs:
+    source: merge-with-the-source
+    sourceName: Merge with the Source
+    spell: {choice: $.feats.merge-with-the-source.spell}
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

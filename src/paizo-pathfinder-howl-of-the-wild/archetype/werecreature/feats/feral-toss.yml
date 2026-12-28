@@ -1,0 +1,25 @@
+---
+name: feral toss
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- flourish
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape grants an antler, horn, or tusk unarmed attack
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: wereboar}
+    - {type: core/string, value: weremoose}
+action:
+  count: two_actions
+  requirements: You're in hybrid or animal shape.
+description: You hurl foes away with a shake of your head. You Strike with your antler,
+  horn, or tusk. If you hit and damage a creature of your size or smaller, push it
+  5 feet from you \(10 feet on a critical hit\). This is forced movement.
+mechanicsScope: mixed
+foundryID: nwHYTpyreUgvxh1z

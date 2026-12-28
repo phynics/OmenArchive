@@ -1,0 +1,26 @@
+---
+name: tubeworm gland
+level: 7
+rarity: common
+type: equipment
+traits:
+- graft
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 330 gp
+  usage: implanted
+description: Thanks to a graft from a hardy deep-sea invertebrate in your stomach,
+  you can ingest food and water that would be toxic to others. You gain a +2 item
+  bonus to Fortitude saving throws against ingested diseases and poisons.
+mechanicsScope: builder
+foundryID: aFi3p8CEYEM8ZNTT
+rules:
+- key: fortitude-item-bonus-against-ingested-disease
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 2
+    type: item
+    when: against an ingested disease or poison effect

@@ -1,0 +1,23 @@
+---
+name: bear hug (werecreature)
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: werebear
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: werebear}
+action:
+  count: two_actions
+  requirements: You're in bear or hybrid shape, and your last action was a successful
+    claw Strike.
+description: You hug your opponent. You make another claw Strike against the same
+  target. If this Strike hits, the target is [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+  until the end of your next turn, unless you move or your target [Escapes](omen://action/escape?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+foundryID: eClTKWfhyv2lFrwC

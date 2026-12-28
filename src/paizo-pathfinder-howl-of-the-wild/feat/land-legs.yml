@@ -1,0 +1,20 @@
+---
+name: land legs
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+prerequisites:
+- text: swimming animal heritage, aquatic
+  allOf: [{has: '@ancestry.awakened-animal.heritages.swimming-animal'}, {hasTrait: aquatic}]
+description: You are comfortable on land for a short time. You gain a land Speed of
+  20 and can breathe air for 10 minutes.
+mechanicsScope: builder
+foundryID: PcFzyNEYnw3pqI9H
+rules:
+- key: land-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 20

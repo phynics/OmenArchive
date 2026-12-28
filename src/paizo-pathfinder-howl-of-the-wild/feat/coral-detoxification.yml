@@ -1,0 +1,26 @@
+---
+name: coral detoxification
+level: 9
+rarity: common
+type: ancestry
+traits:
+- athamaru
+prerequisites:
+- text: Coral Symbiotes
+  has: '@feat.coral-symbiotes'
+action:
+  count: two_actions
+  frequency: once per hour
+description: The coral colony that you've tended has merged with your kidneys to add
+  an additional layer of filtration. Attempt a saving throw against a single poison
+  affecting you with a +2 circumstance bonus.
+mechanicsScope: mixed
+foundryID: 6jSRLRk7XkKHJqy2
+rules:
+- key: saving-throws-circumstance-bonus-coral
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: Coral Detoxification

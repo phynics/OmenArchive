@@ -1,0 +1,28 @@
+---
+name: fierce grasp
+level: 5
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+prerequisites:
+- text: climbing animal heritage
+  has: '@ancestry.awakened-animal.heritages.climbing-animal'
+action:
+  count: one_action
+  requirements: You have an opponent [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+    or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core).
+description: Once you get your hands on someone, it's hard for them to get away. Your
+  opponent takes a –2 circumstance penalty to their next attempt to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  from being grabbed or restrained by you, and you gain a +1 circumstance bonus to
+  your AC against any attacks they make against you while you have them grabbed.
+mechanicsScope: mixed
+foundryID: 2phzdvmFJaUUGDmY
+rules:
+- key: armor-class-circumstance-bonus-fierce-grasp
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: Fierce Grasp

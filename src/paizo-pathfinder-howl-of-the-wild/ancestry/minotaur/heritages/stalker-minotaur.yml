@@ -1,0 +1,20 @@
+---
+name: stalker minotaur
+ancestry: minotaur
+rarity: common
+description: Despite your heavy frame, you walk on shaggy hooves that muffle your
+  footfalls, allowing you to surprise your prey. You become trained in Stealth \(or
+  another skill if you were already trained in Stealth\) and gain the [Terrain Stalker](omen://feat/terrain-stalker?source=paizo-pathfinder-player-core)
+  skill feat, except you must choose rubble and you can [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core)
+  no more than 10 feet instead of 5 feet without attempting a Stealth check.
+mechanicsScope: builder
+rules:
+- key: stealth-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: terrain-stalker-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.terrain-stalker?source=paizo-pathfinder-player-core'

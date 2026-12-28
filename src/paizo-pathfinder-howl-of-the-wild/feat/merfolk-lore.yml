@@ -1,0 +1,33 @@
+---
+name: merfolk lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- merfolk
+description: 'You paid close attention to your lessons in school. You gain the trained
+  proficiency rank in Arcana and Society. If you would automatically become trained
+  in one of those skills \(from your background or class, for example\), you instead
+  become trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  feat for Merfolk Lore.'
+mechanicsScope: builder
+foundryID: CLSRqsf3BDhLfku6
+rules:
+- key: arcana-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: arcana
+    rank: trained
+- key: society-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: society
+    rank: trained
+- key: additional-lore-merfolk-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: merfolk}

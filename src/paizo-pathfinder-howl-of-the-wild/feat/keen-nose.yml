@@ -1,0 +1,27 @@
+---
+name: keen nose
+level: 1
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: Accustomed to the foul air of underground tunnels, your sense of smell
+  is sharpened, and noxious scents are less offensive. You gain scent as an imprecise
+  sense with a range of 30 feet. You also gain a +1 circumstance bonus to Fortitude
+  saves against olfactory effects that cause the sickened condition.
+mechanicsScope: mixed
+foundryID: nkU7tWNTNaQKK1iU
+rules:
+- key: fortitude-circumstance-bonus-against-olfactory-would
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: circumstance
+    when: against an olfactory effect that would make you sickened
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30

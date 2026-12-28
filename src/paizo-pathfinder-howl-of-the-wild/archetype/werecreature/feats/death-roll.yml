@@ -1,0 +1,31 @@
+---
+name: death roll
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: werecrocodile
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: werecrocodile}
+action:
+  count: one_action
+  requirements: You are in your crocodile or hybrid shape and have a creature [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core).
+description: You corkscrew your body, twisting your victim. You attempt a jaws Strike
+  against the grabbed creature, with a +2 circumstance bonus if you're fighting in
+  water. If the Strike hits, you knock the creature [Prone](omen://condition/prone?source=paizo-pathfinder-player-core);
+  if it misses, they escape your grab.
+mechanicsScope: mixed
+foundryID: 6RDMR41SGsBBVqcA
+rules:
+- key: attack-rolls-circumstance-bonus-death-roll
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: circumstance
+    when: on the jaws Strike from Death Roll while fighting in water

@@ -1,0 +1,28 @@
+---
+name: echolocation
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: werebat
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: werebat}
+description: When you take the [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  action, you can use hearing as a precise sense with a range of 40 feet until the
+  start of your next turn. You can also use this sense while you [Search](omen://action/search?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+foundryID: t7SlYWC4M2JcgwRM
+rules:
+- key: precise-hearing
+  effect: core/add-sense@3
+  inputs:
+    sense: hearing
+    acuity: precise
+    range: 40
+    when: when you take the Seek action, until the start of your next turn, or while
+      you Search

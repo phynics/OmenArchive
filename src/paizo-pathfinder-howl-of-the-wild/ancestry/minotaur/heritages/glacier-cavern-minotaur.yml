@@ -1,0 +1,14 @@
+---
+name: glacier cavern minotaur
+ancestry: minotaur
+rarity: common
+description: Your fur grows thick and warm, well suited to the frozen mountains in
+  which you reside. You gain cold resistance equal to half your level \(minimum of
+  1\). Environmental cold effects are one step less extreme for you.
+mechanicsScope: builder
+rules:
+- key: resistance-1
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: (max 1 (divide $.level 2))

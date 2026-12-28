@@ -1,0 +1,16 @@
+---
+name: hydration (merfolk)
+description: Your body requires you to return to aquatic environments at least once
+  in a 24-hour period. After the first 24 hours outside of water, you take a –1 status
+  penalty to Fortitude saves. After 48 hours, you struggle to breathe air and begin
+  to suffocate until returned to water.
+mechanicsScope: mixed
+foundryID: DWNRIgt3f92fSTBM
+rules:
+- key: fortitude-penalty-after-water
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: -1
+    type: status
+    when: after 24 hours outside of water, until returned to water

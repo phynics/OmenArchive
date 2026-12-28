@@ -1,0 +1,28 @@
+---
+name: stoutheart centaur
+ancestry: centaur
+rarity: common
+description: You're a hardy centaur, firm of stance and strong of heart. You gain
+  10 Hit Points from your ancestry instead of 8 and gain a +1 circumstance bonus to
+  Acrobatics checks to [Balance](omen://action/balance?source=paizo-pathfinder-player-core)
+  and to your Reflex DC to avoid being tripped.
+mechanicsScope: mixed
+rules:
+- key: hit-points-ancestry
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 2
+- key: acrobatics-circumstance-bonus-balance
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 1
+    type: circumstance
+    when: to Balance
+- key: reflex-circumstance-bonus-avoid-trip
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 1
+    type: circumstance
+    when: to avoid being tripped

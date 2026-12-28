@@ -1,0 +1,36 @@
+---
+name: practiced brawn
+level: 1
+rarity: common
+type: ancestry
+traits:
+- centaur
+description: You're accustomed to long days filled with hard physical labor. You gain
+  a +1 circumstance bonus to Athletics checks to [Force Open](omen://action/force-open?source=paizo-pathfinder-player-core)
+  and [Shove](omen://action/shove?source=paizo-pathfinder-player-core), and to Fortitude
+  saving throws to resist becoming [Fatigued](omen://condition/fatigued?source=paizo-pathfinder-player-core).
+  When you roll a success on an Athletics check to Shove, you get a critical success
+  instead.
+mechanicsScope: mixed
+foundryID: jABl7ROkV1tsX87g
+rules:
+- key: athletics-circumstance-bonus-shove-or-force-open
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: circumstance
+    when: to Shove or Force Open
+- key: fortitude-circumstance-bonus-against-would-make
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: circumstance
+    when: against an effect that would make you fatigued
+- key: athletics-shove-success-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a success, the result is one degree better.
+    when: to Shove

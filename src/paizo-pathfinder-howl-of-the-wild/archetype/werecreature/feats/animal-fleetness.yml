@@ -1,0 +1,22 @@
+---
+name: animal fleetness
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+description: You're adept at using your animal shape's natural means of locomotion.
+  While you're in animal shape, the Speeds granted by that shape increases by 10 feet.
+mechanicsScope: mixed
+foundryID: 7sI2tb0XRvAKmz2o
+rules:
+- key: animal-shape-speed-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: untyped
+    when: while in animal shape, for the Speeds granted by that shape

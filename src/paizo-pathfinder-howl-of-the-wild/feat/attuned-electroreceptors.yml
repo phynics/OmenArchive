@@ -1,0 +1,27 @@
+---
+name: attuned electroreceptors
+level: 13
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: You grow specialized organs that allow you to detect even the faintest
+  of heartbeats. You can sense living creatures and any creature with the electricity
+  trait as an imprecise sense with a range of 20 feet. This range doubles while you
+  are underwater, though only in the body of water you're in.
+mechanicsScope: mixed
+foundryID: hHeh1ct8YceyeykX
+rules:
+- key: electroreception
+  effect: core/add-sense@3
+  inputs:
+    sense: electroreception
+    acuity: imprecise
+    range: 20
+- key: electroreception-underwater
+  effect: core/add-sense@3
+  inputs:
+    sense: electroreception
+    acuity: imprecise
+    range: 40
+    when: while underwater, in the same body of water

@@ -1,0 +1,48 @@
+---
+name: feeding frenzy
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: wereshark
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: wereshark}
+description: Your serrated teeth rip and tear at your prey. When you critically hit
+  with your jaws Strike from Werecreature Dedication, your target takes 1d4 persistent
+  bleed damage and you gain a +1 circumstance bonus to jaws Strikes against the target
+  until the end of your turn. If you have scent as a special sense, it's a precise
+  sense with double its normal range when locating creatures taking persistent bleed
+  damage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The persistent bleed damage and the change to your scent are only
+  notes.
+foundryID: St2pWABnDri2n1FO
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you critically hit with your jaws Strike from Werecreature Dedication,
+      your target takes 1d4 persistent bleed damage.
+    when: on a critical hit with your jaws Strike
+- key: attack-rolls-circumstance-bonus-feeding-frenzy
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: to jaws Strikes against the target you critically hit with your jaws Strike
+      from Werecreature Dedication, until the end of your turn
+- key: perception-note-scent
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: If you have scent as a special sense, it's a precise sense with double its
+      normal range when locating creatures taking persistent bleed damage.
+    when: when locating creatures taking persistent bleed damage

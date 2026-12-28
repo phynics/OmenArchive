@@ -1,0 +1,28 @@
+---
+name: fearsome form
+level: 17
+rarity: common
+type: ancestry
+traits:
+- auditory
+- awakened-animal
+description: A fearsome illusion covers you, evoking the terror of the most dangerous
+  animals. You can cast [Mask of Terror](omen://spell/mask-of-terror?source=paizo-pathfinder-player-core)
+  as a primal innate spell once per day. You can target only yourself, and your appearance
+  is always a monstrous version of yourself.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restrictions that you can target only yourself and that your
+  appearance is always a monstrous version of yourself are not applied.
+foundryID: WlVPcOUu1GfbRSZy
+rules:
+- key: mask-of-terror-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: fearsome-form
+    sourceName: Fearsome Form
+    spell: '@spell.mask-of-terror?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

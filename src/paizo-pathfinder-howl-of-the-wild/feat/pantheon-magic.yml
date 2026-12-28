@@ -1,0 +1,36 @@
+---
+name: pantheon magic
+level: 1
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: The touch of divine meddling still runs through you, whether you want
+  it or not. Choose one cantrip from the divine spell list. You can cast this cantrip
+  as a divine innate spell at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up.
+mechanicsScope: builder
+foundryID: O8FRS2PI66r73fBZ
+rules:
+- key: choice-feats-pantheon-magic-cantrip
+  choice:
+    name: $.feats.pantheon-magic.cantrip
+    label: Pantheon Magic Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: divine}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: pantheon-magic
+    sourceName: Pantheon Magic
+    spell: {choice: $.feats.pantheon-magic.cantrip}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

@@ -1,0 +1,28 @@
+---
+name: feral scramble
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape grants a claw unarmed attack
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: werebear}
+    - {type: core/string, value: wererat}
+    - {type: core/string, value: weretiger}
+action:
+  count: two_actions
+  failure: You slide down 60 feet or to the ground without taking falling damage.
+  requirements: You're in hybrid or animal shape.
+  success: You maintain your position.
+description: Sinking your claws in, you propel yourself at shocking speed. You Climb
+  up to your land Speed and make a claw Strike at any point during that movement.
+  After you finish the movement, attempt an Athletics check against the surface's
+  Climb DC.
+mechanicsScope: mixed
+foundryID: UXuwSoU09MUB7rNV

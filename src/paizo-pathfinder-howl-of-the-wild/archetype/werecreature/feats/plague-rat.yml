@@ -1,0 +1,28 @@
+---
+name: plague rat
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- curse
+- disease
+- primal
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: wererat
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: wererat}
+action:
+  criticalFailure: The creature regains no Hit Points.
+  failure: The creature regains half the normal Hit Points.
+  success: The creature regains Hit Points normally.
+description: Your bites carry a cursed infection. When you hit and deal damage to
+  a creature with a jaws Strike while in hybrid or rat shape, the creature is cursed
+  until the start of your next turn. Whenever they regain Hit Points during that time,
+  they must attempt a Fortitude save against your class DC or spell DC, whichever
+  is higher.
+mechanicsScope: encounter
+foundryID: vtohCw7HNaCmcWyf

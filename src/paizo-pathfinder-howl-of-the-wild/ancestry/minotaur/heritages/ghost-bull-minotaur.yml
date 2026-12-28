@@ -1,0 +1,20 @@
+---
+name: ghost bull minotaur
+ancestry: minotaur
+rarity: common
+description: Your fur is as pale as death, possibly from some connection you or your
+  family has to the afterlife, which lets you supernaturally find your way. You can
+  cast [Know the Way](omen://spell/know-the-way?source=paizo-pathfinder-player-core)
+  as an occult innate spell at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up. In addition, you gain a +1 circumstance bonus against
+  spells or effects that cause the [Confused](omen://condition/confused?source=paizo-pathfinder-player-core)
+  condition.
+mechanicsScope: mixed
+rules:
+- key: saving-throws-circumstance-bonus-against-would-make
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against an effect that would make you confused

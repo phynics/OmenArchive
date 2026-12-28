@@ -1,0 +1,25 @@
+---
+name: lantern surki
+ancestry: surki
+rarity: common
+description: "The nodes in your abdomen are particularly luminous. You can use an
+  Interact action to shed light from your abdomen in a 20-foot radius \\(and dim light
+  for the next 20 feet\\). This is a magical light effect with a counteract rank equal
+  to half your level rounded up. You can change the color of the light or extinguish
+  it with another Interact action.\n\t•\t**Evolution** Your abdominal nodes have evolved
+  into a pair of secondary limbs that project a magical focusing lens. You gain the
+  [Lantern Beam](omen://action/lantern-beam) action.\n\t•\t**Evolution** Secondary
+  light emitters grow from your shoulder nodes that flash in time with your lantern.
+  You gain the [Lantern Strobe](omen://action/lantern-strobe) action."
+mechanicsScope: builder
+rules:
+- key: evolution-lantern-beam
+  effect: core/add-to-list
+  inputs:
+    list: $.surki.evolutions
+    value: {type: core/string, literal: lantern-beam}
+- key: evolution-lantern-strobe
+  effect: core/add-to-list
+  inputs:
+    list: $.surki.evolutions
+    value: {type: core/string, literal: lantern-strobe}

@@ -1,0 +1,54 @@
+---
+name: awakened animal
+rarity: rare
+hitPoints: 6
+size: medium
+speed: 5
+vision: normal
+traits:
+- awakened-animal
+- beast
+attributes:
+  charisma: neutral
+  constitution: boost
+  dexterity: neutral
+  freeBoosts: 1
+  intelligence: flaw
+  strength: neutral
+  wisdom: boost
+languages:
+- common
+additionalLanguages: 0
+description: You once enjoyed the simple and boundless pleasures of nature with an
+  innocent, uncluttered mind. You lived from moment to moment, never questioning what
+  comes next or pondering the ramifications of what happened before. You were at one
+  with the wild. Then came the event that changed everything. You drank from a glowing
+  lake, someone pulled a magical prank, a druid sought to elevate your mind. You were
+  pulled out of the present moment of the wild and into a land of thought.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The size you choose sets your Hit Points but not your character's
+  size.
+rules:
+- key: choice-awakened-animal-size
+  choice:
+    name: $.awakened-animal.size
+    label: Size
+    type: core/string
+    cases:
+    - {value: tiny}
+    - {value: small}
+    - key: medium
+      value: medium
+      effects:
+      - key: hit-points-medium
+        effect: core/add-hit-points@2
+        inputs:
+          amount: 2
+    - key: large
+      value: large
+      effects:
+      - key: hit-points-large
+        effect: core/add-hit-points@2
+        inputs:
+          amount: 4

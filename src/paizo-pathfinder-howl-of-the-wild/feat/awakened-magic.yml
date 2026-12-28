@@ -1,0 +1,35 @@
+---
+name: awakened magic
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+description: When you awakened, primal magic was released within you. Choose one cantrip
+  from the primal spell list. You can cast this spell as an primal innate spell at
+  will. A cantrip is heightened to a spell rank equal to half your level rounded up.
+mechanicsScope: builder
+foundryID: LaThPZtOGJ1VTNxl
+rules:
+- key: choice-feats-awakened-magic-cantrip
+  choice:
+    name: $.feats.awakened-magic.cantrip
+    label: Awakened Magic Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: primal}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: awakened-magic
+    sourceName: Awakened Magic
+    spell: {choice: $.feats.awakened-magic.cantrip}
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

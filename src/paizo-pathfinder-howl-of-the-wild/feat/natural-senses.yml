@@ -1,0 +1,79 @@
+---
+name: natural senses
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+repeatPolicy:
+  maxCount: 5
+description: 'You have retained your sharp animal senses even after awakening. Choose
+  one of the following senses appropriate to your kind of animal: darkvision, echolocation
+  10 feet, low-light vision, scent \(imprecise\) 30 feet, or tremorsense \(imprecise\)
+  30 feet. \(Echolocation allows you to use hearing as a precise sense at the listed
+  range.\) If your animal kind doesn''t typically have a specific type of sense, you
+  can''t gain that sense with this feat.'
+specialText: You can take this feat multiple times, choosing a different sense each
+  time.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The limit to senses typical of your kind of animal is not checked.
+foundryID: ZTVvk5HgcWbXegZ6
+rules:
+- key: choice-feats-natural-senses-sense
+  choice:
+    name: $.feats.natural-senses.sense
+    label: Natural Sense
+    type: core/string
+    cases:
+    - darkvision
+    - echolocation
+    - low-light-vision
+    - scent
+    - tremorsense
+- key: darkvision
+  effect: core/add-sense@3
+  prerequisites:
+  - hasChoice:
+      name: $.feats.natural-senses.sense
+      equals: {type: core/string, value: darkvision}
+  inputs:
+    sense: darkvision
+- key: low-light-vision
+  effect: core/add-sense@3
+  prerequisites:
+  - hasChoice:
+      name: $.feats.natural-senses.sense
+      equals: {type: core/string, value: low-light-vision}
+  inputs:
+    sense: low-light-vision
+- key: scent
+  effect: core/add-sense@3
+  prerequisites:
+  - hasChoice:
+      name: $.feats.natural-senses.sense
+      equals: {type: core/string, value: scent}
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: echolocation
+  effect: core/add-sense@3
+  prerequisites:
+  - hasChoice:
+      name: $.feats.natural-senses.sense
+      equals: {type: core/string, value: echolocation}
+  inputs:
+    sense: hearing
+    acuity: precise
+    range: 10
+- key: tremorsense
+  effect: core/add-sense@3
+  prerequisites:
+  - hasChoice:
+      name: $.feats.natural-senses.sense
+      equals: {type: core/string, value: tremorsense}
+  inputs:
+    sense: tremorsense
+    acuity: imprecise
+    range: 30

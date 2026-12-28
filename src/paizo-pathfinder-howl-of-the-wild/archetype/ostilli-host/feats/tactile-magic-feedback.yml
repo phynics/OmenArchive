@@ -1,0 +1,31 @@
+---
+name: tactile magic feedback
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Ostilli Host Dedication
+  has: '@archetype.ostilli-host.feats.ostilli-host-dedication'
+description: Your ostilli can sense nearby spellcasters. You gain an imprecise sense
+  known as spellsense, which has a range of 60 feet and detects only creatures capable
+  of casting spells \(including creatures with innate spells\). You gain a +2 circumstance
+  bonus to Recall Knowledge checks about creatures you're detecting with spellsense.
+mechanicsScope: mixed
+foundryID: E13vR5nYbeo95nRC
+rules:
+- key: spellsense
+  effect: core/add-sense@3
+  inputs:
+    sense: spellsense
+    acuity: imprecise
+    range: 60
+    when: for creatures capable of casting spells
+- key: recall-knowledge-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Recall Knowledge about creatures you're detecting with spellsense

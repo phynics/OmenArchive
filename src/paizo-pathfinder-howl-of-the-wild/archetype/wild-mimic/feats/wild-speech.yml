@@ -1,0 +1,31 @@
+---
+name: wild speech
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- primal
+prerequisites:
+- text: Wild Mimic Dedication
+  has: '@archetype.wild-mimic.feats.wild-mimic-dedication'
+- text: Animal Empathy or the ability to speak with a type of animal
+  unsupported: Unsupported prerequisite for source sdDOkl7IZZ0o0dix "Animal Empathy
+    or the ability to speak with a type of animal".
+  diagnostic: true
+description: Your connection to the denizens of the wilds grows ever stronger, and
+  you find yourself able to speak with animals like you would in your native tongue.
+  You can speak with all animals and beasts. If you have Animal Empathy, you gain
+  a +1 circumstance bonus to checks to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on animals.
+mechanicsScope: mixed
+foundryID: sdDOkl7IZZ0o0dix
+rules:
+- key: diplomacy-circumstance-bonus-make-impression-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Make an Impression on an animal while you have the Animal Empathy feat
+      or you have the Animal Empathy Ranger feat

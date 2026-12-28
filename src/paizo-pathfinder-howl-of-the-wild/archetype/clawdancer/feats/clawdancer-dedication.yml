@@ -1,0 +1,33 @@
+---
+name: clawdancer dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: permanent unarmed claw or talon attack (such as one granted by your ancestry
+    or a graft)
+  unsupported: Unsupported prerequisite for source q2Njx3zvDg2IM2sJ "permanent unarmed
+    claw or talon attack (such as one granted by your ancestry or a graft)".
+  diagnostic: true
+description: 'You''ve practiced the art of fighting with your natural claws, hooking
+  them into prey and thrashing at targets surrounding you. You gain the following
+  two actions, which let you assume specific stances to strike more effectively with
+  your claws.
+
+  [Claw Stance](omen://action/claw-stance)
+
+  [Talon Stance](omen://action/talon-stance)'
+mechanicsScope: builder
+foundryID: q2Njx3zvDg2IM2sJ
+rules:
+- key: talon-stance-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.talon-stance'
+- key: claw-stance-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.claw-stance'

@@ -1,0 +1,44 @@
+---
+name: shore gift
+level: 9
+rarity: common
+type: ancestry
+traits:
+- concentrate
+- merfolk
+- polymorph
+- primal
+description: 'Using old magic, you slip off your tail like an item of clothing and
+  walk on two feet, resembling a humanoid ancestry, usually human but possibly elf,
+  half-elf, or something stranger. You''re still recognizably yourself, as the Shore
+  Gift doesn''t change your upper body. While transformed, you lose your swim Speed
+  from your ancestry \(though you might still have a swim Speed from other sources\)
+  but gain a land Speed of 25 feet.
+
+  Using the Shore Gift also counts as creating a disguise when using Deception to
+  Impersonate, and your transformation automatically defeats Perception DCs to determine
+  if you''re a normal member of whatever ancestry you appear to be; only creatures
+  actively rolling Perception to examine you might notice the disguise. You can remain
+  in your alternate form indefinitely and can shift back to your merfolk form by using
+  this action again.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Losing your ancestry's swim Speed while transformed is not applied.
+foundryID: flJuFjYJ7NY9yeWD
+rules:
+- key: speed-shore-gift
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 20
+    type: untyped
+    when: while transformed by Shore Gift
+- key: deception-impersonate-shore-gift-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: Using Shore Gift counts as creating a disguise for the Impersonate use of
+      Deception, and your transformation automatically defeats Perception DCs to determine
+      if you're a normal member of the ancestry you appear to be; only creatures actively
+      rolling Perception to examine you might notice the disguise.
+    when: while transformed by Shore Gift

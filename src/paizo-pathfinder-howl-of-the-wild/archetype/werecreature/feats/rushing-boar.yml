@@ -1,0 +1,25 @@
+---
+name: rushing boar
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- emotion
+- mental
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: wereboar
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    equals: {type: core/string, value: wereboar}
+action:
+  count: reaction
+  requirements: You're in boar or hybrid shape.
+  trigger: An attack from a creature that isn't adjacent to you damaged you.
+description: You embrace the pain of the triggering attack, allowing it to drive you
+  into a violent rush. You Stride in a straight line toward the triggering creature.
+mechanicsScope: encounter
+foundryID: pQmkNJi8BVPTa2XN

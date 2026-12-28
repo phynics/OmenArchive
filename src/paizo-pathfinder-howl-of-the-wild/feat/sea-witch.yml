@@ -1,0 +1,34 @@
+---
+name: sea witch
+level: 13
+rarity: common
+type: ancestry
+traits:
+- merfolk
+description: You've studied the waves, and they obey your will as extensions of your
+  own fin. You can cast [Aqueous Orb](omen://spell/aqueous-orb?source=paizo-pathfinder-player-core)
+  and [Control Water](omen://spell/control-water?source=paizo-pathfinder-player-core)
+  as 5th-rank primal innate spells, each once per day.
+mechanicsScope: builder
+foundryID: rBSU5s8hsKiIqOID
+rules:
+- key: aqueous-orb-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sea-witch
+    sourceName: Sea Witch
+    spell: '@spell.aqueous-orb?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: control-water-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sea-witch
+    sourceName: Sea Witch
+    spell: '@spell.control-water?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

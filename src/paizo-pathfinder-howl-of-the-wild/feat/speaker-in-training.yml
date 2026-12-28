@@ -1,0 +1,58 @@
+---
+name: speaker in training
+level: 5
+rarity: common
+type: ancestry
+traits:
+- centaur
+prerequisites:
+- text: budding speaker centaur heritage or the ability to cast a divine or primal
+    spell
+  unsupported: Unsupported prerequisite for source gVCP5lZEWviHMGdV "budding speaker
+    centaur heritage or the ability to cast a divine or primal spell".
+  diagnostic: true
+description: You've begun your training as a Speaker. Select divine or primal. If
+  you selected divine, you're a Faithspeaker. If you selected primal, you're a Greenspeaker.
+  If you've already made this decision \(such as due to being a budding speaker\)
+  you must select the same Speaker you previously chose. This choice can't be changed.
+  If you're a Faithspeaker, you can cast [Bless](omen://spell/bless?source=paizo-pathfinder-player-core)
+  once per day as a divine innate spell; if you're a Greenspeaker, you can cast [Fleet
+  Step](omen://spell/fleet-step?source=paizo-pathfinder-player-core) once per day
+  as a primal innate spell.
+mechanicsScope: builder
+foundryID: gVCP5lZEWviHMGdV
+rules:
+- key: choice-centaur-speaker-tradition
+  choice:
+    name: $.centaur.speaker-tradition
+    label: Speaker (divine Faithspeaker or primal Greenspeaker)
+    type: spellcasting/tradition
+    cases: [divine, primal]
+- key: bless-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: divine}
+  inputs:
+    source: speaker-in-training
+    sourceName: Speaker in Training
+    spell: '@spell.bless?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: fleet-step-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.centaur.speaker-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  inputs:
+    source: speaker-in-training
+    sourceName: Speaker in Training
+    spell: '@spell.fleet-step?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

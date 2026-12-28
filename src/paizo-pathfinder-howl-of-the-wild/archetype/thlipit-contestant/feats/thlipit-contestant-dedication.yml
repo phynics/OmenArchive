@@ -1,0 +1,34 @@
+---
+name: thlipit contestant dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: You have a long prehensile tongue or a tail. At the GM's discretion, similar
+    flexible appendages, such as tentacles, can be used to qualify instead.
+  unsupported: Unsupported prerequisite for source LKHfdSmIg8ZNWDyc "You have a long
+    prehensile tongue or a tail. At the GM's discretion, similar flexible appendages,
+    such as tentacles, can be used to qualify instead.".
+  diagnostic: true
+description: Grueling practice has strengthened your tongue or tail to the point where
+  it's become a formidable weapon. You gain a lash melee unarmed attack that is in
+  the flail weapon group, deals 1d4 bludgeoning damage, and has the grapple and reach
+  traits. The attack can be performed with any appendages you used to qualify for
+  this feat.
+mechanicsScope: builder
+foundryID: LKHfdSmIg8ZNWDyc
+rules:
+- key: unarmed-attack-lash
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: flail}
+        name: {type: core/string, value: lash}
+        traits: {type: core/trait-list, value: [grapple, reach, unarmed]}

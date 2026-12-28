@@ -1,0 +1,23 @@
+---
+name: shared tide
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape has a swim Speed
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: werecrocodile}
+    - {type: core/string, value: wereshark}
+action:
+  count: two_actions
+description: You Swim up to twice the normal distance. Any ally you pass within 30
+  feet of during that movement gains your swim Speed until the beginning of your next
+  turn.
+mechanicsScope: mixed
+foundryID: vpHn5uCd55OwGgOW

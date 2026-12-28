@@ -1,0 +1,93 @@
+---
+name: werecreature dedication
+level: 2
+rarity: rare
+type: archetype
+traits:
+- archetype
+- dedication
+action:
+  requirements: You were born into a lineage of true werecreatures or were afflicted
+    with the curse of the werecreature.
+description: 'You''re a werecreature, able to shift between your humanoid shape, an
+  animal shape, and a monstrous hybrid of the two. You gain the beast and werecreature
+  traits. Choose your werecreature type from the table below.
+
+  Once chosen, this can''t be changed. You gain the [Toughness](omen://feat/toughness?source=paizo-pathfinder-player-core)
+  feat but also a weakness to silver equal to half your level. You gain the [Change
+  Shape](omen://action/change-shape-werecreature) action. On the night of the full
+  moon, you automatically use Change Shape to assume your hybrid shape, and you can''t
+  voluntarily activate or dismiss Change Shape until sunrise.
+
+
+  **Werecreature Types**
+
+
+  - **Werebat** Speed 10 feet, fly 15 feet. Fangs 1d8 piercing. When Flying due to
+  the fly Speed granted by this form, you must begin and end your movement on a solid
+  surface or immediately fall.
+
+  - **Werebear** Speed 25 feet. Jaws 1d8 piercing; claw 1d6 slashing \(agile\).
+
+  - **Wereboar** Speed 30 feet. Tusk 1d8 slashing \(sweep\).
+
+  - **Werecrocodile** Speed 25 feet, swim 15 feet. Jaws 1d8 piercing \(grapple\).
+  You can hold your breath for 2 hours in animal or hybrid shape.
+
+  - **Weremoose** Speed 25 feet. Antler 1d8 piercing \(shove\).
+
+  - **Wererat** Speed 25 feet. Jaws 1d6 piercing \(finesse\); claw 1d4 slashing \(agile,
+  finesse\). Your animal shape is Small in size.
+
+  - **Wereshark** Speed 15 feet, swim 25 feet. Jaws 1d8 piercing \(grapple\). Your
+  hybrid shape gains the amphibious trait. In your animal shape, you lose your land
+  Speed and your swim Speed increases to 35 feet, and you gain the aquatic trait.
+
+  - **Weretiger** Speed 25 feet. Jaws 1d8 piercing; claw 1d6 slashing \(agile\).
+
+  - **Werewolf** Speed 30 feet. Jaws 1d8 piercing \(trip\).'
+specialText: If you're a beastkin, you can use unarmed attacks from your hybrid shape
+  while you're in your werecreature hybrid shape. These forms are otherwise separate.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The Speeds and attacks of your hybrid and animal shapes are in
+  the text; the sheet doesn't show them.
+foundryID: AfreuohzCrdqJdRt
+rules:
+- key: beast-trait
+  effect: core/add-trait
+  inputs:
+    trait: beast
+- key: werecreature-trait
+  effect: core/add-trait
+  inputs:
+    trait: werecreature
+- key: werecreature-type
+  choice:
+    name: $.feats.werecreature-dedication.type
+    label: Werecreature Type
+    type: core/string
+    cases:
+    - werebat
+    - werebear
+    - wereboar
+    - werecrocodile
+    - weremoose
+    - wererat
+    - wereshark
+    - weretiger
+    - werewolf
+- key: change-shape-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.change-shape-werecreature'
+- key: toughness-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.toughness?source=paizo-pathfinder-player-core'
+- key: silver-weakness
+  effect: core/add-defense
+  inputs:
+    defense: weakness
+    type: silver
+    value: (floor (divide $.level 2))

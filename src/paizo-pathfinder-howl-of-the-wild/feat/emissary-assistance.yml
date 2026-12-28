@@ -1,0 +1,34 @@
+---
+name: emissary assistance
+level: 9
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: As an emissary, you have assisted land-bound creatures in journeying
+  underwater to visit your settlements. You gain [Feet to Fins](omen://spell/feet-to-fins?source=paizo-pathfinder-player-core)
+  and [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core)
+  as 3rd-rank primal innate spells. You can cast each of these spells once per day.
+mechanicsScope: builder
+foundryID: 4Pttzj49WiROm3ua
+rules:
+- key: feet-to-fins-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: emissary-assistance
+    sourceName: Emissary Assistance
+    spell: '@spell.feet-to-fins?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: water-breathing-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: emissary-assistance
+    sourceName: Emissary Assistance
+    spell: '@spell.water-breathing?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

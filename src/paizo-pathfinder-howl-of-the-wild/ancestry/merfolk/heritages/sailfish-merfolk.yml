@@ -1,0 +1,24 @@
+---
+name: sailfish merfolk
+ancestry: merfolk
+rarity: common
+description: The lower half of your body resembles a powerful sailfish, complete with
+  a large dorsal fin. Using this fin, you can move through the water faster and leap
+  farther. Your swim Speed increases to 30 feet. When you attempt a [High Jump](omen://action/high-jump?source=paizo-pathfinder-player-core)
+  or [Long Jump](omen://action/long-jump?source=paizo-pathfinder-player-core), you
+  gain a +1 circumstance bonus to the Athletics check, and you can Swim instead of
+  Striding before attempting the jump.
+mechanicsScope: builder
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 30
+- key: athletics-circumstance-bonus-high-jump-or-long
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: circumstance
+    when: to High Jump or Long Jump

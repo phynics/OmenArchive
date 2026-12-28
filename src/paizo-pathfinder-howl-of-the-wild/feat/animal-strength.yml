@@ -1,0 +1,34 @@
+---
+name: animal strength
+level: 6
+rarity: common
+type: class
+traits:
+- ranger
+prerequisites:
+- text: animal feature warden spell
+  hasChoice:
+    name: $.feats.advanced-warden.spell
+    contains: {type: spellcasting/spell-id, value: '@spell.animal-feature?source=paizo-pathfinder-player-core'}
+description: You tap into the primal strength of your animal feature. When you gain
+  a claw or jaws attack from animal feature, you can choose a weapon you're carrying
+  and apply all runes from that weapon \(if they're applicable\) to that unarmed attack.
+  This replaces any runes the unarmed attacks would normally have from other sources,
+  like handwraps of mighty blows. In addition, when you critically hit with a claw
+  or jaws attack from animal feature, you deal 1d6 persistent bleed damage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The rune transfer and the persistent bleed are only a note on your
+  Strikes.
+foundryID: 2TLn4GSwmNb3R9kc
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you gain a claw or jaws attack from animal feature, you can choose
+      a weapon you're carrying and apply all runes from that weapon (if they're applicable)
+      to that unarmed attack, replacing any runes the unarmed attack would normally
+      have from other sources. When you critically hit with a claw or jaws attack
+      from animal feature, you deal 1d6 persistent bleed damage.
+    when: with a claw or jaws attack from animal feature

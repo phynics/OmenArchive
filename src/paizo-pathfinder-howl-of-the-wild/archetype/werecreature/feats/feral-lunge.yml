@@ -1,0 +1,32 @@
+---
+name: feral lunge
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- flourish
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape grants a fangs or jaws unarmed attack
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: werebat}
+    - {type: core/string, value: werebear}
+    - {type: core/string, value: werecrocodile}
+    - {type: core/string, value: wererat}
+    - {type: core/string, value: wereshark}
+    - {type: core/string, value: weretiger}
+    - {type: core/string, value: werewolf}
+action:
+  count: one_action
+  requirements: You're in hybrid or animal shape.
+description: You spring on an unsuspecting opponent, tearing at them with your teeth.
+  You Stride up to 10 feet and make a jaws Strike at the end of that movement. If
+  you began this action [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core),
+  you remain hidden until after this Strike. If you have a fly or swim Speed, you
+  can Fly or Swim up to 10 feet instead of Stride
+mechanicsScope: mixed
+foundryID: Rzr6VIRaPEomi9E4

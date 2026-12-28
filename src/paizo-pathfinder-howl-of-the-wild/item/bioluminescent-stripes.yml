@@ -1,0 +1,31 @@
+---
+name: bioluminescent stripes
+level: 1
+rarity: common
+type: equipment
+traits:
+- graft
+- invested
+- light
+- magical
+physical:
+  bulk: '0'
+  price: 10 gp
+  usage: implanted
+description: A line of glands embedded in your skin secretes a chemical that glows
+  when it interacts with the air. As a single action, you can activate your bioluminescent
+  stripes to glow with a bright light in a 20-foot radius and dim light for the next
+  20 feet. While you are glowing, you can't be [Undetected](omen://condition/undetected?source=paizo-pathfinder-player-core)
+  and you take a –4 item penalty to Stealth checks to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  and [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core). You can Dismiss
+  the glow as a free action.
+mechanicsScope: mixed
+foundryID: kLQdzIl2lfGIR3sy
+rules:
+- key: stealth-item-penalty-hide-or-sneak-bioluminescent
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: -4
+    type: item
+    when: to Hide or Sneak with Bioluminescent Stripes

@@ -1,0 +1,40 @@
+---
+name: dire growth
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- primal
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+- text: your animal shape is not Small
+  hasChoice:
+    name: $.feats.werecreature-dedication.type
+    oneOf:
+    - {type: core/string, value: werebat}
+    - {type: core/string, value: werebear}
+    - {type: core/string, value: wereboar}
+    - {type: core/string, value: werecrocodile}
+    - {type: core/string, value: weremoose}
+    - {type: core/string, value: wereshark}
+    - {type: core/string, value: weretiger}
+    - {type: core/string, value: werewolf}
+action:
+  count: two_actions
+description: You transform into a primal reflection of your animal shape. If you aren't
+  already in your animal shape from Werecreature Dedication, you Change Shape into
+  it. As long as you stay in animal shape, you have the effects of [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The Large size, longer reach and clumsy 1 of Enlarge are not applied.
+foundryID: IlygXZqCaeB9X30e
+rules:
+- key: melee-damage-enlarge
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 2
+    type: status
+    when: after using Dire Growth, while you stay in your animal shape

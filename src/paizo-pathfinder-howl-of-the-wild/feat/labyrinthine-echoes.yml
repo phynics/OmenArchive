@@ -1,0 +1,26 @@
+---
+name: labyrinthine echoes
+level: 5
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: You can make your voice reverberate off any surface. Once per day, you
+  can cast [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
+  as an occult innate spell. At 7th level, this spell is heightened to 2nd rank.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: At 7th level the spell is heightened to 2nd rank; this heightening
+  is not applied.
+foundryID: 1rPcBoqCsmgFjily
+rules:
+- key: ventriloquism-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: labyrinthine-echoes
+    sourceName: Labyrinthine Echoes
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

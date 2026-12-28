@@ -1,0 +1,39 @@
+---
+name: constricting whip tail
+level: 7
+rarity: common
+type: equipment
+traits:
+- graft
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 320 gp
+  usage: implanted
+description: 'You have a strong, prehensile tail. You gain a tail unarmed attack that
+  deals 1d6 bludgeoning damage. This tail is in the brawling group. You gain a +1
+  item bonus to Acrobatics checks to [Balance](omen://action/balance?source=paizo-pathfinder-player-core)
+  and to Athletics checks to Climb. You can also use your tail for the [Grab an Edge](omen://action/grab-an-edge?source=paizo-pathfinder-player-core)
+  action, even if your hands are otherwise occupied.
+
+  You can use your tail unarmed attack to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  even if you don''t have a free hand. You gain a +2 item bonus to Athletics checks
+  to Grapple.'
+mechanicsScope: mixed
+foundryID: bYrcZ0Oj3c10FZzP
+rules:
+- key: athletics-and-acrobatics-item-bonus-balance-or-climb
+  effect: core/add-modifier@2
+  inputs:
+    target: [athletics, acrobatics]
+    amount: 1
+    type: item
+    when: to Balance or Climb
+- key: athletics-item-bonus-grapple
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: item
+    when: to Grapple

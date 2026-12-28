@@ -1,0 +1,86 @@
+---
+name: ripple in the deep
+level: 1
+traits:
+- witch
+description: 'When your patron appeared, it was as an unfathomably large shadow beneath
+  the waves, possibly as an ancient denizen of the vast waters like a kraken. Whether
+  channeling the lethal terror of an oceanic predator or singing the ancestral wisdom
+  of its gentle giants, your leviathan patron brings you lessons from the unplumbed
+  depths of the world.
+
+
+  **Spell List** primal
+
+
+  **Patron Skill** Nature
+
+
+  **Lesson of Surface and Seas** Your patron teaches of the dangers and wonders of
+  its domain, even at the very edges of the water. You gain the [Sting of the Sea](omen://spell/sting-of-the-sea)
+  hex cantrip, and your familiar learns [Dizzying Colors](omen://spell/dizzying-colors?source=paizo-pathfinder-player-core)
+  or [Grease](omen://spell/grease?source=paizo-pathfinder-player-core).
+
+
+  **Familiar of Overwhelming Tides** Your familiar constantly drips with ocean water.
+  When you Cast or Sustain a hex, you can cause a small wave to surge forth from your
+  familiar. One creature within 10 feet of your familiar is pushed 5 feet away from
+  your familiar.'
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.sting-of-the-sea'
+- grant: known-choice
+  spell: '@spell.dizzying-colors?source=paizo-pathfinder-player-core'
+- grant: known-choice
+  spell: '@spell.grease?source=paizo-pathfinder-player-core'
+mechanicsScope: builder
+foundryID: lgv4VIoj5TLhm9u0
+spellcasting:
+  source: witch-spellcasting
+  choose:
+  - '@spell.dizzying-colors?source=paizo-pathfinder-player-core'
+  - '@spell.grease?source=paizo-pathfinder-player-core'
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: intelligence
+- key: sting-of-the-sea-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.sting-of-the-sea'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: primal
+    attribute: intelligence
+- key: nature-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: nature
+    rank: trained

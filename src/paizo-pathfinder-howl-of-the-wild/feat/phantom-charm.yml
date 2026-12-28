@@ -1,0 +1,29 @@
+---
+name: phantom charm
+level: 13
+rarity: common
+type: ancestry
+traits:
+- divine
+- fortune
+- minotaur
+prerequisites:
+- text: ghost bull minotaur heritage
+  has: '@ancestry.minotaur.heritages.ghost-bull-minotaur'
+action:
+  count: free_action
+  frequency: once per day
+  trigger: You attempt a check that would be subject to a misfortune effect.
+description: You can harness the spiritual connection in your blood, allowing you
+  to shift the negative threads of fate. You negate the misfortune effect and gain
+  a +2 circumstance bonus to the triggering check.
+mechanicsScope: mixed
+foundryID: MmrE6B5eM1RshXKY
+rules:
+- key: attack-rolls-and-skills-more-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, skills, saving-throws]
+    amount: 2
+    type: circumstance
+    when: Phantom Charm

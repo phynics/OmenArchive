@@ -1,0 +1,21 @@
+---
+name: horns (minotaur)
+traits:
+- minotaur
+description: Your sharp horns are as deadly as spears. You have a horns unarmed attack
+  that deals 1d8 piercing damage. Your horns are in the brawling group and have the
+  unarmed trait.
+mechanicsScope: builder
+foundryID: hUpYTsbLcBg4UcVp
+rules:
+- key: unarmed-attack-horns
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: horns}
+        traits: {type: core/trait-list, value: [unarmed]}

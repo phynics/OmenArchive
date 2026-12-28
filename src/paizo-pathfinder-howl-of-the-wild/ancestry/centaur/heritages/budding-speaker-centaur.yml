@@ -1,0 +1,40 @@
+---
+name: budding speaker centaur
+ancestry: centaur
+rarity: common
+description: You were born with a spark of magic that could set you on the path to
+  becoming a Greenspeaker or Faithspeaker. Select divine or primal. If you selected
+  divine, you're a Faithspeaker. If you selected primal, you're a Greenspeaker. This
+  choice can't be changed. You gain one cantrip from the chosen spell list. You can
+  cast this spell as an innate spell at will. A cantrip is heightened to a spell rank
+  equal to half your level rounded up.
+mechanicsScope: builder
+rules:
+- key: choice-centaur-speaker-tradition
+  choice:
+    name: $.centaur.speaker-tradition
+    label: Speaker (divine Faithspeaker or primal Greenspeaker)
+    type: spellcasting/tradition
+    cases: [divine, primal]
+- key: choice-centaur-budding-speaker-cantrip
+  choice:
+    name: $.centaur.budding-speaker-cantrip
+    label: Budding Speaker Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {hasChoiceTradition: $.centaur.speaker-tradition}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: budding-speaker-centaur
+    sourceName: Budding Speaker Centaur
+    spell: {choice: $.centaur.budding-speaker-cantrip}
+    tradition: {choice: $.centaur.speaker-tradition}
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

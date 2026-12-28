@@ -1,0 +1,31 @@
+---
+name: you're so cute!
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+description: You know how to put on the charm, doing playful tricks to win favor.
+  You are trained in Performance and gain the [Impressive Performance](omen://feat/impressive-performance?source=paizo-pathfinder-player-core)
+  feat. When performing for humanoids, you gain a +1 circumstance bonus to [Make an
+  Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  with Performance.
+mechanicsScope: builder
+foundryID: z5meCd4ZidBAPtUt
+rules:
+- key: performance-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: trained
+- key: performance-circumstance-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: circumstance
+    when: to Make an Impression
+- key: impressive-performance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.impressive-performance?source=paizo-pathfinder-player-core'

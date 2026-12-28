@@ -1,0 +1,23 @@
+---
+name: miraculous medic
+level: 13
+rarity: common
+type: ancestry
+traits:
+- centaur
+description: Your ability to heal others is miraculous enough to bring people back
+  from near-death. Once per day, you can cast [Breath of Life](omen://spell/breath-of-life?source=paizo-pathfinder-player-core)
+  as an innate primal spell.
+mechanicsScope: builder
+foundryID: Q7eH9GK8HL21DKMa
+rules:
+- key: breath-of-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: miraculous-medic
+    sourceName: Miraculous Medic
+    spell: '@spell.breath-of-life?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

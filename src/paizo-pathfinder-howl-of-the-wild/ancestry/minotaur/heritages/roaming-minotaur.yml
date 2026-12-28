@@ -1,0 +1,20 @@
+---
+name: roaming minotaur
+ancestry: minotaur
+rarity: common
+description: Your hooves are broad and powerful, perfect for clearing away rubble
+  as you step. You become trained in Survival \(or another skill if you were already
+  trained in Survival\) and gain the [Terrain Expertise](omen://feat/terrain-expertise?source=paizo-pathfinder-player-core)
+  skill feat. You ignore difficult terrain caused by natural uneven ground while in
+  the terrain chosen for your Terrain Expertise feat.
+mechanicsScope: builder
+rules:
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: terrain-expertise-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.terrain-expertise?source=paizo-pathfinder-player-core'

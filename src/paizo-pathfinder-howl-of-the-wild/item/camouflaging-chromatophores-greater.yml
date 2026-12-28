@@ -1,0 +1,35 @@
+---
+name: camouflaging chromatophores (greater)
+level: 9
+rarity: uncommon
+type: equipment
+traits:
+- graft
+- invested
+- magical
+physical:
+  bulk: '0'
+  price: 665 gp
+  usage: implanted
+description: 'Special cells in your skin can change color to help you blend in with
+  your environment. You gain a +2 item bonus to Stealth checks to [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core)
+  and [Hide](omen://action/hide?source=paizo-pathfinder-player-core).
+
+  **Activate—Background Adaptation** 2 \(concentrate\)
+
+  **Frequency** once per hour
+
+  **Effect** For 1 minute, you can Hide without needing cover or concealment to do
+  so. This doesn''t allow you to Sneak without ending your movement in cover or concealment,
+  however, as your skin''s attempts to match the background as you move produce noticeable
+  rippling waves of color.'
+mechanicsScope: builder
+foundryID: v2aOpKhNP0uIZFER
+rules:
+- key: stealth-item-bonus-hide-or-sneak
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: item
+    when: to Hide or Sneak

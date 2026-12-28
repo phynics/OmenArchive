@@ -1,0 +1,21 @@
+---
+name: quilled athamaru
+ancestry: athamaru
+rarity: common
+description: Sharp quills on your head can pierce your foes deeply. Most athamarus
+  use such quills for defense, but a well-timed headbash can be devastatingly effective.
+  You gain a quills melee unarmed attack that deals 1d6 piercing damage. Your quills
+  are in the brawling group and have the agile, finesse, and unarmed traits.
+mechanicsScope: builder
+rules:
+- key: unarmed-attack-quills
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: quills}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}

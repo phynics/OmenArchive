@@ -1,0 +1,28 @@
+---
+name: feral senses
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Werecreature Dedication
+  has: '@archetype.werecreature.feats.werecreature-dedication'
+description: The eyes and noses of animals are naturally sharper than most humanoids.
+  While in your hybrid or animal shape, you gain low-light vision and imprecise scent
+  with a range of 30 feet.
+mechanicsScope: builder
+foundryID: GDYy2HaaTAEWRfGQ
+rules:
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+    when: change shape animal or change shape hybrid
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+    when: change shape animal or change shape hybrid

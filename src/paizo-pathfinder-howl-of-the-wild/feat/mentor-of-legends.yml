@@ -1,0 +1,27 @@
+---
+name: mentor of legends
+level: 9
+rarity: common
+type: ancestry
+traits:
+- centaur
+description: You're an extraordinary teacher, capable of inspiring your students to
+  amazing feats of athletics and ingenuity. Once per day, you can cast [Heroism](omen://spell/heroism?source=paizo-pathfinder-player-core)
+  as an innate divine spell; in addition to its normal effects, the spell also grants
+  temporary Hit Points equal to half your level. You can't cast this spell on yourself.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The spell also grants temporary Hit Points equal to half your level
+  and cannot be cast on yourself; these changes to the spell are not applied.
+foundryID: JBjRGWVtVaxLckfH
+rules:
+- key: heroism-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: mentor-of-legends
+    sourceName: Mentor of Legends
+    spell: '@spell.heroism?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

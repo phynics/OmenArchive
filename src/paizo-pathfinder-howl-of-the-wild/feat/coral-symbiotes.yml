@@ -1,0 +1,28 @@
+---
+name: coral symbiotes
+level: 1
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: You've tended to your coral jewelry so well that you have formed a symbiotic
+  relationship with it. The powerful filtration properties of this coral protect you
+  from impurities. You gain a +1 status bonus to saving throws against poisons, and
+  your flat check to remove persistent poison damage is DC 10 instead of DC 15, which
+  is reduced to DC 5 if another creature uses a particularly appropriate action to
+  help. You must submerge yourself in water once every 24 hours to hydrate your coral
+  or you lose the bonuses granted by the symbiotes.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the flat check DC to remove persistent poison damage
+  is not applied yet.
+foundryID: 1UPzQIIa4i1dsg68
+rules:
+- key: saving-throws-status-bonus-against-poison
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against poisons, while you have submerged yourself in water within the last
+      24 hours

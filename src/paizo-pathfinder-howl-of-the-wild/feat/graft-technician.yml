@@ -1,0 +1,53 @@
+---
+name: graft technician
+level: 3
+rarity: common
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: expert in Medicine
+  hasSkillProficiency: {skill: medicine, rank: expert}
+description: You can create and implant grafts. When you select this feat, you gain
+  the formulas for four common grafts of 3rd level or lower. You gain a +1 circumstance
+  bonus to Medicine checks to implant grafts. If you're a master in Medicine, this
+  bonus increases to +2.
+mechanicsScope: mixed
+foundryID: 9OaF7Lkrtvusg5AA
+rules:
+- key: choice-feats-graft-technician-formulas
+  choice:
+    name: $.feats.graft-technician.formulas
+    label: Graft Technician formulas
+    multiple: {min: 4, max: 4}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {trait: graft}
+        - {rarity: common}
+        - {maxLevel: 3}
+- key: learn-choice-feats-graft-technician-formulas
+  forEach: $.feats.graft-technician.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}
+- key: medicine-circumstance-bonus-implant-grafts
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 1
+    type: circumstance
+    when: to implant grafts
+    requires: (lt $.skills.medicine.rank master)
+- key: medicine-circumstance-bonus-implant-grafts-master
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: 2
+    type: circumstance
+    when: to implant grafts
+    requires: (gte $.skills.medicine.rank master)

@@ -1,0 +1,67 @@
+---
+name: surki lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- surki
+description: 'Either through the tales of elders in your settlement or through the
+  messages thumped by those who oversaw your generation dig, you hold the knowledge
+  of many surkis before you. You become trained in Survival and the skill associated
+  with the magical tradition from your magiphage ability \(Arcana for arcane, Nature
+  for primal, Occultism for occult, or Religion for divine\). If you would automatically
+  become trained in one of those skills \(from your background or class, for example\),
+  you instead become trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Surki Lore.'
+mechanicsScope: builder
+foundryID: P9KuYKeaH2Scpkgy
+rules:
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: arcana-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.surki.magiphage-tradition
+      equals: {type: spellcasting/tradition, value: arcane}
+  inputs:
+    skill: arcana
+    rank: trained
+- key: nature-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.surki.magiphage-tradition
+      equals: {type: spellcasting/tradition, value: primal}
+  inputs:
+    skill: nature
+    rank: trained
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.surki.magiphage-tradition
+      equals: {type: spellcasting/tradition, value: occult}
+  inputs:
+    skill: occultism
+    rank: trained
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.surki.magiphage-tradition
+      equals: {type: spellcasting/tradition, value: divine}
+  inputs:
+    skill: religion
+    rank: trained
+- key: additional-lore-surki-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: surki}

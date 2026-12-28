@@ -1,0 +1,26 @@
+---
+name: creature comforts
+level: 4
+rarity: common
+type: class
+traits:
+- barbarian
+- druid
+prerequisites:
+- text: animal instinct or untamed order
+  anyOf:
+  - hasChoice:
+      name: $.barbarian.instinct
+      equals: {type: core/feature-id, value: '@class.barbarian.instincts.animal-instinct?source=paizo-pathfinder-player-core-2'}
+  - hasChoice:
+      name: $.druid.orders
+      contains: '@class.druid.orders.untamed?source=paizo-pathfinder-player-core'
+action:
+  count: reaction
+  requirements: You're under a morph or polymorph effect.
+  trigger: You become frightened.
+description: You've found comfort in the forms of other creatures, insulating yourself
+  from feelings of fear. Reduce your frightened condition value by 1 \(to a minimum
+  of 0\).
+mechanicsScope: encounter
+foundryID: E6fkmjX6b8Nz5B0y

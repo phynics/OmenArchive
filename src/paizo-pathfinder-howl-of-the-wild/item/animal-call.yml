@@ -1,0 +1,25 @@
+---
+name: animal call
+level: 0
+rarity: common
+type: equipment
+physical:
+  bulk: '0'
+  price: 5 sp
+  usage: held-in-one-hand
+description: Animal calls are often whistles or similar devices that imitate the calls
+  of animals. Each call is for a specific type of animal, such as a duck or bear.
+  When you use the call, it gives you a +1 item bonus to [Command an Animal](omen://action/command-an-animal?source=paizo-pathfinder-player-core),
+  provided the animal is of the type as the call. You also do not take a circumstance
+  penalty when attempting to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  that animal for not sharing a language.
+mechanicsScope: mixed
+foundryID: pr2xsD4tk0mzWhms
+rules:
+- key: skills-item-bonus-command-animal-call
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: item
+    when: to Command an Animal with Animal Call

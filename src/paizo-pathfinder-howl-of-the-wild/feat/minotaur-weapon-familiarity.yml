@@ -1,0 +1,45 @@
+---
+name: minotaur weapon familiarity
+level: 1
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: 'Your elders taught you to wield weapons that can split skulls and smash
+  through shields. You have familiarity with the battle axe, falchion, glaive, and
+  greataxe—for the purposes of proficiency, you treat these martial weapons as simple
+  weapons.
+
+  At 5th level, whenever you get a critical hit with one of these weapons, you get
+  its critical specialization effect.'
+mechanicsScope: builder
+foundryID: gMWDVkLZMZz7Zy8F
+rules:
+- key: battle-axe
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: battle
+          axe}}
+    familiar: true
+- key: falchion
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: falchion}}
+    familiar: true
+- key: glaive
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: glaive}}
+    familiar: true
+- key: greataxe
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: greataxe}}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a battle axe, falchion, glaive or greataxe,
+      you get its critical specialization effect.

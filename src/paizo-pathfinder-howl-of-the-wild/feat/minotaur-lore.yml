@@ -1,0 +1,33 @@
+---
+name: minotaur lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- minotaur
+description: 'You were raised in a minotaur enclave or have spent a great deal of
+  time studying your culture and ancestry. You become trained in Society and Stealth.
+  If you would automatically become trained in one of those skills \(from your background
+  or class, for example\), you instead become trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Minotaur Lore.'
+mechanicsScope: builder
+foundryID: Aw0kevD364Kqu1qB
+rules:
+- key: society-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: society
+    rank: trained
+- key: stealth-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: additional-lore-minotaur-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: minotaur}

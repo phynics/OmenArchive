@@ -1,0 +1,29 @@
+---
+name: brutal crush
+level: 4
+rarity: common
+type: class
+traits:
+- barbarian
+- druid
+- mental
+prerequisites:
+- text: animal instinct or untamed order
+  anyOf:
+  - hasChoice:
+      name: $.barbarian.instinct
+      equals: {type: core/feature-id, value: '@class.barbarian.instincts.animal-instinct?source=paizo-pathfinder-player-core-2'}
+  - hasChoice:
+      name: $.druid.orders
+      contains: '@class.druid.orders.untamed?source=paizo-pathfinder-player-core'
+action:
+  count: one_action
+  requirements: Your last action dealt bludgeoning damage using an unarmed Strike
+    granted by a morph or polymorph effect.
+description: You've learned how to cloud your foes' minds with the brutal impact of
+  your repeated attacks. Make an unarmed Strike against the same target. If the Strike
+  hits and deals bludgeoning damage, the target is [Stupefied 2](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  for 1 round \([Stupefied 3](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  on a critical hit\).
+mechanicsScope: mixed
+foundryID: OIrBqz2nIdyu5NKR

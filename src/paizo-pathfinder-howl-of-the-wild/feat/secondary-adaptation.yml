@@ -1,0 +1,29 @@
+---
+name: secondary adaptation
+level: 5
+rarity: common
+type: ancestry
+traits:
+- surki
+description: You've continued to adapt to the rigors of your environment by continuing
+  your metamorphosis, even as an adult. Choose one surki heritage that you don't already
+  have; you gain that heritage and its benefits.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: A surki heritage you already have is not left out of the choice.
+foundryID: gyHAVCNjESPbc5ei
+rules:
+- key: choice-feats-secondary-adaptation-heritage
+  choice:
+    name: $.feats.secondary-adaptation.heritage
+    label: Surki Heritage
+    type: core/heritage-id
+    records:
+      filter:
+        all:
+        - {type: heritage}
+        - {pathPrefix: '@ancestry.surki.heritages'}
+- key: grant-selected-heritage
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.secondary-adaptation.heritage}

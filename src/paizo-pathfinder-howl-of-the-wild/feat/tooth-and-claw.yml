@@ -1,0 +1,175 @@
+---
+name: tooth and claw
+level: 1
+rarity: common
+type: ancestry
+traits:
+- awakened-animal
+description: You've become adept with your born weapons. Choose a second animal attack
+  appropriate to your animal type and heritage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: An attack that doesn't fit your animal type, or that you already
+  have, is not left out.
+foundryID: hLJgvbq1uJwMMl0C
+rules:
+- key: choice-second-unarmed-attack
+  choice:
+    name: $.feats.tooth-and-claw.unarmed-attack
+    label: Second Animal Attack
+    type: core/string
+    cases:
+    - key: antler
+      value: antler
+      effects:
+      - key: unarmed-attack-antler
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: antler}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: beak
+      value: beak
+      effects:
+      - key: unarmed-attack-beak
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: beak}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: claw
+      value: claw
+      effects:
+      - key: unarmed-attack-claw
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: slashing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: claw}
+              traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+    - key: fangs
+      value: fangs
+      effects:
+      - key: unarmed-attack-fangs
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: fangs}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: fist
+      value: fist
+      effects:
+      - key: unarmed-attack-fist
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: fist}
+              traits: {type: core/trait-list, value: [agile, finesse, nonlethal, unarmed]}
+    - key: horn
+      value: horn
+      effects:
+      - key: unarmed-attack-horn
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: horn}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: jaws
+      value: jaws
+      effects:
+      - key: unarmed-attack-jaws
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: jaws}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: tail
+      value: tail
+      effects:
+      - key: unarmed-attack-tail
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: tail}
+              traits: {type: core/trait-list, value: [finesse, trip, unarmed]}
+    - key: talon
+      value: talon
+      effects:
+      - key: unarmed-attack-talon
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: talon}
+              traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+    - key: tongue
+      value: tongue
+      effects:
+      - key: unarmed-attack-tongue
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: tongue}
+              traits: {type: core/trait-list, value: [finesse, unarmed]}
+    - key: wing
+      value: wing
+      effects:
+      - key: unarmed-attack-wing
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: wing}
+              traits: {type: core/trait-list, value: [agile, finesse, unarmed]}

@@ -1,0 +1,50 @@
+---
+name: electrogenesis
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- electricity
+- primal
+prerequisites:
+- text: Wild Mimic Dedication
+  has: '@archetype.wild-mimic.feats.wild-mimic-dedication'
+- text: you have seen a creature deal electricity damage with an unarmed Strike or
+    have identified a creature capable of dealing electricity damage with an unarmed
+    Strike in combat
+  unsupported: Unsupported prerequisite for source 20JPwspLZ0r28Jnf "you have seen
+    a creature deal electricity damage with an unarmed Strike or have identified a
+    creature capable of dealing electricity damage with an unarmed Strike in combat".
+  diagnostic: true
+action:
+  count: two_actions
+  criticalFailure: The creature is [Clumsy 3](omen://condition/clumsy?source=paizo-pathfinder-player-core)
+    for 1 round.
+  criticalSuccess: The creature is unaffected.
+  failure: The creature is [Clumsy 2](omen://condition/clumsy?source=paizo-pathfinder-player-core)
+    for 1 round.
+  frequency: once per 10 minutes
+  success: The creature is [Clumsy 1](omen://condition/clumsy?source=paizo-pathfinder-player-core)
+    for 1 round.
+description: Some animals and beasts have electric organs in their body that they
+  can use to jolt their prey. You may not have the requisite physiology to do the
+  same, but a touch of primal magic can achieve the same effect. Make a melee unarmed
+  Strike against a creature. If the Strike hits, it deals an additional 1d12 electricity
+  damage, and the creature must make a Fortitude save against the higher of your class
+  DC or spell DC.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 20JPwspLZ0r28Jnf
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: If the Strike hits, it deals an additional 1d12 electricity damage, and
+      the creature must make a Fortitude save against the higher of your class DC
+      or spell DC, becoming clumsy 1 on a success, clumsy 2 on a failure, or clumsy
+      3 on a critical failure for 1 round.
+    when: Electrogenesis

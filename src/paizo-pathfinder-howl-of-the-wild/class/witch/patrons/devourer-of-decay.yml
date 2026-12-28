@@ -1,0 +1,82 @@
+---
+name: devourer of decay
+level: 1
+traits:
+- witch
+description: 'Your patron appeared at the end or near the end of a life, flickering
+  in feverish visions or glinting mysteriously in the eyes of waiting scavengers.
+  Although horrifying to many, decay creates the resources needed for new life. This
+  fate awaits you and possibly even your patron, whether they''re a towering arboreal,
+  a subterranean fungus creature, or one of the psychopomps that shepherds the entire
+  process along.
+
+  **Spell List** primal
+
+  **Patron Skill** Nature
+
+  **Lesson of the Hungry Scavenger** Your patron teaches ways to convert death into
+  new life. You gain the [Scrounger''s Glee](omen://spell/scroungers-glee) hex cantrip,
+  and your familiar learns [Enfeeble](omen://spell/enfeeble?source=paizo-pathfinder-player-core).
+
+  **Familiar of Parasitic Might** Your familiar appears gaunt and malnourished or
+  otherwise on the brink of death, even though it''s quite healthy. When you Cast
+  or Sustain a hex, your familiar can draw on the waning strength of another to sustain
+  itself. One creature within 15 feet of your familiar with less than half of its
+  maximum Hit Points becomes [Sickened 1](omen://condition/sickened?source=paizo-pathfinder-player-core)
+  unless it succeeds at a Fortitude saving throw against your spell DC.'
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.scroungers-glee'
+- grant: known
+  spell: '@spell.enfeeble?source=paizo-pathfinder-player-core'
+mechanicsScope: builder
+foundryID: T9wA833bzZVlB3Lo
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: intelligence
+- key: scroungers-glee-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.scroungers-glee'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: enfeeble-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.enfeeble?source=paizo-pathfinder-player-core']
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: primal
+    attribute: intelligence
+- key: nature-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: nature
+    rank: trained
