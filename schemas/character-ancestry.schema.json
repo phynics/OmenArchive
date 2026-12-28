@@ -151,7 +151,8 @@
       "x-omen-ownership": "archive",
       "description": "A character without its ancestry can't be built, so it is never disabled.",
       "$ref": "utility-types/status.schema.json",
-      "properties": { "state": { "enum": ["unconfirmed", "deprecated"] } }
+      "if": { "required": ["state"] },
+      "then": { "properties": { "state": { "enum": ["unconfirmed", "deprecated"] } } }
     },
     "facts": {
       "type": "object",

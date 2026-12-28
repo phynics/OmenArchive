@@ -115,55 +115,117 @@
             },
             "material": {
               "description": "A precious material that is put on another item. The one put on a shield states the Hardness and Hit Points it gives, and base when it fits only one shield. Armor adjustments are added to the armor's own numbers: a penalty is negative, so 5 makes a Speed penalty of -5 or -10 smaller. No result passes 0.",
-              "oneOf": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "onto": { "const": "weapon" },
-                    "type": { "$ref": "#/$defs/materialType" },
-                    "grade": { "$ref": "#/$defs/materialGrade" }
-                  },
-                  "required": ["onto", "type", "grade"],
-                  "additionalProperties": false
+              "type": "object",
+              "properties": {
+                "onto": {
+                  "type": "string",
+                  "enum": [
+                    "weapon",
+                    "armor",
+                    "shield"
+                  ]
                 },
-                {
+                "base": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "description": "The name of the one shield it fits, as that record's name spells it."
+                },
+                "type": {
+                  "$ref": "#/$defs/materialType"
+                },
+                "grade": {
+                  "$ref": "#/$defs/materialGrade"
+                },
+                "hardness": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "hitPoints": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "adjustments": {
                   "type": "object",
+                  "minProperties": 1,
                   "properties": {
-                    "onto": { "const": "armor" },
-                    "type": { "$ref": "#/$defs/materialType" },
-                    "grade": { "$ref": "#/$defs/materialGrade" },
-                    "adjustments": {
-                      "type": "object",
-                      "minProperties": 1,
-                      "properties": {
-                        "strength": { "type": "integer", "minimum": -20, "maximum": 20, "not": { "const": 0 } },
-                        "speedPenalty": { "type": "integer", "minimum": -100, "maximum": 100, "not": { "const": 0 } }
-                      },
-                      "additionalProperties": false
+                    "strength": {
+                      "type": "integer",
+                      "minimum": -20,
+                      "maximum": 20,
+                      "not": {
+                        "const": 0
+                      }
+                    },
+                    "speedPenalty": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "not": {
+                        "const": 0
+                      }
                     }
                   },
-                  "required": ["onto", "type", "grade"],
                   "additionalProperties": false
+                }
+              },
+              "required": [
+                "onto",
+                "type",
+                "grade"
+              ],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "onto"
+                    ],
+                    "properties": {
+                      "onto": {
+                        "const": "shield"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "hardness",
+                      "hitPoints"
+                    ]
+                  },
+                  "else": {
+                    "properties": {
+                      "base": false,
+                      "hardness": false,
+                      "hitPoints": false
+                    }
+                  }
                 },
                 {
-                  "type": "object",
-                  "properties": {
-                    "onto": { "const": "shield" },
-                    "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the one shield it fits, as that record's name spells it." },
-                    "type": { "$ref": "#/$defs/materialType" },
-                    "grade": { "$ref": "#/$defs/materialGrade" },
-                    "hardness": { "type": "integer", "minimum": 1, "maximum": 100 },
-                    "hitPoints": { "type": "integer", "minimum": 1, "maximum": 1000 }
+                  "if": {
+                    "required": [
+                      "onto"
+                    ],
+                    "properties": {
+                      "onto": {
+                        "const": "armor"
+                      }
+                    }
                   },
-                  "required": ["onto", "type", "grade", "hardness", "hitPoints"],
-                  "additionalProperties": false
+                  "else": {
+                    "properties": {
+                      "adjustments": false
+                    }
+                  }
                 }
               ]
             }
           },
           "oneOf": [
             { "required": ["rune"] },
-            { "required": ["material"], "properties": { "base": false } }
+            { "required": ["material"], "not": { "required": ["base"] } }
           ],
           "additionalProperties": false
         },
