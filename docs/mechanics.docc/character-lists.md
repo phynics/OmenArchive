@@ -83,3 +83,7 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 | `$.languages.picks` | `int` | `core` |
 | `$.languages.granted` | `language` | `core` |
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`), `when` (`string`, optional) | `core` |
+| `$.class.withheld-features` | any record under `omen://class` | `core` |
+| `$.class.withheld-skills` | `skill` | `core` |
+| `$.class.withheld-armor` | `armor-designation` | `core` |
+| `$.class.additional-skills` | `int` | `core` |

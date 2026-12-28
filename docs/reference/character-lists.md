@@ -35,6 +35,31 @@ A labeled list can appear under Reference in Play. Set `display` to `items` to s
 
 **Engine lists.** A mechanics module declares lists for the engine in its descriptor (`lists`), such as `$.ancestry.feat-ancestries`. Rules add to and read them like any other; no record declares them.
 
+A list with the access `class-option-write` changes the class before it gives anything. Only an option of a class at 1st level (`class/{class}/{list}/{slug}.yml`) adds to it, with a rule that has no `level`, `prerequisites` or `forEach`; a check refuses any other. A class archetype uses these lists to take away what its class gives:
+
+| List | An item is |
+|------|------------|
+| `$.class.withheld-features` | a feature of the class that the character doesn't get, at any level |
+| `$.class.withheld-skills` | a starting skill that the class doesn't train |
+| `$.class.withheld-armor` | a category of armor that the class gives no rank in, at 1st level or later |
+| `$.class.additional-skills` | a number added to the class's additional skills, negative to take some away |
+
+<!-- docs-check: not a whole example — two rules on their own -->
+```yaml
+- key: no-arcane-thesis
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.wizard.features.arcane-thesis'}
+- key: no-heavy-armor
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-armor
+    value: {type: core/armor-designation, literal: {kind: type, armorKind: heavy}}
+```
+
+A withheld feature's own rules don't run, and a prerequisite that names it isn't met.
+
 ## Adding to a list
 
 `core/add-to-list` adds one item. `list` is a list path and `value` is one item: a question's answer, or a value written with its type.

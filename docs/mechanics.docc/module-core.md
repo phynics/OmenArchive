@@ -18,6 +18,10 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.languages.picks` | `int` | Language picks |
 | `$.languages.granted` | `language` | Granted languages |
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `traits` (`trait-list`), `when` (`string`, optional) | Unarmed attacks |
+| `$.class.withheld-features` | any record under `omen://class` | Withheld class features |
+| `$.class.withheld-skills` | `skill` | Withheld class skills |
+| `$.class.withheld-armor` | `armor-designation` | Withheld class armor |
+| `$.class.additional-skills` | `int` | Additional class skills |
 
 ## Reads
 
