@@ -5,6 +5,22 @@
   "type": "object",
   "properties": {
     "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "foundryID": {
+      "type": "string",
+      "description": "The source system's stable record identifier. Left out for a record written by hand.",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "rarity": {
+      "description": "Left out when common.",
+      "$ref": "utility-types/rarity.schema.json"
+    },
+    "traits": {
+      "type": "array",
+      "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" },
+      "description": "The companion's traits. A companion with traits is a creature; one without is a stage, which changes a creature already there.",
+      "default": []
+    },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
     "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "facts": {
@@ -20,8 +36,42 @@
           "type": ["integer", "boolean", "string"]
         }
       }
+    },
+    "rules": {
+      "x-omen-ownership": "archive",
+      "type": "array",
+      "items": {
+        "$ref": "utility-types/rules.schema.json#/$defs/rule"
+      },
+      "default": []
+    },
+    "mechanicsScope": {
+      "x-omen-ownership": "archive",
+      "type": "string",
+      "enum": [
+        "builder",
+        "encounter",
+        "mixed"
+      ]
+    },
+    "unsupportedReason": {
+      "x-omen-ownership": "archive",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "unsupportedCategory": {
+      "x-omen-ownership": "archive",
+      "description": "What the unapplied rules cost a player: numbers (a bonus, Speed, proficiency rank or skill is wrong or missing), choice (a choice the book allows can't be made), benefit (a benefit the book grants is not applied), text (the rule is in the description and the player applies it) or scope (a table or encounter concern a builder doesn't need). Required with unsupportedReason; the reason says what is missing in words. From format 6.",
+      "type": "string",
+      "enum": ["numbers", "choice", "benefit", "text", "scope"]
     }
   },
   "required": ["name", "description"],
+  "allOf": [
+    {
+      "$ref": "utility-types/mechanics-support.schema.json"
+    }
+  ],
   "additionalProperties": false
 }
