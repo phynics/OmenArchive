@@ -20,6 +20,7 @@ Detailed technical specifications are divided into focused topic guides:
 | [**Family Conventions**](docs/reference/family-conventions.md) | Structural schemas, directory locations, and examples for all 13 content families. |
 | [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties reading the archive's YAML without Swift. |
 | [**Converter Ownership**](docs/converter-ownership.md) | Field ownership during upstream refreshes (`"x-omen-ownership": "archive"`). |
+| [**Moving From Format 7 to Format 8**](docs/migrations/format-8.md) | What format 8 adds. |
 | [**Moving From Format 6 to Format 7**](docs/migrations/format-7.md) | What a reader of format 6 must change. |
 | [**Moving From Format 5 to Format 6**](docs/migrations/format-6.md) | What a reader of format 5 must change, and what moved. |
 

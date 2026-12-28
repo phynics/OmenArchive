@@ -2,8 +2,8 @@
 
 This note is for a person or a tool that reads archive format 6 and must read format 7. It lists every
 change to the schemas and to the core mechanics descriptor. The reference pages describe the current
-format; this page says what a format 6 reader must change. The format 6 schemas stay in
-[format-6-schemas](format-6-schemas/) for one release, so you can compare the two.
+format; this page says what a format 6 reader must change. The format 7 schemas are in
+[format-7-schemas](format-7-schemas/), and the format 6 schemas are in the repository's history.
 
 ## What Format 7 Is
 

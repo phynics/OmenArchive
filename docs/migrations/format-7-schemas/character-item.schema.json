@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phynics/OmenArchive/refs/heads/main/schemas/character-item.schema.json",
+  "title": "Character Item",
+  "description": "Canonical equipment record. The type discriminator selects one subtype payload while physical fields stay shared.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "attribution": { "$ref": "utility-types/attribution.schema.json" },
+    "foundryID": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "apex": {
+      "$ref": "utility-types/attribute.schema.json",
+      "description": "The attribute an apex item raises while it is invested."
+    },
+    "formulaFamily": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "The alchemical formula the item is made from: each grade of an item shares one family. Matching is exact."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["equipment", "weapon", "armor", "shield", "consumable", "container", "treasure", "kit"]
+    },
+    "level": { "type": "integer", "minimum": 0, "maximum": 30 },
+    "rarity": { "$ref": "utility-types/rarity.schema.json" },
+    "traits": { "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" } },
+    "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "physical": {
+      "type": "object",
+      "properties": {
+        "bulk": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "price": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "quantity": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1, "description": "How many one purchase gives. Left out when it is 1." },
+        "hardness": { "type": "integer", "minimum": 1, "maximum": 100, "description": "Only on an item that isn't a shield, which states it in its details." },
+        "hitPoints": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "Only on an item that isn't a shield, which states them in its details." },
+        "usage": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "How the item is held, worn or attached: a term of the item-usage vocabulary." },
+        "size": { "type": "string", "enum": ["tiny", "small", "medium", "large", "huge", "gargantuan"], "default": "medium", "description": "Left out when it is medium." }
+      },
+      "additionalProperties": false
+    },
+    "details": {
+      "type": "object",
+      "description": "One block, named by the item's type. Equipment, treasure and a kit leave details out when their block would say nothing.",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "equipment": {
+          "type": "object",
+          "properties": {
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the property rune this one is a stronger version of, when an item holds only one of the two." },
+            "rune": {
+              "description": "What the item is as a rune: the kind of item it is etched onto and, for a fundamental rune, its rank. A property rune states only what it goes on.",
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "enum": ["weapon", "armor", "shield"] }
+                  },
+                  "required": ["onto"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "enum": ["weapon", "armor"] },
+                    "potency": { "type": "integer", "minimum": 1, "maximum": 4 }
+                  },
+                  "required": ["onto", "potency"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "weapon" },
+                    "striking": { "type": "integer", "minimum": 1, "maximum": 4 }
+                  },
+                  "required": ["onto", "striking"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "armor" },
+                    "resilient": { "type": "integer", "minimum": 1, "maximum": 4 }
+                  },
+                  "required": ["onto", "resilient"],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "onto": { "const": "shield" },
+                    "reinforcing": { "type": "integer", "minimum": 1, "maximum": 6 },
+                    "hardness": { "$ref": "#/$defs/runeGain" },
+                    "hitPoints": { "$ref": "#/$defs/runeGain" }
+                  },
+                  "required": ["onto", "reinforcing", "hardness", "hitPoints"],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": ["rune"],
+          "additionalProperties": false
+        },
+        "weapon": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "category": { "type": "string", "enum": ["unarmed", "simple", "martial", "advanced"] },
+            "group": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "A term of the weapon-group vocabulary, other than any." },
+            "damage": { "$ref": "#/$defs/damage" },
+            "range": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "reload": { "type": "string", "pattern": "^[0-9]+$" },
+            "bonus": { "type": "integer", "minimum": 1, "maximum": 100, "description": "The item bonus to the weapon's attack rolls." },
+            "splash": { "type": "integer", "minimum": 1, "maximum": 100, "description": "The splash damage, of the type of its damage." },
+            "persistent": { "$ref": "#/$defs/damage", "description": "The persistent damage: an amount and a term of the damage-type vocabulary." },
+            "runes": {
+              "type": "object",
+              "description": "The runes built into the item. An ordinary item has none.",
+              "minProperties": 1,
+              "properties": {
+                "potency": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "striking": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "property": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "pattern": "^@item\\.[a-z0-9]+(?:-[a-z0-9]+)*(?:\\?source=[a-z0-9]+(?:-[a-z0-9]+)*)?$" },
+                  "description": "The property runes, each a reference to its record."
+                }
+              },
+              "additionalProperties": false
+            },
+            "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
+          },
+          "additionalProperties": false
+        },
+        "armor": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "category": { "type": "string", "enum": ["unarmored", "light", "medium", "heavy", "light-barding", "heavy-barding"] },
+            "group": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "A term of the armor-group vocabulary." },
+            "acBonus": { "type": "integer" },
+            "dexterityCap": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "checkPenalty": { "type": "integer" },
+            "speedPenalty": { "type": "integer" },
+            "strength": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "runes": {
+              "type": "object",
+              "description": "The runes built into the item. An ordinary item has none.",
+              "minProperties": 1,
+              "properties": {
+                "potency": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "resilient": { "type": "integer", "minimum": 1, "maximum": 4 },
+                "property": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "pattern": "^@item\\.[a-z0-9]+(?:-[a-z0-9]+)*(?:\\?source=[a-z0-9]+(?:-[a-z0-9]+)*)?$" },
+                  "description": "The property runes, each a reference to its record."
+                }
+              },
+              "additionalProperties": false
+            },
+            "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
+          },
+          "additionalProperties": false
+        },
+        "shield": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "base": { "type": "string", "minLength": 1, "pattern": "\\S", "description": "The name of the item this one is built on, as that record's name spells it. Left out on a base item." },
+            "acBonus": { "type": "integer" },
+            "hardness": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "hitPoints": { "type": "integer", "minimum": 0, "maximum": 1000 },
+            "speedPenalty": { "type": "integer" },
+            "runes": {
+              "type": "object",
+              "description": "The runes built into the item. An ordinary item has none.",
+              "minProperties": 1,
+              "properties": {
+                "reinforcing": { "type": "integer", "minimum": 1, "maximum": 6 }
+              },
+              "additionalProperties": false
+            },
+            "specific": { "const": true, "description": "The item is a specific item: it keeps the property runes the book gives it, and takes no others." }
+          },
+          "additionalProperties": false
+        },
+        "consumable": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "category": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "activation": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "uses": { "type": "integer", "minimum": 0, "maximum": 1000 }
+          },
+          "additionalProperties": false
+        },
+        "container": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "capacity": { "type": "string", "minLength": 1, "pattern": "\\S" },
+            "bulkReduction": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "additionalProperties": false
+        },
+        "treasure": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "category": { "type": "string", "minLength": 1, "pattern": "\\S" }
+          },
+          "additionalProperties": false
+        },
+        "kit": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "contents": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "pattern": "\\S" }, "description": "The names of the items in the kit." }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "x-omen-ownership": "archive",
+      "type": "array",
+      "items": { "$ref": "utility-types/rules.schema.json#/$defs/rule" },
+      "default": []
+    },
+    "mechanicsScope": {
+      "x-omen-ownership": "archive",
+      "type": "string",
+      "enum": ["builder", "encounter", "mixed"]
+    },
+    "unsupportedReason": {
+      "x-omen-ownership": "archive",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "facts": {
+      "type": "object",
+      "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": ["integer", "boolean", "string", "array"],
+        "items": {
+          "type": ["integer", "boolean", "string"]
+        }
+      }
+    },
+    "unsupportedCategory": {
+      "x-omen-ownership": "archive",
+      "description": "What the unapplied rules cost a player: numbers (a bonus, Speed, proficiency rank or skill is wrong or missing), choice (a choice the book allows can't be made), benefit (a benefit the book grants is not applied), text (the rule is in the description and the player applies it) or scope (a table or encounter concern a builder doesn't need). Required with unsupportedReason; the reason says what is missing in words. From format 6.",
+      "type": "string",
+      "enum": ["numbers", "choice", "benefit", "text", "scope"]
+    }
+  },
+  "required": ["name", "type", "level", "rarity", "physical"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "utility-types/mechanics-support.schema.json"
+    },
+    {
+      "if": { "properties": { "type": { "const": "weapon" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["weapon"] } }, "required": ["details"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "armor" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["armor"] } }, "required": ["details"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "shield" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["shield"] } }, "required": ["details"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "consumable" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["consumable"] } }, "required": ["details"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "container" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["container"] } }, "required": ["details"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "treasure" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["treasure"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "kit" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["kit"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "equipment" } }, "required": ["type"] },
+      "then": { "properties": { "details": { "required": ["equipment"] } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "shield" } }, "required": ["type"] },
+      "then": { "properties": { "physical": { "properties": { "hardness": false, "hitPoints": false } } } }
+    }
+  ],
+  "$defs": {
+    "runeGain": {
+      "type": "object",
+      "description": "What a reinforcing rune adds to a shield, and the most the shield can then have.",
+      "properties": {
+        "add": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "most": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      },
+      "required": ["add", "most"],
+      "additionalProperties": false
+    },
+    "damage": {
+      "type": "string",
+      "pattern": "^([0-9]+(d(4|6|8|10|12))?) [a-z-]+$",
+      "description": "An amount and its type, a term of the damage-type vocabulary."
+    }
+  }
+}

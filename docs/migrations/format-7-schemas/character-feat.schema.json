@@ -8,12 +8,14 @@
     "foundryID": {
       "type": "string",
       "minLength": 1,
+      "pattern": "\\S",
       "description": "Stable source-system identifier retained for import diagnostics"
     },
     "name": {
       "type": "string",
       "description": "Name of the feat",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
     "type": {
@@ -23,41 +25,28 @@
     },
     "level": {
       "type": "integer",
-      "minimum": 1,
+      "minimum": 0,
       "maximum": 20
-    },
-    "alternateLevels": {
-      "type": "object",
-      "patternProperties": {
-        "^.*$": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 20
-        }
-      },
-      "additionalProperties": false
     },
     "rarity": {
       "$ref": "utility-types/rarity.schema.json"
     },
     "traits": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "minLength": 1
-      },
+      "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" },
       "default": []
     },
     "description": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "prerequisites": {
       "type": "array",
       "description": "One list per feat: each prerequisite's text and, next to it, its typed form. A bare string is text with no typed form.",
       "items": {
         "oneOf": [
-          { "type": "string", "minLength": 1 },
+          { "type": "string", "minLength": 1, "pattern": "\\S" },
           { "$ref": "utility-types/rules.schema.json#/$defs/prerequisiteEntry" }
         ]
       },
@@ -67,13 +56,15 @@
       "oneOf": [
         {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "\\S"
         },
         {
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "minItems": 1
         }
@@ -81,7 +72,8 @@
     },
     "specialText": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "repeatPolicy": {
       "type": "object",
@@ -134,14 +126,15 @@
     "unsupportedReason": {
       "x-omen-ownership": "archive",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "facts": {
       "type": "object",
       "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
       "minProperties": 1,
       "propertyNames": {
-        "pattern": "^[a-z][A-Za-z0-9]*(?:-[a-z0-9][A-Za-z0-9]*)*$"
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": ["integer", "boolean", "string", "array"],

@@ -5,7 +5,8 @@
   "properties": {
     "name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "attribution": { "$ref": "utility-types/attribution.schema.json" },
     "rarity": {
@@ -13,7 +14,8 @@
     },
     "description": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "keyAttribute": {
       "oneOf": [
@@ -41,7 +43,38 @@
       "$ref": "utility-types/proficiency-block.schema.json"
     },
     "weaponProficiency": {
-      "$ref": "utility-types/proficiency-block.schema.json"
+      "type": "object",
+      "description": "The class's weapon ranks: the four categories, and any further weapons by filter",
+      "properties": {
+        "unarmed": { "$ref": "utility-types/proficiency-rank.schema.json" },
+        "simple": { "$ref": "utility-types/proficiency-rank.schema.json" },
+        "martial": { "$ref": "utility-types/proficiency-rank.schema.json" },
+        "advanced": { "$ref": "utility-types/proficiency-rank.schema.json" },
+        "other": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "weapons": {
+                "type": "object",
+                "description": "A category, a weapon group, or a group within a category; a part left out is any, so a group alone includes its advanced weapons",
+                "properties": {
+                  "category": { "type": "string", "enum": ["unarmed", "simple", "martial", "advanced", "any", "any-non-advanced"] },
+                  "group": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "description": "A term of the weapon-group vocabulary" }
+                },
+                "additionalProperties": false,
+                "minProperties": 1
+              },
+              "rank": { "$ref": "utility-types/proficiency-rank.schema.json" }
+            },
+            "required": ["weapons", "rank"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
     },
     "savingThrowProficiency": {
       "$ref": "utility-types/saving-throw-proficiency.schema.json"
@@ -85,7 +118,8 @@
     "unsupportedReason": {
       "x-omen-ownership": "archive",
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "perceptionProficiency": {
       "$ref": "utility-types/proficiency-rank.schema.json"
@@ -95,7 +129,7 @@
       "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
       "minProperties": 1,
       "propertyNames": {
-        "pattern": "^[a-z][A-Za-z0-9]*(?:-[a-z0-9][A-Za-z0-9]*)*$"
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": ["integer", "boolean", "string", "array"],

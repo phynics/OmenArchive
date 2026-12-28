@@ -27,7 +27,7 @@ The format and structural contract of the archive are governed by `schemas/archi
 
 ```json
 {
-  "version": 7
+  "version": 8
 }
 ```
 

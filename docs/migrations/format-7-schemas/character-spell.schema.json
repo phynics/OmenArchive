@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/phynics/OmenArchive/refs/heads/main/schemas/character-spell.schema.json",
+  "title": "Character Spell",
+  "description": "Source-independent spell contract for ordinary, cantrip, focus, and ritual spells.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "attribution": { "$ref": "utility-types/attribution.schema.json" },
+    "foundryID": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "rank": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "category": { "type": "string", "enum": ["spell", "cantrip", "focus", "ritual"] },
+    "traditions": { "type": "array", "items": { "type": "string", "enum": ["arcane", "divine", "occult", "primal"] } },
+    "rarity": { "$ref": "utility-types/rarity.schema.json" },
+    "traits": { "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/traitWord" } },
+    "description": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "action": {
+      "description": "How the spell is cast: its action count, and any trigger, frequency or degrees of success stated outside the description. A spell's requirements are the record's own `requirements`.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "string",
+          "enum": ["one_action", "two_actions", "three_actions", "one_to_two_actions", "one_to_three_actions", "two_to_three_actions", "reaction", "free_action"]
+        },
+        "trigger": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "frequency": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "criticalSuccess": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "success": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "failure": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "criticalFailure": { "type": "string", "minLength": 1, "pattern": "\\S" }
+      },
+      "additionalProperties": false
+    },
+    "defense": {
+      "type": "object",
+      "properties": {
+        "passive": {
+          "description": "The DC the caster rolls against.",
+          "type": "string",
+          "enum": ["ac", "fortitude-dc", "reflex-dc", "will-dc"]
+        },
+        "save": { "type": "string", "enum": ["fortitude", "reflex", "will"] },
+        "basic": { "type": "boolean" },
+        "counteraction": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "damage": {
+      "description": "The spell's damage and healing, part by part. `heightened` is what each interval of `heightening` adds to the part.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "formula": { "$ref": "#/$defs/damageFormula" },
+          "type": { "$ref": "#/$defs/damageType" },
+          "category": { "$ref": "#/$defs/damageCategory" },
+          "kinds": { "$ref": "#/$defs/damageKinds" },
+          "heightened": { "type": "string", "minLength": 1, "pattern": "\\S" }
+        },
+        "required": ["formula", "type"],
+        "additionalProperties": false
+      }
+    },
+    "time": {
+      "description": "How long the spell takes to cast (`10 minutes`), when `action.count` doesn't say it.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "heightening": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["fixed", "interval"] },
+        "interval": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "levels": {
+          "type": "object",
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "object",
+              "properties": {
+                "range": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                "target": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                "area": { "type": "string", "minLength": 1, "pattern": "\\S" },
+                "damage": {
+                  "description": "The spell's whole damage at this rank, in place of the record's list.",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "formula": { "$ref": "#/$defs/damageFormula" },
+                      "type": { "$ref": "#/$defs/damageType" },
+                      "category": { "$ref": "#/$defs/damageCategory" },
+                      "kinds": { "$ref": "#/$defs/damageKinds" }
+                    },
+                    "required": ["formula", "type"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "range": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "target": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "area": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "duration": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "cost": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "requirements": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "mechanicsScope": {
+    "x-omen-ownership": "archive", "type": "string", "enum": ["builder", "encounter", "mixed"] },
+    "unsupportedReason": {
+  "x-omen-ownership": "archive", "type": "string", "minLength": 1, "pattern": "\\S" },
+    "facts": {
+      "type": "object",
+      "description": "The facts the record states about itself, which a rule can read: a name to a whole number, a flag, a term of a vocabulary, a reference to a record (omen://), or a list of these. The publication declares each fact for the record's collection in its facts; the archive check holds a value to its declaration.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": ["integer", "boolean", "string", "array"],
+        "items": {
+          "type": ["integer", "boolean", "string"]
+        }
+      }
+    },
+    "unsupportedCategory": {
+      "x-omen-ownership": "archive",
+      "description": "What the unapplied rules cost a player: numbers (a bonus, Speed, proficiency rank or skill is wrong or missing), choice (a choice the book allows can't be made), benefit (a benefit the book grants is not applied), text (the rule is in the description and the player applies it) or scope (a table or encounter concern a builder doesn't need). Required with unsupportedReason; the reason says what is missing in words. From format 6.",
+      "type": "string",
+      "enum": ["numbers", "choice", "benefit", "text", "scope"]
+    }
+  },
+  "required": ["name", "rank", "category", "rarity", "description"],
+  "additionalProperties": false,
+  "not": {
+    "properties": { "action": { "required": ["count"] } },
+    "required": ["action", "time"]
+  },
+  "$defs": {
+    "damageFormula": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "damageType": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "damageCategory": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "damageKinds": {
+      "description": "What the part does. Left out, it is `[damage]`.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["damage", "healing"] }
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "utility-types/mechanics-support.schema.json"
+    }
+  ]
+}
