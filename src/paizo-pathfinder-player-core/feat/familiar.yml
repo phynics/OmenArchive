@@ -16,6 +16,16 @@ description: '**Sorcerer** An animal serves you and assists your spellcasting.
 mechanicsScope: builder
 foundryID: bcxIg7wi8ZAhvhOD
 rules:
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: pet-feat
   effect: core/add-feat@3
   inputs:

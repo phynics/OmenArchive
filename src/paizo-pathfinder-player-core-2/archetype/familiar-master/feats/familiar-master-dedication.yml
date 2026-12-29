@@ -17,6 +17,11 @@ description: 'You have forged a mystical bond with a creature. This might have i
 mechanicsScope: builder
 foundryID: 4zaU3GlTGMNqLFS8
 rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: familiar-abilities
   effect: core/declare-list@2
   inputs:
@@ -38,12 +43,8 @@ rules:
   asked: on-gain
   effect: core/add-feat@3
   prerequisites:
-  - anyOf:
-    - has: '@class.witch.features.familiar-witch?source=paizo-pathfinder-player-core'
-    - has: '@feat.familiar?source=paizo-pathfinder-player-core'
-    - has: '@feat.leshy-familiar?source=paizo-pathfinder-player-core'
-    - has: '@feat.rat-familiar'
-    - has: '@feat.hyena-familiar'
-    - has: '@feat.alchemical-familiar'
+  - hasChoice:
+      name: $.companions.kinds
+      contains: familiar
   inputs:
     feat: '@feat.enhanced-familiar?source=paizo-pathfinder-player-core'

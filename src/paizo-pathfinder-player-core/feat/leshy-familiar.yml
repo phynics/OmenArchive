@@ -17,6 +17,11 @@ description: You call a minor spirit of nature into a plant body, creating a les
 mechanicsScope: builder
 foundryID: 7y1BCJLrdk9mKXlc
 rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: pet-feat
   effect: core/add-feat@3
   inputs:

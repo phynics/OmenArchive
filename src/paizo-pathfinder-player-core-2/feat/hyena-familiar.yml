@@ -11,6 +11,11 @@ description: Hyenas serve kholo as pets and trackers. Some kholos, such as yours
 mechanicsScope: builder
 foundryID: 5vipJDU5hGs0SejD
 rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: familiar-abilities
   effect: core/declare-list@2
   inputs:

@@ -11,6 +11,11 @@ description: You build a rapport with an animal, which becomes magically bonded 
 mechanicsScope: builder
 foundryID: ED58GzldWb82yc2q
 rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: pet-feat
   effect: core/add-feat@3
   inputs:

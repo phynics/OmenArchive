@@ -76,7 +76,7 @@ The prerequisites of a rule are judged at each level, so a feat taken at level 6
 - key: enhanced-familiar-feat
   asked: on-gain
   prerequisites:
-  - has: '@feat.pet'
+  - hasChoice: {name: $.companions.kinds, contains: familiar}
   effect: core/add-feat@3
   inputs: {feat: '@feat.enhanced-familiar'}
 ```
@@ -203,6 +203,10 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   the player says so. `craftable` is a filter (`{any: [{trait: oil}, {trait: potion}]}`) for the items a use can make.
   `$.spellcasting.proficiency` reads the character's one spell attack and spell DC rank, which an expression compares with a
   rank word: Cauldron's maximum is `(add 1 (gte $.spellcasting.proficiency master) (gte $.spellcasting.proficiency legendary))`.
+  Rules with one pool `name` make one pool, and the later rule replaces the first. When several records add to a pool, each
+  adds names to a list and the rule in each counts them, as the records that give versatile vials do with `$.alchemy.vials`.
+- **What a character has a kind of.** A record that gives a familiar adds `familiar` to the list `$.companions.kinds`, and a
+  condition reads it: `hasChoice: {name: $.companions.kinds, contains: familiar}`.
 - **A heritage's hit points are a field.** A heritage that gives hit points in place of its ancestry's writes
   `hitPoints: 10`; the effect that set them is gone.
 - **Hit points are one effect.** `add-hit-points {amount}` takes a number or an expression, worked out for the level
