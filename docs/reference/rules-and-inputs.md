@@ -81,8 +81,13 @@ The prerequisites of a rule are judged at each level, so a feat taken at level 6
   inputs: {feat: '@feat.enhanced-familiar'}
 ```
 
-The levels below count, and so do the player's other picks at this level and the class's features of this level. What the
-record gives itself doesn't count, and neither does what another rule gives at the same level.
+Everything the character has at that level without the record counts: the levels below, the player's other picks, and
+what other records give at the same level, in any order. What the record itself gives at that level doesn't count, also
+through a feat it grants. So a background that gives a sense can ask `hasSense` for the same sense.
+
+Two records gained at the same level can ask about each other's gifts. Each is judged with the other in place, so both
+conditions can hold. When both can't hold, as with two records that each train a skill `not` yet trained, one record
+counts as gained first. Which one follows from the records' IDs, not from the order of the picks.
 
 Such a rule can say `not`, because nothing gained later changes the answer. `not` never holds an `unsupported`. On a
 question, the condition decides whether the question is asked at all. The key needs `prerequisites`. It is refused with

@@ -157,7 +157,7 @@ A question's case holds no condition, so an option offered only at some ranks go
     - {key: diplomacy, value: diplomacy}
 ```
 
-The rank read is the rank the character holds as the level begins, plus the skill increases the player chose for that level, so the options don't depend on the order of the level's rules (see [expressions](expressions.md#ranks)).
+The rank read is the rank the character holds as the level begins, plus the skill increases the player chose for that level, so the options don't depend on the order of the level's rules (see [expressions](expressions.md#ranks)). A rule with [`asked: on-gain`](rules-and-inputs.md#conditions-judged-once) also counts the ranks that other records give at that level: use it when the text says "if you were already trained".
 
 ## Reading a list
 
