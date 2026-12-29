@@ -1,0 +1,33 @@
+---
+name: repositioning block
+level: 8
+rarity: common
+type: class
+traits:
+- guardian
+prerequisites:
+- text: Shield Block
+  has: '@feat.shield-block?source=paizo-pathfinder-player-core'
+action:
+  count: free_action
+  trigger: You used [Shield Block](omen://feat/shield-block?source=paizo-pathfinder-player-core)
+    to prevent damage from an adjacent creature's attack.
+description: As you absorb a blow from an enemy, you can use their attack's momentum
+  against them. Attempt to [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core)
+  the creature whose attack you used Shield Block against. You don't need to have
+  a hand free to do so. You gain a +1 item bonus to the Athletics check if your shield
+  is at least 4th level, a +2 item bonus if your shield is at least 10th level, and
+  a +3 item bonus if your shield is at least 16th level.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its item bonus depends on your shield's level, so it is a note
+  on Athletics checks.
+foundryID: vw93yCHEmxutFO8h
+rules:
+- key: shield-level-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: You gain a +1 item bonus if your shield is at least 4th level, +2 if it
+      is at least 10th level, and +3 if it is at least 16th level.
+    when: to Reposition with Repositioning Block

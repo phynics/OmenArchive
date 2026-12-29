@@ -1,0 +1,18 @@
+---
+name: guardian's armor
+level: 1
+traits:
+- guardian
+description: Even when you are struck, your armor protects you from some harm. While
+  wearing medium or heavy armor, you gain resistance to physical damage equal to 1
+  + half your level. In addition, you can rest normally while wearing medium and heavy
+  armor.
+mechanicsScope: mixed
+foundryID: qbTwR81TKsv4fOHk
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (add 1 (floor (divide $.level 2)))
+    requires: (or (eq $.armor.worn.category medium) (eq $.armor.worn.category heavy))

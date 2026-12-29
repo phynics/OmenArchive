@@ -1,0 +1,23 @@
+---
+name: battle hardened
+level: 9
+traits:
+- fighter
+- guardian
+description: Your experience in battle helps protect you against magic and toxins
+  alike. Your proficiency rank for Fortitude saves increases to master. When you roll
+  a success on a Fortitude save, you get a critical success instead.
+mechanicsScope: mixed
+foundryID: gdSmSTaGDxf4g2d8
+rules:
+- key: fortitude-master
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: master
+- key: fortitude-success-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: When you roll a success on a Fortitude save, you get a critical success
+      instead.

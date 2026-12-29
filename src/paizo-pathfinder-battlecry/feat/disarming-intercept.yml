@@ -1,0 +1,29 @@
+---
+name: disarming intercept
+level: 6
+rarity: common
+type: class
+traits:
+- guardian
+prerequisites:
+- text: Intercept Attack
+  has: '@action.intercept-attack'
+action:
+  count: free_action
+  trigger: You [Intercept an Attack](omen://action/intercept-attack) that was made
+    with a melee weapon by a creature you're adjacent to.
+description: When you catch a weapon in your armor, you can move your body to wrench
+  it from your foe's grasp. After Intercepting the Attack, attempt to [Disarm](omen://action/disarm?source=paizo-pathfinder-player-core)
+  the weapon used for that attack. You don't need to have a hand free, and you gain
+  an item bonus to the Athletics check equal to the value of your armor's potency
+  rune.
+mechanicsScope: mixed
+foundryID: HoDs90589eYQwcre
+rules:
+- key: armor-rune-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: $.armor.worn.potency
+    type: item
+    when: to Disarm with Disarming Intercept
