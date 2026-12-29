@@ -905,7 +905,7 @@
       "additionalProperties": false
     },
     "inputs": {
-      "description": "Effect inputs by name. Bare values are literals typed by the effect descriptor. Explicit forms are {choice: $.path} (with one more step, $.path.name, a field of the record the choice holds), {choiceList: $.path}, {list: $.path, field: name} (one field of every item of a list, short for $.list[].field), {entry: {field: {type, value}}} (one entry of an entry list, whose field may also be {choice: $.path} or {choiceList: $.path}) and {literal: ...}, each with an optional type. A list read requires a confirmed answer. A list is named by its plain $ path, without the \\$ escape; add-to-list takes {choice: $.path} or a value with its type.",
+      "description": "Effect inputs by name. Bare values are literals typed by the effect descriptor. Explicit forms are {choice: $.path} (with one more step, $.path.name, a field of the record the choice holds), {choice: $.path, field: name, ifStated: true} (the same field where not every record states it: the rule does nothing for a record without it), {choiceList: $.path}, {list: $.path, field: name} (one field of every item of a list, short for $.list[].field), {entry: {field: {type, value}}} (one entry of an entry list, whose field may also be {choice: $.path} or {choiceList: $.path}) and {literal: ...}, each with an optional type. A list read requires a confirmed answer. A list is named by its plain $ path, without the \\$ escape; add-to-list takes {choice: $.path} or a value with its type.",
       "type": "object",
       "additionalProperties": {}
     },
