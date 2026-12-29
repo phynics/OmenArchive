@@ -157,7 +157,7 @@
       "additionalProperties": false
     },
     "listValueType": {
-      "description": "What a list holds: a value type ID, {records: <collection path prefix>} for any record under a collection from any publication, or {entry: {<field>: <value type ID or {records: …}>}} for an entry of named fields.",
+      "description": "What a list holds: a value type ID, {records: <collection path prefix>} for any record under a collection from any publication ({records: omen://} for a record of any kind, only in an engine list), or {entry: {<field>: <value type ID or {records: …}>}} for an entry of named fields.",
       "oneOf": [
         {
           "type": "string",
@@ -168,7 +168,7 @@
           "properties": {
             "records": {
               "type": "string",
-              "pattern": "^omen://[^?#\\s]+$"
+              "pattern": "^omen://[^?#\\s]*$"
             }
           },
           "required": [
@@ -196,7 +196,7 @@
                     "properties": {
                       "records": {
                         "type": "string",
-                        "pattern": "^omen://[^?#\\s]+$"
+                        "pattern": "^omen://[^?#\\s]*$"
                       }
                     },
                     "required": [
@@ -219,7 +219,7 @@
                             "properties": {
                               "records": {
                                 "type": "string",
-                                "pattern": "^omen://[^?#\\s]+$"
+                                "pattern": "^omen://[^?#\\s]*$"
                               }
                             },
                             "required": [

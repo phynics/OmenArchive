@@ -93,6 +93,57 @@ A list is a **set**: the same value from two sources is one item with two origin
 
 The archive check types the value against the list's declaration: a value type must match, an entry needs exactly the declared fields (a list of the engine can mark one optional, which an entry may leave out), and a record must be under the declared collection.
 
+### Changing a Strike
+
+An entry of the engine list `$.strikes.changes` changes Strikes that the character has. It says which with one target:
+
+| Target | The change reaches |
+|---|---|
+| `attack: <name>` | every unarmed attack of that name, whichever record gives it; `fist` is the Fist |
+| `from: <record>` | every unarmed attack that this record gives, also one that the answer to its question gives |
+| `attack` and `from` | the attack of that name which this record gives |
+| `weapon: <weapon record>` | that weapon and the versions of it |
+| `weapons: <filter>` | every weapon and unarmed attack that the filter covers |
+
+Two records can give an attack of one name, so a text about the attack of one record names it with `from`: "your jaws
+unarmed attack from your ancestry". Leave `from` out when the text means every attack of the name.
+`from` is a feat (`core/feat-id`), an ancestry or class feature or a class option (`core/feature-id`), a heritage
+(`core/heritage-id`) or an item (`core/item-id`). It names the record that holds the rule which gives the attack. A record
+can name itself. For the attacks of two records, write two entries.
+
+<!-- docs-check: not a whole example — three rules on their own -->
+```yaml
+- key: sharper-jaws               # the ratfolk's jaws, and not the jaws of another record
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        attack: {type: core/string, value: jaws}
+        from: {type: core/feature-id, value: '@ancestry.ratfolk.features.sharp-teeth'}
+        damageDice: {type: core/string, value: 1d6}
+- key: deadly-aspect              # the attack that the player chose for the other feat
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        from: {type: core/feat-id, value: '@feat.draconic-aspect'}
+        addTraits: {type: core/trait-list, value: [deadly-d8]}
+- key: every-unarmed-attack
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponKind: unarmed, weaponGroup: any}}
+        dieStep: {type: core/int, value: 1}
+```
+
+The change is one or more of `damageDice` (the new die), `dieStep: 1`, `addTraits`, `removeTraits` and `range` (in feet).
+With `when`, the sheet shows one more Strike that has the change, with the situation beside it. The archive check refuses an
+attack that no record gives, a `from` whose record gives no attack, and an attack that the record in `from` doesn't give.
+
 ### `addTo` on a question
 
 A question can name the list its answer goes to:

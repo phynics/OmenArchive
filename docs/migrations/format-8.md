@@ -99,13 +99,15 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 
 ## The Core Mechanics Descriptor
 
+- **`{records: omen://}`** is a new type for a field of an engine list: a record of any kind.
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
   `duskwood`, `orichalcum` and `silver`. A book can add terms.
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
-  `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `when` is
+  `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `from`, alone or
+  beside `attack`, names the record that gives the attack. `when` is
   optional. The records whose attack changes were notes use it.
 - **`rankPolicy`** of `grant-spell` and `grant-innate-spell` also takes an expression, for a rank that rises with the level or
   a proficiency rank. A bare number is refused: `{fixed: 5}` says it.
