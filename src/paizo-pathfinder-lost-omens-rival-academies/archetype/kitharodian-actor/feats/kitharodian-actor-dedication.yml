@@ -1,0 +1,72 @@
+---
+name: kitharodian actor dedication
+level: 2
+rarity: rare
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Performance
+  hasSkillProficiency: {skill: performance, rank: trained}
+description: '**Access** You are from Taldor or have attended Kitharodian Academy.
+
+  You''ve studied classic Taldan theater and learned to embody various roles to a
+  sublime degree. You become trained in Society and in Theater Lore; if you were already
+  trained in either, you become an expert in that skill instead. In addition, when
+  you attempt a Deception or Performance check to portray a famous figure, you gain
+  a +2 circumstance bonus to your check. This bonus changes to +3 at 10th level and
+  +4 at 17th level. However, you don''t gain this bonus while Impersonating a figure
+  whose death is common knowledge \(as determined by the GM\).'
+mechanicsScope: builder
+foundryID: Xiv87UvRqfLPqvin
+rules:
+- key: society-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: society, rank: trained}}
+  inputs:
+    skill: society
+    rank: trained
+- key: society-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: trained}
+  inputs:
+    skill: society
+    rank: expert
+- key: theater-lore-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not:
+      hasSkillProficiency: {skill: {lore: theater}, rank: trained}
+  inputs:
+    skill: {lore: theater}
+    rank: trained
+- key: theater-lore-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: {lore: theater}, rank: trained}
+  inputs:
+    skill: {lore: theater}
+    rank: expert
+- key: deception-circumstance-bonus-portray-famous-figure
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: (add 2 (gte $.level 10) (gte $.level 17))
+    type: circumstance
+    when: to portray a famous figure, unless Impersonating a figure whose death is
+      common knowledge
+- key: performance-circumstance-bonus-portray-famous-figure
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: (add 2 (gte $.level 10) (gte $.level 17))
+    type: circumstance
+    when: to portray a famous figure, unless Impersonating a figure whose death is
+      common knowledge

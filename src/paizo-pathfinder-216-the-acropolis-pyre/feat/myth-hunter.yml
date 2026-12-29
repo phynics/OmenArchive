@@ -1,0 +1,48 @@
+---
+name: myth hunter
+level: 1
+rarity: uncommon
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: trained in Hero-God Lore or Legendary Beast Lore
+  anyOf:
+  - hasSkillProficiency: {skill: {lore: hero-god}, rank: trained}
+  - hasSkillProficiency: {skill: {lore: legendary beast}, rank: trained}
+action:
+  count: free_action
+  frequency: once per 10 minutes
+  trigger: You successfully [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+    to identify a creature that has the mythic trait.
+description: 'Your ancestors confronted and bested mythic beasts of Iblydan antiquity.
+  Through a combination of hearing these tales and channeling a hint of those warriors''
+  mythic power, you''ve developed a knack for bypassing a mythic creature''s fabled
+  defenses. The next time you successfully Strike the triggering creature, your Strike
+  treats its mythic resistance as 2 lower. You treat its resistance as 4 lower if
+  your Hero-God Lore or Legendary Beast Lore proficiency rank is expert, 6 lower if
+  your rank is master, and 8 lower if your rank is legendary.
+
+  If your Strike would already ignore mythic resistance \(because you are a mythic
+  character or wield a mythic weapon\), your next successful Strike against the creature
+  instead deals an additional 1d6 precision damage. This additional damage increases
+  to 1d8 if your Hero-God Lore or Legendary Beast Lore proficiency rank is expert,
+  1d10 if your rank is master, or 1d12 if your rank is legendary.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their damage;
+  the sheet cannot calculate the mythic resistance reduction or the precision damage.
+foundryID: 5ttqjN59TWIMImc3
+rules:
+- key: strike-note-myth-hunter
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your next successful Strike against the creature that triggered Myth Hunter
+      treats its mythic resistance as 2 lower (4 lower if expert, 6 if master, or
+      8 if legendary in Hero-God Lore or Legendary Beast Lore), or if the Strike would
+      already ignore mythic resistance it instead deals an additional 1d6 precision
+      damage (1d8 expert, 1d10 master, 1d12 legendary).
+    when: with your next successful Strike against the creature that triggered Myth
+      Hunter

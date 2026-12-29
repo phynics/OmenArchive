@@ -1,0 +1,42 @@
+---
+name: scattering in spring
+level: 8
+rarity: common
+type: class
+traits:
+- monk
+prerequisites:
+- text: Twisting Petal Stance
+  has: '@feat.twisting-petal-stance'
+action:
+  count: reaction
+  requirements: You're in [Twisting Petal Stance](omen://feat/twisting-petal-stance).
+  trigger: An enemy within your reach targets you with a melee attack, and you're
+    aware of the attack.
+description: You evade an incoming attack by twisting your enemy's tactics in your
+  favor. You gain a +2 circumstance bonus to AC against the triggering attack. If
+  the attack misses you, you can immediately attempt a [Feint](omen://action/feint?source=paizo-pathfinder-player-core)
+  or [Shove](omen://action/shove?source=paizo-pathfinder-player-core) against the
+  triggering attacker; if you roll a success, you get a critical success instead.
+mechanicsScope: mixed
+foundryID: qbNo5NLm1eXHkOMI
+rules:
+- key: armor-class-circumstance-bonus-scattering-spring
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: Scattering in Spring
+- key: deception-feint-scattering-spring-success-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: When you roll a success, the result is one degree better.
+    when: to Feint with Scattering in Spring
+- key: athletics-shove-scattering-spring-success-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a success, the result is one degree better.
+    when: to Shove with Scattering in Spring

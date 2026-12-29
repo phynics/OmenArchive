@@ -1,0 +1,37 @@
+---
+name: sacred wilds oath
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spirit Warrior Dedication
+  has: '@archetype.spirit-warrior.feats.spirit-warrior-dedication'
+description: 'You''ve sworn an oath to protect the holy places within nature and the
+  spirits that dwell within, from ancient trees to primordial wild guardians. You
+  can use Diplomacy to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on animals and to make very simple Requests of them. In most cases, wild animals
+  will give you time to make your case. You gain a +2 circumstance bonus to Diplomacy
+  checks to Make an Impression when interacting with a beast, fey, or kami. You gain
+  the following edict.
+
+  **Edict** You must aid any animal or nature spirit in need unless it violates your
+  other tenets or puts someone else at risk of immediate harm.'
+mechanicsScope: mixed
+foundryID: ZXkVo5iTTT8Uc8jv
+rules:
+- key: diplomacy-circumstance-bonus-make-impression-beast
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Make an Impression on a beast, a fey or a kami
+- key: diplomacy-animal-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: You can use Diplomacy to Make an Impression on animals and to make very
+      simple Requests of them.
+    when: with animals

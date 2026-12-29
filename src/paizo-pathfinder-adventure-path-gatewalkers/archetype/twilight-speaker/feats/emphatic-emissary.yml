@@ -1,0 +1,29 @@
+---
+name: emphatic emissary
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Disarming Smile
+  has: '@archetype.twilight-speaker.feats.disarming-smile'
+action:
+  count: reaction
+  trigger: You roll initiative.
+description: You can tell when diplomacy has failed and a meeting is close to unraveling
+  or falling to blows. You gain a +2 circumstance bonus on your initiative roll. During
+  your first turn in combat, you can use your [Disarming Smile](omen://archetype/twilight-speaker/feats/disarming-smile),
+  targeting every hostile intelligent humanoid creature that can see you but has yet
+  to act. If you choose to sustain your Disarming Smile, you sustain the effect for
+  only one creature, as normal.
+mechanicsScope: mixed
+foundryID: BV9k3nmVrWDLv8z6
+rules:
+- key: initiative-circumstance-bonus-emphatic-emissary
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 2
+    type: circumstance
+    when: Emphatic Emissary

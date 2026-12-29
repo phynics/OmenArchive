@@ -1,0 +1,37 @@
+---
+name: pushing wind
+level: 8
+rarity: common
+type: archetype
+traits:
+- air
+- archetype
+- aura
+prerequisites:
+- text: Fan Dancer Dedication
+  has: '@archetype.fan-dancer.feats.fan-dancer-dedication'
+action:
+  requirements: You're wielding a fan.
+description: 'As you spin and glide your fans alongside your allies, you kick up a
+  mild wind that gently carries you all forward. So long as you''re holding a fan,
+  you and allies who start their turn in a 30- foot aura emanating around you gain
+  a +5-foot circumstance bonus to land Speed for 1 round; you also gain this bonus
+  to your fly Speed if you possess one, but it can''t grant you the ability to fly
+  if you wouldn''t otherwise be able to.
+
+  Additionally, the air impedes the movements of your foes. While holding a fan, the
+  area in a 10-foot aura emanating around you is difficult terrain for all enemies.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus to your fly Speed and the difficult terrain for your
+  enemies are not applied.
+foundryID: GxkTe4VM7u26uZGI
+rules:
+- key: land-speed-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: circumstance
+    when: while holding a fan, for 1 round after you start your turn in your 30-foot
+      aura

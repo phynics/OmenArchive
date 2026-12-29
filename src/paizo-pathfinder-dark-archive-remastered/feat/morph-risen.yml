@@ -1,0 +1,31 @@
+---
+name: morph-risen
+level: 1
+rarity: common
+type: ancestry
+traits:
+- lineage
+- reflection
+description: You were once a shapeshifter or spellcaster using polymorph magic, but
+  something went wrong, and you became trapped in the form of the creature you were
+  imitating. This accident might have drained your power, or you might have retained
+  some of your skills, but either way, your form resists further forced transformation.
+  You gain a +1 circumstance bonus to saving throws against morph and polymorph effects,
+  and if you roll a success on a saving throw against a hostile morph or polymorph
+  effect, you get a critical success instead.
+mechanicsScope: mixed
+foundryID: znX4u20IFE7TPi9Y
+rules:
+- key: saving-throws-circumstance-bonus-against-morph
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against a morph or polymorph effect
+- key: saving-throws-polymorph-or-morph-enemy-success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, you get a critical success instead.
+    when: against a hostile morph or polymorph effect

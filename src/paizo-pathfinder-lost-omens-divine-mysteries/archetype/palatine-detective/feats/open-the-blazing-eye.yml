@@ -1,0 +1,53 @@
+---
+name: open the blazing eye
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Palatine Detective Dedication
+  has: '@archetype.palatine-detective.feats.palatine-detective-dedication'
+action:
+  count: two_actions
+  frequency: once per day
+description: 'Thanks to your diligence in the study of divine and occult mysteries,
+  you can focus to temporarily attain a perception beyond the ordinary. A lightless
+  flame appears in the center of your forehead. For 1 minute, you gain the benefits
+  of a [See the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core)
+  spell.
+
+  In addition, when you attempt a Strike during this time against a creature about
+  which you could Recall Knowledge using Occultism or Religion, the attack ignores
+  circumstance penalties to the attack roll and any flat check required due to the
+  target being [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  or [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core).'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: What see the unseen lets you see, and the changes to your attack
+  rolls, are only notes.
+foundryID: lFc7HTNUCUemzSiV
+rules:
+- key: perception-note-see-the-unseen
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: For 1 minute, you gain the benefits of a see the unseen spell.
+    when: for 1 minute after using Open the Blazing Eye
+- key: attack-rolls-note-open-the-blazing-eye
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you attempt a Strike against a creature about which you could Recall
+      Knowledge using Occultism or Religion, the attack ignores circumstance penalties
+      to the attack roll and any flat check required due to the target being concealed
+      or hidden.
+    when: for 1 minute after using Open the Blazing Eye, against a creature about
+      which you could Recall Knowledge using Occultism or Religion
+- key: disbelieve-illusions-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, will]
+    amount: 2
+    type: status
+    when: to disbelieve illusions, for 1 minute after using Open the Blazing Eye

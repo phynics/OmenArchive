@@ -1,0 +1,35 @@
+---
+name: dedication to the five
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Godclaw
+  hasChoice: {name: $.hellknight.orders, contains: godclaw}
+description: Your dedication to the Godclaw borders on a cleric's. You gain the cleric's
+  [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat but must select duty, might, perfection, or protection as your domain. Whenever
+  you cast the focus spell gained from this feat, you gain temporary Hit Points equal
+  to twice the spell's rank that last for 1 round. In addition, you can use any religious
+  symbol of Abadar, Asmodeus, Iomedae, Irori, or Uirch as your divine focus.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The duty domain can't be chosen, and the temporary Hit Points you
+  gain when you cast the focus spell are not applied.
+foundryID: UHejQS4uCNGRI45t
+rules:
+- key: choice-domain
+  choice:
+    name: $.feats.dedication-to-the-five.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: might, value: '@domain.might?source=paizo-pathfinder-player-core'}
+    - {key: perfection, value: '@domain.perfection?source=paizo-pathfinder-player-core'}
+    - {key: protection, value: '@domain.protection?source=paizo-pathfinder-player-core'}
+- key: domain-initiate-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+    with:
+      $.cleric.domains: {choice: $.feats.dedication-to-the-five.domain}

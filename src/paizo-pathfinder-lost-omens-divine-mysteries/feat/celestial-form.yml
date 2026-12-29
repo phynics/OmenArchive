@@ -1,0 +1,33 @@
+---
+name: celestial form
+level: 18
+rarity: common
+type: class
+traits:
+- champion
+prerequisites:
+- text: holy
+  hasTrait: holy
+description: You take on a celestial countenance, gaining the features of a type of
+  celestial who serves your deity; for example, as an angel, you gain a halo and feathery
+  wings. You gain a fly Speed equal to your Speed. You gain darkvision if you don't
+  already have it, and you gain the celestial trait and the trait appropriate to the
+  type of servitor you've become \(archon, angel, or azata, for example\).
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The trait of your type of servitor is not added.
+foundryID: yTqKHRz2Jv8KiXve
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+- key: trait-celestial
+  effect: core/add-trait
+  inputs:
+    trait: celestial
+- key: darkvision
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision

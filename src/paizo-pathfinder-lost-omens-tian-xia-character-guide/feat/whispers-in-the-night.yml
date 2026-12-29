@@ -1,0 +1,37 @@
+---
+name: whispers in the night
+level: 9
+rarity: common
+type: ancestry
+traits:
+- goblin
+prerequisites:
+- text: dokkaebi goblin heritage
+  has: '@ancestry.goblin.heritages.dokkaebi-goblin'
+description: You weave your illusions with greater ability, allowing you to play tricks
+  and slip through the night. You can cast [Darkness](omen://spell/darkness?source=paizo-pathfinder-player-core)
+  and [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
+  as 2nd-rank innate occult spells, each once per day.
+mechanicsScope: builder
+foundryID: qYJyzAk8TOWPjaAL
+rules:
+- key: darkness-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: whispers-in-the-night
+    sourceName: Whispers in the Night
+    spell: '@spell.darkness?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: ventriloquism-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: whispers-in-the-night
+    sourceName: Whispers in the Night
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

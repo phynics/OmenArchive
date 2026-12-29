@@ -1,0 +1,24 @@
+---
+name: razorsharp bite
+level: 1
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: You have long, sharp teeth designed to shred flesh. You gain a jaws unarmed
+  attack that deals 1d8 piercing damage. Your jaws are in the brawling group and have
+  the unarmed trait.
+mechanicsScope: builder
+foundryID: PHJLEMMOJD8aryLt
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}

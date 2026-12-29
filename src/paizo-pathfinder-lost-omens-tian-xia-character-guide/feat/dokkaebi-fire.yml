@@ -1,0 +1,35 @@
+---
+name: dokkaebi fire
+level: 1
+rarity: common
+type: ancestry
+traits:
+- goblin
+prerequisites:
+- text: dokkaebi goblin heritage
+  has: '@ancestry.goblin.heritages.dokkaebi-goblin'
+description: You can create illusory wisps of ghostly blue flame. You can cast [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core)
+  as an innate occult cantrip at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up. Your Dokkaebi Fire is purely illusory; while it emits
+  light, it deals mental damage instead of fire damage \(so it can't light objects
+  on fire or affect mindless creatures\), and it has the illusion and mental traits
+  instead of the fire trait.
+specialText: If you have the [Burn It\!](omen://feat/burn-it?source=paizo-pathfinder-player-core)
+  feat, its effects apply to your dokkaebi fire even though it deals mental damage—dokkaebi
+  consider these flames as real as any mortal fire, and so they are.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The change to mental damage with the illusion and mental traits
+  and the interaction with Burn It are not applied.
+foundryID: gRa4bvQn7rI1LoRl
+rules:
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: dokkaebi-fire
+    sourceName: Dokkaebi Fire
+    spell: '@spell.ignition?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

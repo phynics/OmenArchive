@@ -1,0 +1,30 @@
+---
+name: feathered cloak
+level: 5
+rarity: common
+type: ancestry
+traits:
+- strix
+description: 'To blend in with the grounded and wingless, you fold your wings just
+  so on your back, creating the illusion of a feathered cloak. You receive a +2 circumstance
+  bonus to Deception checks to Impersonate a version of yourself who is not a strix.
+
+  Additionally, your folded wings help you obscure objects on your person, providing
+  a +2 circumstance bonus to Stealth checks to Conceal an Object.'
+mechanicsScope: mixed
+foundryID: zwqawaXccARDV0jL
+rules:
+- key: deception-circumstance-bonus-disguise-non-strix
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: circumstance
+    when: to Impersonate a version of yourself who is not a strix
+- key: stealth-circumstance-bonus-conceal-object
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: to Conceal an Object

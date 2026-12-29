@@ -1,0 +1,34 @@
+---
+name: call ursine ally
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+- primal
+- summon
+relatedArchetype: ursine avenger hood
+action:
+  frequency: once per hour
+description: You can cast a 3rd-rank [Summon Animal](omen://spell/summon-animal?source=paizo-pathfinder-player-core)
+  as an innate spell, but only to summon a Black Bear. At 10th level, the summon animal
+  spell is heightened to 4th level, and you can summon a Grizzly Bear. At 12th level,
+  your summon animal innate spell is heightened to 5th level, and you can summon a
+  Polar Bear. At 14th level, it's heightened to 6th level, and you can summon a Cave
+  Bear.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: It can be cast once per hour, not only once per day, and only to
+  summon the listed bear.
+foundryID: kYYB7ziQZjlgQWWu
+rules:
+- key: summon-animal-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: call-ursine-ally
+    sourceName: Call Ursine Ally
+    spell: '@spell.summon-animal?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: (add 3 (gte $.level 10) (gte $.level 12) (gte $.level 14))
+    castFrequency: {perDay: 1}

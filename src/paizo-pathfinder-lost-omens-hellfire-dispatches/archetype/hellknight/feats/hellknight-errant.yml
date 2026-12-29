@@ -1,0 +1,42 @@
+---
+name: hellknight-errant
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+- text: you've refused to take or have failed the Hellknight Test
+  unsupported: Unsupported prerequisite for source 3acizttblPMfO1O7 "you've refused
+    to take or have failed the Hellknight Test".
+  diagnostic: true
+description: 'Either through unfortunate circumstances or your own choice, you remain
+  a Hellknight armiger instead of entering the true ranks of your order, though you
+  still believe in the tenets of law and order. You likely take on an adventuring
+  life with a group of like-minded individuals who aren''t Hellknights. The resistance
+  to mental damage you gained from the Hellknight Dedication feat increases to 5 +
+  your number of archetype class feats from the Hellknight archetype.
+
+  You also gain the [Warding Shift](omen://action/warding-shift) action, which allows
+  you to keep your allies from harm.'
+specialText: You can't take both this feat and [Hellknight Preferment](omen://archetype/hellknight/feats/hellknight-preferment)
+  or [Hellknight Signifer Preferment](omen://archetype/hellknight/feats/hellknight-signifer-preferment).
+mechanicsScope: mixed
+foundryID: 3acizttblPMfO1O7
+rules:
+- key: warding-shift-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.warding-shift'
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: hellknight-errant}
+- key: mental-resistance-each-feat
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (add 5 (count $.hellknight.archetype-feats))

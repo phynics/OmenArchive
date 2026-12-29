@@ -1,0 +1,70 @@
+---
+name: petrified skin
+level: 12
+rarity: rare
+type: class
+traits:
+- aftermath
+- magical
+prerequisites:
+- text: You have been petrified by an enemy
+  unsupported: Unsupported prerequisite for source JddrdXv4pfdePsGK "You have been
+    petrified by an enemy".
+  diagnostic: true
+description: 'It might have been a medusa, basilisk, or even a paleohemoth; regardless
+  of the source, you were the target of some petrifying effect, and an element of
+  that stony gaze has remained with you, both protecting and slowly consuming you.
+  Your limbs are coated with a layer of stone that rests atop your skin and covers
+  more of your body as you lose health. You gain a stone fist unarmed attack that
+  deals 1d8 bludgeoning damage, has the shove trait, and is in the brawling weapon
+  group \(unlike a normal fist, it doesn''t have the agile or finesse traits\).
+
+  Additionally, you become more petrified as your life force ebbs. When you have fewer
+  than half your maximum Hit Points, you increase the damage die size of your stone
+  fist from 1d8 to 1d10 and gain resistance to physical damage \(except adamantine\)
+  equal to your Constitution modifier.
+
+  If you would gain the dying condition, you can choose to instead be permanently
+  petrified and avoid the risk of death. When you do, you enter your petrified form
+  with your full maximum Hit Points instead of the normal number. If you become unpetrified,
+  you return to 0 Hit Points, as normal. You can''t voluntarily end this petrification.
+  An effect that suppresses, counteracts, or otherwise ends petrification \(such as
+  sure footing\) functions against this petrification, but has no effect against the
+  petrification unless the effect has a counteract rank equal to half your level or
+  higher and the effect''s creator succeeds at a counteract check against the hard
+  DC for your level. Each time you recover from this petrification, you gain a new
+  scar on your skin in the shape of a long, thin crack.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The option to turn permanently petrified instead of dying, and
+  the rules to counteract it, are in its text.
+foundryID: JddrdXv4pfdePsGK
+rules:
+- key: stone-fist-unarmed-attack
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: stone fist}
+        traits: {type: core/trait-list, value: [shove, unarmed]}
+- key: physical-resistance-below-half-hp
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: $.attributes.con
+    exceptions: adamantine
+    when: while you have fewer than half your maximum Hit Points
+- key: stone-fist-below-half-hp
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d10}
+        from: {type: core/feat-id, value: '@feat.petrified-skin'}
+        when: {type: core/string, value: while you have fewer than half your maximum
+            Hit Points}

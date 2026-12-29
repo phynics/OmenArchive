@@ -1,0 +1,27 @@
+---
+name: unassailable enforcer
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Pure Legion Enforcer Dedication
+  has: '@archetype.pure-legion-enforcer.feats.pure-legion-enforcer-dedication'
+description: Your faith in the Pure Legion protects you from spiritual harm. You gain
+  resistance to spirit damage equal to half your level. This resistance is doubled
+  if the effect that caused the damage has the holy or unholy trait.
+mechanicsScope: builder
+foundryID: Wgkcwsq6irXpwyve
+rules:
+- key: resistance-spirit-holy-unholy
+  effect: core/add-resistance@4
+  inputs:
+    type: spirit
+    value: (multiply 2 (floor (divide $.level 2)))
+    when: against damage from an effect with the holy or unholy trait
+- key: resistance-spirit
+  effect: core/add-resistance@4
+  inputs:
+    type: spirit
+    value: (floor (divide $.level 2))

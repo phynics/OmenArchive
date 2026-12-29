@@ -1,0 +1,98 @@
+---
+name: expert captivator spellcasting
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Captivator Spellcasting
+  has: '@archetype.captivator.feats.basic-captivator-spellcasting'
+description: You learn more powerful spells to enchant and deceive. You learn a 4th-rank
+  occult spell. At 12th level, you learn a 5th-rank spell, and at 14th level, you
+  learn a 6th-rank spell. These spells must each have either the illusion or mental
+  trait. You cast these spells as innate occult spells. You become an expert in the
+  spell attack modifier and spell DC statistics.
+mechanicsScope: builder
+foundryID: QhKLXGJPLZaX1qDp
+rules:
+- key: choice-rank-4-spell
+  choice:
+    name: $.feats.expert-captivator-spellcasting.spell-4
+    label: Rank 4 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 4}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-4-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: expert-captivator-spellcasting
+    sourceName: Expert Captivator Spellcasting
+    spell: {choice: $.feats.expert-captivator-spellcasting.spell-4}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: choice-rank-5-spell
+  level: 12
+  choice:
+    name: $.feats.expert-captivator-spellcasting.spell-5
+    label: Rank 5 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 5}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-5-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 12
+  inputs:
+    source: expert-captivator-spellcasting
+    sourceName: Expert Captivator Spellcasting
+    spell: {choice: $.feats.expert-captivator-spellcasting.spell-5}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: choice-rank-6-spell
+  level: 14
+  choice:
+    name: $.feats.expert-captivator-spellcasting.spell-6
+    label: Rank 6 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 6}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-6-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 14
+  inputs:
+    source: expert-captivator-spellcasting
+    sourceName: Expert Captivator Spellcasting
+    spell: {choice: $.feats.expert-captivator-spellcasting.spell-6}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: spell-proficiency-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: expert

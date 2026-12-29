@@ -1,0 +1,30 @@
+---
+name: adaptive vision
+level: 1
+rarity: uncommon
+type: ancestry
+traits:
+- dwarf
+description: '**Access** You are from Dongun Hold or Alkenstar.
+
+  After years of using black powder weaponry in dimly lit spaces, you''ve become accustomed
+  to dazzling flashes of light and sudden shifts in illumination. You gain a +1 circumstance
+  bonus to saving throws against visual effects. If you roll a success on a saving
+  throw against a visual effect, you get a critical success instead.'
+mechanicsScope: mixed
+foundryID: z92LsdpE98QdwILa
+rules:
+- key: saving-throws-circumstance-bonus-against-visual
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against a visual effect
+- key: saving-throws-against-visual-success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success on a save against a visual effect, you get a critical
+      success instead.
+    when: against a visual effect

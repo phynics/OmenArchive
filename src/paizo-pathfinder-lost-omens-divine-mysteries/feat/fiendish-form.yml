@@ -1,0 +1,33 @@
+---
+name: fiendish form
+level: 18
+rarity: uncommon
+type: class
+traits:
+- champion
+prerequisites:
+- text: unholy
+  hasTrait: unholy
+description: Your features reshape into those of a type of fiend who serves your deity;
+  for example, as a demon you might have putrid scales, twisted horns, and red eyes.
+  You gain a fly Speed equal to your Speed. You gain darkvision if you don't already
+  have it, and you gain the fiend trait and the trait appropriate to the type of servitor
+  you've become \(such as daemon, demon, or devil\).
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The trait of your type of servitor is not added.
+foundryID: CYSH4aFmzH9PM3sm
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+- key: trait-fiend
+  effect: core/add-trait
+  inputs:
+    trait: fiend
+- key: darkvision
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision

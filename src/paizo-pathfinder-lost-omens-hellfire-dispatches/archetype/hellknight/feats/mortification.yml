@@ -1,0 +1,52 @@
+---
+name: mortification
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+description: Your reckonings have prepared your body for physical punishment. Choose
+  bludgeoning, piercing, or slashing damage, based on the nature of your physical
+  reckonings. You gain resistance to the chosen damage type equal to your number of
+  archetype class feats from the Hellknight archetype.
+mechanicsScope: mixed
+foundryID: gqQK7dDrGPkQDfQQ
+rules:
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: mortification}
+- key: choice-mortification-damage-type
+  choice:
+    name: $.feats.mortification.damage-type
+    label: Damage Type
+    type: core/string
+    cases:
+    - key: bludgeoning
+      value: bludgeoning
+      effects:
+      - key: resistance-bludgeoning
+        effect: core/add-resistance@4
+        inputs:
+          type: bludgeoning
+          value: (count $.hellknight.archetype-feats)
+    - key: piercing
+      value: piercing
+      effects:
+      - key: resistance-piercing
+        effect: core/add-resistance@4
+        inputs:
+          type: piercing
+          value: (count $.hellknight.archetype-feats)
+    - key: slashing
+      value: slashing
+      effects:
+      - key: resistance-slashing
+        effect: core/add-resistance@4
+        inputs:
+          type: slashing
+          value: (count $.hellknight.archetype-feats)

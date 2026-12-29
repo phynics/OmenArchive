@@ -1,0 +1,55 @@
+---
+name: midnight illusionist dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: ability to cast spells from spell slots
+  unsupported: Unsupported prerequisite for source aObP7lhSmskzLhr6 "ability to cast
+    spells from spell slots".
+  diagnostic: true
+- text: worshipper of Zon-Kuthon
+  unsupported: Unsupported prerequisite for source aObP7lhSmskzLhr6 "worshipper of
+    Zon-Kuthon".
+  diagnostic: true
+description: '**Access** member of the Midnight Guard
+
+  In preparation for greater heights, you''ve learned to control your own shadow.
+  You can manipulate the size, shape and movements of your shadow as you desire, though
+  it can''t stretch beyond twice its normal size. In addition, you can use your shadow
+  to increase your reach to 10 feet when delivering spells with a range of touch.
+
+  You also have access to the School of Shadow Veils. If you''re a prepared spellcaster,
+  you can prepare spells from this school, and if you''re a spontaneous spellcaster,
+  you can add them to your spell repertoire. These spells share the tradition, spell
+  attack modifier, and spell DC of the spells you used to meet this archetype''s prerequisites,
+  as do any focus spells granted by midnight illusionist feats.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Reaching 10 feet with touch spells and using the School of Shadow
+  Veils spells are not applied.
+foundryID: aObP7lhSmskzLhr6
+rules:
+- key: choice-tradition
+  choice:
+    name: $.feats.midnight-illusionist-dedication.tradition
+    label: Spellcasting Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-attribute
+  choice:
+    name: $.feats.midnight-illusionist-dedication.attribute
+    label: Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, wisdom, charisma]
+- key: midnight-illusionist-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: midnight-illusionist-focus-spells
+    sourceName: Midnight Illusionist Focus Spells
+    castingKind: focus
+    tradition: {choice: $.feats.midnight-illusionist-dedication.tradition}
+    attribute: {choice: $.feats.midnight-illusionist-dedication.attribute}

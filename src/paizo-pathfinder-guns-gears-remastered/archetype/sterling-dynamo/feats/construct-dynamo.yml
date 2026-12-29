@@ -1,0 +1,43 @@
+---
+name: construct dynamo
+level: 12
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Sterling Dynamo Dedication
+  has: '@archetype.sterling-dynamo.feats.sterling-dynamo-dedication'
+description: '**Access** You are an automaton or are otherwise from the ancient Jistka
+  Imperium.
+
+  You''ve learned the secrets of Jistkan construct prostheses, allowing you to incorporate
+  construct components into your dynamo and gain a portion of their magic. You gain
+  a +1 status bonus to saving throws against magic, and your dynamo Strikes become
+  magical.'
+mechanicsScope: mixed
+foundryID: xzesXSIXTqsVxm1e
+rules:
+- key: saving-throws-status-bonus-against-magic
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against magic
+- key: magical-dynamo
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [magical]}
+        from: {type: core/feat-id, value: '@archetype.sterling-dynamo.feats.sterling-dynamo-dedication'}
+- key: magical-modular-dynamo
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [magical]}
+        from: {type: core/feat-id, value: '@archetype.sterling-dynamo.feats.modular-dynamo'}

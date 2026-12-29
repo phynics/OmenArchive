@@ -1,0 +1,36 @@
+---
+name: into the storm
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: pirate
+prerequisites:
+- text: Pirate Dedication
+  has: '@archetype.pirate.feats.pirate-dedication?source=paizo-pathfinder-player-core-2'
+description: Many Shackles pirates use the Eye of Abendego to great effect, but none
+  have more familiarity with the storm than the Master of the Gales, ruler of Drenchport
+  and five-time winner of the Free Captains' Regatta. You've learned his crew's techniques
+  for fighting in severe weather. You reduce circumstance penalties to ranged weapon
+  attacks due to wind or precipitation by 2. You can also use weapons you're a master
+  in with a –4 circumstance penalty \(–2 if you're legendary\) even if wind or precipitation
+  would normally prevent it, such as the effects of [Wall of Wind](omen://spell/wall-of-wind?source=paizo-pathfinder-player-core).
+mechanicsScope: builder
+foundryID: qVK2GCvkN0iEiQpi
+rules:
+- key: into-the-storm-ranged-attack-penalty-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You reduce circumstance penalties to ranged weapon attacks due to wind or
+      precipitation by 2.
+    when: with a ranged weapon attack in wind or precipitation
+- key: into-the-storm-wind-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You can use weapons you're a master in with a –4 circumstance penalty (–2
+      if you're legendary) even if wind or precipitation would normally prevent it,
+      such as the effects of Wall of Wind.
+    when: with a ranged weapon attack in wind or precipitation

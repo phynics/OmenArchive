@@ -1,0 +1,37 @@
+---
+name: earthbond
+level: 5
+rarity: common
+type: ancestry
+traits:
+- dragonblood
+prerequisites:
+- text: Terra Dragonblood
+  has: '@feat.terra-dragonblood'
+description: Your bond to the terra firma under your feet increases as your connection
+  to your draconic aspect grows. You can ignore difficult terrain caused by stone
+  \(such as rubble or gravel\) and uneven ground made of stone and earth. In addition,
+  you gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts
+  to [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core) or
+  [Shove](omen://action/shove?source=paizo-pathfinder-player-core) you. This bonus
+  also applies to saving throws against spells or effects that attempt to force you
+  to move.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its ability to ignore difficult terrain is in its text.
+foundryID: ED4CiawXGklyubnk
+rules:
+- key: fortitude-and-reflex-circumstance-bonus-against
+  effect: core/add-modifier@2
+  inputs:
+    target: [fortitude, reflex]
+    amount: 2
+    type: circumstance
+    when: against Reposition or Shove
+- key: saving-throws-circumstance-bonus-against-would-move
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a spell or effect that would force you to move

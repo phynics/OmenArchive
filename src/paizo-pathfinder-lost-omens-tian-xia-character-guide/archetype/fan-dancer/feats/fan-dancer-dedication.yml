@@ -1,0 +1,46 @@
+---
+name: fan dancer dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Performance
+  hasSkillProficiency: {skill: performance, rank: trained}
+description: '**Access** Tian Xia origin
+
+  You sweep across the battlefield, manifesting both the gentle spring breeze and
+  the crisp autumn gusts. You become an expert in Performance. At 7th level you become
+  a master in Performance, and at 15th level, you become legendary in Performance.
+  Whenever you Feint while holding a fan, you can give your Feint the air trait. If
+  you do, you can Stride 10 feet before or after as part of the same action.'
+mechanicsScope: builder
+foundryID: KXPPwGmoKsMa6Ytg
+rules:
+- key: performance-expert
+  effect: core/add-skill-increase@3
+  level: 2
+  inputs:
+    skill: performance
+    rank: expert
+- key: active-effect-like-1-2
+  effect: core/add-skill-increase@3
+  level: 7
+  inputs:
+    skill: performance
+    rank: master
+- key: active-effect-like-1-3
+  effect: core/add-skill-increase@3
+  level: 15
+  inputs:
+    skill: performance
+    rank: legendary
+- key: deception-feint-fan-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You can give your Feint the air trait. If you do, you can Stride 10 feet
+      before or after as part of the same action.
+    when: to Feint while holding a fan

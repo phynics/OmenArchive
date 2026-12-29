@@ -1,0 +1,29 @@
+---
+name: overburn
+level: 9
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You engage your core, giving yourself more energy and speed for a fight.
+  You gain haste as an innate arcane 3rd-rank spell that you can cast once per day.
+  You can target only yourself with this spell.
+
+  **Enhancement** You instead can cast haste as a 7th-rank innate arcane spell once
+  per day. You must be one of the targets of the spell.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: haste as a 7th-rank spell. You can target only yourself with haste.'
+foundryID: N5pwypH6Ok7cYenD
+rules:
+- key: haste-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: overburn
+    sourceName: Overburn
+    spell: '@spell.haste?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

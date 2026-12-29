@@ -1,0 +1,28 @@
+---
+name: may death itself reconsider
+level: 20
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: knight reclaimant
+prerequisites:
+- text: Reclaimant Plea
+  unsupported: Unsupported prerequisite for source bO5ULM0yxTZVydtn "Reclaimant Plea".
+  diagnostic: true
+description: Your will is so steadfast that even death can't stop you. You gain the
+  ability to cast [Breath of Life](omen://spell/breath-of-life?source=paizo-pathfinder-player-core)
+  up to three times per day as a 5th-rank divine innate spell.
+mechanicsScope: builder
+foundryID: bO5ULM0yxTZVydtn
+rules:
+- key: breath-of-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: may-death-itself-reconsider
+    sourceName: May Death Itself Reconsider
+    spell: '@spell.breath-of-life?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 3}

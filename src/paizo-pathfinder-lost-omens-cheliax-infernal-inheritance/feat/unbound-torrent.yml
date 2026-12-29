@@ -1,0 +1,21 @@
+---
+name: unbound torrent
+level: 1
+rarity: common
+type: class
+relatedArchetype: hellknight
+description: You can cast unfettered movement once per day as a divine innate spell,
+  heightened to a rank 1 lower than half your level rounded up.
+mechanicsScope: builder
+foundryID: ZpAwFvTPiGJNp0wI
+rules:
+- key: unfettered-movement-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: unbound-torrent
+    sourceName: Unbound Torrent
+    spell: '@spell.unfettered-movement?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: (subtract (floor (divide (add $.level 1) 2)) 1)
+    castFrequency: {perDay: 1}

@@ -1,0 +1,46 @@
+---
+name: kin hunter
+level: 5
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+prerequisites:
+- text: Yaoguai Historian
+  has: '@feat.yaoguai-historian'
+description: You're adept at combating other supernatural creatures. When you succeed
+  at a Recall Knowledge check using Occultism or Yaoguai Lore, you gain a +1 circumstance
+  bonus to damage with weapons and unarmed attacks against that creature and all creatures
+  of the exact same type for the next minute. If your attack would deal more than
+  one weapon die of damage \(as is common at higher levels than 1st\), the bonus is
+  equal to the number of weapon dice or unarmed attack dice. Additionally, you gain
+  a +1 circumstance bonus to saving throws against their abilities for the next minute.
+  For example, if you're facing three jiang-shi, you would gain these bonuses against
+  all three of them.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: AO3qHCGDU552NEIj
+rules:
+- key: strike-note-kin-hunter
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you succeed at a Recall Knowledge check using Occultism or Yaoguai
+      Lore, you gain a +1 circumstance bonus to damage with weapons and unarmed attacks
+      against that creature and all creatures of the exact same type for the next
+      minute, or equal to the number of weapon dice or unarmed attack dice if your
+      attack would deal more than one weapon die.
+    when: against the creature from your Recall Knowledge check and creatures of the
+      exact same type, for 1 minute after succeeding at Recall Knowledge using Occultism
+      or Yaoguai Lore
+- key: saving-throws-circumstance-bonus-kin-hunter
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against abilities of the creature from your Recall Knowledge check and creatures
+      of the exact same type, for 1 minute after succeeding at Recall Knowledge using
+      Occultism or Yaoguai Lore

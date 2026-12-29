@@ -1,0 +1,37 @@
+---
+name: wrathful presence
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- aura
+- divine
+- emotion
+- fear
+- mental
+prerequisites:
+- text: Sister of the Golden Erinys Dedication
+  has: '@archetype.sister-of-the-golden-erinys.feats.sister-of-the-golden-erinys-dedication'
+action:
+  count: two_actions
+  frequency: once per 10 minutes
+description: You channel the unending wrath of the erinyes all around you. You have
+  a 30-foot aura for 1 minute or until you Dismiss it. You and your allies in the
+  aura gain a +3 status bonus to damage with Strikes. Your enemies who end their turn
+  within the aura can't reduce their [Frightened](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  value below 1.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The clause that keeps enemies' frightened value from dropping below
+  1 in the aura is left out.
+foundryID: ykqZmY0CsaV1kyt4
+rules:
+- key: strike-damage-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 3
+    type: status
+    when: while your wrathful presence aura is active (for 1 minute or until you Dismiss
+      it)

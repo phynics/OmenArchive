@@ -1,0 +1,37 @@
+---
+name: starlit spells
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- occult
+prerequisites:
+- text: Oatia Skysage Dedication
+  has: '@archetype.oatia-skysage.feats.oatia-skysage-dedication'
+description: The stars reveal and punish your enemies. You can cast [Revealing Light](omen://spell/revealing-light?source=paizo-pathfinder-player-core)
+  and 3rd-rank [Holy Light](omen://spell/holy-light?source=paizo-pathfinder-player-core)
+  as occult innate spells, each once per day.
+mechanicsScope: builder
+foundryID: SVfD887ocfUFikVA
+rules:
+- key: revealing-light-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: starlit-spells
+    sourceName: Starlit Spells
+    spell: '@spell.revealing-light?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: holy-light-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: starlit-spells
+    sourceName: Starlit Spells
+    spell: '@spell.holy-light?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

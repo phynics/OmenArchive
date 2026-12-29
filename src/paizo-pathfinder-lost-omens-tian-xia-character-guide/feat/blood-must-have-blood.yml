@@ -1,0 +1,33 @@
+---
+name: blood must have blood
+level: 9
+rarity: common
+type: ancestry
+traits:
+- hungerseed
+description: You tap into a bottomless hunger for carnage. You can cast [Blood Vendetta](omen://spell/blood-vendetta?source=paizo-pathfinder-player-core)
+  and [Share Life](omen://spell/share-life?source=paizo-pathfinder-player-core) as
+  2nd-rank primal spells, each once per day.
+mechanicsScope: builder
+foundryID: lzXVF6VTaPRfGDgj
+rules:
+- key: blood-vendetta-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: blood-must-have-blood
+    sourceName: Blood Must Have Blood
+    spell: '@spell.blood-vendetta?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: share-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: blood-must-have-blood
+    sourceName: Blood Must Have Blood
+    spell: '@spell.share-life?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

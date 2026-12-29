@@ -1,0 +1,41 @@
+---
+name: i knew the heroes
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+- skill
+relatedArchetype: magaambyan attendant
+prerequisites:
+- text: Uzunjati Recollection
+  unsupported: Unsupported prerequisite for source mbmjj0LKVuI4Zl81 "Uzunjati Recollection".
+  diagnostic: true
+- text: legendary in a Recall Knowledge Skill
+  unsupported: Unsupported prerequisite for source mbmjj0LKVuI4Zl81 "legendary in
+    a Recall Knowledge Skill".
+  diagnostic: true
+description: Your stories aren't mere tales passed down from elder to youth or teacher
+  to student. They're the lived experiences of those you've met, and they're the stuff
+  of legend. When you use Uzunjati Recollection, if you're legendary in the skill
+  you use to Recall Knowledge, you gain a +1 circumstance bonus to the Recall Knowledge
+  check, and the circumstance bonus to Uzunjati Storytelling increases to +2.
+mechanicsScope: mixed
+foundryID: mbmjj0LKVuI4Zl81
+rules:
+- key: skills-circumstance-bonus-recall-knowledge-uzunjati-recollection
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: to Recall Knowledge using Uzunjati Recollection while legendary in the skill
+      used to Recall Knowledge
+- key: skills-circumstance-bonus-uzunjati-storytelling
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Uzunjati Storytelling when you use Uzunjati Recollection with a Recall
+      Knowledge skill in which you are legendary

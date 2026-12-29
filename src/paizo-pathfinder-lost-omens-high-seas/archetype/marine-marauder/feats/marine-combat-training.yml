@@ -1,0 +1,38 @@
+---
+name: marine combat training
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Marine Marauder Dedication
+  has: '@archetype.marine-marauder.feats.marine-marauder-dedication'
+description: 'You''re skilled with weapons that can be easily handled underwater.
+  You have familiarity with [harpoons](omen://item/harpoon?source=paizo-pathfinder-treasure-vault-remastered)
+  and [tridents](omen://item/trident?source=paizo-pathfinder-player-core), treating
+  them as simple weapons for the purposes of proficiency. Additionally, you don''t
+  halve the range increment of harpoons and spear weapons when throwing them underwater.
+
+  At 5th level, whenever you get a critical hit with one of these weapons, you get
+  its critical specialization effect.'
+mechanicsScope: mixed
+foundryID: hNuEmaUjFGOjrhGv
+rules:
+- key: harpoon
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: harpoon}}
+    familiar: true
+- key: trident
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: trident}}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a harpoon or trident, you get its critical
+      specialization effect.

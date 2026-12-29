@@ -1,0 +1,84 @@
+---
+name: echo of the fallen
+level: 4
+rarity: rare
+type: class
+traits:
+- aftermath
+prerequisites:
+- text: You helped to lay a haunt, ghost, or spirit to rest
+  unsupported: Unsupported prerequisite for source pvFRMbIazwAO0fjH "You helped to
+    lay a haunt, ghost, or spirit to rest".
+  diagnostic: true
+description: With the utmost gratitude for your help in releasing them from their
+  unearthly coil, a tiny sliver of a ghostly entity has remained attached to you.
+  This manifests as an echo of their former self that follows you around and that
+  you and anyone capable of casting divine or occult spells can see and speak with.
+  When you take this feat, work with your GM to choose one martial weapon and one
+  skill \(or an advanced weapon if you're trained in all martial weapons\) that are
+  appropriate for the spirit; once you've chosen the weapon and skill, you can't change
+  them. You gain the [Accept Echo](omen://action/accept-echo) action.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The list of weapons is not limited to martial weapons, or to advanced
+  weapons if you are trained in all martial ones.
+foundryID: pvFRMbIazwAO0fjH
+rules:
+- key: choice-feats-echo-of-the-fallen-weapon
+  choice:
+    name: $.feats.echo-of-the-fallen.weapon
+    label: Weapon
+    type: core/weapon-reference
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+- key: choice-echo-of-the-fallen-skill-kind
+  choice:
+    name: $.feats.echo-of-the-fallen.skill-kind
+    label: Skill or Lore
+    type: core/string
+    cases: [skill, lore]
+- key: choice-feats-echo-of-the-fallen-skill
+  prerequisites:
+  - hasChoice:
+      name: $.feats.echo-of-the-fallen.skill-kind
+      equals: {type: core/string, value: skill}
+  choice:
+    name: $.feats.echo-of-the-fallen.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: choice-echo-of-the-fallen-lore
+  prerequisites:
+  - hasChoice:
+      name: $.feats.echo-of-the-fallen.skill-kind
+      equals: {type: core/string, value: lore}
+  choice:
+    name: $.feats.echo-of-the-fallen.lore
+    label: Lore
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: accept-echo-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.accept-echo'

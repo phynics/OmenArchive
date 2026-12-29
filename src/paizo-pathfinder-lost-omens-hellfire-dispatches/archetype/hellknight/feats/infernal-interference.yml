@@ -1,0 +1,28 @@
+---
+name: infernal interference
+level: 16
+rarity: common
+type: archetype
+traits:
+- archetype
+- flourish
+prerequisites:
+- text: Hellknight Preferment
+  has: '@archetype.hellknight.feats.hellknight-preferment'
+action:
+  count: two_actions
+  requirements: You're wielding your order's favored weapon.
+description: Your attacks force a foe to glimpse the iron, soul-wrenching landscapes
+  of Hell. Strike an enemy with the required weapon twice. If either Strike hits,
+  the target is [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  and can't use reactions until the beginning of your next turn. If both Strikes hit,
+  the target is [Stupefied 3](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  instead.
+mechanicsScope: mixed
+foundryID: dbqpcMp7RwYzT4Ec
+rules:
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: infernal-interference}

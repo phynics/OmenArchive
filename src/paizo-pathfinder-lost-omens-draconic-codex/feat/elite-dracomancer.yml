@@ -1,0 +1,72 @@
+---
+name: elite dracomancer
+level: 13
+rarity: common
+type: ancestry
+traits:
+- kobold
+prerequisites:
+- text: Dracomancer
+  has: '@feat.dracomancer'
+description: Your draconic power equals that of a lesser dragon. Choose one 3rd-rank
+  spell and one 4th-rank spell from those listed for a dragon spellcaster of your
+  draconic benefactor's type \(for example, [Clairvoyance](omen://spell/clairvoyance?source=paizo-pathfinder-player-core)
+  and [Paralyze](omen://spell/paralyze?source=paizo-pathfinder-player-core) for a
+  conspirator dragon benefactor\). You can cast each of these spells once per day
+  as innate spells of the same tradition as your draconic benefactor.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction to spells listed for a dragon spellcaster of your
+  draconic benefactor's type cannot be checked by the sheet.
+foundryID: I9cJYC7anz7HmpcJ
+rules:
+- key: choice-feats-elite-dracomancer-tradition
+  choice:
+    name: $.feats.elite-dracomancer.tradition
+    label: Draconic Benefactor Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-feats-elite-dracomancer-spell-one
+  choice:
+    name: $.feats.elite-dracomancer.spell-one
+    label: 3rd-Rank Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {level: 3}
+        - {hasChoiceTradition: $.feats.elite-dracomancer.tradition}
+- key: choice-feats-elite-dracomancer-spell-two
+  choice:
+    name: $.feats.elite-dracomancer.spell-two
+    label: 4th-Rank Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {level: 4}
+        - {hasChoiceTradition: $.feats.elite-dracomancer.tradition}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: elite-dracomancer
+    sourceName: Elite Dracomancer
+    spell: {choice: $.feats.elite-dracomancer.spell-one}
+    tradition: {choice: $.feats.elite-dracomancer.tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: elite-dracomancer
+    sourceName: Elite Dracomancer
+    spell: {choice: $.feats.elite-dracomancer.spell-two}
+    tradition: {choice: $.feats.elite-dracomancer.tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

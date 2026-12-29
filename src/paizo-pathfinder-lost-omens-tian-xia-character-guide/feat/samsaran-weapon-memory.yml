@@ -1,0 +1,99 @@
+---
+name: samsaran weapon memory
+level: 1
+rarity: common
+type: ancestry
+traits:
+- samsaran
+description: 'The training of your past lives and even of those of samsarans who came
+  before is deep-seated and guides your movements in combat. Choose two weapons with
+  an ancestry trait from two different common humanoid ancestries, or other ancestries
+  you have access to. You gain access to your chosen weapons. You have familiarity
+  with these weapons—for the purposes of proficiency, you treat any of these that
+  are martial weapons as simple weapons and any that are advanced weapons as martial
+  weapons.
+
+  At 5th level, whenever you get a critical hit with one of these weapons, you get
+  its critical specialization effect.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The sheet doesn't check that your two weapons come from two different
+  ancestries, or that you have access to an ancestry that isn't common.
+foundryID: 5dOAR7OypjgUTz07
+rules:
+- key: choice-feats-samsaran-weapon-memory-weapon-one
+  choice:
+    name: $.feats.samsaran-weapon-memory.weapon-one
+    label: Chosen Weapon
+    type: core/weapon-reference
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+        - any:
+          - {trait: dwarf}
+          - {trait: elf}
+          - {trait: gnome}
+          - {trait: goblin}
+          - {trait: halfling}
+          - {trait: human}
+          - {trait: orc}
+          - {trait: catfolk}
+          - {trait: hobgoblin}
+          - {trait: kobold}
+          - {trait: leshy}
+          - {trait: lizardfolk}
+          - {trait: ratfolk}
+          - {trait: tengu}
+          - {trait: kholo}
+          - {trait: tripkee}
+          - {trait: jotunborn}
+- key: choice-feats-samsaran-weapon-memory-weapon-two
+  choice:
+    name: $.feats.samsaran-weapon-memory.weapon-two
+    label: Second Chosen Weapon
+    distinct: $.feats.samsaran-weapon-memory.weapon-one
+    type: core/weapon-reference
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+        - any:
+          - {trait: dwarf}
+          - {trait: elf}
+          - {trait: gnome}
+          - {trait: goblin}
+          - {trait: halfling}
+          - {trait: human}
+          - {trait: orc}
+          - {trait: catfolk}
+          - {trait: hobgoblin}
+          - {trait: kobold}
+          - {trait: leshy}
+          - {trait: lizardfolk}
+          - {trait: ratfolk}
+          - {trait: tengu}
+          - {trait: kholo}
+          - {trait: tripkee}
+          - {trait: jotunborn}
+- key: chosen-weapon-one
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {choice: $.feats.samsaran-weapon-memory.weapon-one}
+    familiar: true
+- key: chosen-weapon-two
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {choice: $.feats.samsaran-weapon-memory.weapon-two}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with one of your chosen weapons, you get
+      its critical specialization effect.

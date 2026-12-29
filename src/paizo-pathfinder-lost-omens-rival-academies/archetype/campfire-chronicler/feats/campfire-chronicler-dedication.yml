@@ -1,0 +1,30 @@
+---
+name: campfire chronicler dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+description: You've gained Isthralei's attention and can now offer stories up to him,
+  either passing on your own stories or collecting those of travelers as he did. You
+  become trained in Religion and Survival; for either of these skills in which you
+  were already trained, you instead become trained in a skill of your choice. You
+  gain the [Offer Story](omen://action/offer-story) action.
+mechanicsScope: builder
+foundryID: MFsCCVgU0z4N9bmY
+rules:
+- key: offer-story-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.offer-story'
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained

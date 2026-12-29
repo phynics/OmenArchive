@@ -1,0 +1,30 @@
+---
+name: seneschal witch dedication
+level: 2
+rarity: rare
+type: archetype
+traits:
+- archetype
+- class
+- dedication
+prerequisites:
+- text: seneschal witch
+  hasChoice:
+    name: $.witch.class-archetype
+    equals: {type: core/feature-id, value: '@class.witch.class-archetypes.seneschal'}
+description: 'As you work to understand the connection with your missing patron, it''s
+  increasingly easy to form bonds with those around you. Raw magical energy spills
+  easily through the connection but, without a patron''s control, it sometimes resists
+  your demands for it to form proper spells.
+
+  You gain the Witch''s Charge feat, but can''t choose your familiar or another creature
+  with the minion trait as a charge. When you cast or Sustain manifest will, as long
+  as your charge is within 30 feet, you can choose to center the spell''s emanation
+  on your charge instead of yourself.'
+mechanicsScope: builder
+foundryID: HIu1miRRGvGvHevN
+rules:
+- key: witchs-charge-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.witchs-charge?source=paizo-pathfinder-player-core'

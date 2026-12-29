@@ -1,0 +1,38 @@
+---
+name: the moon weaver's art
+level: 5
+rarity: common
+type: ancestry
+traits:
+- sarangay
+description: You've learned to create minor illusions by collecting strands of moonlight
+  and weaving them together to create small images or cloaking veils. You can cast
+  either [Illusory Object](omen://spell/illusory-object?source=paizo-pathfinder-player-core)
+  or [Invisible Item](omen://spell/invisible-item?source=paizo-pathfinder-player-core-2)
+  as an occult innate spell once per day.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The sheet lists each of the two spells once a day, and you can
+  cast only one of them each day.
+foundryID: ceQ09tTO4M7qwHXv
+rules:
+- key: illusory-object-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: the-moon-weavers-art
+    sourceName: The Moon Weaver's Art
+    spell: '@spell.illusory-object?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: invisible-item-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: the-moon-weavers-art
+    sourceName: The Moon Weaver's Art
+    spell: '@spell.invisible-item?source=paizo-pathfinder-player-core-2'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,27 @@
+---
+name: winter's kiss
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: gelid shard
+description: Whether in the heart of a volcanic passageway or the glacial tundras
+  of the Crown of the World, the only temperature you ever personally experience is
+  an oddly comfortable chill. You are now protected from extreme cold and extreme
+  heat, and you gain resistance to fire equal to half your level. If you would already
+  have resistance to fire equal to half your level from a heritage, ancestry feat,
+  class feat, or another archetype feat, you instead gain resistance to fire equal
+  to your level.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The increase of the fire resistance to your level when another
+  source already gives you half your level, and the protection from extreme cold and
+  heat, are not applied.
+foundryID: mprVzno2BR2VhRSJ
+rules:
+- key: resistance-fire-half
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: (max 1 (divide $.level 2))

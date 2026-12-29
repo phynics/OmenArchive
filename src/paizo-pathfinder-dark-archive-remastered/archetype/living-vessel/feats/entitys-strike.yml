@@ -1,0 +1,70 @@
+---
+name: entity's strike
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Living Vessel Dedication
+  has: '@archetype.living-vessel.feats.living-vessel-dedication'
+description: The more you try to force your body to stay yours, the more it warps
+  to channel the energy flowing through you. Whether you grow horns to match the wild
+  hunt fey within you, develop a claw like that of the treachery demon sharing your
+  soul, or feel a tentacle rip out of you from the outer being that imprinted itself
+  on your psyche, the entity within you refuses to be contained. You gain an unarmed
+  attack of your choice with its type determined by your entity. It deals 1d6 damage
+  of a damage type appropriate for the unarmed attack \(such as bludgeoning for the
+  tentacle\). This unarmed attack is in the brawling weapon group and has the agile,
+  finesse, and magical traits.
+mechanicsScope: builder
+foundryID: 1FnZhf5UwSb7Lo3t
+rules:
+- key: choice-entitys-strike-damage-type
+  choice:
+    name: $.feats.entitys-strike.damage-type
+    label: Damage Type of the Unarmed Attack
+    type: core/string
+    cases:
+    - key: bludgeoning
+      value: bludgeoning
+      effects:
+      - key: unarmed-attack-entitys-strike-bludgeoning
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: entity's strike}
+              traits: {type: core/trait-list, value: [agile, finesse, magical, unarmed]}
+    - key: piercing
+      value: piercing
+      effects:
+      - key: unarmed-attack-entitys-strike-piercing
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: entity's strike}
+              traits: {type: core/trait-list, value: [agile, finesse, magical, unarmed]}
+    - key: slashing
+      value: slashing
+      effects:
+      - key: unarmed-attack-entitys-strike-slashing
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: slashing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: entity's strike}
+              traits: {type: core/trait-list, value: [agile, finesse, magical, unarmed]}

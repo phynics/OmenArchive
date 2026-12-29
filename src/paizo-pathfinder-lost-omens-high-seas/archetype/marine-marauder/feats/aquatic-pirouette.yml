@@ -1,0 +1,27 @@
+---
+name: aquatic pirouette
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Marine Marauder Dedication
+  has: '@archetype.marine-marauder.feats.marine-marauder-dedication'
+action:
+  count: reaction
+  requirements: You're underwater.
+  trigger: A creature targets you with a ranged attack and you can see the attacker.
+description: You spin in the water to avoid the attack. You move 5 feet in any direction,
+  including up or down, and gain a +2 circumstance bonus to AC against the triggering
+  attack.
+mechanicsScope: builder
+foundryID: qd4xHdVLLC55TxDT
+rules:
+- key: armor-class-circumstance-bonus-aquatic-pirouette
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: Aquatic Pirouette

@@ -1,0 +1,27 @@
+---
+name: boneyard acquaintance
+level: 17
+rarity: rare
+type: ancestry
+traits:
+- force
+- reincarnated
+description: Before your soul returned from death, you interacted with a host of other
+  souls on their way to the Boneyard. One of these acquaintances owes you a favor.
+  You can temporarily summon it to come to your aid, and it appears as a swirling
+  mass of ectoplasm with indiscernible features and a translucent dagger, the favored
+  weapon of Pharasma. This functions as [Spiritual Guardian](omen://spell/spiritual-guardian?source=paizo-pathfinder-player-core)
+  that you can cast once per day as a 9th-rank divine innate spell.
+mechanicsScope: builder
+foundryID: fjzxzlHhiORtV7Ll
+rules:
+- key: spiritual-guardian-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: boneyard-acquaintance
+    sourceName: Boneyard Acquaintance
+    spell: '@spell.spiritual-guardian?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 9}
+    castFrequency: {perDay: 1}

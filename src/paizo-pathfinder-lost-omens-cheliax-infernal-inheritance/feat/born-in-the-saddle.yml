@@ -1,0 +1,34 @@
+---
+name: born in the saddle
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: cavalier
+prerequisites:
+- text: Cavalier Dedication
+  has: '@archetype.cavalier.feats.cavalier-dedication?source=paizo-pathfinder-player-core-2'
+- text: trained in Nature
+  hasSkillProficiency: {skill: nature, rank: trained}
+description: '**Access** You''re from Nidal.
+
+  You''ve been riding so long that the saddle feels like solid ground. You take only
+  a –1 circumstance penalty to Reflex saves while mounted. If your mount is knocked
+  [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core)
+  and falls [Prone](omen://condition/prone?source=paizo-pathfinder-player-core), you
+  can Mount to dismount your mount as a free action, standing in an unoccupied square
+  of your choosing adjacent to your mount.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Dismounting as a free action when your mount falls unconscious
+  is not applied.
+foundryID: 3aUlLF4V2KW7Hga5
+rules:
+- key: mounted-reflex-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: -1
+    type: circumstance
+    when: while mounted

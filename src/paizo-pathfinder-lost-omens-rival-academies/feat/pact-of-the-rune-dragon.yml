@@ -1,0 +1,38 @@
+---
+name: pact of the rune dragon
+level: 16
+rarity: uncommon
+type: archetype
+traits:
+- arcane
+- archetype
+relatedArchetype: pactbinder
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication?source=paizo-pathfinder-dark-archive-remastered'
+description: 'While the students of Cobyslarni are taught to make pacts with many
+  kinds of dragons, a pact with a rune dragon is somewhat more frequent due to their
+  interest in the accomplishments of various academies. You immediately learn 10 languages
+  chosen from common languages, uncommon languages, and any others the dragon has
+  access to. Additionally, you can Identify Magic at a range of 30 feet as a single
+  action ability with the concentrate trait.
+
+  In exchange, the rune dragon requires you to research a topic and send a detailed
+  report each year. Year to year, the dragon may change the interest of your research
+  as they see fit. If you fail to send an appropriately detailed report, you lose
+  this ability unless you spend one week serving the dragon.'
+mechanicsScope: builder
+foundryID: gbKZk9nEXUZVywc9
+rules:
+- key: language-picks
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.picks
+    value: {type: core/int, literal: 10}
+- key: identify-magic-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You can Identify Magic at a range of 30 feet as a single action, which has
+      the concentrate trait.
+    when: to Identify Magic

@@ -1,0 +1,177 @@
+---
+name: morphic strike
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+description: "You can lash out with a portion of your previous self. You gain a melee
+  unarmed Strike depending on your heritage, described below. You can use this unarmed
+  Strike in either your humanoid form or your yaoguai form. These Strikes are in the
+  brawling group. Like other unarmed attacks, you can improve this attack with handwraps
+  of mighty blows.\n\t•\t**Animal** [one-action] claw \\(agile, finesse\\), Damage
+  1d6 slashing\n\t•\t**Celestial** [one-action] spirit touch \\(magical, sanctified,
+  spirit\\), Damage 1d4 spirit\n\t•\t**Elements** [one-action] elemental current \\(magical\\),
+  Damage 1d4; this ability deals the same damage type and gains the same elemental
+  traits of the cantrip you gained from your heritage\n\t•\t**Object** [one-action]
+  striking surface \\(sweep\\), Damage 1d8 bludgeoning or slashing \\(chosen when
+  you gain this feat\\)\n\t•\t**Vegetation** [one-action] root \\(reach\\), Damage
+  1d6 bludgeoning"
+mechanicsScope: builder
+foundryID: 6lMKIvO6McMW0FBJ
+rules:
+- key: unarmed-attack-claw
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-animal'
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: claw}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+- key: unarmed-attack-spirit-touch
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-celestial'
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: spirit}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: spirit touch}
+        traits: {type: core/trait-list, value: [magical, sanctified, spirit, unarmed]}
+- key: unarmed-attack-root
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-vegetation'
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: root}
+        traits: {type: core/trait-list, value: [reach, unarmed]}
+- key: choice-striking-surface-damage
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-item'
+  choice:
+    name: $.feats.morphic-strike.damage-type
+    label: Striking Surface Damage
+    type: core/string
+    cases:
+    - key: bludgeoning
+      value: bludgeoning
+      effects:
+      - key: unarmed-attack-striking-surface-bludgeoning
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d8}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: striking surface}
+              traits: {type: core/trait-list, value: [sweep, unarmed]}
+    - key: slashing
+      value: slashing
+      effects:
+      - key: unarmed-attack-striking-surface-slashing
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d8}
+              damageType: {type: core/damage-type, value: slashing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: striking surface}
+              traits: {type: core/trait-list, value: [sweep, unarmed]}
+- key: unarmed-attack-elemental-current-electric-arc
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - hasChoice:
+      name: $.yaoguai.elements-cantrip
+      equals: {type: spellcasting/spell-id, value: '@spell.electric-arc?source=paizo-pathfinder-player-core'}
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: electricity}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: elemental current}
+        traits: {type: core/trait-list, value: [magical, unarmed]}
+- key: unarmed-attack-elemental-current-frostbite
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - hasChoice:
+      name: $.yaoguai.elements-cantrip
+      equals: {type: spellcasting/spell-id, value: '@spell.frostbite?source=paizo-pathfinder-player-core'}
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: cold}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: elemental current}
+        traits: {type: core/trait-list, value: [magical, unarmed]}
+- key: unarmed-attack-elemental-current-ignition
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - hasChoice:
+      name: $.yaoguai.elements-cantrip
+      equals: {type: spellcasting/spell-id, value: '@spell.ignition?source=paizo-pathfinder-player-core'}
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: fire}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: elemental current}
+        traits: {type: core/trait-list, value: [fire, magical, unarmed]}
+- key: unarmed-attack-elemental-current-scatter-scree
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - hasChoice:
+      name: $.yaoguai.elements-cantrip
+      equals: {type: spellcasting/spell-id, value: '@spell.scatter-scree?source=paizo-pathfinder-player-core-2'}
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: elemental current}
+        traits: {type: core/trait-list, value: [earth, magical, unarmed]}
+- key: unarmed-attack-elemental-current-spout
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - hasChoice:
+      name: $.yaoguai.elements-cantrip
+      equals: {type: spellcasting/spell-id, value: '@spell.spout?source=paizo-pathfinder-player-core-2'}
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: elemental current}
+        traits: {type: core/trait-list, value: [magical, unarmed, water]}

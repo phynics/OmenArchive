@@ -1,0 +1,41 @@
+---
+name: strategist stance
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- stance
+relatedArchetype: marshal
+prerequisites:
+- text: Marshal Dedication
+  has: '@archetype.marshal.feats.marshal-dedication?source=paizo-pathfinder-player-core-2'
+- text: trained in Society or Warfare Lore
+  anyOf:
+  - hasSkillProficiency: {skill: society, rank: trained}
+  - hasSkillProficiency: {skill: {lore: warfare}, rank: trained}
+action:
+  count: one_action
+  criticalFailure: You fail to enter the stance and can't take this action again for
+    1 minute.
+  criticalSuccess: Your marshal's aura increases to a 20-foot emanation, and it grants
+    you and allies a +1 status bonus to Reflex saving throws. Once per turn, when
+    you succeed or critically succeed at a Recall Knowledge check to gain information
+    about an enemy creature, the target of the Recall Knowledge check becomes [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+    to the next attack made against it by you or an ally in your aura.
+  failure: You fail to enter the stance.
+  success: As critical success, but your aura's size doesn't increase.
+description: You find the most strategic options for you and your allies. When you
+  use this action, attempt a Society check against a standard DC for your level or
+  Warfare-Lore check against a standard DC for your level. The DC is usually a standard-difficulty
+  DC of your level, but the GM can assign a different DC based on the circumstances.
+mechanicsScope: mixed
+foundryID: fJwsZM6WXwP8EStV
+rules:
+- key: reflex-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 1
+    type: status
+    when: while in Strategist Stance

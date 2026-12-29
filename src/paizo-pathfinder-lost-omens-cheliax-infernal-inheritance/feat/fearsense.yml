@@ -1,0 +1,27 @@
+---
+name: fearsense
+level: 1
+rarity: common
+type: ancestry
+traits:
+- bugbear
+description: Your sense of smell is so great you can smell fear, and it smells sweet
+  and inviting. You gain scent as an imprecise sense with a range of 30 feet. When
+  used to locate [Frightened](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  creatures, the range increases to 60 feet.
+mechanicsScope: builder
+foundryID: m4m5udXiXFS2pCPG
+rules:
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: scent-frightened
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 60
+    when: to locate frightened creatures

@@ -1,0 +1,33 @@
+---
+name: frightful figment
+level: 1
+rarity: common
+type: ancestry
+traits:
+- bugbear
+description: You can cast [Figment](omen://spell/figment?source=paizo-pathfinder-player-core)
+  as an occult innate cantrip at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up. When you cast or sustain figment this way, you can
+  attempt to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  with it, instead of Creating a Diversion, and the +2 circumstance bonus applies
+  to your Intimidation check instead of Deception.
+mechanicsScope: mixed
+foundryID: atuNGSfRofnqVZGy
+rules:
+- key: figment-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: frightful-figment
+    sourceName: Frightful Figment
+    spell: '@spell.figment?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: intimidation-circumstance-bonus-demoralize-while
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: to Demoralize when casting or sustaining the figment from Frightful Figment

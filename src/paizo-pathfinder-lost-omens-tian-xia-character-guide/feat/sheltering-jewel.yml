@@ -1,0 +1,27 @@
+---
+name: sheltering jewel
+level: 13
+rarity: common
+type: ancestry
+traits:
+- sarangay
+description: Your head gem has accessed the power of the full moon through your determination
+  to heal and protect your loved ones. You can cast [Vital Beacon](omen://spell/vital-beacon?source=paizo-pathfinder-player-core)
+  as a 5th-rank innate occult spell once per day, so long as you possess your head
+  gem.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The requirement that you possess your head gem to cast the spell
+  is not applied.
+foundryID: g9nHhqb8Bl1njopV
+rules:
+- key: vital-beacon-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sheltering-jewel
+    sourceName: Sheltering Jewel
+    spell: '@spell.vital-beacon?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

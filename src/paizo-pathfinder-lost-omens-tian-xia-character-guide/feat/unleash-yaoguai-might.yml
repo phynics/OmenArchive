@@ -1,0 +1,56 @@
+---
+name: unleash yaoguai might
+level: 9
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+action:
+  frequency: once per day
+description: "As you enter your yaoguai form, you draw upon your internal magic to
+  assume an even greater form. When you Change Shape to enter your yaoguai form, you
+  can spend an additional action to gain the effects of [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core)
+  and an additional effect based on your heritage. This effect persists for 1 minute
+  or until you Change Shape again.\n\t•\t**Animal** Your hide thickens, granting a
+  +1 circumstance bonus to AC.\n\t•\t**Celestial** You recover some of your celestial
+  perfection, granting you and all allies within 15 feet a +1 status bonus to attack
+  rolls.\n\t•\t**Elements** You're surrounded in wind and dust, granting [Concealment](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  each round that you spend at least 1 action that has the move trait. You can't use
+  this concealment to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core), as normal for
+  sources of obvious concealment.\n\t•\t**Object** Your skin transmutes partially
+  into an inorganic substance, granting resistance 5 to your choice of bludgeoning,
+  piercing, or slashing.\n\t•\t**Vegetation** You trigger an accelerated growth, gaining
+  fast healing 5."
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Enlarge's size, reach and clumsy 1, your allies' share of the Celestial
+  bonus, the Elements concealment, the Object resistance you pick at each use and
+  the Vegetation fast healing are not applied.
+foundryID: fjB514XFJG4V3wMy
+rules:
+- key: enlarge-melee-damage-unleash
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 2
+    type: status
+    when: for 1 minute after using Unleash Yaoguai Might, until you Change Shape again
+- key: animal-ac-bonus
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-animal'
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: for 1 minute after using Unleash Yaoguai Might, until you Change Shape again
+- key: celestial-attack-bonus
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@ancestry.yaoguai.heritages.born-of-celestial'
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: status
+    when: for 1 minute after using Unleash Yaoguai Might, until you Change Shape again

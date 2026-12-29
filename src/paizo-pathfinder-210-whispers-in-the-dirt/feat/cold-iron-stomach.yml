@@ -1,0 +1,27 @@
+---
+name: cold iron stomach
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- elf
+description: You have steeled yourself against potent odors. Whenever you gain the
+  [Sickened](omen://condition/sickened?source=paizo-pathfinder-player-core) condition,
+  you reduce the value of that condition by 1; if this reduces the value to 0, you
+  avoid becoming sickened entirely. You gain a +2 circumstance bonus to all saving
+  throws against olfactory and poison effects created by demons or environmental hazards
+  associated with the Outer Rifts \(including all environmental hazards found in Tanglebriar\).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Reducing the sickened condition by 1 whenever you gain it is not
+  applied.
+foundryID: o8DJyu5JJLppnDCS
+rules:
+- key: saving-throws-circumstance-bonus-olfactory-or-poison
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against an olfactory or poison effect created by demons or environmental
+      hazards of the Outer Rifts, including those of Tanglebriar

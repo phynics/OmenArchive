@@ -1,0 +1,54 @@
+---
+name: blackjacket dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in medium armor and martial weapons
+  unsupported: Unsupported prerequisite for source PWKHlkSx7baAcPw4 "trained in medium
+    armor and martial weapons".
+  diagnostic: true
+description: '**Access** You''re from Druma.
+
+  You have entered the ranks of the Mercenary League and now wear the black uniform
+  that''s the source of the organization''s popular epithet. You become trained in
+  Intimidation; if you were already trained, you become an expert instead. You gain
+  the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  skill feat for Warfare Lore; if you were already trained in Warfare Lore, you also
+  become trained in a Lore skill of your choice. While wearing medium or heavy armor,
+  you gain a +1 circumstance bonus to Intimidation checks.'
+mechanicsScope: builder
+foundryID: PWKHlkSx7baAcPw4
+rules:
+- key: intimidation-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: intimidation, rank: trained}}
+  inputs:
+    skill: intimidation
+    rank: trained
+- key: intimidation-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: trained}
+  inputs:
+    skill: intimidation
+    rank: expert
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: warfare}
+- key: intimidation-circumstance-bonus-armor
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: while wearing medium or heavy armor

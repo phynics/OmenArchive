@@ -1,0 +1,34 @@
+---
+name: samsaran lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- samsaran
+description: 'You have untold ages of knowledge beneath your belt, focused on the
+  pursuit of enlightenment. You gain the trained proficiency rank in Religion and
+  Society. If you would automatically become trained in one of those skills \(from
+  your background or class, for example\), you instead become trained in a skill of
+  your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Samsaran Lore.'
+mechanicsScope: builder
+foundryID: eIXMBNTsA7yXzM9Q
+rules:
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained
+- key: society-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: society
+    rank: trained
+- key: additional-lore-samsaran-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: samsaran}

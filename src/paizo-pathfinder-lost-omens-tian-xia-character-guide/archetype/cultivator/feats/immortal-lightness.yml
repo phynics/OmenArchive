@@ -1,0 +1,30 @@
+---
+name: immortal lightness
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Cultivator Dedication
+  has: '@archetype.cultivator.feats.cultivator-dedication'
+description: You breathe, allowing your golden core to release qi into the meridians
+  governing your lower body, and break into a burst of speed that could shame arrows
+  in flight. You gain the [Athletic Rush](omen://spell/athletic-rush?source=paizo-pathfinder-player-core)
+  domain spell as a focus spell.
+mechanicsScope: builder
+foundryID: SrTb0JpENFZ0i0mO
+rules:
+- key: cultivator-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: cultivator-focus-spells
+    sourceName: Cultivator Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: wisdom
+- key: athletic-rush-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cultivator-focus-spells
+    spell: '@spell.athletic-rush?source=paizo-pathfinder-player-core'

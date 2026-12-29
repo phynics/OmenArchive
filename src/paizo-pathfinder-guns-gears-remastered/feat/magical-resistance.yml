@@ -1,0 +1,31 @@
+---
+name: magical resistance
+level: 5
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'Your animating magic provides some defense. Choose one of the following
+  energy damage types: cold, electricity, or sonic. You gain resistance 5 to that
+  damage type.
+
+  **Enhancement** You tap deeper into your animating magic, and your resistances improve.
+  Choose one of the following benefits: you gain resistance 5 to the remaining two
+  damage types from the above list, or your chosen resistance increases to a value
+  equal to 1 + half your level.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The enhancement's further or stronger resistances are not applied.
+foundryID: xoB4RDYkdAALt0U4
+rules:
+- key: choice-magical-resistance-damage-type
+  choice:
+    name: $.feats.magical-resistance.damage-type
+    label: Damage Type
+    type: core/string
+    cases: [cold, electricity, sonic]
+- key: chosen-damage-type-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: {choice: $.feats.magical-resistance.damage-type}
+    value: 5

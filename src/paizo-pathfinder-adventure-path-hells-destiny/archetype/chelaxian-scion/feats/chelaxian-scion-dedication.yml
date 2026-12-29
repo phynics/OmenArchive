@@ -1,0 +1,55 @@
+---
+name: chelaxian scion dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+description: '**Access** You''re an aristocrat or honored retainer from a Chelaxian
+  noble house.
+
+  A noble house has invested in your training, imparting special techniques the family
+  has honed over generations. You gain [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  as a skill feat, choosing from among Cheliax Lore, Devil Lore, Hell Lore, or a Lore
+  associated with your house. In addition, you gain a +1 circumstance bonus to Deception
+  checks, Diplomacy checks, Intimidation checks, and your Will DC against Chelaxian
+  citizens and devils.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Additional Lore is not limited to Cheliax Lore, Devil Lore, Hell
+  Lore or a Lore of your house.
+foundryID: U6rhukKZTA3TLWvf
+rules:
+- key: chelaxian-scion-additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+- key: chelaxian-scion-deception
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: against Chelaxian citizens and devils
+- key: chelaxian-scion-diplomacy
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: against Chelaxian citizens and devils
+- key: chelaxian-scion-intimidation
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: against Chelaxian citizens and devils
+- key: chelaxian-scion-will
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: circumstance
+    when: to your Will DC against Chelaxian citizens and devils

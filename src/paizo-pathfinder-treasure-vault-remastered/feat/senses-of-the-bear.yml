@@ -1,0 +1,33 @@
+---
+name: senses of the bear
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: ursine avenger hood
+description: While in ursine form, you gain low-light vision and scent \(imprecise\)
+  30 feet. If you already had low-light vision, you instead gain darkvision.
+mechanicsScope: builder
+foundryID: bj5QmGyrt7OYORjo
+rules:
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+    when: while in ursine form
+- key: darkvision
+  asked: on-gain
+  effect: core/add-sense@3
+  prerequisites:
+  - hasSense: low-light-vision
+  inputs:
+    sense: darkvision
+    when: while in ursine form
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+    when: while in ursine form

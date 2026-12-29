@@ -1,0 +1,42 @@
+---
+name: enlarged chassis
+level: 13
+rarity: common
+type: ancestry
+traits:
+- automaton
+prerequisites:
+- text: Medium or Small size
+  unsupported: Unsupported prerequisite for source WWCZef1PBliiot9Q "Medium or Small
+    size".
+  diagnostic: true
+description: 'You''ve empowered your core to support a larger body, granting you size
+  and additional reach. You gain the effects of enlarge constantly.
+
+  **Enhancement** Your core''s empowerment has stabilized, allowing for greater support.
+  You are no longer clumsy due to the effects of enlarge.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The clumsy 1 condition that comes with your size until you have
+  the enhancement is not applied, and the longer melee reach is only a note.
+foundryID: WWCZef1PBliiot9Q
+rules:
+- key: enlarge-melee-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 2
+    type: status
+- key: enlarge-reach-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your melee weapons and unarmed attacks have 5 feet more reach while under
+      the effects of enlarge.
+- key: chassis-large-size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: large}

@@ -1,0 +1,31 @@
+---
+name: guerrilla weaponry
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guerrilla Dedication
+  has: '@archetype.guerrilla.feats.guerrilla-dedication'
+description: You are especially skilled in transforming simple weapons that can be
+  easily assembled from readily available materials into deadly weapons. In your hands,
+  a blowgun's base damage increases from 1 to a 1d4 damage die, and it gains the deadly
+  d4 trait. In addition, you gain the [Guerrilla Assault](omen://action/guerrilla-assault)
+  action.
+mechanicsScope: builder
+foundryID: 1xzeh0vQ1WWFVO3j
+rules:
+- key: blowgun-change
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d4]}
+        damageDice: {type: core/string, value: 1d4}
+        weapon: {type: core/weapon-reference, value: '@item.blowgun?source=paizo-pathfinder-player-core'}
+- key: guerrilla-assault-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.guerrilla-assault'

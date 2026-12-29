@@ -1,0 +1,39 @@
+---
+name: virtuosic dancer
+level: 12
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: acrobat
+prerequisites:
+- text: Acrobat Dedication
+  has: '@archetype.acrobat.feats.acrobat-dedication?source=paizo-pathfinder-player-core-2'
+description: You're so fond of using your Acrobatic feats on the stage that you've
+  begun adding your own flair to these dances on the big stage. When you [Perform](omen://action/perform?source=paizo-pathfinder-player-core),
+  if you do a performance that is either related to dance, acting or opera, you gain
+  a +1 circumstance bonus to the roll. If you're legendary in Acrobatics, this increases
+  to a +2 circumstance bonus. You gain the [Dancing Dodge](omen://action/dancing-dodge)
+  reaction.
+mechanicsScope: builder
+foundryID: W9Eizd4k0UKO2nT0
+rules:
+- key: dancing-dodge-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.dancing-dodge'
+- key: performance-circumstance-bonus-virtuosic-dancer
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: circumstance
+    when: to Perform a performance related to dance, acting, or opera
+- key: performance-circumstance-bonus-legendary-virtuosic-dancer
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: circumstance
+    when: to Perform a performance related to dance, acting, or opera
+    requires: (gte $.skills.acrobatics.rank legendary)

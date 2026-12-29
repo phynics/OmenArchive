@@ -1,0 +1,48 @@
+---
+name: spatial awareness
+level: 10
+rarity: common
+type: class
+traits:
+- wizard
+description: 'Your study of different planes of existence makes you more attuned to
+  teleportation effects. You gain a +1 circumstance bonus when you attempt to counteract
+  a teleportation effect.
+
+  When a teleportation effect occurs within 60 feet of you, you detect the location
+  of the effect as a precise sense. If the effect is a creature teleporting away from
+  that space, you know the general direction of the location to which it teleported
+  but not the distance. However, you can attempt to Identify Magic within an hour
+  of the teleportation to know the location to which the creature teleported within
+  10 miles on a success or 1 mile on a critical success.'
+mechanicsScope: builder
+foundryID: XKREg4IZ6hEXFvWT
+rules:
+- key: teleportation-counteract-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You gain a +1 circumstance bonus when you attempt to counteract a teleportation
+      effect.
+- key: teleportation-location-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You detect the location of a teleportation effect within 60 feet of you
+      as a precise sense.
+    when: when a teleportation effect occurs within 60 feet of you
+- key: teleportation-direction-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: If the effect is a creature teleporting away from that space, you know the
+      general direction of the location to which it teleported but not the distance.
+    when: when a teleportation effect occurs within 60 feet of you
+- key: teleportation-identify-magic-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You can Identify Magic within an hour to learn where the creature teleported,
+      within 10 miles on a success or 1 mile on a critical success.
+    when: for an hour after a creature teleports away from a space within 60 feet
+      of you

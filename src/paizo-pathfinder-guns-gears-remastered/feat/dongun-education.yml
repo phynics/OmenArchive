@@ -1,0 +1,82 @@
+---
+name: dongun education
+level: 1
+rarity: uncommon
+type: ancestry
+traits:
+- dwarf
+description: '**Access** You are from Dongun Hold or Alkenstar.
+
+  You''re knowledgeable in trades that are important to your people''s survival and
+  commercial interests. Pick two of the following Lore skills: Engineering Lore, Explosive
+  Lore, or Firearm Lore. At 2nd level, you gain expert proficiency in these Lore skills;
+  at 7th level, you gain master proficiency in these Lore skills; and at 15th level,
+  you gain legendary proficiency in them.'
+mechanicsScope: builder
+foundryID: qvxHGcOUYVG7Tqt4
+rules:
+- key: choice-dongun-education-first-lore
+  choice:
+    name: $.feats.dongun-education.first-lore
+    label: First Lore Skill
+    type: core/skill
+    cases:
+    - {key: engineering, value: {lore: engineering}}
+    - {key: explosive, value: {lore: explosive}}
+    - {key: firearm, value: {lore: firearm}}
+- key: choice-dongun-education-second-lore
+  choice:
+    name: $.feats.dongun-education.second-lore
+    label: Second Lore Skill
+    distinct: $.feats.dongun-education.first-lore
+    type: core/skill
+    cases:
+    - {key: engineering, value: {lore: engineering}}
+    - {key: explosive, value: {lore: explosive}}
+    - {key: firearm, value: {lore: firearm}}
+- key: first-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.dongun-education.first-lore}
+    rank: trained
+- key: second-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.dongun-education.second-lore}
+    rank: trained
+- key: first-lore-expert
+  effect: core/add-skill-increase@3
+  level: 2
+  inputs:
+    skill: {choice: $.feats.dongun-education.first-lore}
+    rank: expert
+- key: second-lore-expert
+  effect: core/add-skill-increase@3
+  level: 2
+  inputs:
+    skill: {choice: $.feats.dongun-education.second-lore}
+    rank: expert
+- key: first-lore-master
+  effect: core/add-skill-increase@3
+  level: 7
+  inputs:
+    skill: {choice: $.feats.dongun-education.first-lore}
+    rank: master
+- key: second-lore-master
+  effect: core/add-skill-increase@3
+  level: 7
+  inputs:
+    skill: {choice: $.feats.dongun-education.second-lore}
+    rank: master
+- key: first-lore-legendary
+  effect: core/add-skill-increase@3
+  level: 15
+  inputs:
+    skill: {choice: $.feats.dongun-education.first-lore}
+    rank: legendary
+- key: second-lore-legendary
+  effect: core/add-skill-increase@3
+  level: 15
+  inputs:
+    skill: {choice: $.feats.dongun-education.second-lore}
+    rank: legendary

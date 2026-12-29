@@ -1,0 +1,30 @@
+---
+name: mortal healing
+level: 2
+rarity: common
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: expert in Medicine
+  hasSkillProficiency: {skill: medicine, rank: expert}
+- text: You follow the Laws of Mortality
+  unsupported: Unsupported prerequisite for source mEk2POFNU1Q0TQg2 "You follow the
+    Laws of Mortality".
+  diagnostic: true
+description: You grant greater healing when the gods don't interfere. When you roll
+  a success to [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core)
+  for a creature that hasn't regained Hit Points from divine magic in the past 24
+  hours, you get a critical success on your check instead and restore the corresponding
+  amount of Hit Points.
+mechanicsScope: mixed
+foundryID: mEk2POFNU1Q0TQg2
+rules:
+- key: medicine-treat-wounds-success-note
+  effect: core/add-note
+  inputs:
+    target: medicine
+    text: When you roll a success, you get a critical success instead.
+    when: to Treat Wounds for a creature that hasn't regained Hit Points from divine
+      magic in the past 24 hours

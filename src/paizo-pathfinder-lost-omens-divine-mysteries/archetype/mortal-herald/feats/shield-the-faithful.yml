@@ -1,0 +1,44 @@
+---
+name: shield the faithful
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+- aura
+- divine
+- sanctified
+prerequisites:
+- text: Mortal Herald Dedication
+  has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
+action:
+  count: one_action
+  frequency: once per hour
+description: 'You and those closest to you are protected by your deity''s power. For
+  1 minute, you and all allies within 10 feet of you gain a +1 item bonus to AC and
+  resistance 10 to spirit damage. In addition, when a creature adjacent to you hits
+  you with a melee attack, or when a creature touches you or hits you with an unarmed
+  attack, that creature takes 5 spirit damage.
+
+  At 20th level, the spirit resistance increases to 15 and the spirit damage increases
+  to 10.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus and resistance also apply to allies within 10 feet of
+  you, and the 5 spirit damage (10 at 20th level) that a creature takes for touching
+  you or hitting you is not applied.
+foundryID: VYwWqm5LZOU7irhY
+rules:
+- key: armor-class-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: item
+    when: for 1 minute after using Shield the Faithful
+- key: resistance-spirit
+  effect: core/add-resistance@4
+  inputs:
+    type: spirit
+    value: (add 10 (multiply 5 (gte $.level 20)))
+    when: for 1 minute after using Shield the Faithful

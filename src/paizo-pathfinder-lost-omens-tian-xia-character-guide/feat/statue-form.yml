@@ -1,0 +1,43 @@
+---
+name: statue form
+level: 5
+rarity: common
+type: ancestry
+traits:
+- tanuki
+prerequisites:
+- text: Teakettle Form
+  has: '@feat.teakettle-form'
+description: An inconspicuous statue in front of a shop is the perfect form to wait
+  for things to blow over. When you Change Shape, you can assume the form of a statue,
+  shop sign, or other heavy object of up to Large size. Using statue form counts as
+  setting up a disguise for the Impersonate use of Deception, except that you can
+  Impersonate an object instead of a creature, it gives you a +4 status bonus to Deception
+  checks to prevent others from seeing through your disguise, and you add your level
+  even if you're untrained. Your weight increases to match the object you're impersonating
+  while in statue form, allowing you to use your spell DC or your class DC instead
+  of the relevant DC to resist forced movement \(usually Fortitude\), if they're higher.
+  You can speak while in statue form, but you can't attack, cast spells, or move.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The option to use your spell DC or class DC to resist forced movement
+  while in statue form, its weight change, and its attack, spell, and movement restrictions
+  are not applied.
+foundryID: 0WPoejtMjqsahdyW
+rules:
+- key: deception-status-bonus-statue-form
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 4
+    type: status
+    when: while in statue form using Impersonate to prevent others from seeing through
+      your disguise
+- key: deception-impersonate-statue-form-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: Using statue form counts as setting up a disguise for the Impersonate use
+      of Deception, you can Impersonate an object instead of a creature, and you add
+      your level even if you're untrained.
+    when: while in statue form

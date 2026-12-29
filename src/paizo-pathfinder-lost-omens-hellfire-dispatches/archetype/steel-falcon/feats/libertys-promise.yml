@@ -1,0 +1,41 @@
+---
+name: liberty's promise
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Steel Falcon Dedication
+  has: '@archetype.steel-falcon.feats.steel-falcon-dedication'
+- text: trained in Religion
+  hasSkillProficiency: {skill: religion, rank: trained}
+repeatPolicy:
+  maxCount: 3
+description: Your devotion to Andoran's ideals is as much spiritual as philosophical.
+  You gain the cleric's [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat but must select freedom, truth, or zeal as your domain. You cast that domain's
+  domain spell as a divine focus spell, and you Refocus by contemplating or spreading
+  the ideas of the Common Rule rather than praying to a god. When an ability would
+  manifest a divine symbol—such as the [Word of Truth](omen://spell/word-of-truth?source=paizo-pathfinder-player-core)
+  focus spell—it instead manifests as an eagle clutching a sword in its talons.
+specialText: You can take this feat multiple times, selecting a different domain each
+  time.
+mechanicsScope: builder
+foundryID: MbNLIACQfPdVOL6F
+rules:
+- key: choice-domain
+  choice:
+    name: $.feats.libertys-promise.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: freedom, value: '@domain.freedom?source=paizo-pathfinder-player-core'}
+    - {key: truth, value: '@domain.truth?source=paizo-pathfinder-player-core'}
+    - {key: zeal, value: '@domain.zeal?source=paizo-pathfinder-player-core'}
+- key: domain-initiate-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+    with:
+      $.cleric.domains: {choice: $.feats.libertys-promise.domain}

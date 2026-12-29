@@ -1,0 +1,26 @@
+---
+name: stalwart chant
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: stalwart defender
+prerequisites:
+- text: Stalwart Song
+  has: '@feat.stalwart-song'
+description: You know story after story of unyielding, valiant dwarven heroes whose
+  minds were bulwarks against fear and confusion. You can use [Stalwart Song](omen://feat/stalwart-song)
+  when attempting a saving throw against any mental effect, and if you fail the saving
+  throw, you gain resistance to mental damage against any resulting effect equal to
+  half your level.
+mechanicsScope: builder
+foundryID: GcpMP7vMAuewyWUJ
+rules:
+- key: mental-damage-resistance-on-failed-save
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (floor (divide $.level 2))
+    when: against the effects of a mental effect whose saving throw you failed while
+      using Stalwart Song

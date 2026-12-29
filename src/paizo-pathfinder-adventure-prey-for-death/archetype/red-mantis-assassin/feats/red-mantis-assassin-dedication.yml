@@ -1,0 +1,73 @@
+---
+name: red mantis assassin dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in sawtooth sabres
+  unsupported: Unsupported prerequisite for source UuPZ7drPBnSmI8Eo "trained in sawtooth
+    sabres".
+  diagnostic: true
+- text: deity is Achaekek
+  unsupported: Unsupported prerequisite for source UuPZ7drPBnSmI8Eo "deity is Achaekek".
+  diagnostic: true
+- text: member of the Red Mantis assassins
+  unsupported: Unsupported prerequisite for source UuPZ7drPBnSmI8Eo "member of the
+    Red Mantis assassins".
+  diagnostic: true
+description: '**Access** You are from Mediogalti Island.
+
+  You have learned how to stalk your foes and slay them with a sawtooth saber. You
+  become trained in Stealth and Assassin Lore; if you were already trained, you become
+  an expert instead. Whenever your proficiency in any weapon increases to expert or
+  beyond, you also gain that new proficiency with sawtooth sabers.
+
+  You become bound by Achaekek''s anathema and can receive his sanctification.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Receiving Achaekek's sanctification is not applied.
+foundryID: UuPZ7drPBnSmI8Eo
+rules:
+- key: stealth-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: stealth, rank: trained}}
+  inputs:
+    skill: stealth
+    rank: trained
+- key: stealth-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: stealth, rank: trained}
+  inputs:
+    skill: stealth
+    rank: expert
+- key: assassin-lore-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not:
+      hasSkillProficiency: {skill: {lore: assassin}, rank: trained}
+  inputs:
+    skill: {lore: assassin}
+    rank: trained
+- key: assassin-lore-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: {lore: assassin}, rank: trained}
+  inputs:
+    skill: {lore: assassin}
+    rank: expert
+- key: sawtooth-saber-scaling
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: sawtooth
+          saber}}
+    rank: trained
+    selfScaling: true

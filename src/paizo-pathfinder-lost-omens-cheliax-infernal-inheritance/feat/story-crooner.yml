@@ -1,0 +1,31 @@
+---
+name: story crooner
+level: 1
+rarity: common
+type: ancestry
+traits:
+- strix
+description: You're a talented story weaver and use your voice effectively. You are
+  trained in Performance. If you would automatically become trained in Performance,
+  you instead become trained in a skill of your choice. You also gain the Impressive
+  Performance skill feat and gain a +1 circumstance bonus when Performing for an audience
+  of strix.
+mechanicsScope: builder
+foundryID: Lug2p9E065L05Rhi
+rules:
+- key: performance-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: trained
+- key: performance-circumstance-bonus-against-strix
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 1
+    type: circumstance
+    when: to Perform for an audience of strix
+- key: impressive-performance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.impressive-performance?source=paizo-pathfinder-player-core'

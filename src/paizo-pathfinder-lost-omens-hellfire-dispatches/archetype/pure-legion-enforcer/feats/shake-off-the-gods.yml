@@ -1,0 +1,36 @@
+---
+name: shake off the gods
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+prerequisites:
+- text: Pure Legion Enforcer Dedication
+  has: '@archetype.pure-legion-enforcer.feats.pure-legion-enforcer-dedication'
+action:
+  count: one_action
+  requirements: You're under an effect with the divine trait that required a saving
+    throw.
+description: Your trust in the Pure Legion rushes forth as you fight off the influence
+  of a god. You can attempt a new saving throw against the required effect with a
+  +2 status bonus to the save. You can't get a worse result than your original saving
+  throw.
+mechanicsScope: mixed
+foundryID: 3r19NQsopPsPfE34
+rules:
+- key: saving-throws-status-bonus-shake-off-gods
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: Shake Off the Gods
+- key: shake-off-gods-save-result
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: The result of this new saving throw cannot be worse than the result of your
+      original saving throw.
+    when: Shake Off the Gods

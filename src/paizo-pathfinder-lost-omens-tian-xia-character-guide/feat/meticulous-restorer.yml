@@ -1,0 +1,24 @@
+---
+name: meticulous restorer
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaksha
+description: Waste not, want not; your steady eye allows you to restore craftwork
+  quickly while conserving valuable material. You gain the Quick Repair feat. In addition,
+  when you roll a critical failure while attempting to Repair an item, you get a failure
+  instead.
+mechanicsScope: builder
+foundryID: kw1N7RxV1TYywkuV
+rules:
+- key: crafting-repair-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: crafting
+    text: When you roll a critical failure, you get a failure instead.
+    when: to Repair
+- key: quick-repair-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.quick-repair?source=paizo-pathfinder-player-core'

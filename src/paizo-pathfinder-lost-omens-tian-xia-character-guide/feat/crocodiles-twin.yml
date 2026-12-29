@@ -1,0 +1,28 @@
+---
+name: crocodile's twin
+level: 1
+rarity: common
+type: ancestry
+traits:
+- lizardfolk
+prerequisites:
+- text: bakuwa lizardfolk heritage or makari lizardfolk heritage
+  anyOf: [{has: '@ancestry.lizardfolk.heritages.bakuwa-lizardfolk'}, {has: '@ancestry.lizardfolk.heritages.makari-lizardfolk'}]
+- text: 1st level only
+  when: (lte $.level 1)
+description: Your egg contained your twin, a crocodile. Considered a rare and auspicious
+  event, you share a magical bond with this sibling. You gain a tiny crocodile as
+  a familiar.
+specialText: You can take this feat only at 1st level.
+mechanicsScope: builder
+foundryID: jRtQgOVZMr3QobG1
+rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
+- key: pet-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.pet?source=paizo-pathfinder-player-core'

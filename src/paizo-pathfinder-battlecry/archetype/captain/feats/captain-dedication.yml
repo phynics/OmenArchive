@@ -1,0 +1,107 @@
+---
+name: captain dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: Charisma +2
+  hasAttributeModifier: {attribute: charisma, modifier: 2}
+- text: you don't have an animal companion, construct companion, or other companion
+    that functions similarly
+  unsupported: Unsupported prerequisite for source bw2atPkRJL83Av9G "you don't have
+    an animal companion, construct companion, or other companion that functions similarly".
+  diagnostic: true
+description: 'You become trained in your choice of Diplomacy or Intimidation; if you
+  are already trained in both of these skills, you become trained in a skill of your
+  choice. You also gain your choice of the [Group Impression](omen://feat/group-impression?source=paizo-pathfinder-player-core)
+  or the [Group Coercion](omen://feat/group-coercion?source=paizo-pathfinder-player-core)
+  skill feat. If you already have both of these skill feats, you gain another 1st-level
+  skill feat for which you qualify.
+
+  You also gain the assistance of a dedicated follower, who has agreed to accompany
+  you on your journeys. They have the minion trait and begin as a novice follower.'
+specialText: Once you have a follower, you can never take a feat or class feature
+  that grants an animal companion or another companion that prevents you from having
+  an animal companion.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The follower who joins you is not added.
+foundryID: bw2atPkRJL83Av9G
+rules:
+- key: choice-skill
+  choice:
+    name: $.feats.captain-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.captain-dedication.skill}
+    rank: trained
+- key: choice-extra-feat
+  asked: on-gain
+  prerequisites:
+  - has: '@feat.group-impression?source=paizo-pathfinder-player-core'
+  - has: '@feat.group-coercion?source=paizo-pathfinder-player-core'
+  choice:
+    name: $.feats.captain-dedication.extra-feat
+    label: Extra Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: skill}
+        - {level: 1}
+        - {excludesIds: ['@feat.group-impression?source=paizo-pathfinder-player-core',
+            '@feat.group-coercion?source=paizo-pathfinder-player-core']}
+- key: extra-feat
+  asked: on-gain
+  effect: core/add-feat@3
+  prerequisites:
+  - has: '@feat.group-impression?source=paizo-pathfinder-player-core'
+  - has: '@feat.group-coercion?source=paizo-pathfinder-player-core'
+  inputs:
+    feat: {choice: $.feats.captain-dedication.extra-feat}
+- key: choice-feat
+  asked: on-gain
+  prerequisites:
+  - not: {has: '@feat.group-impression?source=paizo-pathfinder-player-core'}
+  - not: {has: '@feat.group-coercion?source=paizo-pathfinder-player-core'}
+  choice:
+    name: $.feats.captain-dedication.feat
+    label: Skill Feat
+    type: core/feat-id
+    cases:
+    - {key: group-impression, value: '@feat.group-impression?source=paizo-pathfinder-player-core'}
+    - {key: group-coercion, value: '@feat.group-coercion?source=paizo-pathfinder-player-core'}
+- key: chosen-feat
+  asked: on-gain
+  effect: core/add-feat@3
+  prerequisites:
+  - not: {has: '@feat.group-impression?source=paizo-pathfinder-player-core'}
+  - not: {has: '@feat.group-coercion?source=paizo-pathfinder-player-core'}
+  inputs:
+    feat: {choice: $.feats.captain-dedication.feat}
+- key: missing-group-impression
+  asked: on-gain
+  effect: core/add-feat@3
+  prerequisites:
+  - has: '@feat.group-coercion?source=paizo-pathfinder-player-core'
+  - not: {has: '@feat.group-impression?source=paizo-pathfinder-player-core'}
+  inputs:
+    feat: '@feat.group-impression?source=paizo-pathfinder-player-core'
+- key: missing-group-coercion
+  asked: on-gain
+  effect: core/add-feat@3
+  prerequisites:
+  - has: '@feat.group-impression?source=paizo-pathfinder-player-core'
+  - not: {has: '@feat.group-coercion?source=paizo-pathfinder-player-core'}
+  inputs:
+    feat: '@feat.group-coercion?source=paizo-pathfinder-player-core'

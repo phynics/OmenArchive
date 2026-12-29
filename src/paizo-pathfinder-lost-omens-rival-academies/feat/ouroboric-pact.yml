@@ -1,0 +1,29 @@
+---
+name: ouroboric pact
+level: 8
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- occult
+relatedArchetype: pactbinder
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication?source=paizo-pathfinder-dark-archive-remastered'
+- text: master in Occultism
+  hasSkillProficiency: {skill: occultism, rank: master}
+description: 'You''ve studied pacts at Cobyslarni, or learned under someone who has,
+  and understand them to not only create a bargain between individuals, but a separate
+  entity altogether: the pact itself. You gain the [Entreat Pact](omen://action/entreat-pact)
+  action, which you can use in association with any pact from the pactbinder archetype.
+  For example, if you have the [Pact of Draconic Fury](omen://archetype/pactbinder/feats/pact-of-draconic-fury?source=paizo-pathfinder-dark-archive-remastered),
+  you could Entreat Pact to aid a skill check to obtain an item the dragon desires.'
+specialText: Your pacts continually enforce themselves in a circular magical loop.
+  You lose the ability to retrain out of any feats from the pactbinder archetype.
+mechanicsScope: builder
+foundryID: VbGyh1LcaRSAvmKt
+rules:
+- key: entreat-pact-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.entreat-pact'

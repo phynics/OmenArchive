@@ -1,0 +1,38 @@
+---
+name: colugo's traversal
+level: 5
+rarity: common
+type: ancestry
+traits:
+- primal
+- yaksha
+description: Forbidding valleys and sheer cliffs can't curb your vows to reunite the
+  lost. You can cast your choice of [Gentle Landing](omen://spell/gentle-landing?source=paizo-pathfinder-player-core)
+  or [Jump](omen://spell/jump?source=paizo-pathfinder-player-core) as a primal innate
+  spell once per day. At 9th level, these spells are heightened to 3rd rank.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Gentle landing and jump share one casting a day; the sheet counts
+  one for each.
+foundryID: xlPT1vT8pkgV3iCp
+rules:
+- key: gentle-landing-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: colugos-traversal
+    sourceName: Colugo's Traversal
+    spell: '@spell.gentle-landing?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: (add 1 (multiply 2 (gte $.level 9)))
+    castFrequency: {perDay: 1}
+- key: jump-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: colugos-traversal
+    sourceName: Colugo's Traversal
+    spell: '@spell.jump?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: (add 1 (multiply 2 (gte $.level 9)))
+    castFrequency: {perDay: 1}

@@ -1,0 +1,32 @@
+---
+name: tip the scales
+level: 5
+rarity: common
+type: ancestry
+traits:
+- kobold
+description: You're a cunning adversary in close quarters and are well-versed in hit-and-run
+  tactics that exploit the advantages of your small stature. As part of your training,
+  you learned what to do when you're [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+  or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core).
+  You gain a +1 circumstance bonus to checks to Escape, and after resolving a successful
+  Escape action, you can immediately use your reaction to Step or to [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  or [Trip](omen://action/trip?source=paizo-pathfinder-player-core) the creature from
+  whom you just Escaped.
+mechanicsScope: builder
+foundryID: Dc5hLCC2qxCDWjX5
+rules:
+- key: escape-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    amount: 1
+    type: circumstance
+    when: to Escape
+- key: escape-reaction-note
+  effect: core/add-note
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    text: After resolving a successful Escape action, you can immediately use your
+      reaction to Step or to Shove or Trip the creature you just Escaped from.
+    when: to Escape

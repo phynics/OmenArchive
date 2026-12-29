@@ -1,0 +1,41 @@
+---
+name: wilderness born
+level: 1
+rarity: uncommon
+type: ancestry
+traits:
+- ardande
+- conrasu
+- ghoran
+- leshy
+prerequisites:
+- text: ardande trait, plant trait, or wood trait
+  anyOf:
+  - hasTrait: ardande
+  - hasTrait: plant
+  - hasTrait: wood
+description: You're at home in the wilderness and easily disappear into it. You gain
+  a +1 circumstance bonus to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  and [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core) in natural
+  terrain, and a +1 circumstance bonus to [Sense Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core)
+  in natural terrain. While in natural terrain, you're always considered to be [Covering
+  Tracks](omen://action/cover-tracks?source=paizo-pathfinder-player-core), even if
+  you chose a different activity in exploration mode.
+specialText: This feat gains the trait for your ancestry.
+mechanicsScope: mixed
+foundryID: uUPc3k9a6gExLOnN
+rules:
+- key: stealth-circumstance-bonus-hide-sneak
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: circumstance
+    when: to Hide or Sneak in natural terrain
+- key: survival-circumstance-bonus-sense-direction
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: circumstance
+    when: to Sense Direction in natural terrain

@@ -1,0 +1,34 @@
+---
+name: patron's glamour
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- auditory
+- illusion
+prerequisites:
+- text: Seneschal Witch Dedication
+  has: '@archetype.seneschal.feats.seneschal-witch-dedication'
+description: Gathering up threads of your old connection, you can temporarily disguise
+  yourself as your missing patron. You gain [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  as an innate spell of your patron's tradition, automatically heightened to the rank
+  of your witch cantrips, but you can use it only to disguise yourself as the humanoid
+  representation of your patron. Detection spells of lower rank than this illusory
+  disguise give your patron's information rather than your own.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that you can disguise yourself only as the humanoid
+  representation of your patron, and the effect on detection spells, are not applied.
+foundryID: ejGRaQTZYWFSFIW0
+rules:
+- key: illusory-disguise-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: patrons-glamour
+    sourceName: Patron's Glamour
+    spell: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+    tradition: $.witch.patron.patron-tradition
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: {perDay: 1}

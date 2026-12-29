@@ -1,0 +1,35 @@
+---
+name: stone soul siblings
+level: 13
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+prerequisites:
+- text: Plant Soul Siblings
+  has: '@feat.plant-soul-siblings'
+description: Your connection with nature's spirits has progressed to the point where
+  you can even have casual conversation with pebbles and boulders. You gain [Speak
+  with Stones](omen://spell/speak-with-stones?source=paizo-pathfinder-player-core)
+  as a primal innate spell that you can cast once per day. You get a +2 circumstance
+  bonus to Diplomacy checks to Gather Information from stones.
+mechanicsScope: builder
+foundryID: NPVi1iPfY1GpiC8A
+rules:
+- key: speak-with-stones-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: stone-soul-siblings
+    sourceName: Stone Soul Siblings
+    spell: '@spell.speak-with-stones?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: diplomacy-gather-information-stones-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Gather Information from stones

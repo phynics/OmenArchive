@@ -1,0 +1,29 @@
+---
+name: familiar oddities
+level: 2
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Curse Maelstrom Dedication
+  has: '@archetype.curse-maelstrom.feats.curse-maelstrom-dedication'
+- text: trained in Occultism or Curse Lore
+  anyOf:
+  - hasSkillProficiency: {skill: occultism, rank: trained}
+  - hasSkillProficiency: {skill: {lore: curse}, rank: trained}
+description: Perhaps due to the curse within you, curses occasionally perceive you
+  as an extension of themselves and readily reveal themselves to you. You gain a +2
+  circumstance bonus to checks to [Identify Magic](omen://action/identify-magic?source=paizo-pathfinder-player-core)
+  on a cursed item or a spell that has the curse trait.
+mechanicsScope: mixed
+foundryID: 5f8gQxVdioUcgsTD
+rules:
+- key: skills-circumstance-bonus-identify-magic-familiar
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Identify Magic on a cursed item or a spell with the curse trait

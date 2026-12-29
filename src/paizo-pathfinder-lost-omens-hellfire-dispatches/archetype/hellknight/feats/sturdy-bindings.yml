@@ -1,0 +1,24 @@
+---
+name: sturdy bindings
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Chain
+  hasChoice:
+    name: $.hellknight.order
+    equals: {type: core/string, value: chain}
+description: Your grapples are incredibly reliable. When you roll a critical failure
+  on a check to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  a target, you get a failure instead. In addition, when a creature you have [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
+  rolls a failure on its check to Escape, it gets a critical failure instead, and
+  if it rolls a critical success, it gets a success instead.
+mechanicsScope: mixed
+foundryID: XOAtP64xiSRIofsY
+rules:
+- key: athletics-grapple-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a critical failure, the result is one degree better.
+    when: to Grapple

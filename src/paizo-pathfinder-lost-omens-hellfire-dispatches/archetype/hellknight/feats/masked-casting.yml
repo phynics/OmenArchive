@@ -1,0 +1,33 @@
+---
+name: masked casting
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Signifer Preferment
+  has: '@archetype.hellknight.feats.hellknight-signifer-preferment'
+action:
+  count: free_action
+  requirements: You're wearing your signifer's mask.
+  trigger: You begin Casting a Spell.
+description: You harness the magical energy flowing through your eyeless mask to effortlessly
+  protect you from visual effects. You [Avert Gaze](omen://action/avert-gaze?source=paizo-pathfinder-player-core).
+  While Averting your Gaze in this way, you also gain a +2 circumstance bonus to saving
+  throws and checks to disbelieve illusions.
+mechanicsScope: builder
+foundryID: 4xeDjt8eARzAGARP
+rules:
+- key: disbelieve-illusion-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [saving-throws, perception, skills]
+    amount: 2
+    type: circumstance
+    when: while Averting your Gaze using Masked Casting, to disbelieve illusions
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: masked-casting}

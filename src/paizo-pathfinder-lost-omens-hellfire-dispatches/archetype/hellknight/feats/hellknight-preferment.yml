@@ -1,0 +1,66 @@
+---
+name: hellknight preferment
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+- text: passed the Hellknight Test
+  unsupported: Unsupported prerequisite for source oNh2vedij8xbDbph "passed the Hellknight
+    Test".
+  diagnostic: true
+- text: trained in Hellknight plate
+  unsupported: Unsupported prerequisite for source oNh2vedij8xbDbph "trained in Hellknight
+    plate".
+  diagnostic: true
+description: You've forged your body to be able to stand toe-to-toe with a devil,
+  and your mind has been shaped by the strictures of the Measure and the Chain. You've
+  become a true Hellknight. You gain expert proficiency rank in Intimidation \(or
+  in another skill in which you're trained of your choice, if you were already an
+  expert in Intimidation\). You gain the armor specialization effects of Hellknight
+  breastplate, Hellknight half plate, and Hellknight plate, and your resistance from
+  that armor specialization is 1 higher than normal. In addition, you gain a +1 circumstance
+  bonus to Intimidation checks while wearing any Hellknight armor.
+specialText: You can't take both this feat and [Hellknight-Errant](omen://archetype/hellknight/feats/hellknight-errant)
+  or [Hellknight Signifer Preferment](omen://archetype/hellknight/feats/hellknight-signifer-preferment).
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you are already an expert in Intimidation, you aren't offered
+  another skill in its place.
+foundryID: oNh2vedij8xbDbph
+rules:
+- key: intimidation-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: expert
+- key: resistance-slashing-medium-plate
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: (add 2 $.armor.worn.potency)
+    requires: (and (eq $.armor.worn.category medium) (contains $.armor.worn.group
+      plate))
+    when: while wearing Hellknight armor
+- key: resistance-slashing-heavy-plate
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: (add 3 $.armor.worn.potency)
+    requires: (and (eq $.armor.worn.category heavy) (contains $.armor.worn.group plate))
+    when: while wearing Hellknight armor
+- key: intimidation-circumstance-bonus-hellknight-armor
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: while wearing any Hellknight armor
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: hellknight-preferment}

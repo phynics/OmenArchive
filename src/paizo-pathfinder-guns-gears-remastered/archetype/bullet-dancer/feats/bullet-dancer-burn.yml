@@ -1,0 +1,44 @@
+---
+name: bullet dancer burn
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Bullet Dancer Dedication
+  has: '@archetype.bullet-dancer.feats.bullet-dancer-dedication'
+action:
+  requirements: You're wielding a simple combination weapon or an attached bayonet
+    or reinforced stock.
+description: 'The fiery blaze of your weapon shocks your enemies. While in [Bullet
+  Dancer Stance](omen://action/bullet-dancer-stance), when you successfully Strike
+  an opponent with the melee form of a combination weapon or a bayonet or reinforced
+  stock attached to a simple firearm, the next ranged Strike you make against that
+  opponent doesn''t trigger reactions that would trigger on a ranged attack, such
+  as Reactive Strike. While in Bullet Dancer Stance, when you make a successful ranged
+  Strike against an opponent within your melee reach using a firearm, the next melee
+  attack against that opponent with that weapon or a weapon attached to it deals an
+  additional 1 fire damage and 1 persistent fire damage per weapon damage die of the
+  attached firearm.
+
+  The benefit on your next Strike from either use of Bullet Dancer Burn is lost if
+  not used by the end of your next turn.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The extra fire damage is only noted; the damage numbers do not
+  include it.
+foundryID: uc6JcNrI31wzSC2h
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: After you hit with the melee form of a combination weapon or with a bayonet
+      or reinforced stock attached to a simple firearm, your next ranged Strike against
+      that foe does not trigger reactions that trigger on ranged attacks. After you
+      hit with a ranged firearm Strike against a foe within melee reach, your next
+      melee attack against that foe with the weapon or a weapon attached to it deals
+      1 extra fire damage and 1 persistent fire damage per weapon damage die of the
+      firearm. Use either benefit by the end of your next turn.
+    when: while in Bullet Dancer Stance

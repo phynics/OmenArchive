@@ -1,0 +1,76 @@
+---
+name: vernai training
+level: 12
+rarity: rare
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Achaekek's Grip
+  has: '@archetype.red-mantis-assassin.feats.achaekeks-grip'
+- text: Basic Red Mantis Magic
+  has: '@archetype.red-mantis-assassin.feats.basic-red-mantis-magic'
+description: 'To resurrect a creature you''ve slain, a spellcaster must counteract
+  your influence on its death. The DC of this check is equal to your class DC or spell
+  DC, whichever is higher.
+
+  In addition, you''ve undergone training to better make use of your magic. Increase
+  the spell slots you gain from Red Mantis assassin archetype feats by 1 for each
+  spell rank other than your two highest Red Mantis spell slots. You can prepare only
+  spells from the Red Mantis magic school curriculum in these extra slots.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: That only Red Mantis magic school curriculum spells can be prepared
+  in the extra slots is not applied.
+foundryID: cppQZwnuoXqX8mgF
+rules:
+- key: breadth-slot-12-1
+  effect: spellcasting/grant-slot
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 1
+    count: 1
+- key: breadth-slot-12-2
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - has: '@archetype.red-mantis-assassin.feats.expert-red-mantis-magic'
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 2
+    count: 1
+- key: breadth-slot-14-3
+  effect: spellcasting/grant-slot
+  level: 14
+  prerequisites:
+  - has: '@archetype.red-mantis-assassin.feats.expert-red-mantis-magic'
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 3
+    count: 1
+- key: breadth-slot-16-4
+  effect: spellcasting/grant-slot
+  level: 16
+  prerequisites:
+  - has: '@archetype.red-mantis-assassin.feats.expert-red-mantis-magic'
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 4
+    count: 1
+- key: breadth-slot-18-5
+  effect: spellcasting/grant-slot
+  level: 18
+  prerequisites:
+  - has: '@archetype.red-mantis-assassin.feats.master-red-mantis-magic'
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 5
+    count: 1
+- key: breadth-slot-20-6
+  effect: spellcasting/grant-slot
+  level: 20
+  prerequisites:
+  - has: '@archetype.red-mantis-assassin.feats.master-red-mantis-magic'
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 6
+    count: 1

@@ -1,0 +1,34 @@
+---
+name: legion's aim
+level: 6
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Golden Legionnaire Dedication
+  has: '@archetype.golden-legionnaire.feats.golden-legionnaire-dedication'
+description: Long hours of experimentation with the Platinum Wing have familiarized
+  you with experimental weaponry. You have familiarity with martial firearms and alchemical
+  bombs, treating them as simple weapons for the purposes of proficiency. You ignore
+  the penalty for making ranged attacks within your second range increment with alchemical
+  bombs. You gain access to uncommon firearms and alchemical bombs.
+mechanicsScope: builder
+foundryID: 2FqgPiW7B0w9jzXd
+rules:
+- key: martial-bomb-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: bomb}
+    familiar: true
+- key: martial-firearm-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: firearm}
+    familiar: true
+- key: bomb-range-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You ignore the penalty for attacking within your second range increment.
+    when: with a ranged attack with an alchemical bomb

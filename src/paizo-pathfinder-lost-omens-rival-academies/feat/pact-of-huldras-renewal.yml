@@ -1,0 +1,42 @@
+---
+name: pact of huldra's renewal
+level: 4
+rarity: rare
+type: archetype
+traits:
+- archetype
+- primal
+relatedArchetype: pactbinder
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication?source=paizo-pathfinder-dark-archive-remastered'
+description: 'You''ve sworn a pact with Zemnaïdé, a huldra professor at Cobyslarni,
+  to help renew his former homeland of the Sarkoris Scar. You can cast entangling
+  flora as a primal innate spell once per day. After the spell ends, the flowers and
+  vines become mundane plants that can continue surviving if the natural environment
+  can support them. They''re no longer difficult terrain, and don''t have the other
+  effects of the spell. Fiends that fail a save against this spell or another plant
+  spell you cast become [Sickened 1](omen://condition/sickened?source=paizo-pathfinder-player-core)
+  in addition to the normal effects.
+
+  In exchange for her boon, Zemnaïdé requires that you never knowingly aid demons
+  or their allies, nor despoil a natural environment. If you do either, you lose the
+  benefits of this feat until you atone. If you comment on his bovine tail or imply
+  the huldras are connected to trolls, Zemnaïdé revokes the benefits of this feat
+  for 1 week or until you sincerely apologize.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Fiends that fail a save against this spell or another plant spell
+  you cast becoming Sickened 1 is not applied.
+foundryID: ByFircdZMLPOe58K
+rules:
+- key: entangling-flora-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: pact-of-huldras-renewal
+    sourceName: Pact of Huldra's Renewal
+    spell: '@spell.entangling-flora?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

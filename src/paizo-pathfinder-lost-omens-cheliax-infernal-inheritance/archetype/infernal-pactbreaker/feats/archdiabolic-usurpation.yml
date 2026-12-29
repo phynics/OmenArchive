@@ -1,0 +1,45 @@
+---
+name: archdiabolic usurpation
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Diabolic Usurpation
+  has: '@archetype.infernal-pactbreaker.feats.diabolic-usurpation'
+repeatPolicy:
+  maxCount: 3
+description: After extensive opposition research, you have imbued your folio with
+  even greater infernal power, usually reserved for the greatest of diabolists. You
+  gain an advanced domain spell from one domain you selected with Diabolic Usurpation.
+specialText: You can take this feat up to three times, each time selecting a different
+  advanced domain spell from a domain you selected with Diabolic Usurpation.
+mechanicsScope: builder
+foundryID: g2Mp4lupU01pyt9h
+rules:
+- key: selected-domains-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.archdiabolic-usurpation.selected-domains
+    valueType: core/domain-id
+- key: choice-cleric-advanced-domains
+  choice:
+    name: $.feats.archdiabolic-usurpation.domain
+    label: Advanced Domain
+    addTo: $.feats.archdiabolic-usurpation.selected-domains
+    type: core/domain-id
+    records: {filter: {type: domain}, from: $.infernal-pactbreaker.usurped-domains}
+- key: cleric-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    attribute: wisdom
+    castingKind: focus
+    source: cleric-focus-spells
+    sourceName: Cleric Focus Spells
+    tradition: divine
+- key: advanced-domain-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cleric-focus-spells
+    spell: $.feats.archdiabolic-usurpation.domain.advanced-domain-spell

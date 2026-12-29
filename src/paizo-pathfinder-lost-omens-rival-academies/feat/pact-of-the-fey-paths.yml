@@ -1,0 +1,25 @@
+---
+name: pact of the fey paths
+level: 14
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- primal
+relatedArchetype: pactbinder
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication?source=paizo-pathfinder-dark-archive-remastered'
+description: You've sworn a pact with a powerful fey creature that longs to see the
+  wonders of the Universe. You gain the [Fey Jump](omen://action/fey-jump) ability.
+  In exchange, you can no longer see the moon or stars as the fey steals those wonders
+  from your eyes, and you must gaze at the empty sky for at least 10 minutes each
+  night. If you do not, the fey revokes your benefits for the next day. If you go
+  a week without gazing, the fey revokes your benefits until you atone.
+mechanicsScope: builder
+foundryID: bSalPlHitGbYvsZM
+rules:
+- key: fey-jump-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.fey-jump'

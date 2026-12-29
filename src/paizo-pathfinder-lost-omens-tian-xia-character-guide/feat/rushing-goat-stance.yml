@@ -1,0 +1,43 @@
+---
+name: rushing goat stance
+level: 1
+rarity: common
+type: class
+traits:
+- monk
+- stance
+action:
+  count: one_action
+  requirements: You're unarmored.
+description: You enter the stance of an unruly goat, lowering your body and preparing
+  to butt heads with your foes. The only Strikes you can make are ramming horn attacks.
+  These strikes deal 1d8 bludgeoning damage, are in the brawling group, and have the
+  forceful, nonlethal, shove, and unarmed traits. When you make a ramming horn attack
+  and your previous action was to Climb, Stride, or [Leap](omen://action/leap?source=paizo-pathfinder-player-core),
+  you gain a circumstance bonus to damage equal to the number of weapon damage dice.
+  You can make ramming horn Strikes while Climbing even if you don't have a free hand.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: BQWGOK0lVmljCunm
+rules:
+- key: unarmed-attack-ramming-horn
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: ramming horn}
+        traits: {type: core/trait-list, value: [forceful, nonlethal, shove, unarmed]}
+        when: {type: core/string, value: while in Rushing Goat Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You gain a circumstance bonus equal to the number of weapon damage dice.
+    when: with a ramming horn when your previous action was to Climb, Stride or Leap
+      while in Rushing Goat Stance

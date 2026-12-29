@@ -1,0 +1,30 @@
+---
+name: ancestral form
+level: 9
+rarity: common
+type: ancestry
+traits:
+- lizardfolk
+prerequisites:
+- text: bakuwa lizardfolk heritage or makari lizardfolk heritage
+  anyOf: [{has: '@ancestry.lizardfolk.heritages.bakuwa-lizardfolk'}, {has: '@ancestry.lizardfolk.heritages.makari-lizardfolk'}]
+description: Casting your memory back deep into the past, you take the form of an
+  ancestral guardian. You can cast [Animal Form](omen://spell/animal-form?source=paizo-pathfinder-player-core)
+  on yourself as a 3rd-rank primal innate spell once per day. You must choose the
+  crocodile form.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restrictions that you can cast it only on yourself and must
+  choose the crocodile form are not applied.
+foundryID: UWOSRX6FH6MZDlEw
+rules:
+- key: animal-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: ancestral-form
+    sourceName: Ancestral Form
+    spell: '@spell.animal-form?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,42 @@
+---
+name: elysium's cadence
+level: 6
+rarity: rare
+type: class
+traits:
+- aftermath
+- divine
+prerequisites:
+- text: You've partied extensively with an azata or entered a romantic relationship
+    with an azata
+  unsupported: Unsupported prerequisite for source TfDvkTNaC1DmsB2C "You've partied
+    extensively with an azata or entered a romantic relationship with an azata".
+  diagnostic: true
+description: You've been ensnared by an azata's infectious enthusiasm for life, love,
+  and freedom that manifests as a pearlescent afterimage in your graceful movements,
+  a spring in your soft steps, an ever-present melody in your euphonic voice, and
+  eddies of passionate colors in your mesmerizing eyes. You gain a +1 circumstance
+  bonus to checks to [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core),
+  or a +2 circumstance bonus if the target is holy. You gain the [Set Free](omen://action/set-free)
+  reaction.
+mechanicsScope: builder
+foundryID: TfDvkTNaC1DmsB2C
+rules:
+- key: diplomacy-circumstance-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Make an Impression
+- key: diplomacy-circumstance-bonus-make-impression-holy
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Make an Impression on a holy target
+- key: set-free-reaction
+  effect: core/add-action@2
+  inputs:
+    action: '@action.set-free'

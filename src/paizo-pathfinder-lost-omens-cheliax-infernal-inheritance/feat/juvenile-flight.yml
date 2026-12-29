@@ -1,0 +1,21 @@
+---
+name: juvenile flight
+level: 5
+rarity: common
+type: ancestry
+traits:
+- strix
+prerequisites:
+- text: Fledgling Flight
+  has: '@feat.fledgling-flight'
+description: Your wings become stronger, allowing you to fly farther. The fly Speed
+  you gain from [Fledgling Flight](omen://feat/fledgling-flight) increases to 25 feet.
+mechanicsScope: builder
+foundryID: pe6cHJzzMm5Tr25G
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: 25
+    when: with Fledgling Flight

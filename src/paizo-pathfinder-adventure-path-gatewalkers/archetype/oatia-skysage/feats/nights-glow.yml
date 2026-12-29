@@ -1,0 +1,44 @@
+---
+name: night's glow
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- occult
+prerequisites:
+- text: Oatia Skysage Dedication
+  has: '@archetype.oatia-skysage.feats.oatia-skysage-dedication'
+repeatPolicy:
+  maxCount: 2
+description: The stars and moon lend you their light. You gain your choice of the
+  [Moonbeam](omen://spell/moonbeam?source=paizo-pathfinder-player-core) or [Zenith
+  Star](omen://spell/zenith-star?source=paizo-pathfinder-lost-omens-divine-mysteries)
+  domain spell. Like your Oatia skysage spells, you cast this focus spell as an occult
+  spell.
+specialText: You can take this feat a second time, gaining the focus spell that you
+  didn't gain the first time.
+mechanicsScope: builder
+foundryID: TjNkvawfWCqb1alg
+rules:
+- key: choice-nights-glow-spell
+  choice:
+    name: $.feats.nights-glow.spell
+    label: Domain Spell
+    type: spellcasting/spell-id
+    cases:
+    - {key: moonbeam, value: '@spell.moonbeam?source=paizo-pathfinder-player-core'}
+    - {key: zenith-star, value: '@spell.zenith-star?source=paizo-pathfinder-lost-omens-divine-mysteries'}
+- key: oatia-skysage-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oatia-skysage-focus-spells
+    sourceName: Oatia Skysage Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: nights-glow-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oatia-skysage-focus-spells
+    spell: {choice: $.feats.nights-glow.spell}

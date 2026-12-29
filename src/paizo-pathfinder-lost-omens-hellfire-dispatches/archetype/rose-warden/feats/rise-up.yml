@@ -1,0 +1,30 @@
+---
+name: rise up!
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- auditory
+- concentrate
+- divine
+- linguistic
+prerequisites:
+- text: Rose Warden Dedication
+  has: '@archetype.rose-warden.feats.rose-warden-dedication'
+action:
+  count: two_actions
+  frequency: once per day
+description: Sometimes, you must even slip the chains of gravity to rebel. You shout
+  a brief call to Milani, and you and two allies within 60 feet who can hear and understand
+  you can Stand as a free action without triggering reactions. All targets then gain
+  a fly Speed equal to their Speed or 20 feet, whichever is greater, for 1 minute.
+mechanicsScope: builder
+foundryID: fOwArAHixZsrpUMM
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: (max 20 $.speed.land)
+    when: for 1 minute after using Rise Up!

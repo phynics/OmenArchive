@@ -1,0 +1,33 @@
+---
+name: undead hunter
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+prerequisites:
+- text: newly minted automaton heritage
+  has: '@ancestry.automaton.heritages.newly-minted-automaton'
+description: 'You were created by a Nexian mage specifically for the purpose of fighting
+  undead, and you are infused with vitality magic. You gain [Vitality Lash](omen://spell/vitality-lash?source=paizo-pathfinder-player-core)
+  as an innate divine cantrip.
+
+  **Enhancement** You can infuse your attacks with vitality. You can cast [Infuse
+  Vitality](omen://spell/infuse-vitality?source=paizo-pathfinder-player-core) as a
+  3rd-rank arcane innate spell once per day, targeting only yourself.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: infuse vitality as an innate spell.'
+foundryID: gYfUa0h1Xp9r1GmT
+rules:
+- key: vitality-lash-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: undead-hunter
+    sourceName: Undead Hunter
+    spell: '@spell.vitality-lash?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

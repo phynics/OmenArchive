@@ -1,0 +1,32 @@
+---
+name: animal soul siblings
+level: 5
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: Your eyes have been opened to the spiritual essence suffusing the world.
+  You gain [Speak with Animals](omen://spell/speak-with-animals?source=paizo-pathfinder-player-core)
+  as a primal innate spell that you can cast once per day. You get a +1 circumstance
+  bonus to Diplomacy checks to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  from animals.
+mechanicsScope: builder
+foundryID: 3omfgwa6waDNj0Eg
+rules:
+- key: speak-with-animals-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: animal-soul-siblings
+    sourceName: Animal Soul Siblings
+    spell: '@spell.speak-with-animals?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: diplomacy-circumstance-bonus-gather-information-animals
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Gather Information from animals

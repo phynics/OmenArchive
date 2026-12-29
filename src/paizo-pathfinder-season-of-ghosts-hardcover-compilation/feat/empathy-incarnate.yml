@@ -1,0 +1,36 @@
+---
+name: empathy incarnate
+level: 5
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: Reincarnation has given you a compassionate perspective and enabled you
+  to relate to almost everyone you speak with, putting them at ease and quickly generating
+  trust. Whenever you attempt a Diplomacy check to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  or [Request](omen://action/request?source=paizo-pathfinder-player-core) something,
+  the DC is reduced by 2, and if the creature you're speaking with is lower level
+  than you, any success is a critical success. Whenever you attempt a Diplomacy check
+  to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core),
+  you can't critically fail.
+mechanicsScope: mixed
+foundryID: 9USZSLGG4zmdZquw
+rules:
+- key: diplomacy-make-impression-dc-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: The DC is 2 lower.
+    when: to Make an Impression or Request
+- key: diplomacy-make-impression-success-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: When you roll a success, you get a critical success instead.
+    when: to Make an Impression or Request with a creature of a lower level than yours
+- key: diplomacy-gather-information-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: When you roll a critical failure, the result is one degree better.
+    when: to Gather Information

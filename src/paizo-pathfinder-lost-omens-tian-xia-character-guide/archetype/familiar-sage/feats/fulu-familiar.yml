@@ -1,0 +1,27 @@
+---
+name: fulu familiar
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- talisman
+prerequisites:
+- text: Familiar Sage Dedication
+  has: '@archetype.familiar-sage.feats.familiar-sage-dedication'
+- text: expert in Occultism or Religion
+  anyOf:
+  - hasSkillProficiency: {skill: occultism, rank: expert}
+  - hasSkillProficiency: {skill: religion, rank: expert}
+description: You can imprint your familiar's spiritual essence into a fulu, a small
+  paper charm that can be affixed to objects, creatures, or structures. You gain the
+  [Create Familiar Fulu](omen://action/create-familiar-fulu) action, which you can
+  use once per day; at 12th level, this increases to twice per day, and at 18th level,
+  it increases to three times per day.
+mechanicsScope: builder
+foundryID: BcYmYMUU8HDwGthh
+rules:
+- key: create-familiar-fulu-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.create-familiar-fulu'

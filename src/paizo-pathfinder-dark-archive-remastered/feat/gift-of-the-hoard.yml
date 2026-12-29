@@ -1,0 +1,45 @@
+---
+name: gift of the hoard
+level: 10
+rarity: rare
+type: class
+traits:
+- aftermath
+- magical
+prerequisites:
+- text: You have succeeded at an important task given by a dragon such as procuring
+    a special treasure for their hoard
+  unsupported: Unsupported prerequisite for source dzeiVab4Cogzl5XS "You have succeeded
+    at an important task given by a dragon such as procuring a special treasure for
+    their hoard".
+  diagnostic: true
+description: In pleasing the cravings of a mighty dragon, they have deigned to impart
+  some of their magical essence into your body. Your eyes begin to glow and change
+  color while your limbs and neck grow a veneer of scales, visually matching the associated
+  dragon, accompanied by a near-insatiable desire to amass a hoard of your own. You
+  gain the [Dragon Breath](omen://spell/dragon-breath?source=paizo-pathfinder-player-core-2)
+  sorcerer bloodline spell, emulating the breath of the associated dragon. If you
+  don't have one, you gain a focus pool of 1 Focus Point. You Refocus by counting
+  and arranging your treasure.
+mechanicsScope: builder
+foundryID: dzeiVab4Cogzl5XS
+rules:
+- key: choice-tradition
+  choice:
+    name: $.feats.gift-of-the-hoard.tradition
+    label: Spellcasting Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: gift-of-the-hoard-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: gift-of-the-hoard-focus-spells
+    sourceName: Gift of the Hoard Focus Spells
+    castingKind: focus
+    tradition: {choice: $.feats.gift-of-the-hoard.tradition}
+    attribute: charisma
+- key: dragon-breath-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: gift-of-the-hoard-focus-spells
+    spell: '@spell.dragon-breath?source=paizo-pathfinder-player-core-2'

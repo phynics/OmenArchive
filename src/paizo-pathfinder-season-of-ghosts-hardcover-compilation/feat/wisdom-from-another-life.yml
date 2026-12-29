@@ -1,0 +1,45 @@
+---
+name: wisdom from another life
+level: 1
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: You absorbed a wide variety of facts before you died, and your soul still
+  remembers slivers of this precious knowledge. You gain the trained proficiency rank
+  in one skill of your choice and the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  skill feat as a bonus feat.
+mechanicsScope: builder
+foundryID: 2HkagmqG9rsQfyfR
+rules:
+- key: choice-feats-wisdom-from-another-life-skill
+  choice:
+    name: $.feats.wisdom-from-another-life.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.wisdom-from-another-life.skill}
+    rank: trained
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'

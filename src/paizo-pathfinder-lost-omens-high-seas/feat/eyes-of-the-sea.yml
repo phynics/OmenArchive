@@ -1,0 +1,41 @@
+---
+name: eyes of the sea
+level: 17
+rarity: common
+type: ancestry
+traits:
+- elf
+prerequisites:
+- text: aquatic elf heritage
+  has: '@ancestry.elf.heritages.aquatic-elf'
+description: Your eyes have adapted to the rigors of the sea. If you didn't already
+  have darkvision, you gain darkvision. Additionally, you can see through natural
+  phenomena that would obscure your vision underwater, such as cloudy waters, ink,
+  smoke, and so forth, and don't need to succeed at a flat check to target creature
+  within these phenomena. Finally, you can cast [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)
+  as a primal innate spell once per day.
+mechanicsScope: builder
+foundryID: c3FOqUTK6VJyuCzR
+rules:
+- key: darkvision-if-not-already
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision
+- key: underwater-vision-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You can see through natural underwater phenomena that would obscure your
+      vision and don't need to succeed at a flat check to target creatures within
+      them.
+    when: while underwater
+- key: truesight-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: eyes-of-the-sea
+    sourceName: Eyes of the Sea
+    spell: '@spell.truesight?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}

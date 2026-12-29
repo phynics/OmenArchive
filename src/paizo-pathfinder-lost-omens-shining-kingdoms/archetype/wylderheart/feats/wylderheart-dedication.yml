@@ -1,0 +1,52 @@
+---
+name: wylderheart dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: member of the Wylderhearts
+  unsupported: Unsupported prerequisite for source pwiUuuUtifbAkaHl "member of the
+    Wylderhearts".
+  diagnostic: true
+- text: you're from Kyonin
+  unsupported: Unsupported prerequisite for source pwiUuuUtifbAkaHl "you're from Kyonin".
+  diagnostic: true
+description: '**Access** You''re from Kyonin.
+
+  You''re primed to face off against threats from the Outer Rifts. You gain the [Additional
+  Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core) skill feat
+  for Demon Lore. If you were already trained in Demon Lore, you also become trained
+  in a Lore skill of your choice. You gain a +1 circumstance bonus to initiative rolls
+  in encounters against fiends, and if you tie with a fiend''s initiative roll, you
+  go first.
+
+  Certain wylderheart feats give you focus spells. When you gain your first wylderheart
+  focus spell, you become trained in the spell attack modifier and spell DC statistics.
+  Your key spellcasting attribute for the wylderheart archetype spells is Wisdom,
+  and they''re primal spells. You can Refocus by celebrating life or spending time
+  in nature.'
+mechanicsScope: builder
+foundryID: pwiUuuUtifbAkaHl
+rules:
+- key: additional-lore-demon
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: demon}
+- key: initiative-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 1
+    type: circumstance
+    when: in encounters against fiends
+- key: initiative-tie-note
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: If you tie with a fiend's initiative roll, you go first.
+    when: in encounters against fiends

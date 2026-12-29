@@ -1,0 +1,24 @@
+---
+name: only my doom may claim me
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Warrior of Legend Dedication
+  has: '@archetype.warrior-of-legend.feats.warrior-of-legend-dedication'
+description: The power of your legend, fueled by your legendary deeds, resists any
+  weapon that is not tied to your curse. You gain resistance equal to half your level
+  against weapon and unarmed attacks that deal a damage type other than the type chosen
+  for your cursed weakness.
+mechanicsScope: builder
+foundryID: I5swIFsr4UOAEBvv
+rules:
+- key: resistance-other-than-cursed-weakness
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (floor (divide $.level 2))
+    when: against weapon and unarmed attacks that deal a damage type other than the
+      type chosen for your cursed weakness

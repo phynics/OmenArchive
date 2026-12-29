@@ -1,0 +1,52 @@
+---
+name: holy bloom
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Rose Warden Dedication
+  has: '@archetype.rose-warden.feats.rose-warden-dedication'
+repeatPolicy:
+  maxCount: 2
+description: Though you might not be a priest of Milani, her divine spirit flows through
+  you. You gain holy sanctification. Select the freedom or zeal domain. You gain the
+  initial domain spell for that domain. If you don't have one, you gain a focus pool
+  of 1 Focus Point. You can Refocus by praying to Milani or by working with others
+  to plan a just uprising. You become trained in spell attack modifier and spell DC,
+  and your spellcasting attribute for these spells is Wisdom.
+specialText: You can choose this feat a second time, gaining the initial domain spell
+  of the domain you didn't gain the first time.
+mechanicsScope: builder
+foundryID: p6TGLeRmYINvbLNW
+rules:
+- key: holy-sanctification
+  effect: core/add-trait
+  inputs:
+    trait: holy
+- key: choice-domain
+  choice:
+    name: $.feats.holy-bloom.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: freedom, value: '@domain.freedom?source=paizo-pathfinder-player-core'}
+    - {key: zeal, value: '@domain.zeal?source=paizo-pathfinder-player-core'}
+- key: cleric-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    attribute: wisdom
+    castingKind: focus
+    source: cleric-focus-spells
+    sourceName: Cleric Focus Spells
+    tradition: divine
+- key: domain-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cleric-focus-spells
+    spell: $.feats.holy-bloom.domain.domain-spell
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

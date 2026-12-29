@@ -1,0 +1,34 @@
+---
+name: the dead tell tales
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Campfire Chronicler Dedication
+  has: '@archetype.campfire-chronicler.feats.campfire-chronicler-dedication'
+description: New campfire chroniclers are inundated with the stories of the ghosts
+  below Pulura's Fall and the lessons learned there. You have resistance equal to
+  your level to spirit and void damage caused by a haunt, spirit, or incorporeal undead.
+  The first time you take damage from a haunt or spirit, you learn the general story
+  of its origin \(such as the type of tragedy that caused a ghost to linger or what
+  a spirit represents\).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: What you learn about the haunt or spirit's origin is in its text.
+foundryID: 6WsUotDsr7TUVDkE
+rules:
+- key: resistance-spirit
+  effect: core/add-resistance@4
+  inputs:
+    type: spirit
+    value: $.level
+    when: against damage caused by a haunt, spirit, or incorporeal undead
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: $.level
+    when: against damage caused by a haunt, spirit, or incorporeal undead

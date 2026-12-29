@@ -1,0 +1,32 @@
+---
+name: crescent cross training
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Crossbow Infiltrator Dedication
+  has: '@archetype.crossbow-infiltrator.feats.crossbow-infiltrator-dedication'
+description: 'You have familiarity with the [Crescent Cross](omen://item/crescent-cross?source=paizo-pathfinder-treasure-vault-remastered),
+  an ingenious weapon that combines an arm-mounted, multi-chamber crossbow with a
+  crescent-shaped blade. For the purposes of proficiency, you treat both its configurations
+  as simple weapons.
+
+  Feats and abilities from this archetype that normally work with a gauntlet bow also
+  work with your crescent cross, treating the melee form of the crescent cross as
+  a gauntlet where appropriate. You gain the [Crescent Spray](omen://action/crescent-spray)
+  action.'
+mechanicsScope: builder
+foundryID: FZVKV1529A2jWYSH
+rules:
+- key: crescent-cross
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: crescent
+          cross}}
+    familiar: true
+- key: crescent-spray-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.crescent-spray'

@@ -1,0 +1,99 @@
+---
+name: lion blade dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: member of the Lion Blades
+  unsupported: Unsupported prerequisite for source zNxbsYgQgPVxdTLV "member of the
+    Lion Blades".
+  diagnostic: true
+- text: trained in Performance
+  hasSkillProficiency: {skill: performance, rank: trained}
+description: '**Access** You''re from Taldor.
+
+  Your Lion Blade spy training helps you conceal yourself and your identity. You become
+  trained in your choice of Deception or Stealth; if you were already trained in that
+  skill, you become an expert instead. You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  skill feat for Espionage Lore. If you were already trained in Espionage Lore, you
+  also become trained in a Lore skill of your choice.
+
+  You never take circumstance penalties for attempting to take a disguise of a different
+  ancestry, age, and so on, as long as the disguised form is appropriate for your
+  size.'
+mechanicsScope: builder
+foundryID: zNxbsYgQgPVxdTLV
+rules:
+- key: options-skill
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.lion-blade-dedication.skill-options
+    valueType: core/skill
+- key: allow-skill-deception
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.feats.lion-blade-dedication.skill-options
+    value: {type: core/skill, literal: deception}
+- key: allow-skill-stealth
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.skills.stealth.rank
+      oneOf:
+      - {type: core/int, value: 0}
+      - {type: core/int, value: 1}
+  inputs:
+    list: $.feats.lion-blade-dedication.skill-options
+    value: {type: core/skill, literal: stealth}
+- key: choice-skill
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.skills.deception.rank
+        oneOf:
+        - {type: core/int, value: 0}
+        - {type: core/int, value: 1}
+    - hasChoice:
+        name: $.skills.stealth.rank
+        oneOf:
+        - {type: core/int, value: 0}
+        - {type: core/int, value: 1}
+  choice:
+    name: $.feats.lion-blade-dedication.skill
+    label: Skill
+    allowedFrom: $.feats.lion-blade-dedication.skill-options
+    lockedReason: You're already an expert in this skill.
+    type: core/skill
+    cases:
+    - {key: deception, value: deception}
+    - {key: stealth, value: stealth}
+- key: raise-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.lion-blade-dedication.skill}
+    rank: expert
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: espionage}
+- key: deception-disguise-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You never take circumstance penalties for attempting to take a disguise
+      of a different ancestry, age and so on, as long as the disguised form is appropriate
+      for your size.
+    when: to Impersonate

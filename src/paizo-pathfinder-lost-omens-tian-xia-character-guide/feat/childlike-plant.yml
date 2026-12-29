@@ -1,0 +1,37 @@
+---
+name: childlike plant
+level: 1
+rarity: common
+type: ancestry
+traits:
+- leshy
+prerequisites:
+- text: chrysanthemum leshy heritage or peachchild leshy heritage
+  anyOf: [{has: '@ancestry.leshy.heritages.chrysanthemum-leshy'}, {has: '@ancestry.leshy.heritages.peachchild-leshy'}]
+description: You're adept at hiding your plantlike features to pass as a human. You
+  become trained in Deception \(or another skill if you're already trained in Deception\).
+  You don't require a disguise kit when attempting Deception checks to Impersonate
+  a human. In addition, you gain a +4 circumstance bonus to Impersonate checks to
+  pretend that you're a human version of yourself, rather than a leshy. This bonus
+  doesn't apply to other checks to Impersonate humans.
+mechanicsScope: builder
+foundryID: rypk6QBqwz9biJuF
+rules:
+- key: deception-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: deception
+    rank: trained
+- key: deception-circumstance-bonus-impersonate-human-self
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 4
+    type: circumstance
+    when: to Impersonate a human version of yourself
+- key: deception-disguise-kit-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You don't require a disguise kit.
+    when: to Impersonate a human

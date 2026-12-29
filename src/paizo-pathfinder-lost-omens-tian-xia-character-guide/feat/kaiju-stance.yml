@@ -1,0 +1,50 @@
+---
+name: kaiju stance
+level: 8
+rarity: uncommon
+type: class
+traits:
+- monk
+- polymorph
+- stance
+action:
+  count: one_action
+  requirements: You're unarmored.
+description: '**Access** You''ve encountered a kaiju and survived.
+
+  Your encounter with one of the rare forces of nature known as kaiju has imbued you
+  with knowledge of a martial art that allows you to emulate a fraction of their power.
+  When you enter Kaiju Stance, you become Large and are [Clumsy 1](omen://condition/clumsy?source=paizo-pathfinder-player-core).
+  The only Strikes you can make are shattering earth attacks. These strikes deal 1d8
+  bludgeoning damage, are in the brawling group, and have the backswing, fatal d12,
+  reach, and unarmed traits. On a critical success with a shattering earth attack,
+  all creatures other than you that are within 10 feet of the target, including the
+  target itself, take 1 point of bludgeoning splash damage per weapon damage die.
+
+  While in Kaiju Stance, you ignore difficult terrain.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: RwOGkOLCalt4sqz6
+rules:
+- key: unarmed-attack-shattering-earth
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: shattering earth}
+        traits: {type: core/trait-list, value: [backswing, fatal-d12, reach, unarmed]}
+        when: {type: core/string, value: while in Kaiju Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: On a critical success, all creatures other than you that are within 10 feet
+      of the target, including the target itself, take 1 point of bludgeoning splash
+      damage per weapon damage die.
+    when: with a shattering earth attack while in Kaiju Stance

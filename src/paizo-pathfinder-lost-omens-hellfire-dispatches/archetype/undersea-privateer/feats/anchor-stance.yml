@@ -1,0 +1,39 @@
+---
+name: anchor stance
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- stance
+prerequisites:
+- text: Undersea Privateer Dedication
+  has: '@archetype.undersea-privateer.feats.undersea-privateer-dedication'
+action:
+  count: one_action
+  requirements: You're in or under water.
+description: You tense your muscles to make yourself neutrally buoyant and more difficult
+  to move. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against
+  attempts to [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core)
+  or [Shove](omen://action/shove?source=paizo-pathfinder-player-core) you. This bonus
+  also applies to saving throws against spells or effects that attempt to force you
+  to move. If any effect would force you to move 10 feet or more, attempt a DC 11
+  Flat check. On a success, you move only 5 feet. Additionally, you don't have to
+  take a Swim action each turn to avoid sinking or moving with the current.
+mechanicsScope: mixed
+foundryID: 9nT7E44aTosTrzhb
+rules:
+- key: fortitude-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 2
+    type: circumstance
+    when: against Reposition, Shove and other forced movement while in Anchor Stance
+- key: reflex-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 2
+    type: circumstance
+    when: against Reposition, Shove and other forced movement while in Anchor Stance

@@ -1,0 +1,41 @@
+---
+name: awakened jewel
+level: 1
+rarity: common
+type: ancestry
+traits:
+- occult
+- sarangay
+description: You once held the head gem of a deceased ancestor or loved one, and it
+  awakened a mysterious power in your own. You gain one cantrip from the occult spell
+  list. As long as you possess your head gem, you can cast this spell as an innate
+  spell at will. A cantrip is heightened to a spell rank equal to half your level
+  rounded up.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that you can cast it only while you possess your
+  head gem is not applied.
+foundryID: XVQ0grwx919KQ6ak
+rules:
+- key: choice-feats-awakened-jewel-cantrip
+  choice:
+    name: $.feats.awakened-jewel.cantrip
+    label: Awakened Jewel Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: awakened-jewel
+    sourceName: Awakened Jewel
+    spell: {choice: $.feats.awakened-jewel.cantrip}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

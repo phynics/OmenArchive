@@ -1,0 +1,41 @@
+---
+name: avowed insight
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaksha
+prerequisites:
+- text: Yaksha heritage with an edict that requires you to confront a certain type
+    of creature
+  unsupported: Unsupported prerequisite for source G0Iw8ltK3Dfav8B8 "Yaksha heritage
+    with an edict that requires you to confront a certain type of creature".
+  diagnostic: true
+description: You become trained in the Lore skill corresponding to one creature type
+  mentioned by your vow \(for example, Fey Lore if your heritage is deny the firstborn
+  pursuit\). Whenever you successfully Recall Knowledge about this type of creature,
+  you gain a +1 circumstance bonus to AC and saving throws against that creature's
+  attacks and abilities for 1 round.
+mechanicsScope: builder
+foundryID: G0Iw8ltK3Dfav8B8
+rules:
+- key: choice-feats-avowed-insight-lore
+  choice:
+    name: $.feats.avowed-insight.lore
+    label: Lore Skill
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: trained-lore
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.avowed-insight.lore}
+    rank: trained
+- key: armor-class-saving-throws-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 1
+    type: circumstance
+    when: against that creature's attacks and abilities for 1 round after you successfully
+      Recall Knowledge about that type of creature

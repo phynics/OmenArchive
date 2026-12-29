@@ -1,0 +1,41 @@
+---
+name: shielding formation
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: War Mage Dedication
+  has: '@archetype.war-mage.feats.war-mage-dedication'
+description: You have mastered unique magical techniques designed to protect your
+  allies from harm. You gain the [Shielding Formation](omen://spell/shielding-formation)
+  focus spell.
+mechanicsScope: builder
+foundryID: CXC2aNz4ir4VFtn2
+rules:
+- key: choice-tradition
+  choice:
+    name: $.feats.shielding-formation.tradition
+    label: Spellcasting Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-attribute
+  choice:
+    name: $.feats.shielding-formation.attribute
+    label: Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, wisdom, charisma]
+- key: war-mage-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: war-mage-focus-spells
+    sourceName: War Mage Focus Spells
+    castingKind: focus
+    tradition: {choice: $.feats.shielding-formation.tradition}
+    attribute: {choice: $.feats.shielding-formation.attribute}
+- key: shielding-formation-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: war-mage-focus-spells
+    spell: '@spell.shielding-formation'

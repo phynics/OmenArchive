@@ -1,0 +1,45 @@
+---
+name: night's shine
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- occult
+prerequisites:
+- text: Oatia Skysage Dedication
+  has: '@archetype.oatia-skysage.feats.oatia-skysage-dedication'
+- text: Night's Glow
+  has: '@archetype.oatia-skysage.feats.nights-glow'
+repeatPolicy:
+  maxCount: 2
+description: Your power from the moon and stars becomes strong enough to illuminate
+  the night sky. You gain your choice of the [Asterism](omen://spell/asterism?source=paizo-pathfinder-lost-omens-divine-mysteries)
+  or [Touch of the Moon](omen://spell/touch-of-the-moon?source=paizo-pathfinder-player-core)
+  domain spell.
+specialText: You can take this feat a second time, gaining the focus spell that you
+  didn't gain the first time.
+mechanicsScope: builder
+foundryID: KOslKkFO9N1kZY87
+rules:
+- key: choice-nights-shine-spell
+  choice:
+    name: $.feats.nights-shine.spell
+    label: Domain Spell
+    type: spellcasting/spell-id
+    cases:
+    - {key: asterism, value: '@spell.asterism?source=paizo-pathfinder-lost-omens-divine-mysteries'}
+    - {key: touch-of-the-moon, value: '@spell.touch-of-the-moon?source=paizo-pathfinder-player-core'}
+- key: oatia-skysage-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oatia-skysage-focus-spells
+    sourceName: Oatia Skysage Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: nights-shine-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oatia-skysage-focus-spells
+    spell: {choice: $.feats.nights-shine.spell}

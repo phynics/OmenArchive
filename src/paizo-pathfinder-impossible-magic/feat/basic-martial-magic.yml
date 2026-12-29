@@ -1,0 +1,32 @@
+---
+name: basic martial magic
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magus
+prerequisites:
+- text: Magus Dedication
+  unsupported: Unsupported prerequisite for source TltRTR1e5KGly64k "Magus Dedication".
+  diagnostic: true
+description: You gain a 1st- or 2nd-level magus feat of your choice.
+mechanicsScope: builder
+foundryID: TltRTR1e5KGly64k
+rules:
+- key: choice-feats-basic-martial-magic-feat
+  choice:
+    name: $.feats.basic-martial-magic.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: magus}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-martial-magic.feat}

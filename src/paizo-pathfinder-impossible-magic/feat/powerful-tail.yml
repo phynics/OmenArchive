@@ -1,0 +1,31 @@
+---
+name: powerful tail
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You resemble an animal or a type of humanoid who has a tail. You gain
+  a tail unarmed attack that deals 1d6 bludgeoning damage. This tail is in the brawling
+  group.
+
+  **Enhancement** Your tail is not only powerful but also flexible. You gain a climb
+  Speed of 10 feet, and you reduce the number of free hands required to Climb or [Trip](omen://action/trip?source=paizo-pathfinder-player-core)
+  by one.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: the climb Speed and needing one fewer free hand to Climb or Trip.'
+foundryID: 0wuB3W7EeXrnhCmw
+rules:
+- key: unarmed-attack-tail
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: tail}
+        traits: {type: core/trait-list, value: [unarmed]}

@@ -1,0 +1,34 @@
+---
+name: return to the pit!
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbreaker Dedication
+  has: '@archetype.hellbreaker.feats.hellbreaker-dedication'
+description: You can send the fiends who have vexed you back to their home plane where
+  they belong. You can cast [Banishment](omen://spell/banishment?source=paizo-pathfinder-player-core)
+  once per day as a divine innate spell. When you take this feat, you craft a personal
+  symbol of the Hellbreakers League that's anathema to devils. If you wield this symbol
+  in one hand when you spend an extra action while casting banishment on a devil,
+  you don't need to pay the extra cost to give that creature a –2 circumstance penalty
+  to its save.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The personal symbol of the Hellbreakers League and the rule that
+  wielding it avoids the extra-action cost for the circumstance penalty to a devil's
+  save are left out.
+foundryID: oyIswzxeih08b4rA
+rules:
+- key: banishment-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: return-to-the-pit
+    sourceName: Return to the Pit!
+    spell: '@spell.banishment?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,59 @@
+---
+name: enforce oath
+level: 12
+rarity: common
+type: class
+traits:
+- champion
+prerequisites:
+- text: any feat with the oath trait
+  unsupported: Unsupported prerequisite for source g0C3tqGjgShoDyif "any feat with
+    the oath trait".
+  diagnostic: true
+action:
+  count: one_action
+  frequency: once per hour
+  requirements: You can see a creature you've sworn an oath against.
+description: 'You call on your oath to embolden you in combat. Select one creature
+  you can see that you''ve sworn an oath against \(per the terms of your oath feat\).
+  You gain a +1 status bonus to AC and saves against attacks and effects by the chosen
+  creature. You also gain a +1 status bonus to attack rolls against the chosen creature.
+  However, your dedication draws your focus away from all other enemies. You take
+  a –1 status penalty to AC, attack rolls, and saves against all other creatures until
+  you stop Enforcing your Oath.
+
+  Enforce Oath lasts indefinitely, but it ends if the enemy is reduced to 0 Hit Points,
+  the enemy offers a legitimate surrender to you or your allies, you fall [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core),
+  or the enemy goes unnoticed by you for more than 1 minute. You can also Dismiss
+  the effect as a free action.'
+mechanicsScope: builder
+foundryID: g0C3tqGjgShoDyif
+rules:
+- key: ac-and-saves-status-bonus-chosen-creature
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 1
+    type: status
+    when: against attacks and effects by the chosen creature while Enforcing your
+      Oath (ends if it is reduced to 0 Hit Points, offers a legitimate surrender,
+      you fall Unconscious, it goes unnoticed by you for more than 1 minute, or you
+      Dismiss the effect)
+- key: attack-rolls-status-bonus-chosen-creature
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: status
+    when: against the chosen creature while Enforcing your Oath (ends if it is reduced
+      to 0 Hit Points, offers a legitimate surrender, you fall Unconscious, it goes
+      unnoticed by you for more than 1 minute, or you Dismiss the effect)
+- key: penalties-other-creatures
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, attack-rolls, saving-throws]
+    amount: -1
+    type: status
+    when: against all other creatures while Enforcing your Oath (ends if the chosen
+      enemy is reduced to 0 Hit Points, offers a legitimate surrender, you fall Unconscious,
+      it goes unnoticed by you for more than 1 minute, or you Dismiss the effect)

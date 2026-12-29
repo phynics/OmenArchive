@@ -1,0 +1,27 @@
+---
+name: reactive resilience
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Draconic Resilience
+  has: '@archetype.draconic-acolyte.feats.draconic-resilience'
+action:
+  count: reaction
+  frequency: once per day
+  requirements: You are [Channeling Draconic Essence](omen://action/channel-draconic-essence).
+  trigger: You take damage.
+description: Your power blunts blades and weakens spells like the hardiest of dragon
+  scales. You gain resistance to the triggering damage equal to your level. Channel
+  Draconic Essence ends.
+mechanicsScope: builder
+foundryID: f58Vhv4R4J6a7ie9
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: $.level
+    when: Reactive Resilience

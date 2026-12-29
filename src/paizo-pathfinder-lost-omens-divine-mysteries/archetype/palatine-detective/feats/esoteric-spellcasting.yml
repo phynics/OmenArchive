@@ -1,0 +1,107 @@
+---
+name: esoteric spellcasting
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Palatine Detective Dedication
+  has: '@archetype.palatine-detective.feats.palatine-detective-dedication'
+repeatPolicy:
+  maxCount: 2
+description: Your study of a variety of esoteric texts and supernatural matters has
+  broadened your mind and improved your spellcasting. Choose a 1st-rank occult or
+  divine spell. You can cast this spell once per day as an innate spell. At 6th level,
+  you gain a 2nd-rank spell of the same tradition you chose, and at 8th level, you
+  gain a 3rd-rank spell, also of that tradition.
+specialText: You can take this feat a second time, choosing spells from the other
+  available tradition.
+mechanicsScope: builder
+foundryID: YtfmSKoUFjnqEH0T
+rules:
+- key: choice-esoteric-spellcasting-spell-1
+  choice:
+    name: $.feats.esoteric-spellcasting.spell-1
+    label: Esoteric Spellcasting Spell, Rank 1
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 1}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.esoteric-spellcasting.tradition}
+- key: choice-esoteric-spellcasting-spell-2
+  level: 6
+  choice:
+    name: $.feats.esoteric-spellcasting.spell-2
+    label: Esoteric Spellcasting Spell, Rank 2
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 2}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.esoteric-spellcasting.tradition}
+- key: choice-esoteric-spellcasting-spell-3
+  level: 8
+  choice:
+    name: $.feats.esoteric-spellcasting.spell-3
+    label: Esoteric Spellcasting Spell, Rank 3
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 3}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.esoteric-spellcasting.tradition}
+- key: chosen-spell-1-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 1}
+    source: esoteric-spellcasting
+    sourceName: Esoteric Spellcasting
+    spell: {choice: $.feats.esoteric-spellcasting.spell-1}
+    tradition: {choice: $.feats.esoteric-spellcasting.tradition}
+- key: chosen-spell-2-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 6
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 2}
+    source: esoteric-spellcasting
+    sourceName: Esoteric Spellcasting
+    spell: {choice: $.feats.esoteric-spellcasting.spell-2}
+    tradition: {choice: $.feats.esoteric-spellcasting.tradition}
+- key: chosen-spell-3-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 8
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 3}
+    source: esoteric-spellcasting
+    sourceName: Esoteric Spellcasting
+    spell: {choice: $.feats.esoteric-spellcasting.spell-3}
+    tradition: {choice: $.feats.esoteric-spellcasting.tradition}
+- key: esoteric-traditions-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.palatine-detective.esoteric-traditions
+    valueType: spellcasting/tradition
+- key: choice-esoteric-spellcasting-tradition
+  choice:
+    name: $.feats.esoteric-spellcasting.tradition
+    label: Esoteric Spellcasting Tradition
+    addTo: $.palatine-detective.esoteric-traditions
+    type: spellcasting/tradition
+    cases: [divine, occult]

@@ -1,0 +1,27 @@
+---
+name: hard to fool
+level: 1
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: You're accustomed to seeing through shifting darkness and bewildering
+  magic. You gain a +1 circumstance bonus on Perception checks against illusions as
+  well as to Will saves against illusions and shadow effects.
+mechanicsScope: mixed
+foundryID: 7lXCPeGMB3RrDVdS
+rules:
+- key: perception-circumstance-bonus-against-illusion
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: circumstance
+    when: against an illusion effect
+- key: will-circumstance-bonus-against-illusion-or-shadow
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: circumstance
+    when: against an illusion or shadow effect

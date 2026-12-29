@@ -1,0 +1,47 @@
+---
+name: engine bay
+level: 4
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Vehicle Mechanic Dedication
+  has: '@archetype.vehicle-mechanic.feats.vehicle-mechanic-dedication'
+- text: expert in Crafting
+  hasSkillProficiency: {skill: crafting, rank: expert}
+description: You are practiced at working in vast garages of vehicles and can work
+  on many machines at a time. You gain the [Quick Repair](omen://feat/quick-repair?source=paizo-pathfinder-player-core)
+  skill feat. If you already have that feat, you gain a different 1st-level skill
+  feat you qualify for instead. In addition, when you successfully Repair a vehicle
+  you restore an additional 10 Hit Points, or 20 Hit Points on a critical success.
+mechanicsScope: mixed
+foundryID: p17VlHs0I4Yc4m34
+rules:
+- key: quick-repair-feat
+  asked: on-gain
+  effect: core/add-feat@3
+  prerequisites:
+  - not: {has: '@feat.quick-repair?source=paizo-pathfinder-player-core'}
+  inputs:
+    feat: '@feat.quick-repair?source=paizo-pathfinder-player-core'
+- key: choice-replacement-skill-feat
+  asked: on-gain
+  prerequisites:
+  - has: '@feat.quick-repair?source=paizo-pathfinder-player-core'
+  choice:
+    name: $.feats.engine-bay.feat
+    label: 1st-Level Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: skill}
+        - {level: 1}
+        - {excludesIds: ['@feat.quick-repair?source=paizo-pathfinder-player-core']}
+- key: replacement-skill-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.engine-bay.feat}

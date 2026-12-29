@@ -1,0 +1,58 @@
+---
+name: kishin rage
+level: 17
+rarity: common
+type: ancestry
+traits:
+- hungerseed
+- morph
+- primal
+action:
+  count: one_action
+  frequency: once per day
+description: "Your eyes glow a deep red and your body courses with adrenaline as you
+  obtain a fraction of the power of the kishin oni. You attempt to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  all creatures within a 10- foot radius; you don't take a penalty when you attempt
+  to Demoralize a creature that doesn't understand your language.\nYou also gain the
+  following abilities for 1 minute.\n\t•\t40 temporary Hit Points.\n\t•\tA fly Speed
+  equal to your Speed.\n\t•\tThe effects of 6th-rank [Runic Body](omen://spell/runic-body?source=paizo-pathfinder-player-core),
+  and your horns deal an additional 1d4 electricity damage.\n\t•\tBloodsense as a
+  precise sense with a range of 60 feet, allowing you to detect freshly spilled blood;
+  this allows you to accurately detect creatures taking persistent bleed damage, creatures
+  whose Hit Points are currently at half or less of their maximum, and freestanding
+  puddles or droplets of recently spilled blood.\nKishin Rage lasts for 1 minute.
+  Once it ends, you're [Stunned 3](omen://condition/stunned?source=paizo-pathfinder-player-core)
+  as you recharge and recenter yourself."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The 40 temporary Hit Points and the Stunned 3 condition after Kishin
+  Rage ends are not applied. The change to your horns and the effects of Runic Body
+  are notes on your attack or damage rolls; the sheet's numbers don't include them.
+foundryID: zknpo51jJndv68Ph
+rules:
+- key: fly-speed-kishin-rage
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+    when: while Kishin Rage lasts
+- key: strike-note-kishin-rage
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You gain the effects of 6th-rank Runic Body, and your horns deal an additional
+      1d4 electricity damage.
+    when: while Kishin Rage lasts
+- key: attack-rolls-note-kishin-rage
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You gain the effects of 6th-rank Runic Body.
+    when: while Kishin Rage lasts
+- key: bloodsense
+  effect: core/add-sense@3
+  inputs:
+    sense: bloodsense
+    acuity: precise
+    range: 60
+    when: while Kishin Rage lasts

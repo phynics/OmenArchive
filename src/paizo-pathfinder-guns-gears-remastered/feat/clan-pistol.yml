@@ -1,0 +1,41 @@
+---
+name: clan pistol
+level: 1
+rarity: uncommon
+type: ancestry
+traits:
+- dwarf
+description: '**Access** You are from Dongun Hold or Alkenstar.
+
+  Raised in the ancient halls of Dongun Hold or the surrounding region, you display
+  your lineage with a clan pistol, rather than a clan dagger. You get one clan pistol
+  of your clan for free, as it was given to you at birth. This replaces your clan
+  dagger. Selling this pistol is a terrible taboo and earns you the disdain of other
+  dwarves. You are trained with the clan pistol. In addition, when your clan pistol
+  is visible, you gain a +1 circumstance bonus on checks to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  or [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  when interacting with citizens of Alkenstar, Dongun Hold, or their allies.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: That the pistol replaces your clan dagger is not applied.
+foundryID: LvVg83ZDj8mabcWF
+rules:
+- key: free-clan-pistol
+  effect: core/add-item@3
+  inputs:
+    item: '@item.clan-pistol'
+    quantity: 1
+- key: diplomacy-clan-pistol-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Gather Information or Make an Impression when your clan pistol is visible
+      and you are interacting with citizens of Alkenstar, Dongun Hold, or their allies
+- key: clan-pistol-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: clan
+          pistol}}
+    rank: trained

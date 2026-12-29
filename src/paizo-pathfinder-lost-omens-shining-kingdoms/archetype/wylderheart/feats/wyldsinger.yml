@@ -1,0 +1,45 @@
+---
+name: wyldsinger
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Wylderheart Dedication
+  has: '@archetype.wylderheart.feats.wylderheart-dedication'
+repeatPolicy:
+  maxCount: 2
+description: Passion and song are your weapons of choice. You learn either the [Menacing
+  Lament](omen://spell/menacing-lament) or [Valiant Anthem](omen://spell/valiant-anthem)
+  focus spell. If you don't already have one, you gain a focus pool of 1 Focus Point.
+specialText: You can take this feat a second time, gaining the focus spell you didn't
+  gain the first time.
+mechanicsScope: builder
+foundryID: Fp2ITpUZMXrSg3YN
+rules:
+- key: wylderheart-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wylderheart-focus-spells
+    sourceName: Wylderheart Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: wisdom
+- key: choice-feats-wyldsinger-spell
+  choice:
+    name: $.feats.wyldsinger.spell
+    label: Focus Spell
+    type: spellcasting/spell-id
+    cases:
+    - {key: menacing-lament, value: '@spell.menacing-lament'}
+    - {key: valiant-anthem, value: '@spell.valiant-anthem'}
+- key: wyldsinger-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wylderheart-focus-spells
+    spell: {choice: $.feats.wyldsinger.spell}
+- key: wylderheart-spell-proficiency
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

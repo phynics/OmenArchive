@@ -1,0 +1,26 @@
+---
+name: trailblazing stride
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Nail
+  hasChoice: {name: $.hellknight.orders, contains: nail}
+description: While moving on land, you ignore any difficult terrain caused by plants,
+  fungi, or uneven ground. When you succeed at a skill check to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about a creature with the animal, beast, fungus, or plant trait, you gain a +10-foot
+  circumstance bonus to your Speeds for the rest of your turn.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Ignoring difficult terrain caused by plants, fungi, or uneven ground
+  while moving on land, and the bonus to Speeds other than land, are not applied.
+foundryID: PpJURSJFEHzhutdp
+rules:
+- key: speed-circumstance-bonus-after-recall-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: circumstance
+    when: for the rest of your turn after succeeding at a skill check to Recall Knowledge
+      about a creature with the animal, beast, fungus, or plant trait

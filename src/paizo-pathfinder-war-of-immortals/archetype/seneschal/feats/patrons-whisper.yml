@@ -1,0 +1,34 @@
+---
+name: patron's whisper
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- auditory
+prerequisites:
+- text: Seneschal Witch Dedication
+  has: '@archetype.seneschal.feats.seneschal-witch-dedication'
+description: You gain the ability to speak to your charge over great distances. You
+  gain [Message](omen://spell/message?source=paizo-pathfinder-player-core) as an innate
+  cantrip of your former patron's tradition. You can send a message to a creature
+  regardless of range if they have ever been your charge. If you [Lie](omen://action/lie?source=paizo-pathfinder-player-core)
+  as part of the message, the target receives a –2 circumstance penalty to their Perception
+  DC and to [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
+  checks to reveal the lie.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The penalty to the target's Perception DC and Sense Motive checks
+  to reveal the lie, and sending the message regardless of range, are not applied.
+foundryID: byLeVAcRoSWgT5DK
+rules:
+- key: message-innate-cantrip
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: patrons-whisper
+    sourceName: Patron's Whisper
+    spell: '@spell.message?source=paizo-pathfinder-player-core'
+    tradition: $.witch.patron.patron-tradition
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

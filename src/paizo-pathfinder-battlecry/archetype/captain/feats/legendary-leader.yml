@@ -1,0 +1,83 @@
+---
+name: legendary leader
+level: 15
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Captain Dedication
+  has: '@archetype.captain.feats.captain-dedication'
+- text: legendary in Diplomacy or Intimidation
+  anyOf:
+  - hasSkillProficiency: {skill: diplomacy, rank: legendary}
+  - hasSkillProficiency: {skill: intimidation, rank: legendary}
+description: 'Your fame has spread throughout the lands. When you first attempt to
+  [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core) or [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on an intelligent creature, the GM rolls a secret DC 11 Flat check to see if they
+  have heard of you. On a success, you gain a +2 circumstance modifier to the skill
+  check for that action. The GM can adjust this flat check as appropriate for circumstances
+  in which you may be more or less known.
+
+  You can also leverage your notoriety and your network of assistants and admirers
+  to earn money. You can [Earn Income](omen://action/earn-income?source=paizo-pathfinder-player-core)
+  using the skill you used to meet the prerequisites of this feat. When you do, you
+  gain a +2 circumstance bonus to the check; this bonus increases to a +3 if you have
+  the Cadre feat, as your retainers praise your deeds and find those who might pay
+  to meet you.'
+mechanicsScope: mixed
+foundryID: TBg1eRh0lLUV4ewp
+rules:
+- key: diplomacy-circumstance-bonus-make-an-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Make an Impression on a creature that has heard of you
+- key: intimidation-circumstance-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: to Coerce a creature that has heard of you
+- key: diplomacy-circumstance-bonus-earn-income
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasSkillProficiency: {skill: diplomacy, rank: legendary}
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Earn Income
+- key: intimidation-circumstance-bonus-earn-income
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: legendary}
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: to Earn Income
+- key: diplomacy-cadre-bonus-earn-income
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasSkillProficiency: {skill: diplomacy, rank: legendary}
+  - has: '@archetype.captain.feats.cadre'
+  inputs:
+    target: diplomacy
+    amount: 3
+    type: circumstance
+    when: to Earn Income
+- key: intimidation-cadre-bonus-earn-income
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: legendary}
+  - has: '@archetype.captain.feats.cadre'
+  inputs:
+    target: intimidation
+    amount: 3
+    type: circumstance
+    when: to Earn Income

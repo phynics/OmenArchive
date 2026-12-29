@@ -1,0 +1,37 @@
+---
+name: avenger dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- class
+- dedication
+prerequisites:
+- text: Avenger
+  hasChoice:
+    name: $.rogue.racket
+    equals: {type: core/feature-id, value: '@class.rogue.rackets.avenger'}
+description: Your training regimen has given you particular advantages when it comes
+  to enforcing the interests of your faith. You gain a +1 status bonus to saving throws
+  against divine spells and effects that deal spirit damage. You can use Religion
+  to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core), [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core),
+  or [Track](omen://action/track?source=paizo-pathfinder-player-core) as long as you
+  are in a town or city with a church dedicated to your deity, extracting clues from
+  the faithful with displays of your piety.
+mechanicsScope: mixed
+foundryID: qgn9YpmmmnB17mzD
+rules:
+- key: saving-throws-status-bonus-against-divine
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against a divine spell or an effect that deals spirit damage
+- key: religion-town-note
+  effect: core/add-note
+  inputs:
+    target: religion
+    text: You can use Religion to Coerce, Gather Information or Track.
+    when: in a town or city with a church dedicated to your deity

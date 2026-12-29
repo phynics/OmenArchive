@@ -1,0 +1,64 @@
+---
+name: basic skysage divination
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Oatia Skysage Dedication
+  has: '@archetype.oatia-skysage.feats.oatia-skysage-dedication'
+description: 'The stars move, granting you a sliver of their magic. Choose one of
+  the following 1st-rank spells to your spell repertoire: [Object Reading](omen://spell/object-reading?source=paizo-pathfinder-player-core-2)
+  or [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core).
+  You can Cast this Spell as an occult Oatia skysage spell.
+
+  At 6th level, choose one of the following 2nd-rank spells to add to your spell repertoire:
+  [Augury](omen://spell/augury?source=paizo-pathfinder-player-core) or [See the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core).
+  At 8th level, you choose one of the following 3rd-rank spells to add to your spell
+  repertoire: [Clairaudience](omen://spell/clairaudience?source=paizo-pathfinder-player-core)
+  or [Locate](omen://spell/locate?source=paizo-pathfinder-player-core).'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its text doesn't say how many of these spells you can cast each
+  day, so no spell slots are added.
+foundryID: xxvKWQa2olCHoJ03
+rules:
+- key: basic-skysage-divination-known-rank-1
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: oatia-skysage-spellcasting
+    count: 1
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - any:
+        - {id: '@spell.object-reading?source=paizo-pathfinder-player-core-2'}
+        - {id: '@spell.sure-strike?source=paizo-pathfinder-player-core'}
+- key: basic-skysage-divination-known-rank-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    source: oatia-skysage-spellcasting
+    count: 1
+    pick: {rank: 2}
+    filter:
+      all:
+      - {type: spell}
+      - any:
+        - {id: '@spell.augury?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.see-the-unseen?source=paizo-pathfinder-player-core'}
+- key: basic-skysage-divination-known-rank-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    source: oatia-skysage-spellcasting
+    count: 1
+    pick: {rank: 3}
+    filter:
+      all:
+      - {type: spell}
+      - any:
+        - {id: '@spell.clairaudience?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.locate?source=paizo-pathfinder-player-core'}

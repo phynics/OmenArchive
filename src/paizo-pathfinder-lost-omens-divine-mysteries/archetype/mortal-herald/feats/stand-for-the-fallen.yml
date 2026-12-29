@@ -1,0 +1,30 @@
+---
+name: stand for the fallen
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- divine
+prerequisites:
+- text: Mortal Herald Dedication
+  has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
+action:
+  count: reaction
+  trigger: An ally takes damage that would bring them to 0 Hit Points
+description: You protect your allies at the cost of your own blood, but your deity
+  shields you from the worst of the harm. Stride twice to be adjacent to the triggering
+  ally. You can Burrow, Climb, Fly, or Swim instead of Striding if you have the corresponding
+  movement type. You then take the damage that would have brought your ally to 0 Hit
+  Points, though you gain resistance to all damage against that damage equal to your
+  level.
+mechanicsScope: builder
+foundryID: qTxgIym89ehgW684
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: $.level
+    when: Stand for the Fallen

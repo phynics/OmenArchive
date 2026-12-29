@@ -1,0 +1,30 @@
+---
+name: ward slumber
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- occult
+prerequisites:
+- text: Sleepwalker Dedication
+  has: '@archetype.sleepwalker.feats.sleepwalker-dedication'
+description: Just before going to sleep, you can perform a 10-minute ward to protect
+  the slumber of up to eight creatures within 30 feet of you. All creatures affected
+  by the ritual gain a +4 status bonus on saving throws against [Nightmare](omen://spell/nightmare?source=paizo-pathfinder-player-core)
+  or other effects influencing dreams \(such as those provided by this archetype\)
+  until your next daily preparations. They heal double the usual amount of Hit Points
+  from resting.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The doubling of Hit Points healed from resting is not applied.
+foundryID: NIzuFBqmHURIy2oI
+rules:
+- key: saving-throws-status-bonus-against-dreams
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 4
+    type: status
+    when: against Nightmare or other effects influencing dreams, while affected by
+      your 10-minute ward, until your next daily preparations

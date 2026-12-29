@@ -1,0 +1,26 @@
+---
+name: iron belly
+level: 1
+rarity: common
+type: ancestry
+traits:
+- tanuki
+description: A good laugh comes from the belly, and by laughing every day, yours has
+  grown quite strong. You have a belly melee unarmed Strike, which deals 1d6 bludgeoning
+  damage, is in the brawling group, and has the forceful trait.
+specialText: It's never too late to learn to laugh, so you can select this feat at
+  any level and retrain into and out of this feat.
+mechanicsScope: builder
+foundryID: SiIha6u0XNtepG1N
+rules:
+- key: unarmed-attack-belly
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: belly}
+        traits: {type: core/trait-list, value: [unarmed, forceful]}

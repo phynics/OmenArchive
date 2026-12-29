@@ -1,0 +1,55 @@
+---
+name: aquatic elf warrior
+level: 1
+rarity: common
+type: ancestry
+traits:
+- elf
+description: You have trained in the use of weapons both above and below water. You
+  have familiarity with [crossbows](omen://item/crossbow?source=paizo-pathfinder-player-core),
+  [heavy crossbows](omen://item/heavy-crossbow?source=paizo-pathfinder-player-core),
+  [daggers](omen://item/dagger?source=paizo-pathfinder-player-core), [longspears](omen://item/longspear?source=paizo-pathfinder-player-core),
+  [spears](omen://item/spear?source=paizo-pathfinder-player-core), and [tridents](omen://item/trident?source=paizo-pathfinder-player-core)—for
+  the purposes of proficiency, you treat any of these that are martial weapons as
+  simple weapons and any that are advanced weapons as martial weapons. You don't take
+  a –2 circumstance penalty to melee slashing or bludgeoning attacks while underwater.
+mechanicsScope: mixed
+foundryID: 49u5KaKLi0v1WkEh
+rules:
+- key: crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: crossbow}}
+    familiar: true
+- key: dagger
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: dagger}}
+    familiar: true
+- key: heavy-crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: heavy
+          crossbow}}
+    familiar: true
+- key: longspear
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: longspear}}
+    familiar: true
+- key: spear
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: spear}}
+    familiar: true
+- key: trident
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: trident}}
+    familiar: true
+- key: underwater-melee-penalty-removal
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    when: for melee slashing or bludgeoning attacks while underwater
+    text: You do not take the usual –2 circumstance penalty.

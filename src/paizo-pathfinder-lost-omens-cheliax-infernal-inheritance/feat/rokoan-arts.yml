@@ -1,0 +1,34 @@
+---
+name: rokoan arts
+level: 9
+rarity: common
+type: ancestry
+traits:
+- strix
+description: Ancestral spirits have begun to bond themselves to you, granting you
+  powers characteristic of a rokoa. You can cast [Speak with Animals](omen://spell/speak-with-animals?source=paizo-pathfinder-player-core)
+  and [Status](omen://spell/status?source=paizo-pathfinder-player-core) as primal
+  innate spells once per day each.
+mechanicsScope: builder
+foundryID: Xwk41o4fERfM07NR
+rules:
+- key: speak-with-animals-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rokoan-arts
+    sourceName: Rokoan Arts
+    spell: '@spell.speak-with-animals?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: status-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rokoan-arts
+    sourceName: Rokoan Arts
+    spell: '@spell.status?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

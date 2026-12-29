@@ -1,0 +1,43 @@
+---
+name: phoenix's flight
+level: 16
+rarity: common
+type: archetype
+traits:
+- archetype
+- fire
+- magical
+- polymorph
+prerequisites:
+- text: Familiar Sage Dedication
+  has: '@archetype.familiar-sage.feats.familiar-sage-dedication'
+action:
+  requirements: You're adjacent to or sharing the same space as your familiar.
+description: You and your familiar learn the secrets of elemental fire, allowing you
+  to merge together to become a legendary creature—a phoenix. You can cast [Monstrosity
+  Form](omen://spell/monstrosity-form?source=paizo-pathfinder-player-core) as an innate
+  occult spell once per day, except you can transform only into a phoenix, and your
+  familiar must be adjacent to you before you Cast the Spell. When you Cast the Spell,
+  your familiar merges into your form. While transformed, you gain the [Blazing Conflagration](omen://action/blazing-conflagration)
+  action.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The spell can turn you only into a phoenix, your familiar merges
+  into you, and the Blazing Conflagration action works only in that form; none of
+  these limits is applied.
+foundryID: l80R1OduACbaeKtR
+rules:
+- key: monstrosity-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: phoenixs-flight
+    sourceName: Phoenix's Flight
+    spell: '@spell.monstrosity-form?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 8}
+    castFrequency: {perDay: 1}
+- key: blazing-conflagration-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.blazing-conflagration'

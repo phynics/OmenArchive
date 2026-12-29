@@ -1,0 +1,32 @@
+---
+name: tripartite omen
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: halcyon speaker
+prerequisites:
+- text: Dualistic Synergy
+  unsupported: Unsupported prerequisite for source 4mDk8SQyx9dRxy9y "Dualistic Synergy".
+  diagnostic: true
+- text: Shattered Sacrament
+  has: '@feat.shattered-sacrament'
+- text: master in Religion
+  hasSkillProficiency: {skill: religion, rank: master}
+description: You invoke religious portents to ward yourself against danger without
+  losing sight of the history that led to this point. When you use Dualistic Synergy,
+  if your next action is to Cast a Spell from your spell slots and that spell is divine,
+  you gain a +1 status bonus to AC for 1 round. If the spell is a halcyon spell, you
+  gain this benefit in addition to the benefits described in Dualistic Synergy.
+mechanicsScope: builder
+foundryID: 4mDk8SQyx9dRxy9y
+rules:
+- key: armor-class-status-bonus-tripartite-omen
+  effect: core/add-modifier@2
+  inputs:
+    amount: 1
+    target: armor-class
+    type: status
+    when: for 1 round if the next action after you use Dualistic Synergy is to Cast
+      a divine Spell from your spell slots

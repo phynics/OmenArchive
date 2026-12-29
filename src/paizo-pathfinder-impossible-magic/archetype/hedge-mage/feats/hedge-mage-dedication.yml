@@ -1,0 +1,141 @@
+---
+name: hedge mage dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: Intelligence or Wisdom +2
+  anyOf:
+  - hasAttributeModifier: {attribute: intelligence, modifier: 2}
+  - hasAttributeModifier: {attribute: wisdom, modifier: 2}
+description: 'The Universe is your laboratory and altar, and the world your workshop
+  and study. Grounding your theoretical studies in honest labor, you work with the
+  mundane to draw forth their hidden magic. When you take this dedication, choose
+  Arcana, Nature, Occultism, or Religion. You become trained in that skill, or you
+  become expert if you were already trained. You also gain a keepsake that helps your
+  magical studies; this keepsake is something that has perhaps been handed down to
+  you but to which you''ve contributed a few personal touches, though it can be anything
+  appropriate to your personal magical style. Sample keepsakes include a folio or
+  binder of magical observations, a walking stick with mnemonic grooves, a bracelet
+  of assorted charms and baubles, or a planchette carved into shape of a coffin. If
+  it''s destroyed or lost, you can create a new keepsake with 1 day of downtime.
+
+  You gain the Cast a Spell activity. You''re trained in the spell attack modifier
+  and spell DC statistics. Your key spellcasting attribute for hedge mage archetype
+  spells is your choice of Intelligence or Wisdom, and they are hedge mage spells
+  of a tradition associated with the skill chosen for this dedication \(arcane for
+  Arcana, primal for Nature, occult for Occultism, and divine for Religion\).
+
+  Your keepsake holds 4 common cantrips of your choice from your appropriate tradition.
+  You prepare spells each day by meditating with your keepsake. You can prepare two
+  cantrips from your keepsake each day. You can only add cantrips to your keepsake
+  with the Learn a Spell activity or by other similar means.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The keepsake itself is not added.
+foundryID: R8yrfP6GDYT7gb0z
+rules:
+- key: choice-hedge-mage-attribute
+  choice:
+    name: $.feats.hedge-mage-dedication.attribute
+    label: Key Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, wisdom]
+- key: choice-hedge-mage-skill
+  choice:
+    name: $.feats.hedge-mage-dedication.skill
+    label: Dedication Skill
+    type: core/skill
+    cases:
+    - key: arcana
+      value: arcana
+      effects:
+      - key: arcana-increase
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: arcana
+          rank: expert
+      - key: archetype-source-arcane
+        effect: spellcasting/configure-source
+        inputs:
+          source: hedge-mage-archetype-spells
+          sourceName: Hedge Mage Archetype Spells
+          castingKind: prepared
+          tradition: arcane
+          attribute: {choice: $.feats.hedge-mage-dedication.attribute}
+    - key: nature
+      value: nature
+      effects:
+      - key: nature-increase
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: nature
+          rank: expert
+      - key: archetype-source-primal
+        effect: spellcasting/configure-source
+        inputs:
+          source: hedge-mage-archetype-spells
+          sourceName: Hedge Mage Archetype Spells
+          castingKind: prepared
+          tradition: primal
+          attribute: {choice: $.feats.hedge-mage-dedication.attribute}
+    - key: occultism
+      value: occultism
+      effects:
+      - key: occultism-increase
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: occultism
+          rank: expert
+      - key: archetype-source-occult
+        effect: spellcasting/configure-source
+        inputs:
+          source: hedge-mage-archetype-spells
+          sourceName: Hedge Mage Archetype Spells
+          castingKind: prepared
+          tradition: occult
+          attribute: {choice: $.feats.hedge-mage-dedication.attribute}
+    - key: religion
+      value: religion
+      effects:
+      - key: religion-increase
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: religion
+          rank: expert
+      - key: archetype-source-divine
+        effect: spellcasting/configure-source
+        inputs:
+          source: hedge-mage-archetype-spells
+          sourceName: Hedge Mage Archetype Spells
+          castingKind: prepared
+          tradition: divine
+          attribute: {choice: $.feats.hedge-mage-dedication.attribute}
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 0
+    count: 2
+- key: archetype-cantrips
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 4
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}

@@ -1,0 +1,35 @@
+---
+name: horn and bone incantation
+level: 9
+rarity: common
+type: ancestry
+traits:
+- primal
+- yaksha
+description: You invoke mantras of tellurian rebirth. You gain the ability to cast
+  [Animal Form](omen://spell/animal-form?source=paizo-pathfinder-player-core) and
+  [Humanoid Form](omen://spell/humanoid-form?source=paizo-pathfinder-player-core)
+  as 2nd-rank primal innate spells, each once per day.
+mechanicsScope: builder
+foundryID: JXKbfwsyYWcqZUUl
+rules:
+- key: animal-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: horn-and-bone-incantation
+    sourceName: Horn and Bone Incantation
+    spell: '@spell.animal-form?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: humanoid-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: horn-and-bone-incantation
+    sourceName: Horn and Bone Incantation
+    spell: '@spell.humanoid-form?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

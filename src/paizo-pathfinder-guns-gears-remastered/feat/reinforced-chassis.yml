@@ -1,0 +1,30 @@
+---
+name: reinforced chassis
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'Your body is designed to be particularly resilient. Your chassis is
+  made from reinforced armor plating that grants a +3 item bonus to AC with a Dexterity
+  cap of +1. If you are at least 5th level, the item bonus increases to +4 and at
+  10th level it increases to +5. You can never wear other armor or remove your chassis;
+  however, you still don''t become [Fatigued](omen://condition/fatigued?source=paizo-pathfinder-player-core)
+  from sleeping. You can etch armor runes onto your chassis. Your chassis is medium
+  armor in the plate group for abilities and for etching runes.
+
+  **Enhancement** Your chassis becomes difficult to overcome. You gain the [Chassis
+  Deflection](omen://action/chassis-deflection) reaction.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Your chassis's Dexterity cap, its armor category and group, its
+  runes, the ban on other armor, sleeping in it without fatigue and the enhancement's
+  Chassis Deflection reaction are not applied.
+foundryID: cilZUszwjSGB4p1W
+rules:
+- key: chassis-ac-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (add 3 (gte $.level 5) (gte $.level 10))
+    type: item

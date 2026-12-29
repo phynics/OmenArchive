@@ -1,0 +1,45 @@
+---
+name: benefactor's resistance
+level: 1
+rarity: common
+type: ancestry
+traits:
+- kobold
+prerequisites:
+- text: dragonscaled kobold heritage
+  has: '@ancestry.kobold.heritages.dragonscaled-kobold?source=paizo-pathfinder-player-core-2'
+description: 'Your scales have taken on the characteristics of your draconic benefactor
+  and insulate you from certain damage types. You gain resistance equal to half your
+  level to the damage type dealt by the breath of your draconic benefactor.
+
+  If your draconic benefactor''s breath deals bludgeoning, piercing, or slashing damage,
+  instead of gaining resistance to that type, you must choose acid, cold, fire, electricity,
+  or sonic.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: 'The choice does not know your draconic benefactor: choose the
+  damage type of its breath.'
+foundryID: DFSeNLLmFyUzprIx
+rules:
+- key: choice-feats-benefactors-resistance-damage-type
+  choice:
+    name: $.feats.benefactors-resistance.damage-type
+    label: Breath Damage Type
+    type: core/string
+    cases:
+    - acid
+    - cold
+    - electricity
+    - fire
+    - sonic
+    - force
+    - mental
+    - poison
+    - spirit
+    - vitality
+    - void
+- key: chosen-damage-type-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: {choice: $.feats.benefactors-resistance.damage-type}
+    value: (floor (divide $.level 2))

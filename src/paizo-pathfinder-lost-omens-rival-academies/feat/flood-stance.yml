@@ -1,0 +1,45 @@
+---
+name: flood stance
+level: 1
+rarity: uncommon
+type: class
+traits:
+- monk
+- stance
+- water
+action:
+  count: one_action
+description: The lessons of the flood teach a stance that distributes and circulates
+  a single breath through the body and allows your punches to contain the focused
+  power of a torrent of water. While in this stance, you hold your breath for up to
+  10 minutes and leave the stance if you stop holding your breath. You do not lose
+  additional air if you attack, are critically hit, or critically fail a save. You
+  still lose all remaining air if you speak, including to Cast a Spell. The only Strikes
+  you can make are flooded river unarmed attacks. These deal 1d8 bludgeoning damage;
+  are in the brawling group; have the nonlethal, trip, unarmed, and water traits;
+  and don't take the normal penalty for being used underwater. They also gain the
+  forceful trait while you're underwater.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: lqStZou2d2WMLJxz
+rules:
+- key: unarmed-attack-flooded-river
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: flooded river}
+        traits: {type: core/trait-list, value: [nonlethal, trip, unarmed, water]}
+        when: {type: core/string, value: while in Flood Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The attack gains the forceful trait.
+    when: with a flooded river underwater while in Flood Stance

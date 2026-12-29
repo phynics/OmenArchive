@@ -1,0 +1,41 @@
+---
+name: acclimated mount
+level: 4
+rarity: common
+type: class
+traits:
+- champion
+prerequisites:
+- text: Faithful Steed
+  has: '@feat.faithful-steed?source=paizo-pathfinder-player-core-2'
+- text: trained in Survival
+  hasSkillProficiency: {skill: survival, rank: trained}
+description: 'By the grace of your god, your mount can overcome the natural challenges
+  and hazards present in a specific terrain. Choose aquatic, arctic, desert, forest,
+  mountain, plains, sky, swamp, or underground. Your mount must have a swim Speed
+  to select aquatic, and a fly Speed to select sky. Your mount ignores the effects
+  of difficult terrain while in the selected terrain.
+
+  If you become an expert in Survival, you can pray during your daily preparations
+  each day to change the type of terrain to which your mount is acclimated.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Your mount ignoring difficult terrain in the chosen terrain, and
+  changing that terrain with expert Survival, are not applied.
+foundryID: YINlDvUs1ptiIMHe
+rules:
+- key: mount-terrain
+  choice:
+    name: $.feats.acclimated-mount.terrain
+    label: Mount Terrain (Aquatic Requires a Swim Speed, Sky Requires a Fly Speed)
+    type: core/terrain
+    cases:
+    - aquatic
+    - arctic
+    - desert
+    - forest
+    - mountain
+    - plains
+    - sky
+    - swamp
+    - underground

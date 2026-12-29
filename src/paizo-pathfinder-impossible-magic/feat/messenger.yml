@@ -1,0 +1,28 @@
+---
+name: messenger
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You were built with a special ability to relay private messages to your
+  fellow automatons, but you can luckily use it with anyone you would like. You gain
+  message as an innate arcane cantrip.
+
+  **Enhancement** You can target up to five creatures at once when you cast message.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Its Enhancement's increase to five creatures when casting message
+  is not applied.
+foundryID: 5eghBjOwHjELDEG3
+rules:
+- key: message-innate-cantrip
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: messenger
+    sourceName: Messenger
+    spell: '@spell.message?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

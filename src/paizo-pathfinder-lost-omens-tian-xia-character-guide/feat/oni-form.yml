@@ -1,0 +1,45 @@
+---
+name: oni form
+level: 1
+rarity: common
+type: ancestry
+traits:
+- concentrate
+- hungerseed
+- polymorph
+- primal
+action:
+  count: one_action
+  frequency: once per 10 minutes
+description: 'Your horns flash briefly as you grow in size and ferocity. Your size
+  increases to Large, and you''re [Clumsy 1](omen://condition/clumsy?source=paizo-pathfinder-player-core).
+  This doesn''t change your Speed, reach, or other statistics except as noted here.
+  Your worn equipment automatically resizes to suit your new form, though it immediately
+  returns to its original size if it leaves your possession.
+
+  This form is the same age and body type as your true form and has roughly analogous
+  physical traits, such as hair color. Using Oni Form counts as creating a disguise
+  for the [Impersonate](omen://action/impersonate?source=paizo-pathfinder-player-core)
+  use of Deception.
+
+  You can Sustain your Oni Form for up to 10 minutes, though you must then spend at
+  least 10 minutes in your natural form before using Oni Form again.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Becoming Large is not applied, and Clumsy 1 isn't applied to your
+  numbers.
+foundryID: iCNNMJeGvsIzza4A
+rules:
+- key: clumsy-note-oni-form
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: You have the Clumsy 1 condition while in Oni Form.
+    when: while in Oni Form
+- key: deception-impersonate-oni-form-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: Using Oni Form counts as creating a disguise for the Impersonate use of
+      Deception.
+    when: while using Oni Form

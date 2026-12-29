@@ -1,0 +1,40 @@
+---
+name: energy beam
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You can channel your core''s power through the magical gem that serves
+  as your eye. You gain an energy beam ranged unarmed attack that deals 1d4 fire damage.
+  The energy beam has a range increment of 20 feet. On a critical hit, the target
+  takes persistent fire damage equal to the number of weapon damage dice. Your eye
+  beam does not add critical specialization effects.
+
+  **Enhancement** You channel greater power. Increase the damage die of your energy
+  beam by one step, from 1d4 to 1d6.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The enhancement, a larger damage die for the attack, is not applied.
+foundryID: AMbYEv9rUt2fcR7F
+rules:
+- key: unarmed-attack-energy-beam
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: fire}
+        group: {type: core/weapon-group, value: dart}
+        name: {type: core/string, value: energy beam}
+        range: {type: core/int, value: 20}
+        traits: {type: core/trait-list, value: [unarmed]}
+- key: energy-beam-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: On a critical hit, the target takes persistent fire damage equal to the
+      number of weapon damage dice. Your eye beam doesn't add critical specialization
+      effects.
+    when: with your energy beam unarmed attack

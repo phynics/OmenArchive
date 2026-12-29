@@ -1,0 +1,53 @@
+---
+name: draconic familiar
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Draconic Acolyte Dedication
+  has: '@archetype.draconic-acolyte.feats.draconic-acolyte-dedication'
+description: Your devotion to dragons has attracted a loyal servant. You gain a familiar.
+  You can select four familiar or master abilities each day, instead of two, but one
+  of them must always be the Dragon familiar ability. When you Channel Draconic Essence,
+  you can also Command your familiar as a free action.
+mechanicsScope: builder
+foundryID: 9fTmP4NuLwSoNl8f
+rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
+- key: pet-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.pet?source=paizo-pathfinder-player-core'
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}
+- key: familiar-ability-base-4
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-4}

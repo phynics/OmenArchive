@@ -1,0 +1,217 @@
+---
+name: mortal possibility
+level: 20
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Pure Legion Enforcer Dedication
+  has: '@archetype.pure-legion-enforcer.feats.pure-legion-enforcer-dedication'
+description: You made yourself into a paragon of mortality and prove that deities
+  aren't needed to achieve greatness. Choose a skill you have master proficiency in.
+  You become legendary in that skill. In addition, you gain a skill feat of your choice
+  for that skill. The first time each day that you succeed at a skill check with that
+  skill, you gain a +3 status bonus to your next skill check of any skill within the
+  next hour.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Lore skills are not offered, and the skill feat is not limited
+  to a feat of the chosen skill.
+foundryID: Il4Zx2Z2tvJoWVTF
+rules:
+- key: options-skill
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    valueType: core/string
+- key: allow-acrobatics
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: acrobatics, rank: master}
+  - not: {hasSkillProficiency: {skill: acrobatics, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: acrobatics}
+- key: allow-arcana
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: arcana, rank: master}
+  - not: {hasSkillProficiency: {skill: arcana, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: arcana}
+- key: allow-athletics
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: athletics, rank: master}
+  - not: {hasSkillProficiency: {skill: athletics, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: athletics}
+- key: allow-crafting
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: master}
+  - not: {hasSkillProficiency: {skill: crafting, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: crafting}
+- key: allow-deception
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: deception, rank: master}
+  - not: {hasSkillProficiency: {skill: deception, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: deception}
+- key: allow-diplomacy
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: diplomacy, rank: master}
+  - not: {hasSkillProficiency: {skill: diplomacy, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: diplomacy}
+- key: allow-intimidation
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: master}
+  - not: {hasSkillProficiency: {skill: intimidation, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: intimidation}
+- key: allow-medicine
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: medicine, rank: master}
+  - not: {hasSkillProficiency: {skill: medicine, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: medicine}
+- key: allow-nature
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: master}
+  - not: {hasSkillProficiency: {skill: nature, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: nature}
+- key: allow-occultism
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: occultism, rank: master}
+  - not: {hasSkillProficiency: {skill: occultism, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: occultism}
+- key: allow-performance
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: performance, rank: master}
+  - not: {hasSkillProficiency: {skill: performance, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: performance}
+- key: allow-religion
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: religion, rank: master}
+  - not: {hasSkillProficiency: {skill: religion, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: religion}
+- key: allow-society
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: master}
+  - not: {hasSkillProficiency: {skill: society, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: society}
+- key: allow-stealth
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: stealth, rank: master}
+  - not: {hasSkillProficiency: {skill: stealth, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: stealth}
+- key: allow-survival
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: survival, rank: master}
+  - not: {hasSkillProficiency: {skill: survival, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: survival}
+- key: allow-thievery
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: thievery, rank: master}
+  - not: {hasSkillProficiency: {skill: thievery, rank: legendary}}
+  inputs:
+    list: $.feats.mortal-possibility.skill-options
+    value: {type: core/string, literal: thievery}
+- key: choice-skill
+  choice:
+    name: $.feats.mortal-possibility.skill
+    label: Skill
+    optionsFrom: $.feats.mortal-possibility.skill-options
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: raise-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: legendary
+    skill: {choice: $.feats.mortal-possibility.skill}
+- key: choice-skill-feat
+  choice:
+    name: $.feats.mortal-possibility.feat
+    label: Skill Feat
+    type: core/feat-id
+    records: {filter: {all: [{type: feat}, {feat.type: skill}]}}
+- key: skill-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.mortal-possibility.feat}
+- key: success-bonus
+  effect: core/add-modifier@2
+  inputs:
+    amount: 3
+    target: skills
+    type: status
+    when: to your next skill check of any skill within the next hour, after you first
+      succeed at a skill check with the chosen skill each day

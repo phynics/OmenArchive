@@ -1,0 +1,26 @@
+---
+name: reflect foe
+level: 17
+rarity: common
+type: ancestry
+traits:
+- reflection
+description: You create a copy of a foe by calling them forth from a nearby reflection,
+  clonally growing them in an instant from one of your hairs or otherwise creating
+  them in a way that matches your own nature as a reflection. You can cast [Duplicate
+  Foe](omen://spell/duplicate-foe?source=paizo-pathfinder-player-core) once per day
+  as an innate occult spell. At 20th level, your innate duplicate foe is heightened
+  to 8th rank.
+mechanicsScope: builder
+foundryID: zSJ0Ke8HWzG1krlq
+rules:
+- key: duplicate-foe-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: reflect-foe
+    sourceName: Reflect Foe
+    spell: '@spell.duplicate-foe?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: (add 7 (gte $.level 20))
+    castFrequency: {perDay: 1}

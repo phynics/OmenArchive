@@ -1,0 +1,79 @@
+---
+name: expert magus spellcasting
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magus
+prerequisites:
+- text: Basic Magus Spellcasting
+  has: '@feat.basic-magus-spellcasting'
+- text: master in Arcana
+  hasSkillProficiency: {skill: arcana, rank: master}
+description: You gain the Expert Spellcasting Benefits.
+mechanicsScope: builder
+foundryID: JmHHdGC1p53BBedu
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 12
+  inputs:
+    rank: expert
+- key: slot-12-4
+  effect: spellcasting/grant-slot
+  level: 12
+  inputs:
+    source: magus-archetype-spells
+    spellRank: 4
+    count: 1
+- key: known-12-spell-4
+  effect: spellcasting/allow-known-spells
+  level: 12
+  inputs:
+    source: magus-archetype-spells
+    count: 2
+    pick: {upTo: 4}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}
+- key: slot-14-5
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: magus-archetype-spells
+    spellRank: 5
+    count: 1
+- key: known-14-spell-5
+  effect: spellcasting/allow-known-spells
+  level: 14
+  inputs:
+    source: magus-archetype-spells
+    count: 2
+    pick: {upTo: 5}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}
+- key: slot-16-6
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: magus-archetype-spells
+    spellRank: 6
+    count: 1
+- key: known-16-spell-6
+  effect: spellcasting/allow-known-spells
+  level: 16
+  inputs:
+    source: magus-archetype-spells
+    count: 2
+    pick: {upTo: 6}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}

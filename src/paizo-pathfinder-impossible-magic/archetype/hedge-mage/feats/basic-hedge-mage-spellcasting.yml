@@ -1,0 +1,74 @@
+---
+name: basic hedge mage spellcasting
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hedge Mage Dedication
+  has: '@archetype.hedge-mage.feats.hedge-mage-dedication'
+description: Your independent introspections grant you rudiments of magical power.
+  You gain the basic spellcasting benefits. Each time you gain a spell slot of a new
+  rank from the hedge mage archetype, add three common 1st-rank spells to your keepsake.
+  Your keepsake can also hold 1st-rank spells.
+mechanicsScope: builder
+foundryID: Ps2uQGJbRhAVu2Zx
+rules:
+- key: slot-1
+  effect: spellcasting/grant-slot
+  level: 4
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 1
+    count: 1
+- key: known-spell-1
+  effect: spellcasting/allow-known-spells
+  level: 4
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: slot-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 2
+    count: 1
+- key: known-spell-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: slot-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 3
+    count: 1
+- key: known-spell-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}

@@ -1,0 +1,26 @@
+---
+name: morning side dishes
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Wandering Chef Dedication
+  has: '@archetype.wandering-chef.feats.wandering-chef-dedication'
+description: You know a proper breakfast should have a variety of sides. You gain
+  the advanced alchemy benefits, and you can create 5 alchemical food consumables
+  during your daily preparations.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The alchemy pool offers any alchemical consumable, not only food.
+foundryID: g2qwr5maymONJAVI
+rules:
+- key: advanced-alchemy-resource-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: advanced-alchemy
+    maximum: 5
+    itemLevel: $.level
+    refresh: daily
+    craftable: {all: [{trait: alchemical}, {trait: consumable}]}

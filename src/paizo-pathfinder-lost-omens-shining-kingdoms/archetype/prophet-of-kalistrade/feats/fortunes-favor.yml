@@ -1,0 +1,27 @@
+---
+name: fortune's favor
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Prophet of Kalistrade Dedication
+  has: '@archetype.prophet-of-kalistrade.feats.prophet-of-kalistrade-dedication'
+action:
+  count: free_action
+  frequency: once per day
+  trigger: You're about to reroll a failed skill check or saving throw due to a fortune
+    effect.
+description: You understand when an investment in you has the chance to pay off. You
+  gain a +2 circumstance bonus to the triggering roll.
+mechanicsScope: mixed
+foundryID: HNeKm6BCu795585p
+rules:
+- key: skills-circumstance-bonus-fortune-s-favor
+  effect: core/add-modifier@2
+  inputs:
+    target: [skills, saving-throws]
+    amount: 2
+    type: circumstance
+    when: Fortune's Favor

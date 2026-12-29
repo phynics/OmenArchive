@@ -1,0 +1,37 @@
+---
+name: sacral lord
+level: 4
+rarity: rare
+type: class
+traits:
+- champion
+- oracle
+prerequisites:
+- text: trained in Occultism or Religion
+  anyOf:
+  - hasSkillProficiency: {skill: occultism, rank: trained}
+  - hasSkillProficiency: {skill: religion, rank: trained}
+description: By right of ritual or sheer stubbornness, you have claimed rulership
+  of the land. Claim a defined territory, such as a small section of forest or river,
+  or a district of a larger city. Within its borders, you can cast [Detect Magic](omen://spell/detect-magic?source=paizo-pathfinder-player-core),
+  [Guidance](omen://spell/guidance?source=paizo-pathfinder-player-core), and [Sigil](omen://spell/sigil?source=paizo-pathfinder-player-core)
+  as innate divine cantrips, and you gain a +1 circumstance bonus to [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on creatures that have the celestial, fiend, fey, monitor, or spirit traits.
+specialText: You and your land are linked. Changes to one mirror themselves on the
+  other—if you're depressed, gray rain and clammy mist might set in. These effects
+  have no immediate mechanical impact, but they might give clues about problems afflicting
+  the land.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Detect Magic, Guidance and Sigil, which you can cast as divine
+  innate cantrips only within your territory, are not added.
+foundryID: wbS8f7R7KqHkwOzM
+rules:
+- key: diplomacy-circumstance-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Make an Impression on a celestial, fiend, fey, monitor or spirit within
+      your territory

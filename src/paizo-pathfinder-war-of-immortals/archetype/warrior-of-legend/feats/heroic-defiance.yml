@@ -1,0 +1,32 @@
+---
+name: heroic defiance
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Warrior of Legend Dedication
+  has: '@archetype.warrior-of-legend.feats.warrior-of-legend-dedication'
+action:
+  count: reaction
+  frequency: once per 10 minutes
+  trigger: You gain the [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core)
+    condition.
+description: Even as shadows of your doom haunt the corners of your vision, your implacable
+  spirit surges and cries out that your time has not yet come. You gain temporary
+  Hit Points equal to your level and a +1 status bonus to all saving throws, both
+  of which last for 1 minute.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The temporary Hit Points equal to your level are not applied.
+foundryID: 81jVmGF9Uo9dp2dI
+rules:
+- key: saving-throws-status-bonus-heroic-defiance
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: for 1 minute after you use Heroic Defiance in response to gaining the Doomed
+      condition

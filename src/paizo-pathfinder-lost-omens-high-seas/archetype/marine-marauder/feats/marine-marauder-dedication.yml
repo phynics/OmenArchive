@@ -1,0 +1,34 @@
+---
+name: marine marauder dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Athletics
+  hasSkillProficiency: {skill: athletics, rank: trained}
+description: You're as skilled in combat underwater as on land. You gain the [Underwater
+  Marauder](omen://feat/underwater-marauder?source=paizo-pathfinder-player-core) skill
+  feat, and when you roll a success on an Athletics check to Swim, you get a critical
+  success instead. In addition, checks to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  or [Force Open](omen://action/force-open?source=paizo-pathfinder-player-core) nets
+  you use are attempted against your class DC instead of the listed DC, and you can
+  keep hold of a target you've grappled with a net with one hand.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The DC to Escape or Force Open your nets, and holding a target
+  grappled in a net with one hand, are not applied.
+foundryID: 3tddWriePr7etTOt
+rules:
+- key: athletics-swim-success-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a success, you get a critical success instead.
+    when: to Swim
+- key: underwater-marauder-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.underwater-marauder?source=paizo-pathfinder-player-core'

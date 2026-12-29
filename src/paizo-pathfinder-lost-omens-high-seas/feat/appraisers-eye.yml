@@ -1,0 +1,29 @@
+---
+name: appraiser’s eye
+level: 1
+rarity: common
+type: ancestry
+traits:
+- merfolk
+description: You have experience handling and evaluating magical items, which are
+  common in merfolk society. You can cast the [Read Aura](omen://spell/read-aura?source=paizo-pathfinder-player-core)
+  cantrip as a primal innate spell at will. A cantrip is heightened to a spell rank
+  equal to half your level rounded up. You also gain the [Quick Identification](omen://feat/quick-identification?source=paizo-pathfinder-player-core)
+  skill feat, even if you don't meet the prerequisites.
+mechanicsScope: builder
+foundryID: NgPNbMSlcuYOXZRW
+rules:
+- key: quick-identification-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.quick-identification?source=paizo-pathfinder-player-core'
+- key: read-aura-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: appraisers-eye
+    sourceName: Appraiser's Eye
+    spell: '@spell.read-aura?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

@@ -1,0 +1,21 @@
+---
+name: hedge prison
+level: 6
+rarity: uncommon
+type: class
+traits:
+- druid
+- focus
+prerequisites:
+- text: cultivation order
+  hasChoice: {name: $.druid.orders, contains: '@class.druid.orders.cultivation'}
+description: You cultivate plants to entrap your foes. You gain the [Hedge Prison](omen://spell/hedge-prison)
+  order spell.
+mechanicsScope: builder
+foundryID: Uuvu1TojhHcDm7EV
+rules:
+- key: hedge-prison-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.hedge-prison'

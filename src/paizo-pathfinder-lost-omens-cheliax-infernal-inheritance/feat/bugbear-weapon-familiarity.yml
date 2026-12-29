@@ -1,0 +1,57 @@
+---
+name: bugbear weapon familiarity
+level: 1
+rarity: common
+type: ancestry
+traits:
+- bugbear
+description: 'Like many of your kin, you prefer to use weapons that inspire fear or
+  pain. You gain access to the capturing spetum. You have familiarity with the bastard
+  sword, capturing spetum, falchion, scourge, scythe, and whip—for the purpose of
+  proficiency, you treat any of these that are martial weapons as simple weapons and
+  any that are advanced weapons as martial weapons.
+
+  At 5th level, whenever you get a critical hit with one of these weapons, you get
+  its critical specialization effect.'
+mechanicsScope: mixed
+foundryID: 8LfVSVfvaFPAAzyy
+rules:
+- key: bastard-sword
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: bastard
+          sword}}
+    familiar: true
+- key: capturing-spetum
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: capturing
+          spetum}}
+    familiar: true
+- key: falchion
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: falchion}}
+    familiar: true
+- key: scourge
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: scourge}}
+    familiar: true
+- key: scythe
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: scythe}}
+    familiar: true
+- key: whip
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: whip}}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a bastard sword, capturing spetum,
+      falchion, scourge, scythe or whip, you get its critical specialization effect.

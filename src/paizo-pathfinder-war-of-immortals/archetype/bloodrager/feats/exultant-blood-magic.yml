@@ -1,0 +1,114 @@
+---
+name: exultant blood magic
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Surging Blood Magic
+  has: '@archetype.bloodrager.feats.surging-blood-magic'
+- text: legendary in Arcana or Religion, depending on your chosen tradition
+  unsupported: Unsupported prerequisite for source Iqlv8dQHGweSNW7V "legendary in
+    Arcana or Religion, depending on your chosen tradition".
+  diagnostic: true
+description: The magic in your blood sings an exultant song of battle. You gain the
+  master spellcasting benefits. Increase the spell slots you gain from the bloodrager
+  archetype feats by 1 for each spell rank. In addition, when you Cast a Spell from
+  your repertoire and you are at least [Drained 2](omen://condition/drained?source=paizo-pathfinder-player-core),
+  double the extra damage dealt by that spell from Rage instead.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The doubling of the extra damage dealt by a spell from Rage when
+  you are at least drained 2 is left out.
+foundryID: Iqlv8dQHGweSNW7V
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 7
+    count: 1
+- key: known-18-spell-7
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: bloodrager-archetype-spells
+    count: 1
+    pick: {rank: 7}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: bloodrager-archetype-spells}
+      - {rarity: common}
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 8
+    count: 1
+- key: known-20-spell-8
+  effect: spellcasting/allow-known-spells
+  level: 20
+  inputs:
+    source: bloodrager-archetype-spells
+    count: 1
+    pick: {rank: 8}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: bloodrager-archetype-spells}
+      - {rarity: common}
+- key: breadth-slot-1
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 1
+    count: 1
+- key: breadth-slot-2
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 2
+    count: 1
+- key: breadth-slot-3
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 3
+    count: 1
+- key: breadth-slot-4
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 4
+    count: 1
+- key: breadth-slot-5
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 5
+    count: 1
+- key: breadth-slot-6
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 6
+    count: 1
+- key: breadth-slot-7
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 7
+    count: 1
+- key: breadth-slot-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 8
+    count: 1

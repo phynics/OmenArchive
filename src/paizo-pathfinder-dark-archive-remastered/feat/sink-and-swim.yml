@@ -1,0 +1,35 @@
+---
+name: sink and swim
+level: 14
+rarity: rare
+type: class
+traits:
+- aftermath
+- primal
+- water
+prerequisites:
+- text: You've been brought to 0 Hit Points by an enemy that has the water trait or
+    an enemy's ability that has the water trait
+  unsupported: Unsupported prerequisite for source I1xq9TDYRHNtqzGz "You've been brought
+    to 0 Hit Points by an enemy that has the water trait or an enemy's ability that
+    has the water trait".
+  diagnostic: true
+description: Your body looks like it's made of flowing water, clear and pristine,
+  providing a natural grace to all your movements. You gain a swim Speed equal to
+  your land Speed. If you already had a swim Speed, it's increased by 10 feet. You
+  gain the [Water Transfer](omen://action/water-transfer) activity, which enables
+  you to teleport through a body of water.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The 10-foot increase to a swim Speed you already had is not applied.
+foundryID: I1xq9TDYRHNtqzGz
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: $.speed.land
+- key: water-transfer-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.water-transfer'

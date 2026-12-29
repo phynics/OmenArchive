@@ -1,0 +1,34 @@
+---
+name: unassuming laborer
+level: 4
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Bellflower Tiller Dedication
+  has: '@archetype.bellflower-tiller.feats.bellflower-tiller-dedication'
+- text: expert in Deception
+  hasSkillProficiency: {skill: deception, rank: expert}
+description: Nobody pays attention to the gardener keeping the hedges, the maid serving
+  the food, or the dirt-covered worker eating in the corner of a tavern. You have
+  mastered the ability to be an unassuming presence wherever you are. When you Impersonate
+  a laborer, you gain a +2 circumstance bonus to your Deception checks and DC to avoid
+  others detecting your deception, it only takes you 1 minute to assemble the disguise,
+  and you don't need a disguise kit to do so. You can't use this feat's benefits to
+  Impersonate a specific individual.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Assembling the disguise in 1 minute without a disguise kit is not
+  applied.
+foundryID: tHORuuSEUZEE5S1N
+rules:
+- key: deception-circumstance-bonus-unassuming-laborer
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: circumstance
+    when: when you Impersonate a laborer, not a specific individual, to avoid others
+      detecting your deception

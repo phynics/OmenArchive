@@ -1,0 +1,45 @@
+---
+name: arcane camouflage
+level: 9
+rarity: common
+type: ancestry
+traits:
+- automaton
+prerequisites:
+- text: Hunter automaton
+  has: '@ancestry.automaton.heritages.hunter-automaton'
+description: 'You have developed magical techniques to aid you with stalking your
+  prey. You can cast [Blur](omen://spell/blur?source=paizo-pathfinder-player-core)
+  and [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core)
+  each once per day as 2nd-rank arcane innate spells.
+
+  **Enhancement** Your camouflage is more potent. Your blur spell now lasts 10 minutes
+  and when you cast invisibility, you can choose to gain the effects of the 4th-rank
+  version of the spell. In addition, you can now cast blur and invisibility each twice
+  per day.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: two casts of each a day, the longer blur and the 4th-rank invisibility.'
+foundryID: N8Ci3w5gQ68rj6a6
+rules:
+- key: blur-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: arcane-camouflage
+    sourceName: Arcane Camouflage
+    spell: '@spell.blur?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: invisibility-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: arcane-camouflage
+    sourceName: Arcane Camouflage
+    spell: '@spell.invisibility?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

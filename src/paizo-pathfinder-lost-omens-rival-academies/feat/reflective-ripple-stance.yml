@@ -1,0 +1,52 @@
+---
+name: reflective ripple stance
+level: 1
+rarity: common
+type: class
+traits:
+- monk
+- stance
+- water
+action:
+  count: one_action
+  requirements: You're unarmored.
+description: You enter a stance of fluid grace as small amounts of water flow with
+  your movements and attacks. You can make flowing wave attacks that deal 1d6 bludgeoning
+  damage. They are in the brawling group and have the agile, disarm, finesse, nonlethal,
+  trip, unarmed, and water traits. While in Reflective Ripple Stance, you gain a +1
+  circumstance bonus to Athletics checks to [Disarm](omen://action/disarm?source=paizo-pathfinder-player-core),
+  [Swim](omen://action/swim?source=paizo-pathfinder-player-core), or [Trip](omen://action/trip?source=paizo-pathfinder-player-core),
+  and you gain a +2 circumstance bonus to your Reflex DC to avoid being Disarmed and
+  Tripped.
+specialText: This feat gains your choice of either the divine or occult trait, matching
+  your qi spell tradition if possible.
+mechanicsScope: mixed
+foundryID: knZUN4sYExIyRC4F
+rules:
+- key: unarmed-attack-flowing-wave
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: flowing wave}
+        traits: {type: core/trait-list, value: [agile, disarm, finesse, nonlethal,
+            trip, unarmed, water]}
+        when: {type: core/string, value: while in Reflective Ripple Stance}
+- key: athletics-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: circumstance
+    when: to Disarm, Swim or Trip while in Reflective Ripple Stance
+- key: reflex-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 2
+    type: circumstance
+    when: against being Disarmed or Tripped while in Reflective Ripple Stance

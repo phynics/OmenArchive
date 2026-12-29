@@ -1,0 +1,26 @@
+---
+name: fight choreography
+level: 18
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: shared archetype feats
+prerequisites:
+- text: Acrobat or Gladiator Dedication
+  anyOf: [{has: '@archetype.acrobat.feats.acrobat-dedication?source=paizo-pathfinder-player-core-2'},
+    {has: '@archetype.gladiator.feats.gladiator-dedication?source=paizo-pathfinder-player-core-2'}]
+- text: master in Theater Lore
+  hasSkillProficiency: {skill: {lore: theater}, rank: master}
+description: You've spent enough time training in stage fighting and teaching a wide
+  range of stunts that you can prepare your companions with directions on how to avoid
+  peril in battle. You can [Aid](omen://action/aid?source=paizo-pathfinder-player-core)
+  an ally's Acrobatics or Athletics check with a Theater Lore check. You gain the
+  [Swift Choreography](omen://action/swift-choreography) reaction.
+mechanicsScope: builder
+foundryID: 8xb66hZXbVIu7HWG
+rules:
+- key: swift-choreography-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.swift-choreography'

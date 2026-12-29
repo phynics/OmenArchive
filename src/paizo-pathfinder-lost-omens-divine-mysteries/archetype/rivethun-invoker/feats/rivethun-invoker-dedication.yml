@@ -1,0 +1,40 @@
+---
+name: rivethun invoker dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Athletics and Religion
+  allOf:
+  - hasSkillProficiency: {skill: athletics, rank: trained}
+  - hasSkillProficiency: {skill: religion, rank: trained}
+description: '**Access** Followers of Rivethun have access to this feat.
+
+  You''re a practicing Rivethun invoker, able to enter a trance that connects you
+  physically and mentally to surrounding spirits. You become an expert in Athletics
+  and Religion. You also gain the [Diehard](omen://feat/diehard?source=paizo-pathfinder-player-core)
+  general feat and the [Enter Spirit Trance](omen://action/enter-spirit-trance) ability.'
+mechanicsScope: builder
+foundryID: U3W2T3kOWPdMt3Rv
+rules:
+- key: athletics-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: expert
+- key: religion-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: expert
+- key: enter-spirit-trance-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.enter-spirit-trance'
+- key: diehard-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.diehard?source=paizo-pathfinder-player-core'

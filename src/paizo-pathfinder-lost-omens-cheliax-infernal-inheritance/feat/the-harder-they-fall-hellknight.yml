@@ -1,0 +1,26 @@
+---
+name: the harder they fall (hellknight)
+level: 1
+rarity: common
+type: class
+relatedArchetype: hellknight
+description: Dragons, giants, beasts... no matter how large, you'll stand over them
+  when they're slain. Choose a Huge or larger creature you can see. You gain a +1
+  circumstance bonus to your AC and saving throws against that creature for 1 round.
+mechanicsScope: builder
+foundryID: MZgE2yonw4HUAyMk
+rules:
+- key: armor-class-circumstance-bonus-chosen-creature
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against a chosen Huge or larger creature you can see, for 1 round
+- key: saving-throws-circumstance-bonus-chosen-creature
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against a chosen Huge or larger creature you can see, for 1 round

@@ -1,0 +1,34 @@
+---
+name: additional servings
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Wandering Chef Dedication
+  has: '@archetype.wandering-chef.feats.wandering-chef-dedication'
+- text: expert in Crafting or Cooking Lore
+  anyOf:
+  - hasSkillProficiency: {skill: crafting, rank: expert}
+  - hasSkillProficiency: {skill: {lore: cooking}, rank: expert}
+repeatPolicy:
+  instanceLevelGates:
+  - instanceNumber: 2
+    minimumLevel: 12
+  - instanceNumber: 3
+    minimumLevel: 18
+  maxCount: 3
+description: Your number of versatile vials per day increases to 5.
+specialText: At 12th level or higher, you can select this feat a second time to increase
+  your number of versatile vials per day to 6. At 18th level or higher, you can select
+  this feat a third time to increase your number of versatile vials per day to 7.
+mechanicsScope: builder
+foundryID: 243yFdMntCMPLLrp
+rules:
+- key: vial-each-copy
+  forEach: $.feats.additional-servings.copies
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: 'additional-servings-{item}'}

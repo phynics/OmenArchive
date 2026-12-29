@@ -1,0 +1,35 @@
+---
+name: form a flock
+level: 13
+rarity: common
+type: ancestry
+traits:
+- aura
+- dragonet
+action:
+  count: three_actions
+  frequency: once per day
+description: 'You call nearby wild dragonets to swarm to your side. The flock grants
+  you 25 temporary Hit Points that last up to 1 minute. The flock disperses and the
+  effect ends when the temporary Hit Points are gone, the minute elapses, or you Dismiss
+  Form a Flock. As long as you''re surrounded by your flock, you gain weakness 5 to
+  area and splash damage and have a flock aura in a 10-foot emanation. Enemies in
+  this aura are [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core).
+
+  When you use Form a Flock and while it lasts, you can take the Acrid Barrage action.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its temporary Hit Points and its flock aura are not applied.
+foundryID: VaxsPPPsgXzNxQVI
+rules:
+- key: acrid-barrage-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.acrid-barrage'
+- key: flock-area-or-splash-weakness
+  effect: core/add-defense
+  inputs:
+    defense: weakness
+    type: area-or-splash-damage
+    value: 5
+    when: while surrounded by your flock from Form a Flock

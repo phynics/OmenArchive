@@ -1,0 +1,28 @@
+---
+name: snare expert
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guerrilla Dedication
+  has: '@archetype.guerrilla.feats.guerrilla-dedication'
+- text: trained in Crafting
+  hasSkillProficiency: {skill: crafting, rank: trained}
+description: Your knowledge of traps aids you in defending your hideout. You gain
+  the [Snare Crafting](omen://feat/snare-crafting?source=paizo-pathfinder-player-core-2)
+  feat. When you set a snare, any saving throw it requires uses the higher of your
+  class DC or the snare's DC. Snares you set within your favored location increase
+  their Stealth DC by 2.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Using the higher of your class DC and the snare DC for saves against
+  your snares, and the +2 to the Stealth DC of snares set in your favored location,
+  are not applied.
+foundryID: BTE7BTAwnw2O5fz3
+rules:
+- key: snare-crafting-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.snare-crafting?source=paizo-pathfinder-player-core-2'

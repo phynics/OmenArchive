@@ -1,0 +1,110 @@
+---
+name: greater esoteric spellcasting
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Esoteric Spellcasting
+  has: '@archetype.palatine-detective.feats.esoteric-spellcasting'
+repeatPolicy:
+  maxCount: 2
+description: Your understanding of magic has evolved, and so has your spellcasting.
+  You become an expert in the spell attack modifier and spell DC statistics. Also,
+  choose a tradition from which you can cast innate spells due to the Esoteric Spellcasting
+  feat. You also gain a 4th-rank spell of that tradition as an innate spell you can
+  cast once a day. At 12th level, you gain a 5th-rank spell, and at 14th level, you
+  gain a 6th-rank spell, both of the same tradition.
+specialText: You can take this feat a second time, choosing a different eligible tradition.
+mechanicsScope: builder
+foundryID: cIClNoUqtX2SGWfz
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: expert
+- key: choice-greater-esoteric-spellcasting-spell-4
+  choice:
+    name: $.feats.greater-esoteric-spellcasting.spell-4
+    label: Greater Esoteric Spellcasting Spell, Rank 4
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 4}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.greater-esoteric-spellcasting.tradition}
+- key: choice-greater-esoteric-spellcasting-spell-5
+  choice:
+    name: $.feats.greater-esoteric-spellcasting.spell-5
+    label: Greater Esoteric Spellcasting Spell, Rank 5
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 5}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.greater-esoteric-spellcasting.tradition}
+- key: choice-greater-esoteric-spellcasting-spell-6
+  level: 14
+  choice:
+    name: $.feats.greater-esoteric-spellcasting.spell-6
+    label: Greater Esoteric Spellcasting Spell, Rank 6
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {level: 6}
+        - {spell.category: spell}
+        - {hasChoiceTradition: $.feats.greater-esoteric-spellcasting.tradition}
+- key: chosen-spell-4-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 4}
+    source: greater-esoteric-spellcasting
+    sourceName: Greater Esoteric Spellcasting
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-4}
+    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+- key: chosen-spell-5-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 5}
+    source: greater-esoteric-spellcasting
+    sourceName: Greater Esoteric Spellcasting
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-5}
+    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+- key: chosen-spell-6-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 14
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 6}
+    source: greater-esoteric-spellcasting
+    sourceName: Greater Esoteric Spellcasting
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-6}
+    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+- key: greater-esoteric-traditions-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.greater-esoteric-spellcasting.traditions
+    valueType: spellcasting/tradition
+- key: choice-greater-esoteric-spellcasting-tradition
+  choice:
+    name: $.feats.greater-esoteric-spellcasting.tradition
+    label: Greater Esoteric Spellcasting Tradition
+    addTo: $.feats.greater-esoteric-spellcasting.traditions
+    optionsFrom: $.palatine-detective.esoteric-traditions
+    type: spellcasting/tradition
+    cases: [divine, occult]

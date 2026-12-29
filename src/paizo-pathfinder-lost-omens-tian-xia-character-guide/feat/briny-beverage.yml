@@ -1,0 +1,25 @@
+---
+name: briny beverage
+level: 5
+rarity: common
+type: ancestry
+traits:
+- gnome
+prerequisites:
+- text: kijimuna gnome heritage
+  has: '@ancestry.gnome.heritages.kijimuna-gnome'
+description: You can survive off the sea as well as gain insight from its waters.
+  You can drink saltwater and quench your thirst as though it's freshwater. In addition,
+  once per day, you can take a gulp of seawater using an Interact action to gain imprecise
+  wavesense with a range of 20 feet, which lasts for 1 minute. This wavesense functions
+  only within the body of water you drank from.
+mechanicsScope: builder
+foundryID: leVsltEM29FfKSr0
+rules:
+- key: wavesense
+  effect: core/add-sense@3
+  inputs:
+    sense: wavesense
+    acuity: imprecise
+    range: 20
+    when: in the body of water that you drank, for 1 minute after using Briny Beverage

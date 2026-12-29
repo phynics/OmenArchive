@@ -1,0 +1,42 @@
+---
+name: hellknight mobility
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+- text: expert in Hellknight half plate or Hellknight plate
+  unsupported: Unsupported prerequisite for source Olx796SgBbHUFeHc "expert in Hellknight
+    half plate or Hellknight plate".
+  diagnostic: true
+description: You've learned how best to move in your heavy armor. When wearing heavy
+  armor, if you meet the Strength requirement, instead of reducing the movement penalty
+  by 5 feet, you reduce the penalty by 10 feet \(typically reducing the penalty to
+  0\). If you're a dwarf with the [Unburdened Iron](omen://feat/unburdened-iron?source=paizo-pathfinder-player-core)
+  feat, increase your Speed by 5 feet.
+mechanicsScope: builder
+foundryID: Olx796SgBbHUFeHc
+rules:
+- key: hellknight-mobility-speed
+  effect: core/add-modifier@2
+  inputs:
+    amount: 5
+    target: speed
+    type: untyped
+    when: while wearing heavy armor and meeting its Strength requirement
+- key: hellknight-mobility-dwarf-speed
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@feat.unburdened-iron?source=paizo-pathfinder-player-core'
+  inputs:
+    amount: 5
+    target: speed
+    type: untyped
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: hellknight-mobility}

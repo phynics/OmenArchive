@@ -1,0 +1,32 @@
+---
+name: duelist's edge
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Aldori Duelist Dedication
+  has: '@archetype.aldori-duelist.feats.aldori-duelist-dedication'
+action:
+  count: free_action
+  trigger: You roll initiative, and you are observing at least one opponent.
+description: You hone your reaction time through duels and learn to draw your weapon
+  seamlessly as you begin a fight. You gain a +2 circumstance bonus to the triggering
+  initiative roll, and you can immediately Interact to draw an Aldori dueling sword.
+mechanicsScope: builder
+foundryID: Bk07joho2dUG3lVw
+rules:
+- key: initiative-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 2
+    type: circumstance
+    when: Duelist's Edge
+- key: initiative-note
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: You can immediately Interact to draw an Aldori dueling sword.
+    when: Duelist's Edge

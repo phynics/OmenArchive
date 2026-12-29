@@ -1,0 +1,31 @@
+---
+name: proscribe devilry
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Infernal Pactbreaker Dedication
+  has: '@archetype.infernal-pactbreaker.feats.infernal-pactbreaker-dedication'
+description: You know how to quickly weave together a fiendish clause that severs
+  a devil's tie to this realm. You can cast a 5th-rank banishment once per day as
+  a divine innate spell. You can only cast this spell targeting a devil, but you can
+  spend an extra action to give the target a –2 circumstance penalty to its save without
+  preparing special anathema.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The restriction to target only a devil and the option to spend
+  an extra action for a –2 circumstance penalty to the target's save are left out.
+foundryID: lfw7OFBNN7joVftG
+rules:
+- key: banishment-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: proscribe-devilry
+    sourceName: Proscribe Devilry
+    spell: '@spell.banishment?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

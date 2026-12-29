@@ -1,0 +1,37 @@
+---
+name: light-bending jewel
+level: 13
+rarity: common
+type: ancestry
+traits:
+- sarangay
+description: Your ability to walk unseen through the world has given you the new moon's
+  blessing. Once per day, while you possess your head gem, you can cast either [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core)
+  or [Translocate](omen://spell/translocate?source=paizo-pathfinder-player-core) as
+  a 4th-rank innate occult spell.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The sheet lists each of the two spells once a day, and you can
+  cast only one of them each day.
+foundryID: sSdlbJYQQD2TwIIb
+rules:
+- key: invisibility-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: light-bending-jewel
+    sourceName: Light-Bending Jewel
+    spell: '@spell.invisibility?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: translocate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: light-bending-jewel
+    sourceName: Light-Bending Jewel
+    spell: '@spell.translocate?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

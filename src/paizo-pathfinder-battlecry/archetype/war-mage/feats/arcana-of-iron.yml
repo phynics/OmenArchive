@@ -1,0 +1,64 @@
+---
+name: arcana of iron
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: War Mage Dedication
+  has: '@archetype.war-mage.feats.war-mage-dedication'
+- text: Bespell Strikes
+  has: '@feat.bespell-strikes?source=paizo-pathfinder-player-core'
+description: You eschew wands and staves for more advanced weaponry. You become trained
+  in advanced weapons. If you gain the Weapon Expertise class feature, your proficiency
+  in martial and advanced weapons increases to expert. The extra damage you deal with
+  [Bespell Strikes](omen://feat/bespell-strikes?source=paizo-pathfinder-player-core)
+  increases to 1d8.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 4Ocw1VITuw3Or2Cc
+rules:
+- key: advanced-weapons-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: advanced}
+    rank: trained
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The extra damage you deal with Bespell Strikes increases to 1d8.
+    when: using Bespell Strikes
+- key: martial-weapons-expert
+  effect: core/add-weapon-proficiency@4
+  prerequisites:
+  - anyOf:
+    - has: '@class.champion.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.investigator.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.oracle.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.sorcerer.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.swashbuckler.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.druid.features.weapon-expertise?source=paizo-pathfinder-player-core'
+    - has: '@class.witch.features.weapon-expertise?source=paizo-pathfinder-player-core'
+    - has: '@class.wizard.features.weapon-expertise?source=paizo-pathfinder-player-core'
+  inputs:
+    weapons: {category: martial}
+    rank: expert
+- key: advanced-weapons-expert
+  effect: core/add-weapon-proficiency@4
+  prerequisites:
+  - anyOf:
+    - has: '@class.champion.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.investigator.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.oracle.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.sorcerer.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.swashbuckler.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
+    - has: '@class.druid.features.weapon-expertise?source=paizo-pathfinder-player-core'
+    - has: '@class.witch.features.weapon-expertise?source=paizo-pathfinder-player-core'
+    - has: '@class.wizard.features.weapon-expertise?source=paizo-pathfinder-player-core'
+  inputs:
+    weapons: {category: advanced}
+    rank: expert

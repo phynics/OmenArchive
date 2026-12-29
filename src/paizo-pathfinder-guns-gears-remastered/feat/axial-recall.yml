@@ -1,0 +1,30 @@
+---
+name: axial recall
+level: 17
+rarity: uncommon
+type: ancestry
+traits:
+- automaton
+description: You have reconfigured the magical resonance of your core to attune to
+  the planar energies of Axis, enabling instantaneous travel to that plane. You can
+  cast [Interplanar Teleport](omen://spell/interplanar-teleport?source=paizo-pathfinder-player-core)
+  twice per week as an arcane innate spell that can only target yourself; you can
+  travel only to Axis or the Universe, and your body serves as the focus component.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The restrictions that interplanar teleport can target only yourself,
+  can travel only to Axis or the Universe, and uses your body as the focus component
+  are not applied, and the twice-per-week limit is not represented, so the spell is
+  granted once per day.
+foundryID: h9b5CId7S7gV7j2t
+rules:
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: axial-recall
+    sourceName: Axial Recall
+    spell: '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

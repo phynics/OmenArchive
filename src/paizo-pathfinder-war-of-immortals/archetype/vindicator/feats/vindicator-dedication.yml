@@ -1,0 +1,40 @@
+---
+name: vindicator dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- class
+- dedication
+prerequisites:
+- text: Vindicator
+  hasChoice:
+    name: $.ranger.hunters-edge
+    equals: {type: core/feature-id, value: '@class.ranger.hunters-edge.vindicator'}
+description: Your church ensures that you are cared for. You can use Religion to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core),
+  [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core),
+  [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core),
+  or [Request](omen://action/request?source=paizo-pathfinder-player-core) as long
+  as you are in a town or city with a church dedicated to your deity. If the target
+  of the check is also a worshipper of your deity or is your hunted prey, you gain
+  a +2 circumstance bonus to the check.
+mechanicsScope: builder
+foundryID: vU86WnzVmfTde7xc
+rules:
+- key: religion-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: religion
+    amount: 2
+    type: circumstance
+    when: using Religion to Coerce, Gather Information, Make an Impression, or Request
+      in a town or city with a church dedicated to your deity, when the target is
+      a worshipper of your deity or your hunted prey
+- key: religion-note
+  effect: core/add-note
+  inputs:
+    target: religion
+    text: You can use Religion to Coerce, Gather Information, Make an Impression,
+      or Request.
+    when: in a town or city with a church dedicated to your deity

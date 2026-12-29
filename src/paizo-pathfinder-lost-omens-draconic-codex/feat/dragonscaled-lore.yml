@@ -1,0 +1,45 @@
+---
+name: dragonscaled lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- kobold
+prerequisites:
+- text: dragonscaled kobold heritage
+  has: '@ancestry.kobold.heritages.dragonscaled-kobold?source=paizo-pathfinder-player-core-2'
+description: The study of dragons is not merely academic to you but part of your family
+  tree. Tracking lineages, benefactors, and communities has become second nature.
+  You become trained in Intimidation and your choice of Arcana, Nature, Occultism,
+  or Religion. For each of these skills in which you were already trained, you become
+  trained in a skill of your choice. You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Dragon Lore.
+mechanicsScope: builder
+foundryID: CO7O8PT8RSAR2S1I
+rules:
+- key: intimidation-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: trained
+- key: choice-dragonscaled-skill
+  choice:
+    name: $.feats.dragonscaled-lore.dragonscaled-skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: chosen-dragonscaled-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.dragonscaled-lore.dragonscaled-skill}
+    rank: trained
+- key: additional-lore-dragon-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: dragon}

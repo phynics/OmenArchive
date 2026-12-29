@@ -1,0 +1,56 @@
+---
+name: special sentinel technique
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Starlit Sentinel Dedication
+  has: '@archetype.starlit-sentinel.feats.starlit-sentinel-dedication'
+repeatPolicy:
+  maxCount: 2
+description: 'You can channel the power of your constellation into a unique technique.
+  You gain either the [Luminous Stardust Healing](omen://spell/luminous-stardust-healing)
+  or [Shining Starlight Attack](omen://spell/shining-starlight-attack) focus spell,
+  which you can cast only in sentinel form. When you gain this feat, decide a name
+  for your technique, which becomes the spell''s incantation.
+
+  If you don''t already have one, you gain a focus pool of 1 Focus Point, which you
+  can Refocus by spending 10 minutes outside of your sentinel form to reflect on the
+  values of your constellation. Starlit sentinel focus spells are arcane spells. You
+  become trained in spell attack modifier and spell DC, and your spellcasting ability
+  for these spells is Charisma.'
+specialText: You can take this feat a second time, gaining the focus spell that you
+  didn't gain the first time.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: You can cast the focus spell only in sentinel form; that limit
+  is not applied.
+foundryID: AizxNcCJIEuXDj4a
+rules:
+- key: choice-special-sentinel-technique-spell
+  choice:
+    name: $.feats.special-sentinel-technique.spell
+    label: Focus Spell
+    type: spellcasting/spell-id
+    cases:
+    - {key: luminous-stardust-healing, value: '@spell.luminous-stardust-healing'}
+    - {key: shining-starlight-attack, value: '@spell.shining-starlight-attack'}
+- key: starlit-sentinel-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: starlit-sentinel-focus-spells
+    sourceName: Starlit Sentinel Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: charisma
+- key: special-sentinel-technique-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: starlit-sentinel-focus-spells
+    spell: {choice: $.feats.special-sentinel-technique.spell}
+- key: spell-attacks-and-dcs-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

@@ -1,0 +1,36 @@
+---
+name: holy flower
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Holy Bloom
+  has: '@archetype.rose-warden.feats.holy-bloom'
+repeatPolicy:
+  maxCount: 2
+description: Milani's grace empowers you further. You gain the advanced domain spell
+  from the domain you chose with Holy Bloom.
+specialText: If you selected [Holy Bloom](omen://archetype/rose-warden/feats/holy-bloom)
+  twice, you can choose this feat a second time, gaining the advanced domain spell
+  of the other domain.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Both domains of Holy Bloom are offered, also one you did not take
+  with it.
+foundryID: C0lm4rtptGdRbLem
+rules:
+- key: choice-domain
+  choice:
+    name: $.feats.holy-flower.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: freedom, value: '@domain.freedom?source=paizo-pathfinder-player-core'}
+    - {key: zeal, value: '@domain.zeal?source=paizo-pathfinder-player-core'}
+- key: holy-flower-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cleric-focus-spells
+    spell: $.feats.holy-flower.domain.advanced-domain-spell

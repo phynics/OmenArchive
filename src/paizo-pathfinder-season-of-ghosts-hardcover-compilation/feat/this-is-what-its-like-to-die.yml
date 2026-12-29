@@ -1,0 +1,50 @@
+---
+name: this is what it's like to die
+level: 17
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: 'It''s one thing to remember your previous lives. It''s quite another
+  to remember how you died in each of those lives. You can recall dozens, if not more,
+  of excruciating, humiliating, and devastating ends you''ve suffered over the eons,
+  and you can inflict upon your enemies a vision of these pains. You gain [Phantasmagoria](omen://spell/phantasmagoria?source=paizo-pathfinder-player-core)
+  as an occult innate spell that you can cast once per day.
+
+  When you gain this feat, choose any two of the following damage types: acid, bludgeoning,
+  cold, electricity, fire, piercing, poison, slashing, or sonic. These damage types
+  caused your deaths more often than not in your previous lives, and whenever a creature
+  takes damage from a phantasmagoria spell you cast, you can swap the mental damage
+  that spell normally causes for one of the two damage types you chose.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The ability to swap phantasmagoria's mental damage for one of the
+  two chosen damage types is not applied.
+foundryID: 20eTy6lRpCnMymTp
+rules:
+- key: phantasmagoria-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: this-is-what-its-like-to-die
+    sourceName: This Is What It's Like to Die
+    spell: '@spell.phantasmagoria?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 9}
+    castFrequency: {perDay: 1}
+- key: choice-feats-this-is-what-its-like-to-die-damage-types
+  choice:
+    name: $.feats.this-is-what-its-like-to-die.damage-types
+    label: Damage Types
+    multiple: {min: 2, max: 2}
+    type: core/string
+    cases:
+    - acid
+    - bludgeoning
+    - cold
+    - electricity
+    - fire
+    - piercing
+    - poison
+    - slashing
+    - sonic

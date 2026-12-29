@@ -1,0 +1,31 @@
+---
+name: transcend the azimuth
+level: 17
+rarity: common
+type: ancestry
+traits:
+- primal
+- yaksha
+description: As the earth drinks the light of sun and moon, so does your steady vow
+  imbibe superlunary forces, ready to be unleashed with a moment's mantra. You can
+  cast [Cosmic Form](omen://spell/cosmic-form?source=paizo-pathfinder-impossible-magic)
+  on yourself as a 7th-rank primal innate spell once per day, your shadow lengthening
+  and becoming a mandala of fundamental energies. In addition to the spell's normal
+  effects, you can Sustain the spell to switch between the sun battle form and the
+  moon battle form once per turn.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Switching between the sun and moon battle forms by Sustaining the
+  spell is not applied.
+foundryID: Ce5xvrkgh9eyOJLL
+rules:
+- key: cosmic-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: transcend-the-azimuth
+    sourceName: Transcend The Azimuth
+    spell: '@spell.cosmic-form?source=paizo-pathfinder-impossible-magic'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

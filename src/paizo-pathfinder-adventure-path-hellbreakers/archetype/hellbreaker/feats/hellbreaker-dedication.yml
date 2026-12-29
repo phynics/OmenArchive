@@ -1,0 +1,43 @@
+---
+name: hellbreaker dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+description: '**Access** You''re a member of the Hellbreakers league.
+
+  By joining the League, you''ve taken on the responsibilities of a Hellbreaker. You
+  gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for both Devil Lore and Hellknight Lore. If you were already trained
+  in one or both of those Lore skills, you also become trained in a Lore skill of
+  your choice.
+
+  When you roll initiative, you can attempt a Devil Lore, Hellknight Lore, or Society
+  check to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about one enemy you can see as a free action, if that skill would be applicable.
+  The GM is the final arbiter of whether or not one of those skills would be appropriate
+  to Recall Knowledge about the enemy.'
+mechanicsScope: mixed
+foundryID: v22KrWg1T7F5VYgx
+rules:
+- key: additional-lore-devil-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: devil}
+- key: additional-lore-hellknight-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: hellknight}
+- key: recall-knowledge-on-initiative-note
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: You can Recall Knowledge about one enemy you can see as a free action using
+      Devil Lore, Hellknight Lore, or Society, if the GM judges the skill applicable.
+    when: when you roll initiative

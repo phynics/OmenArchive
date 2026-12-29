@@ -1,0 +1,41 @@
+---
+name: my claws are daggers
+level: 1
+rarity: common
+type: ancestry
+traits:
+- dragonet
+description: Your claws are as sharp as your teeth. You gain a claw unarmed attack
+  that deals 1d6 slashing damage. Your claws are in the knife group and have the agile,
+  finesse, and unarmed traits. At 5th level, whenever you get a critical hit with
+  your claws or jaws, you get its critical specialization effect.
+specialText: If your dragonet heritage is house drake, your claws count as silver.
+mechanicsScope: builder
+foundryID: djQPfxfGXJL7i04C
+rules:
+- key: unarmed-attack-claw
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: knife}
+        name: {type: core/string, value: claw}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+- key: critical-specialization-note
+  effect: core/add-note
+  level: 5
+  inputs:
+    target: strike-damage
+    text: Whenever you get a critical hit with your claws or jaws, you get its critical
+      specialization effect.
+- key: silver-claws-note
+  effect: core/add-note
+  prerequisites:
+  - has: '@ancestry.dragonet.heritages.house-drake'
+  inputs:
+    target: strike-damage
+    text: Your claws count as silver.
+    when: with your claw unarmed attack

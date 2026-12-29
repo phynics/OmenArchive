@@ -1,0 +1,30 @@
+---
+name: pounding leap
+level: 5
+rarity: common
+type: ancestry
+traits:
+- jotunborn
+prerequisites:
+- text: warrior jotunborn heritage
+  has: '@ancestry.jotunborn.heritages.warrior-jotunborn'
+action:
+  count: two_actions
+description: You use the momentum of your massive fists to launch yourself through
+  the air. Strike with your fist unarmed attack and then attempt a [High Jump](omen://action/high-jump?source=paizo-pathfinder-player-core)
+  or [Long Jump](omen://action/long-jump?source=paizo-pathfinder-player-core); you
+  count as having a running start and do not need to Stride before this activity to
+  avoid failure. You can attempt this Strike against an unattended object or unoccupied
+  flat surface, and you gain a +2 circumstance bonus to your Athletics check to High
+  Jump or Long Jump when you do so.
+mechanicsScope: mixed
+foundryID: 6I0iZWBdDWZ7oX5a
+rules:
+- key: athletics-circumstance-bonus-high-jump-or-long
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: circumstance
+    when: to High Jump or Long Jump with Pounding Leap when you Strike an unattended
+      object or unoccupied flat surface

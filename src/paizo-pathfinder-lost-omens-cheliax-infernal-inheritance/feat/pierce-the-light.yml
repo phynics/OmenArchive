@@ -1,0 +1,28 @@
+---
+name: pierce the light
+level: 17
+rarity: uncommon
+type: ancestry
+traits:
+- fetchling
+description: You tear the veil between the Universe and its shadow. You can cast [Interplanar
+  Teleport](omen://spell/interplanar-teleport?source=paizo-pathfinder-player-core)
+  twice per week as an occult innate spell that can only target yourself; you can
+  travel only to the Universe or Netherworld, and your body serves as the focus component.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The twice-per-week frequency is shown as once per day, and the
+  restriction to targeting only yourself, the limit to the Universe or Netherworld,
+  and the focus component are left out.
+foundryID: ABx8keV4c43gEmeN
+rules:
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: pierce-the-light
+    sourceName: Pierce the Light
+    spell: '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

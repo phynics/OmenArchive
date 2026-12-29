@@ -1,0 +1,25 @@
+---
+name: aura enhancement
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Battle Harbinger Dedication
+  has: '@archetype.battle-harbinger.feats.battle-harbinger-dedication'
+description: You've enhanced your training with your battle magic, allowing you access
+  to a more potent divine font. Add [Benediction](omen://spell/benediction) and [Malediction](omen://spell/malediction)
+  to the spells you can prepare with your additional slots from your divine font.
+  These spells are also battle auras.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That Benediction and Malediction are also battle auras is in its
+  text.
+foundryID: o1Bj8xvco9MtBVkl
+rules:
+- key: aura-enhancement-spell-list
+  effect: spellcasting/add-spell-list
+  inputs:
+    source: battle-font
+    spells: ['@spell.benediction', '@spell.malediction']

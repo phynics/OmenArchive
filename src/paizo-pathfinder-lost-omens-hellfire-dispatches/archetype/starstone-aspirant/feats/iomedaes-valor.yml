@@ -1,0 +1,33 @@
+---
+name: iomedae's valor
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Starstone Aspirant Dedication
+  has: '@archetype.starstone-aspirant.feats.starstone-aspirant-dedication'
+action:
+  count: reaction
+  frequency: once per day
+  trigger: You would be reduced to 0 Hit Points but not immediately killed.
+description: Though you might not be walking the virtuous path of honor and justice
+  most often associated with Iomedae, you have studied her mortal bravery and can
+  emulate it when you're on the brink of defeat. You avoid being knocked out and remain
+  at 1 Hit Point. You also gain a number of temporary Hit Points equal to your level
+  that last for 1 minute and a +1 status bonus to AC for 1 round.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The temporary Hit Points equal to your level that last for 1 minute,
+  and avoiding being knocked out to remain at 1 Hit Point, are not applied.
+foundryID: RmAl2BfBkFj8RC1S
+rules:
+- key: armor-class-status-bonus-iomedaes-valor
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: status
+    when: for 1 round after using Iomedae's Valor

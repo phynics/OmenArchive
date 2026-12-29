@@ -1,0 +1,50 @@
+---
+name: gaze of veracity
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Signifer Preferment
+  has: '@archetype.hellknight.feats.hellknight-signifer-preferment'
+description: You can channel your mask's power to pierce through lies and see the
+  truth in any situation. You learn the [Glimpse the Truth](omen://spell/glimpse-the-truth?source=paizo-pathfinder-player-core)
+  focus spell. This has the same tradition trait as the spellcasting class feature
+  used as a prerequisite for Hellknight Signifer Preferment. You gain a focus pool
+  of 1 Focus Point if you don't already have a focus pool or increase your focus pool
+  by 1 \(to a maximum of 3\). You can Refocus by studying tomes of law or by contemplating
+  the Measure and the Chain.
+mechanicsScope: builder
+foundryID: MgLUbsvAkIA4fsZW
+rules:
+- key: choice-gaze-of-veracity-tradition
+  choice:
+    name: $.feats.gaze-of-veracity.tradition
+    label: Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-gaze-of-veracity-attribute
+  choice:
+    name: $.feats.gaze-of-veracity.attribute
+    label: Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, wisdom, charisma]
+- key: gaze-of-veracity-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: gaze-of-veracity
+    sourceName: Gaze of Veracity
+    castingKind: focus
+    tradition: {choice: $.feats.gaze-of-veracity.tradition}
+    attribute: {choice: $.feats.gaze-of-veracity.attribute}
+- key: glimpse-the-truth-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: gaze-of-veracity
+    spell: '@spell.glimpse-the-truth?source=paizo-pathfinder-player-core'
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: gaze-of-veracity}

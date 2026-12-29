@@ -1,0 +1,30 @@
+---
+name: talent envy
+level: 7
+rarity: rare
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: expert in Performance
+  hasSkillProficiency: {skill: performance, rank: expert}
+- text: Virtuosic Performer
+  has: '@feat.virtuosic-performer?source=paizo-pathfinder-player-core'
+description: You give off a bedazzling glow with every performance, sparking feelings
+  of severe envy and inadequacy in those who compare their talent to yours. Once per
+  minute when you succeed at a check using the type of performance that you chose
+  with Virtuosic Performer, you can attempt to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
+  an onlooker of your choice within 60 feet as a free action. If you critically succeeded
+  on your Performance check, improve the degree of success for your Demoralize check
+  by one step.
+mechanicsScope: mixed
+foundryID: RR6p9r8l1trcByl2
+rules:
+- key: intimidation-demoralize-talent-envy-success-note
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: The result is one degree better.
+    when: to Demoralize with Talent Envy after a critical success on your Performance
+      check

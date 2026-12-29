@@ -1,0 +1,40 @@
+---
+name: jotunborn lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- jotunborn
+description: You were taught the history of your people's planar travels as well as
+  the skills necessary to thrive in sub-planar environments. You become trained in
+  Occultism and Survival. If you would automatically become trained in one of those
+  skills \(from your background or class, for example\), you instead become trained
+  in a skill of your choice. You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Jotunborn Lore.
+specialText: If you have the [Sage Jotunborn](omen://ancestry/jotunborn/heritages/sage-jotunborn)
+  heritage, you gain the Additional Lore feat a second time for a lore of your choice.
+mechanicsScope: builder
+foundryID: IWQsYjk17aDAZ4eM
+rules:
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: additional-lore-jotunborn-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: jotunborn}
+- key: additional-lore-sage-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - has: '@ancestry.jotunborn.heritages.sage-jotunborn'
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'

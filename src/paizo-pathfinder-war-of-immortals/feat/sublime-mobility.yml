@@ -1,0 +1,35 @@
+---
+name: sublime mobility
+level: 1
+rarity: common
+type: ancestry
+traits:
+- nephilim
+description: Your heritage has granted you either impressive athletic skill or a physical
+  feature that aids in traversal. You gain either a climb Speed or a swim Speed of
+  10 feet.
+mechanicsScope: builder
+foundryID: 95DHxSO4TOP8W7qM
+rules:
+- key: choice-feats-sublime-mobility-speed
+  choice:
+    name: $.feats.sublime-mobility.speed
+    label: Speed
+    type: core/string
+    cases:
+    - key: climb
+      value: climb
+      effects:
+      - key: climb-speed
+        effect: core/add-speed@2
+        inputs:
+          movement: climb
+          speed: 10
+    - key: swim
+      value: swim
+      effects:
+      - key: swim-speed
+        effect: core/add-speed@2
+        inputs:
+          movement: swim
+          speed: 10

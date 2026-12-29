@@ -1,0 +1,48 @@
+---
+name: signifer's sight
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Signifer Preferment
+  has: '@archetype.hellknight.feats.hellknight-signifer-preferment'
+description: The magic flowing through your signifer's mask allows you to see in the
+  dark, and the mask dampens the distraction caused by sudden flashes of bright light.
+  While wearing your signifer's mask, you gain darkvision; if you already have darkvision,
+  you instead gain greater darkvision. Additionally, if you're [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  while wearing your signifer's mask and the target is [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  only because you're dazzled, you reduce the flat check DC to target that creature
+  from 5 to 3.
+mechanicsScope: builder
+foundryID: TyjW9VGtlH0Zkm0I
+rules:
+- key: darkvision
+  asked: on-gain
+  effect: core/add-sense@3
+  prerequisites:
+  - not: {hasSense: darkvision}
+  inputs:
+    sense: darkvision
+    when: while wearing your signifer's mask
+- key: greater-darkvision
+  asked: on-gain
+  effect: core/add-sense@3
+  prerequisites:
+  - hasSense: darkvision
+  inputs:
+    sense: greater-darkvision
+    when: while wearing your signifer's mask
+- key: dazzled-concealed-flat-check-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The flat check DC to target a creature that is concealed only because you're
+      dazzled is 3 instead of 5.
+    when: while wearing your signifer's mask and dazzled
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: signifers-sight}

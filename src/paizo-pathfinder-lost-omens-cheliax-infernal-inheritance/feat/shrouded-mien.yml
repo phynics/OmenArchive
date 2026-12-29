@@ -1,0 +1,23 @@
+---
+name: shrouded mien
+level: 1
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: You're used to dealing with dangerous situations and sinister creatures.
+  You become trained in Deception \(or another skill of your choice, if you're already
+  trained in Deception\), and you gain the [Lengthy Diversion](omen://feat/lengthy-diversion?source=paizo-pathfinder-player-core)
+  skill feat as a bonus feat.
+mechanicsScope: builder
+foundryID: qxQf0HiYBh26mCMT
+rules:
+- key: deception-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: deception
+    rank: trained
+- key: lengthy-diversion-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.lengthy-diversion?source=paizo-pathfinder-player-core'

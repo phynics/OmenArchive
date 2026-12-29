@@ -1,0 +1,33 @@
+---
+name: achaekek's grip
+level: 8
+rarity: rare
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Red Mantis Magic
+  has: '@archetype.red-mantis-assassin.feats.basic-red-mantis-magic'
+description: You sense if a creature you have slain in the last year has been restored
+  to life, as long as you and that creature are on the same plane. You also gain the
+  [Achaekek's Clutch](omen://spell/achaekeks-clutch) focus spell. If you don't already
+  have one, you gain a focus pool of 1 Focus Point.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Your sense for whether a creature you slew in the last year has
+  been restored to life while you are on the same plane is left out.
+foundryID: BASCKOPvNGgoHGid
+rules:
+- key: red-mantis-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: red-mantis-focus-spells
+    sourceName: Red Mantis Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: achaekeks-clutch-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: red-mantis-focus-spells
+    spell: '@spell.achaekeks-clutch'

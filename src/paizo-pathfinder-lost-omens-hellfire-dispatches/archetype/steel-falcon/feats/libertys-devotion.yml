@@ -1,0 +1,46 @@
+---
+name: liberty's devotion
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Liberty's Promise
+  has: '@archetype.steel-falcon.feats.libertys-promise'
+repeatPolicy:
+  maxCount: 3
+description: You've deepened your connection with the ideals of Andoran. You gain
+  an advanced domain spell from one domain you selected with [Liberty's Promise](omen://archetype/steel-falcon/feats/libertys-promise).
+  Increase the number of Focus Points in your focus pool by 1.
+specialText: You can take this feat multiple times, each time selecting a different
+  advanced domain spell from a domain you selected with Liberty's Promise.
+mechanicsScope: builder
+foundryID: QJpaTE4irRo5P5By
+rules:
+- key: choice-deity-domains
+  choice:
+    name: $.deity.domains
+    label: Deity's Domains
+    multiple: {min: 1, max: 4}
+    type: core/domain-id
+    records: {filter: {type: domain}}
+- key: choice-cleric-advanced-domains
+  choice:
+    name: $.cleric.advanced-domains
+    label: Advanced Domain
+    type: core/domain-id
+    records: {filter: {type: domain}, from: $.cleric.domains}
+- key: cleric-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: cleric-focus-spells
+    sourceName: Cleric Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: advanced-domain-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cleric-focus-spells
+    spell: $.cleric.advanced-domains.advanced-domain-spell

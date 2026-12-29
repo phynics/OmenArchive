@@ -1,0 +1,36 @@
+---
+name: aldori parry
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Aldori Duelist Dedication
+  has: '@archetype.aldori-duelist.feats.aldori-duelist-dedication'
+action:
+  count: one_action
+  requirements: You are wielding only an Aldori dueling sword.
+description: You can parry attacks against you with your Aldori dueling sword. Aldori
+  dueling swords you're wielding gain the parry trait. If you have your other hand
+  or hands free while wielding an Aldori dueling sword, you gain a +2 circumstance
+  bonus to AC while parrying instead of the usual +1.
+mechanicsScope: builder
+foundryID: NZgjqVV2HYzLCvvA
+rules:
+- key: dueling-sword-parry
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [parry]}
+        weapon: {type: core/weapon-reference, value: '@item.aldori-dueling-sword'}
+- key: parry-ac-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: while parrying with an Aldori dueling sword and your other hand or hands
+      free

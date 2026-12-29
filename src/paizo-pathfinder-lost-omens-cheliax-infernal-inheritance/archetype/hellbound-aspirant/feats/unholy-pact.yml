@@ -1,0 +1,77 @@
+---
+name: unholy pact
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbound Aspirant Dedication
+  has: '@archetype.hellbound-aspirant.feats.hellbound-aspirant-dedication'
+description: You pledge your allegiance to Asmodeus, Moloch, or a high-ranking archdevil.
+  You gain the devil, fiend, and unholy traits, as well as weakness to holy damage
+  equal to half your level. Additionally, you gain the cleric's [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat but must select fire, trickery, or tyranny as your domain. If you can't cast
+  spells already, you gain the [Cast a Spell](omen://action/cast-a-spell?source=paizo-pathfinder-player-core)
+  activity and are trained in the spell attack modifier and spell DC statistics. Your
+  key spellcasting attribute for hellbound aspirant spells is Charisma, and they are
+  divine spells. You also gain the [Invoke Infernal Focus](omen://action/invoke-infernal-focus)
+  action.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Using Charisma for the domain spell is not applied.
+foundryID: qpdhn8p77bzqw7YU
+rules:
+- key: devil-trait
+  effect: core/add-trait
+  inputs:
+    trait: devil
+- key: fiend-trait
+  effect: core/add-trait
+  inputs:
+    trait: fiend
+- key: unholy-trait
+  effect: core/add-trait
+  inputs:
+    trait: unholy
+- key: weakness-holy
+  effect: core/add-defense
+  inputs:
+    defense: weakness
+    type: holy
+    value: (floor (divide $.level 2))
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
+- key: spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: invoke-infernal-focus-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.invoke-infernal-focus'
+- key: choice-domain
+  choice:
+    name: $.feats.unholy-pact.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: fire, value: '@domain.fire?source=paizo-pathfinder-player-core'}
+    - {key: trickery, value: '@domain.trickery?source=paizo-pathfinder-player-core'}
+    - {key: tyranny, value: '@domain.tyranny?source=paizo-pathfinder-player-core'}
+- key: domain-initiate-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+    with:
+      $.cleric.domains: {choice: $.feats.unholy-pact.domain}
+- key: hellbound-aspirant-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: hellbound-aspirant-focus-spells
+    sourceName: Hellbound Aspirant Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma

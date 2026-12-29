@@ -1,0 +1,25 @@
+---
+name: waterweave tripkee
+level: 1
+rarity: common
+type: ancestry
+traits:
+- tripkee
+description: Your body has adapted to remain underwater indefinitely. You can breathe
+  in water just as easily as you can breathe air. You gain the amphibious trait.
+specialText: If you have the [Riverside Tripkee](omen://ancestry/tripkee/heritages/riverside-tripkee?source=paizo-pathfinder-player-core-2)
+  heritage, your swim Speed increases to 20 feet.
+mechanicsScope: builder
+foundryID: aaXHUQxSHgnkBZvS
+rules:
+- key: amphibious-trait
+  effect: core/add-trait
+  inputs:
+    trait: amphibious
+- key: riverside-tripkee-swim-speed
+  effect: core/add-speed@2
+  prerequisites:
+  - has: '@ancestry.tripkee.heritages.riverside-tripkee?source=paizo-pathfinder-player-core-2'
+  inputs:
+    movement: swim
+    speed: 20

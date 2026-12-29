@@ -1,0 +1,47 @@
+---
+name: ardent armiger
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+description: 'You''ve trained to resist the manipulations of fiends, and your Hellknight
+  discipline makes you difficult to influence. You gain a +1 circumstance bonus to
+  saves against effects that could inflict the controlled or frightened conditions.
+
+  If a mental effect would compel you to act in a way that violates your Hellknight
+  order''s tenets \(as determined by the GM\), you can attempt to break free from
+  the effect as a free action triggered by receiving the violating order, and you
+  gain a new Will save against the effect. You can attempt this save even if the effect
+  would normally prevent you from acting of your own volition. You can attempt this
+  new save only once for a given effect, even if you''re compelled to violate your
+  order''s tenets multiple times. You can''t receive a worse result on this Will save
+  than you originally got against the compelling mental effect.'
+mechanicsScope: mixed
+foundryID: iKOcwFCbNX1a2OFT
+rules:
+- key: saving-throws-circumstance-bonus-controlled-frightened
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against effects that could inflict the controlled or frightened conditions
+- key: will-new-save-note
+  effect: core/add-note
+  inputs:
+    target: will
+    when: against a mental effect that would compel you to violate your Hellknight
+      order's tenets
+    text: When given a violating order, you can attempt a new Will save as a free
+      action even if the effect prevents you from acting of your own volition. You
+      can attempt this only once per effect and your result cannot be worse than the
+      original.
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: ardent-armiger}

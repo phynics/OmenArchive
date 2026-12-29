@@ -1,0 +1,27 @@
+---
+name: hungry eyes
+level: 1
+rarity: common
+type: ancestry
+traits:
+- hungerseed
+repeatPolicy:
+  maxCount: 2
+description: Your eyes can see through darkness with an oni's visual acuity. You gain
+  low-light vision, or you gain darkvision if you already have low-light vision.
+specialText: You can select this feat twice, once to gain low-light vision and a second
+  time to gain darkvision.
+mechanicsScope: builder
+foundryID: iW62jmvNlR5Y9cv3
+rules:
+- key: darkvision
+  asked: on-gain
+  effect: core/add-sense@3
+  prerequisites:
+  - hasSense: low-light-vision
+  inputs:
+    sense: darkvision
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision

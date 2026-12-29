@@ -1,0 +1,62 @@
+---
+name: greater deific power
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Advanced Deific Power
+  has: '@archetype.starstone-aspirant.feats.advanced-deific-power'
+description: Divine power continues to fill you. Choose two common divine spells,
+  one of 4th rank and one of 5th rank. You can cast each of these spells as divine
+  innate spells once per day.
+mechanicsScope: builder
+foundryID: 1bEfezBi7cLzU47m
+rules:
+- key: choice-feats-greater-deific-power-spell-one
+  choice:
+    name: $.feats.greater-deific-power.spell-one
+    label: 4th-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 4}
+- key: choice-feats-greater-deific-power-spell-two
+  choice:
+    name: $.feats.greater-deific-power.spell-two
+    label: 5th-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 5}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: greater-deific-power
+    sourceName: Greater Deific Power
+    spell: {choice: $.feats.greater-deific-power.spell-one}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: greater-deific-power
+    sourceName: Greater Deific Power
+    spell: {choice: $.feats.greater-deific-power.spell-two}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

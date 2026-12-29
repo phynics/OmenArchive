@@ -1,0 +1,29 @@
+---
+name: battleblooded
+level: 1
+rarity: common
+type: ancestry
+traits:
+- lineage
+- nephilim
+description: 'You descend from those whose lives were touched by legendary einherjars,
+  who were crafted from the souls of mighty warriors slain in battle and chosen by
+  valkyries to serve as foot soldiers to many gods. You may even be the distant mortal
+  descendant of an actual valkyrie.
+
+  You are trained in Intimidation. If you were already trained in Intimidation \(from
+  your background or class, for example\), you instead become trained in a skill of
+  your choice. You also gain the [Intimidating Glare](omen://feat/intimidating-glare?source=paizo-pathfinder-player-core)
+  skill feat.'
+mechanicsScope: builder
+foundryID: eAAPdjByxKA1ILaX
+rules:
+- key: intimidation-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: trained
+- key: intimidating-glare-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.intimidating-glare?source=paizo-pathfinder-player-core'

@@ -1,0 +1,51 @@
+---
+name: pact of eldritch eyes
+level: 14
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- occult
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication'
+description: 'You''ve sworn a pact with an entity beyond mortal comprehension, granting
+  you distant visions. You can cast [Scouting Eye](omen://spell/scouting-eye?source=paizo-pathfinder-player-core)
+  as an occult innate spell once per hour, using the higher of your class DC and your
+  spell DC to determine the DC.
+
+  In exchange, you allow the entity to peer through you at your world. The entity''s
+  touch creates strange dreams, typically nightmares. Every morning, you awaken trained
+  in an unexpected Lore skill determined by the GM, which you retain until the next
+  time you rest for the night. While the entity contacts you most often while you
+  sleep, it occasionally peers at you during the day, leading to disorientation and
+  visions. You can generally determine what''s going on during these visions, so normally
+  this occurrence imparts no mechanical penalty. However, in the unlikely event that
+  an encounter begins while you''re experiencing visions from the entity, you might
+  take a circumstance penalty to your initiative roll.'
+specialText: The entity isn't particularly attached to its pact with you. If you want
+  it gone, you can retrain out of Pact of Eldritch Eyes, after which the entity withdraws
+  its eyes to the void.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Casting it again after an hour, using your class DC or spell DC,
+  the Lore skill the GM picks each day, and the possible initiative penalty are not
+  applied.
+foundryID: k0h4jvjxK0fYFvOU
+rules:
+- key: scouting-eye-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: pact-of-eldritch-eyes
+    sourceName: Pact of Eldritch Eyes
+    spell: '@spell.scouting-eye?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: visions-initiative-note
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: The GM may apply a circumstance penalty.
+    when: when an encounter begins while you are experiencing the entity's visions

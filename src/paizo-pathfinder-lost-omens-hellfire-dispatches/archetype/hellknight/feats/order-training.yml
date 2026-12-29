@@ -1,0 +1,76 @@
+---
+name: order training
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+description: You gain the lesser order benefit for the Hellknight order to which you
+  belong.
+mechanicsScope: builder
+foundryID: AgMFfp6fdNZ1mAxn
+rules:
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: order-training}
+- key: shackles-of-law-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: chain}
+  inputs:
+    feat: '@archetype.hellknight.feats.shackles-of-law'
+- key: locate-lawbreakers-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: gate}
+  inputs:
+    feat: '@archetype.hellknight.feats.locate-lawbreakers'
+- key: dedication-to-the-five-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: godclaw}
+  inputs:
+    feat: '@archetype.hellknight.feats.dedication-to-the-five'
+- key: trailblazing-stride-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: nail}
+  inputs:
+    feat: '@archetype.hellknight.feats.trailblazing-stride'
+- key: righteous-resistance-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: pyre}
+  inputs:
+    feat: '@archetype.hellknight.feats.righteous-resistance'
+- key: disillusionment-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: rack}
+  inputs:
+    feat: '@archetype.hellknight.feats.disillusionment'
+- key: fear-no-law-fear-no-one-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: scourge}
+  inputs:
+    feat: '@archetype.hellknight.feats.fear-no-law-fear-no-one'

@@ -1,0 +1,61 @@
+---
+name: warrior of legend dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- class
+- dedication
+prerequisites:
+- text: warrior of legend
+  hasChoice:
+    name: $.fighter.class-archetype
+    equals: {type: core/feature-id, value: '@class.fighter.class-archetypes.warrior-of-legend'}
+description: You have been given a powerful blessing of battle that is also your cursed
+  doom. As long as you aren't wearing heavy armor or wielding a shield, spears and
+  polearms you wield gain the parry trait. If the weapon already has the parry trait,
+  increase the bonus when parrying to +2. In addition, you deal an additional amount
+  of damage equal to your [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core)
+  value with weapons in the spear and polearm groups. This damage is the same type
+  as the required weapon.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its extra damage is a note on the damage rolls; the sheet's numbers
+  don't include it.
+foundryID: Mkzi1UwdU4zbV3w1
+rules:
+- key: spear-parry
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [parry]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: spear}}
+        when: {type: core/string, value: while you aren't wearing heavy armor or wielding
+            a shield}
+- key: polearm-parry
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [parry]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: polearm}}
+        when: {type: core/string, value: while you aren't wearing heavy armor or wielding
+            a shield}
+- key: parry-bonus-note
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: If the weapon already has the parry trait, the bonus when parrying is +2.
+    when: while parrying with a spear or polearm, and you aren't wearing heavy armor
+      or wielding a shield
+- key: doomed-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You deal an additional amount of damage equal to your doomed value, of the
+      same type as the weapon.
+    when: with weapons in the spear and polearm groups

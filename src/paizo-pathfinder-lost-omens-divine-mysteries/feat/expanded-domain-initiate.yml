@@ -1,0 +1,38 @@
+---
+name: expanded domain initiate
+level: 4
+rarity: common
+type: class
+traits:
+- cleric
+prerequisites:
+- text: Domain Initiate
+  has: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+description: You have long venerated one of your deity's lesser-known aspects. Select
+  one domain from your deity's alternate domains. You gain access to that domain and
+  an initial domain spell for that domain.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: That the domain must be one of your deity's alternate domains is
+  not checked, and Advanced Domain doesn't offer it.
+foundryID: vQ4DNfpktmaqdgdM
+rules:
+- key: choice-expanded-domain-initiate-domain
+  choice:
+    name: $.feats.expanded-domain-initiate.domain
+    label: Alternate Domain
+    type: core/domain-id
+    records: {filter: {type: domain}}
+- key: cleric-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: cleric-focus-spells
+    sourceName: Cleric Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: expanded-domain-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: cleric-focus-spells
+    spell: $.feats.expanded-domain-initiate.domain.domain-spell

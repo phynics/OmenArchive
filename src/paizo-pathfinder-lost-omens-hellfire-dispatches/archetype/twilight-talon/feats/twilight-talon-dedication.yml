@@ -1,0 +1,40 @@
+---
+name: twilight talon dedication
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: expert in Deception
+  hasSkillProficiency: {skill: deception, rank: expert}
+description: '**Access** You''re invited by a current member of the Twilight Talons.
+
+  Few would even suspect that you''re a member of the Eagle Knights, and you use the
+  tricks of the spymaster''s trade to keep it that way. You gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Espionage Lore. If you were already trained in Espionage Lore,
+  you also become trained in a Lore skill of your choice.
+
+  During your daily preparations, you can brush up on a specific field to gain the
+  trained proficiency rank in one Lore skill of your choice. This proficiency lasts
+  until you prepare again. Since this proficiency is temporary, you can''t use it
+  as a prerequisite for a skill increase or a permanent character option like a feat.
+  If you have master proficiency in Espionage Lore, you gain expert proficiency in
+  the chosen skill instead, and if you have legendary proficiency in Espionage Lore,
+  you gain master proficiency in the skill.'
+specialText: You can take this dedication even if you haven't taken more than two
+  non-dedication feats from the [Eagle Knight](omen://archetype/eagle-knight?source=paizo-pathfinder-lost-omens-shining-kingdoms)
+  archetype.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The Lore you brush up on during your daily preparations can't be
+  chosen.
+foundryID: q8xL4l04rFcc126W
+rules:
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: espionage}

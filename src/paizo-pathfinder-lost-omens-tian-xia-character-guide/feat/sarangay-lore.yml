@@ -1,0 +1,33 @@
+---
+name: sarangay lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- sarangay
+description: 'You listened carefully to the tales passed down among your community.
+  You gain the trained proficiency rank in Nature and Survival. If you would automatically
+  become trained in one of those skills \(from your background or class, for example\),
+  you instead become trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Sarangay Lore.'
+mechanicsScope: builder
+foundryID: HhgIofEsA7HwjO6U
+rules:
+- key: nature-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: nature
+    rank: trained
+- key: survival-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: additional-lore-sarangay-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: sarangay}

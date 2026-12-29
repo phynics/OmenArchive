@@ -1,0 +1,27 @@
+---
+name: you seem somewhat familiar
+level: 9
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+action:
+  count: reaction
+  trigger: You succeed or critically succeed at a [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+    check about a creature.
+description: You fought hundreds of foes in your various past lives, and now and then,
+  something about a new opponent tugs at your memory, almost as if you defeated their
+  grandparent long ago. You get a +2 circumstance bonus to your next attack roll,
+  damage roll, or saving throw against this creature. You only receive this bonus
+  once per creature.
+mechanicsScope: builder
+foundryID: DG3cRm3LrTEeBDMu
+rules:
+- key: next-roll-against-creature-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, strike-damage, saving-throws]
+    amount: 2
+    type: circumstance
+    when: to your next attack roll, damage roll or saving throw against a creature
+      you succeeded at a Recall Knowledge check about, once per creature

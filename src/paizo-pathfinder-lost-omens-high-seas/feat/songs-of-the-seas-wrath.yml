@@ -1,0 +1,36 @@
+---
+name: songs of the sea's wrath
+level: 17
+rarity: common
+type: ancestry
+traits:
+- merfolk
+description: You have learned songs that overwhelm and curse your foes. You can cast
+  [Repulsion](omen://spell/repulsion?source=paizo-pathfinder-player-core) and [Spellwrack](omen://spell/spellwrack?source=paizo-pathfinder-player-core)
+  as occult innate spells once per day each. When you cast these spells, you do so
+  by performing haunting songs; each spell gains the auditory trait.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The auditory trait your songs give these spells is not applied.
+foundryID: kqknVqVSZ7tVAIGh
+rules:
+- key: repulsion-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: songs-of-the-seas-wrath
+    sourceName: Songs of the Sea's Wrath
+    spell: '@spell.repulsion?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: spellwrack-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: songs-of-the-seas-wrath
+    sourceName: Songs of the Sea's Wrath
+    spell: '@spell.spellwrack?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}

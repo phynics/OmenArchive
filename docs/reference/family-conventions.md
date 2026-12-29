@@ -5,7 +5,7 @@ This document specifies directory conventions, schemas, and authoring guidelines
 ## Fields left out when empty
 
 A file leaves out a field that is empty or has its usual value, and the reader puts the value back. The fields are
-`traits` (actions, spells, items, features), `traditions` (spells), `description` (items and feats),
+`traits` (actions, spells, items, feats, features), `traditions` (spells), `description` (items and feats),
 `grantedSkills` (classes), `languageAccess` (ancestries), `attributes.chooseFrom` (backgrounds),
 `physical.quantity: 1`, `physical.size: medium` and `details.kit.contents` (items), the two members of a feat's
 `repeatPolicy` (`instanceLevelGates`, `maxCount`, so a feat with no limit has

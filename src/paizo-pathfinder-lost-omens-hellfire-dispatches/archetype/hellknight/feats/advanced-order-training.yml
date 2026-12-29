@@ -1,0 +1,76 @@
+---
+name: advanced order training
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+description: You gain the greater order benefit for the Hellknight order to which
+  you belong.
+mechanicsScope: builder
+foundryID: KvKg9pBOpk2oLeO1
+rules:
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: advanced-order-training}
+- key: sturdy-bindings-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: chain}
+  inputs:
+    feat: '@archetype.hellknight.feats.sturdy-bindings'
+- key: devil-allies-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: gate}
+  inputs:
+    feat: '@archetype.hellknight.feats.devil-allies'
+- key: blessing-of-the-five-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: godclaw}
+  inputs:
+    feat: '@archetype.hellknight.feats.blessing-of-the-five'
+- key: reveal-beasts-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: nail}
+  inputs:
+    feat: '@archetype.hellknight.feats.reveal-beasts'
+- key: spiritual-disruption-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: pyre}
+  inputs:
+    feat: '@archetype.hellknight.feats.spiritual-disruption'
+- key: silence-heresy-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: rack}
+  inputs:
+    feat: '@archetype.hellknight.feats.silence-heresy'
+- key: seek-injustice-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.hellknight.order
+      equals: {type: core/string, value: scourge}
+  inputs:
+    feat: '@archetype.hellknight.feats.seek-injustice'

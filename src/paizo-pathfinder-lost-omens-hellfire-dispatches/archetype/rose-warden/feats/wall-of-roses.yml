@@ -1,0 +1,32 @@
+---
+name: wall of roses
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Rose Warden Dedication
+  has: '@archetype.rose-warden.feats.rose-warden-dedication'
+description: Roses are the symbol of Milani, and you can call forth a wall of them
+  to stymie those who don't follow her teachings. You can cast [Wall of Thorns](omen://spell/wall-of-thorns?source=paizo-pathfinder-player-core)
+  once per day as a 4th-rank divine innate spell. The wall is immune to fire and the
+  piercing damage its thorns deal counts as silver for the purposes of resistances.
+  Followers of Milani don't treat the wall's spaces as difficult terrain and don't
+  take damage when they enter one of the wall's spaces.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The wall's immunity to fire, its thorns counting as silver and
+  its harmlessness to followers of Milani are not shown.
+foundryID: xANbzN9fbrrPSpZw
+rules:
+- key: wall-of-thorns-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: wall-of-roses
+    sourceName: Wall of Roses
+    spell: '@spell.wall-of-thorns?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

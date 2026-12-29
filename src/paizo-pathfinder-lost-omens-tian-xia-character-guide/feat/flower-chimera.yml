@@ -1,0 +1,27 @@
+---
+name: flower chimera
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- leshy
+description: '**Access** Tian Xia origin
+
+  You call on a guardian of the wild to burst forth from the land to aid you. You
+  can cast [Spiritual Guardian](omen://spell/spiritual-guardian?source=paizo-pathfinder-player-core)
+  as a 5th-rank innate primal spell once per day, even if you don''t have a deity;
+  this guardian manifests as a kami or other nature spirit. When you reach 17th level,
+  you can heighten this spell to 7th rank.'
+mechanicsScope: builder
+foundryID: F6bfZLBMS9fUtQiQ
+rules:
+- key: spiritual-guardian-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: flower-chimera
+    sourceName: Flower Chimera
+    spell: '@spell.spiritual-guardian?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: (add 5 (multiply 2 (gte $.level 17)))
+    castFrequency: {perDay: 1}

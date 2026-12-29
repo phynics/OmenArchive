@@ -1,0 +1,45 @@
+---
+name: deadly casework
+level: 6
+rarity: uncommon
+type: class
+traits:
+- investigator
+prerequisites:
+- text: member of the Red Mantis assassins
+  unsupported: Unsupported prerequisite for source lN5cdcnNlGBtFa32 "member of the
+    Red Mantis assassins".
+  diagnostic: true
+description: 'You treat a well-planned assassination with the diligence that you would
+  bring to any investigation. You can Pursue a Lead and open an investigation regarding
+  a target you want to assassinate. This investigation doesn''t count against the
+  number of active investigations you can have at a time, but you can only have one
+  assassination investigation.
+
+  Your Skill Stratagem bonus increases by 1 when investigating details about your
+  assassination target.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The extra investigation not counting toward your active investigations
+  and the limit of one assassination investigation are not applied.
+foundryID: lN5cdcnNlGBtFa32
+rules:
+- key: skill-stratagem-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [skills, perception]
+    amount: 2
+    type: circumstance
+    when: to your next Intelligence-, Wisdom-, or Charisma-based skill check or Perception
+      check investigating your chosen assassination target before your next turn after
+      choosing Skill Stratagem, if the check does not qualify for your Pursue a Lead
+      bonus
+- key: skill-stratagem-investigation-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [skills, perception]
+    amount: (add 3 (gte $.level 9))
+    type: circumstance
+    when: to your next Intelligence-, Wisdom-, or Charisma-based skill check or Perception
+      check investigating your chosen assassination target before your next turn after
+      choosing Skill Stratagem, if the check qualifies for your Pursue a Lead bonus

@@ -1,0 +1,21 @@
+---
+name: fungal exhalation
+level: 6
+rarity: uncommon
+type: class
+traits:
+- druid
+- focus
+prerequisites:
+- text: spore order
+  hasChoice: {name: $.druid.orders, contains: '@class.druid.orders.spore'}
+description: You can conjure toxic spores to infect enemies. You gain the [Fungal
+  Exhalation](omen://spell/fungal-exhalation) order spell.
+mechanicsScope: builder
+foundryID: 6y2rSSlCXUpk8DMY
+rules:
+- key: fungal-exhalation-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: druid-focus-spells
+    spell: '@spell.fungal-exhalation'

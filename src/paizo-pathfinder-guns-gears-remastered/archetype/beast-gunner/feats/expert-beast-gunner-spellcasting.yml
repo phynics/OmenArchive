@@ -1,0 +1,75 @@
+---
+name: expert beast gunner spellcasting
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Beast Gunner Spellcasting or Basic Wizard Spellcasting
+  anyOf: [{has: '@archetype.beast-gunner.feats.basic-beast-gunner-spellcasting'},
+    {has: '@archetype.wizard.feats.basic-wizard-spellcasting?source=paizo-pathfinder-player-core'}]
+description: You've learned the deeper secrets of beast guns, making you an expert
+  in the magic they grant you. You gain the expert spellcasting benefits.
+mechanicsScope: builder
+foundryID: lx8Wt813qavwLISv
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: expert
+- key: slot-12-4
+  effect: spellcasting/grant-slot
+  inputs:
+    source: beast-gunner-archetype-spells
+    spellRank: 4
+    count: 1
+- key: known-12-spell-4
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: beast-gunner-archetype-spells
+    count: 1
+    pick: {rank: 4}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: beast-gunner-archetype-spells}
+      - {rarity: common}
+- key: slot-14-5
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: beast-gunner-archetype-spells
+    spellRank: 5
+    count: 1
+- key: known-14-spell-5
+  effect: spellcasting/allow-known-spells
+  level: 14
+  inputs:
+    source: beast-gunner-archetype-spells
+    count: 1
+    pick: {rank: 5}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: beast-gunner-archetype-spells}
+      - {rarity: common}
+- key: slot-16-6
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: beast-gunner-archetype-spells
+    spellRank: 6
+    count: 1
+- key: known-16-spell-6
+  effect: spellcasting/allow-known-spells
+  level: 16
+  inputs:
+    source: beast-gunner-archetype-spells
+    count: 1
+    pick: {rank: 6}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: beast-gunner-archetype-spells}
+      - {rarity: common}

@@ -1,0 +1,41 @@
+---
+name: immobile form
+level: 5
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+prerequisites:
+- text: born of item, born of elements, or born of vegetation heritage
+  anyOf:
+  - has: '@ancestry.yaoguai.heritages.born-of-item'
+  - has: '@ancestry.yaoguai.heritages.born-of-elements'
+  - has: '@ancestry.yaoguai.heritages.born-of-vegetation'
+description: You take on the shape you had before you awoke to hide in plain sight.
+  When you Change Shape, you can assume the form of an immobile plant, object, or
+  natural feature of Tiny, Small, or Medium size, as suits your heritage. Using your
+  immobile form counts as setting up a disguise for the Impersonate use of Deception,
+  except that you can Impersonate an object instead of a creature, it gives you a
+  +4 status bonus to Deception checks to prevent others from seeing through your disguise,
+  and you add your level even if you're untrained. You can speak while in immobile
+  form, but you can't attack, cast spells, or move.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Its immobile form is not applied yet.
+foundryID: tL3Xu0C981AdrjVh
+rules:
+- key: deception-status-bonus-immobile-form
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 4
+    type: status
+    when: to Impersonate while in immobile form
+- key: deception-impersonate-object-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: Using your immobile form counts as setting up a disguise for the Impersonate
+      use of Deception, you can Impersonate an object instead of a creature, and you
+      add your level even if you're untrained.
+    when: while in immobile form

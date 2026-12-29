@@ -1,0 +1,40 @@
+---
+name: demon hunter
+level: 9
+rarity: uncommon
+type: ancestry
+traits:
+- elf
+prerequisites:
+- text: expert in Religion or Demon Lore
+  anyOf:
+  - hasSkillProficiency: {skill: religion, rank: expert}
+  - hasSkillProficiency: {skill: {lore: demon}, rank: expert}
+description: 'The demons of Tanglebriar have long haunted your dreams, just as they
+  have long threatened Kyonin. You have not only studied these fiendish foes well,
+  but have trained extensively to battle the hordes of demons that serve Treerazer
+  and are particularly adept at striking desperate melee blows against them.
+
+  When you make your daily preparations, choose one kind of demon, such as succubus,
+  omox, shemhazian, or Treerazer. For the remainder of the day, the first time you
+  hit one of those specific demons in a round with a melee Strike, you also deal 1d6
+  additional spirit damage. At 13th level, the extra damage increases to 2d6 additional
+  spirit damage, and at 17th level, the extra damage increases to 3d6 spirit damage.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it. The kind of demon you choose
+  each day is not recorded.
+foundryID: 7Jc5gVUNcEBriL9G
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: For the remainder of the day after daily preparations, the first time you
+      hit one of the chosen kind of demons in a round with a melee Strike, you also
+      deal 1d6 additional spirit damage. At 13th level, the extra damage increases
+      to 2d6 additional spirit damage, and at 17th level, the extra damage increases
+      to 3d6 spirit damage.
+    when: against your chosen kind of demon, on the first melee Strike that hits in
+      a round

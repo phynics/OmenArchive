@@ -1,0 +1,48 @@
+---
+name: kaiju defense oath
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spirit Warrior Dedication
+  has: '@archetype.spirit-warrior.feats.spirit-warrior-dedication'
+description: 'You''ve sworn an oath to defend the helpless from dangerous titanic
+  beasts, including kaiju that roam the surface of Golarion. Attacks made as part
+  of your [Overwhelming Combination](omen://action/overwhelming-combination) ability
+  gain a +4 circumstance bonus to damage against a creature at least 2 sizes larger
+  than you, or +6 if you have master proficiency with the weapon you used. You also
+  gain a +2 circumstance bonus to saving throws and DCs against kaiju hazards. You
+  gain the following edict.
+
+  **Edict** You must do everything within your power to protect others from massive
+  creatures they can''t defend themselves from; in the event the victims are evil
+  or actively trying to harm you or other innocents, you don''t have to save them.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus to your DCs against kaiju hazards is not applied.
+foundryID: 9MbeKaIV8Xa7H4Of
+rules:
+- key: overwhelming-combination-damage-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 4
+    type: circumstance
+    when: against a creature at least 2 sizes larger than you with Overwhelming Combination
+- key: overwhelming-combination-damage-bonus-master
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 6
+    type: circumstance
+    when: against a creature at least 2 sizes larger than you with Overwhelming Combination
+    requires: (gte $.strike.rank master)
+- key: kaiju-hazard-saving-throws
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against kaiju hazards

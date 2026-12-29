@@ -1,0 +1,44 @@
+---
+name: world-protector's hospitality
+level: 9
+rarity: common
+type: ancestry
+traits:
+- primal
+- yaksha
+prerequisites:
+- text: Meticulous Restorer
+  has: '@feat.meticulous-restorer'
+description: Through your spiritual power, you impede starvation and restore pantries.
+  You can cast [Create Food](omen://spell/create-food?source=paizo-pathfinder-player-core)
+  and [Cleanse Cuisine](omen://spell/cleanse-cuisine?source=paizo-pathfinder-player-core)
+  as 2nd-rank primal innate spells, each once per day. Additionally, when you cast
+  these spells, you instantly restore Hit Points to the containers storing these magical
+  comestibles as though you've succeeded at a Repair action using your proficiency
+  in your spell DC in place of your Crafting proficiency.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Restoring Hit Points to the containers when you cast these spells
+  is not applied yet.
+foundryID: 2sVR3Z1TPZ8pQdQ0
+rules:
+- key: create-food-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: world-protectors-hospitality
+    sourceName: World-Protector's Hospitality
+    spell: '@spell.create-food?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: cleanse-cuisine-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: world-protectors-hospitality
+    sourceName: World-Protector's Hospitality
+    spell: '@spell.cleanse-cuisine?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

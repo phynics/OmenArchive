@@ -1,0 +1,42 @@
+---
+name: safety measures
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Demolitionist Dedication
+  has: '@archetype.demolitionist.feats.demolitionist-dedication'
+description: You're often careful to be sure you're not hoisted on your own petard,
+  or anyone else's, for that matter. When you have cover from a bomb, you gain resistance
+  to damage caused by that bomb equal to half your level, plus a value equal to the
+  circumstance bonus to AC granted by the cover. You gain these benefits against your
+  own bombs regardless of whether you have cover.
+mechanicsScope: mixed
+foundryID: Hzq8FOtaYWpur2BL
+rules:
+- key: resistance-own-bombs
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (floor (divide $.level 2))
+    when: against damage from your own bombs
+- key: resistance-bomb-lesser-cover
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add (floor (divide $.level 2)) 1)
+    when: against damage from a bomb while you have lesser cover from it
+- key: resistance-bomb-standard-cover
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add (floor (divide $.level 2)) 2)
+    when: against damage from a bomb while you have standard cover from it
+- key: resistance-bomb-greater-cover
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add (floor (divide $.level 2)) 4)
+    when: against damage from a bomb while you have greater cover from it

@@ -1,0 +1,40 @@
+---
+name: commandeer hellmouth
+level: 14
+rarity: rare
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Infernal Pactbreaker Dedication
+  has: '@archetype.infernal-pactbreaker.feats.infernal-pactbreaker-dedication'
+description: Your folio contains a contract with one of the hellmouths, enormous living
+  portals connected to Hell itself. You can cast a 6th-rank [Teleport](omen://spell/teleport?source=paizo-pathfinder-player-core)
+  once per day as a divine innate spell. By spending 8 hours poring over your contracts,
+  you can instead cast [Interplanar Teleport](omen://spell/interplanar-teleport?source=paizo-pathfinder-player-core)
+  but can only travel to Hell \(and not back\).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That the two spells share one casting per day is not applied.
+foundryID: NKCeu18Y8VoZyfsX
+rules:
+- key: teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 6}
+    source: commandeer-hellmouth
+    sourceName: Commandeer Hellmouth
+    spell: '@spell.teleport?source=paizo-pathfinder-player-core'
+    tradition: divine
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: commandeer-hellmouth
+    sourceName: Commandeer Hellmouth
+    spell: '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

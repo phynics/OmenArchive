@@ -1,0 +1,31 @@
+---
+name: costume change
+level: 14
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: shared archetype feats
+prerequisites:
+- text: Acrobat, Celebrity, Dandy, or Gladiator Dedication
+  anyOf:
+  - has: '@archetype.acrobat.feats.acrobat-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.celebrity.feats.celebrity-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.gladiator.feats.gladiator-dedication?source=paizo-pathfinder-player-core-2'
+- text: Quick Disguise
+  has: '@feat.quick-disguise?source=paizo-pathfinder-player-core'
+- text: master in Performance
+  hasSkillProficiency: {skill: performance, rank: master}
+description: Enough of your life has been spent performing that you've mastered the
+  art of the quick change—especially when it comes to armor or invested items. You
+  can remove any armor as a 3-action Interact activity. You can don light armor in
+  2 rounds, or in 1 minute for medium or heavy armor. You gain the [Impromptu Investment](omen://action/impromptu-investment)
+  activity.
+mechanicsScope: builder
+foundryID: t0ZmwquWfSX2rNUd
+rules:
+- key: impromptu-investment-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.impromptu-investment'

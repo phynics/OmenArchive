@@ -1,0 +1,71 @@
+---
+name: tattoo artist
+level: 2
+rarity: common
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: trained in Crafting
+  hasSkillProficiency: {skill: crafting, rank: trained}
+description: 'You can craft tattoos, including magical tattoos. When you select this
+  feat, you gain the formulas for four common magical tattoos of 2nd level or lower.
+
+  You gain a +1 circumstance bonus to Crafting checks to Craft tattoos. If you''re
+  a master in Crafting, this bonus increases to +2, and you gain the formulas for
+  four common magical tattoos of 7th level or lower.'
+mechanicsScope: builder
+foundryID: z0HX5L7bOOrKi0dD
+rules:
+- key: crafting-circumstance-bonus-craft-tattoos
+  effect: core/add-modifier@2
+  inputs:
+    target: crafting
+    amount: (add 1 (gte $.skills.crafting.rank master))
+    type: circumstance
+    when: to Craft tattoos
+- key: choice-feats-tattoo-artist-formulas
+  choice:
+    name: $.feats.tattoo-artist.formulas
+    label: Tattoo Artist Formulas
+    multiple: {min: 4, max: 4}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {rarity: common}
+        - {maxLevel: 2}
+        - {trait: magical}
+        - {trait: tattoo}
+- key: learn-choice-feats-tattoo-artist-formulas
+  forEach: $.feats.tattoo-artist.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}
+- key: choice-feats-tattoo-artist-master-formulas
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: master}
+  choice:
+    name: $.feats.tattoo-artist.master-formulas
+    label: Tattoo Artist Master Formulas
+    multiple: {min: 4, max: 4}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {rarity: common}
+        - {maxLevel: 7}
+        - {trait: magical}
+        - {trait: tattoo}
+- key: learn-choice-feats-tattoo-artist-master-formulas
+  forEach: $.feats.tattoo-artist.master-formulas
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: master}
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

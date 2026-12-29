@@ -1,0 +1,79 @@
+---
+name: dracomancer
+level: 9
+rarity: common
+type: ancestry
+traits:
+- kobold
+prerequisites:
+- text: dragonscaled kobold heritage
+  has: '@ancestry.kobold.heritages.dragonscaled-kobold?source=paizo-pathfinder-player-core-2'
+description: The power infused into you by your draconic benefactor's presence allows
+  you to manifest their most iconic spells. Choose one 1st-rank spell and one 2nd-rank
+  spell from those listed for a dragon spellcaster of your draconic benefactor's type,
+  \(for example, [Fear](omen://spell/fear?source=paizo-pathfinder-player-core) and
+  [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core) for
+  a conspirator dragon benefactor\). You can cast each of these spells once per day
+  as innate spells of the same tradition as your draconic benefactor. You gain the
+  trained proficiency rank in the spell attack modifier and spell DC statistics, and
+  your key spellcasting attribute is Charisma.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction to spells listed for a dragon spellcaster of your
+  draconic benefactor's type cannot be checked by the sheet.
+foundryID: lbiFj4At5BxotaNY
+rules:
+- key: choice-feats-dracomancer-tradition
+  choice:
+    name: $.feats.dracomancer.tradition
+    label: Draconic Benefactor Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-feats-dracomancer-spell-one
+  choice:
+    name: $.feats.dracomancer.spell-one
+    label: 1st-Rank Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {level: 1}
+        - {hasChoiceTradition: $.feats.dracomancer.tradition}
+- key: choice-feats-dracomancer-spell-two
+  choice:
+    name: $.feats.dracomancer.spell-two
+    label: 2nd-Rank Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {level: 2}
+        - {hasChoiceTradition: $.feats.dracomancer.tradition}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: dracomancer
+    sourceName: Dracomancer
+    spell: {choice: $.feats.dracomancer.spell-one}
+    tradition: {choice: $.feats.dracomancer.tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: dracomancer
+    sourceName: Dracomancer
+    spell: {choice: $.feats.dracomancer.spell-two}
+    tradition: {choice: $.feats.dracomancer.tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

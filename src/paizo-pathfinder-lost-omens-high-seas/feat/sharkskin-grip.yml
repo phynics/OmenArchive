@@ -1,0 +1,45 @@
+---
+name: sharkskin grip
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: pirate
+prerequisites:
+- text: Pirate Dedication
+  has: '@archetype.pirate.feats.pirate-dedication?source=paizo-pathfinder-player-core-2'
+description: You served on nephilim pirate Ila "Sharkskin" Clare's ship, the Scorched
+  Shark, and have adopted xir practice of embellishing clothing and armor with sharkskin.
+  As long as you're wearing your clothing, you gain a +1 item bonus to unarmed attack
+  rolls, Acrobatics checks, and Reflex saves and DCs to Escape, [Grab An Edge](omen://action/grab-an-edge?source=paizo-pathfinder-player-core),
+  or avoid falling [Prone](omen://condition/prone?source=paizo-pathfinder-player-core).
+  In addition, when you successfully [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  a creature, you deal slashing damage equal to your fist damage dice to that creature
+  as you abrade their skin.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The slashing damage on a successful Grapple is not applied.
+foundryID: YhnzFJpIxcYb3Va3
+rules:
+- key: unarmed-attack-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: item
+    when: to Escape with an unarmed attack while wearing your clothing
+- key: acrobatics-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 1
+    type: item
+    when: to Escape, Grab an Edge, or avoid falling prone while wearing your clothing
+- key: reflex-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 1
+    type: item
+    when: to Escape, Grab an Edge, or avoid falling prone while wearing your clothing

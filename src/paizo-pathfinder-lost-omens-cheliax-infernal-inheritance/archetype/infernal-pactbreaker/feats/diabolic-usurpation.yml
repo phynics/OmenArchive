@@ -1,0 +1,43 @@
+---
+name: diabolic usurpation
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Infernal Pactbreaker Dedication
+  has: '@archetype.infernal-pactbreaker.feats.infernal-pactbreaker-dedication'
+repeatPolicy:
+  maxCount: 3
+description: You know how to siphon the power hellish deities give devils without
+  offering up worship. You gain the cleric's [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat but must select fire, trickery, or tyranny as your domain. You cast that domain's
+  domain spell as a divine focus spell, and you Refocus by reviewing the arguments
+  and clauses in your contract folio.
+specialText: You can take this feat up to three times, selecting a different domain
+  each time.
+mechanicsScope: builder
+foundryID: Q64lP7DFoiM4dAqo
+rules:
+- key: selected-domains-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.infernal-pactbreaker.usurped-domains
+    valueType: core/domain-id
+- key: choice-domain
+  choice:
+    name: $.feats.diabolic-usurpation.domain
+    label: Domain
+    addTo: $.infernal-pactbreaker.usurped-domains
+    type: core/domain-id
+    cases:
+    - {key: fire, value: '@domain.fire?source=paizo-pathfinder-player-core'}
+    - {key: trickery, value: '@domain.trickery?source=paizo-pathfinder-player-core'}
+    - {key: tyranny, value: '@domain.tyranny?source=paizo-pathfinder-player-core'}
+- key: domain-initiate-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+    with:
+      $.cleric.domains: {choice: $.feats.diabolic-usurpation.domain}

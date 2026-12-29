@@ -1,0 +1,38 @@
+---
+name: devil allies
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Gate
+  hasChoice:
+    name: $.hellknight.order
+    equals: {type: core/string, value: gate}
+description: You can call forth devils to assist your efforts in preventing criminal
+  acts. You gain [Summon Fiend](omen://spell/summon-fiend?source=paizo-pathfinder-player-core)
+  as a 6th-rank innate spell of a tradition of your choice, which you can cast once
+  per day. When you cast this spell, you can summon only creatures that have the devil
+  trait. At 14th level and every 2 levels thereafter, the spell is heightened by one
+  rank \(to a maximum of 10th rank when you reach 20th level\).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that the summoned creature have the devil trait
+  is left out.
+foundryID: w7dOgJvqAqyqSeSQ
+rules:
+- key: choice-devil-allies-tradition
+  choice:
+    name: $.feats.devil-allies.tradition
+    label: Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: summon-fiend-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: devil-allies
+    sourceName: Devil Allies
+    spell: '@spell.summon-fiend?source=paizo-pathfinder-player-core'
+    tradition: {choice: $.feats.devil-allies.tradition}
+    attribute: charisma
+    rankPolicy: (add 6 (floor (divide (max 0 (subtract $.level 12)) 2)))
+    castFrequency: {perDay: 1}

@@ -1,0 +1,40 @@
+---
+name: canopy predator
+level: 4
+rarity: uncommon
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Verduran Shadow Dedication
+  has: '@archetype.verduran-shadow.feats.verduran-shadow-dedication'
+- text: trained in Athletics
+  hasSkillProficiency: {skill: athletics, rank: trained}
+description: You are as at home in the treetops as you are beneath their branches.
+  You gain a climb Speed of 15 feet when moving through trees, vines, and other foliage.
+  Whenever you succeed at an Athletics check to Climb a tree or an Acrobatics check
+  to [Balance](omen://action/balance?source=paizo-pathfinder-player-core) on a branch,
+  you get a critical success instead. You aren't [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  while Climbing or Balancing on a tree.
+mechanicsScope: mixed
+foundryID: lzCObPONWqrcmt30
+rules:
+- key: athletics-climb-canopy-predator-success-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a success, you get a critical success instead.
+    when: to Climb a tree
+- key: acrobatics-balance-canopy-predator-success-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: When you roll a success, you get a critical success instead.
+    when: to Balance on a branch
+- key: climb-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: climb
+    speed: 15
+    when: when moving through trees, vines and other foliage

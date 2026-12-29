@@ -1,0 +1,64 @@
+---
+name: unfettered growth
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- ardande
+- conrasu
+- ghoran
+- leshy
+prerequisites:
+- text: ardande trait, plant trait, or wood trait
+  anyOf:
+  - hasTrait: ardande
+  - hasTrait: plant
+  - hasTrait: wood
+description: "By tapping into the limitless power of the Plane of Wood, you can experience
+  sudden, dramatic growth for a short time. Select one of the following benefits when
+  you gain this feat. This choice is permanent and can't be changed.\n\t•\tYou gain
+  2nd-rank [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core) as
+  a primal innate spell. You can cast this spell twice per day and must target yourself.
+  The spell's duration is 30 minutes.\n\t•\tYou gain 4th-rank enlarge as a primal
+  innate spell. You can cast this spell once per day and must target yourself."
+specialText: This feat gains the trait for your ancestry.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that you must target yourself, the 30-minute duration,
+  and the ancestry trait this feat gains are not applied.
+foundryID: CFNjlHpVUit4ygaf
+rules:
+- key: choice-unfettered-growth-benefit
+  choice:
+    name: $.feats.unfettered-growth.benefit
+    label: Unfettered Growth Benefit
+    type: core/string
+    cases:
+    - key: enlarge-2
+      value: 2nd-rank enlarge twice per day
+      effects:
+      - key: enlarge-2-innate-spell
+        effect: spellcasting/grant-innate-spell@2
+        inputs:
+          source: unfettered-growth
+          sourceName: Unfettered Growth
+          spell: '@spell.enlarge?source=paizo-pathfinder-player-core'
+          tradition: primal
+          attribute: charisma
+          rankPolicy: {fixed: 2}
+          castFrequency: {perDay: 2}
+          grantId: 4b7f3056-7163-4851-a613-ddba1b8ee0f4
+    - key: enlarge-4
+      value: 4th-rank enlarge once per day
+      effects:
+      - key: enlarge-4-innate-spell
+        effect: spellcasting/grant-innate-spell@2
+        inputs:
+          source: unfettered-growth
+          sourceName: Unfettered Growth
+          spell: '@spell.enlarge?source=paizo-pathfinder-player-core'
+          tradition: primal
+          attribute: charisma
+          rankPolicy: {fixed: 4}
+          castFrequency: {perDay: 1}
+          grantId: 4dbf0798-bf07-4165-bda7-6589ca26eb63
