@@ -34,6 +34,12 @@ on the rule, `companion` on a case's effect, and `until` in the choice.
 [Conditions Judged Once](../reference/rules-and-inputs.md#conditions-judged-once) and
 [Daily Questions](../reference/rules-and-inputs.md#daily-questions) have the details.
 
+## A Field That Not Every Record States
+
+`{choice: $.sorcerer.bloodline, field: bloodline-tradition, ifStated: true}` reads a field of the record that a question
+holds, and the rule does nothing for a record that doesn't state the field. On the wire, the source `choiceField` has
+`ifStated: true`. A read that every option states stays the bare path.
+
 ## Entries That Read Answers
 
 A field of an entry can read an answer in place of a value:

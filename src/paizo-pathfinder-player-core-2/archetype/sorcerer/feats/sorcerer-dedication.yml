@@ -47,20 +47,26 @@ rules:
     label: Draconic tradition
     type: core/string
     cases: [arcane, divine, occult, primal]
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: sorcerer-archetype-spells
+    sourceName: Sorcerer Archetype Spells
+    castingKind: spontaneous
+    tradition: {choice: $.sorcerer.bloodline, field: bloodline-tradition, ifStated: true}
+    attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, choice: $.sorcerer.bloodline, field: bloodline-tradition,
+      ifStated: true}
 - key: archetype-source-arcane
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: arcane}
   inputs:
     source: sorcerer-archetype-spells
     sourceName: Sorcerer Archetype Spells
@@ -70,38 +76,18 @@ rules:
 - key: bloodline-tradition-arcane
   effect: core/add-to-list
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: arcane}
   inputs:
     list: $.sorcerer.traditions
     value: {type: core/string, literal: arcane}
 - key: archetype-source-divine
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: divine}
   inputs:
     source: sorcerer-archetype-spells
     sourceName: Sorcerer Archetype Spells
@@ -111,40 +97,18 @@ rules:
 - key: bloodline-tradition-divine
   effect: core/add-to-list
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: divine}
   inputs:
     list: $.sorcerer.traditions
     value: {type: core/string, literal: divine}
 - key: archetype-source-occult
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: occult}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: occult}
   inputs:
     source: sorcerer-archetype-spells
     sourceName: Sorcerer Archetype Spells
@@ -154,38 +118,18 @@ rules:
 - key: bloodline-tradition-occult
   effect: core/add-to-list
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: occult}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: occult}
   inputs:
     list: $.sorcerer.traditions
     value: {type: core/string, literal: occult}
 - key: archetype-source-primal
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: primal}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: primal}
   inputs:
     source: sorcerer-archetype-spells
     sourceName: Sorcerer Archetype Spells
@@ -195,141 +139,57 @@ rules:
 - key: bloodline-tradition-primal
   effect: core/add-to-list
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: primal}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: primal}
   inputs:
     list: $.sorcerer.traditions
     value: {type: core/string, literal: primal}
+- key: bloodline-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: $.sorcerer.bloodline.bloodline-skill
+    rank: trained
+- key: second-bloodline-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.sorcerer.bloodline, field: second-bloodline-skill, ifStated: true}
+    rank: trained
 - key: bloodline-skill-arcana
   effect: core/add-skill-increase@3
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: arcane}
   inputs:
     skill: arcana
-    rank: trained
-- key: bloodline-skill-deception
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      oneOf:
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
-  inputs:
-    skill: deception
-    rank: trained
-- key: bloodline-skill-diplomacy
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-  inputs:
-    skill: diplomacy
-    rank: trained
-- key: bloodline-skill-intimidation
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      oneOf:
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
-      - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
-  inputs:
-    skill: intimidation
-    rank: trained
-- key: bloodline-skill-nature
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: primal}
-  inputs:
-    skill: nature
-    rank: trained
-- key: bloodline-skill-occultism
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: occult}
-  inputs:
-    skill: occultism
     rank: trained
 - key: bloodline-skill-religion
   effect: core/add-skill-increase@3
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: divine}
   inputs:
     skill: religion
     rank: trained
-- key: bloodline-skill-society
+- key: bloodline-skill-occultism
   effect: core/add-skill-increase@3
   prerequisites:
   - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: occult}
   inputs:
-    skill: society
+    skill: occultism
+    rank: trained
+- key: bloodline-skill-nature
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: primal}
+  inputs:
+    skill: nature
     rank: trained
 - key: archetype-spellcasting-trained
   effect: spellcasting/increase-spell-proficiency@2

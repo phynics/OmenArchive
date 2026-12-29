@@ -14,7 +14,7 @@ rules:
   inputs:
     source: cleric-spellcasting
     spell: '@spell.heal'
-    rankPolicy: cantrip
+    rankPolicy: (min 9 (ceil (divide $.level 2)))
     castFrequency: {perDay: 4}
 - key: healing-font-spell-level-5
   effect: spellcasting/grant-spell@2
@@ -22,7 +22,7 @@ rules:
   inputs:
     source: cleric-spellcasting
     spell: '@spell.heal'
-    rankPolicy: cantrip
+    rankPolicy: (min 9 (ceil (divide $.level 2)))
     castFrequency: {perDay: 1}
 - key: healing-font-spell-level-15
   effect: spellcasting/grant-spell@2
@@ -30,5 +30,5 @@ rules:
   inputs:
     source: cleric-spellcasting
     spell: '@spell.heal'
-    rankPolicy: cantrip
+    rankPolicy: (min 9 (ceil (divide $.level 2)))
     castFrequency: {perDay: 1}

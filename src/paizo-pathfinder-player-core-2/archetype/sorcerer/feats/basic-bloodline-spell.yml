@@ -14,20 +14,20 @@ description: You gain your bloodline's initial bloodline spell. If you don't alr
 mechanicsScope: builder
 foundryID: wBqQsXzqObrZM9Va
 rules:
+- key: sorcerer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: sorcerer-focus-spells
+    sourceName: Sorcerer Focus Spells
+    castingKind: focus
+    tradition: {choice: $.sorcerer.bloodline, field: bloodline-tradition, ifStated: true}
+    attribute: charisma
 - key: sorcerer-focus-spells-source-arcane
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: arcane}
   inputs:
     source: sorcerer-focus-spells
     sourceName: Sorcerer Focus Spells
@@ -37,21 +37,9 @@ rules:
 - key: sorcerer-focus-spells-source-divine
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-angelic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-demonic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-diabolic'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-undead'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: divine}
   inputs:
     source: sorcerer-focus-spells
     sourceName: Sorcerer Focus Spells
@@ -61,19 +49,9 @@ rules:
 - key: sorcerer-focus-spells-source-occult
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: occult}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: occult}
   inputs:
     source: sorcerer-focus-spells
     sourceName: Sorcerer Focus Spells
@@ -83,19 +61,9 @@ rules:
 - key: sorcerer-focus-spells-source-primal
   effect: spellcasting/configure-source
   prerequisites:
-  - anyOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        oneOf:
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-elemental'}
-        - {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-fey'}
-    - allOf:
-      - hasChoice:
-          name: $.sorcerer.bloodline
-          equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-      - hasChoice:
-          name: $.sorcerer.draconic-tradition
-          equals: {type: core/string, value: primal}
+  - hasChoice:
+      name: $.sorcerer.draconic-tradition
+      equals: {type: core/string, value: primal}
   inputs:
     source: sorcerer-focus-spells
     sourceName: Sorcerer Focus Spells

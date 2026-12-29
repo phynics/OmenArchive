@@ -97,6 +97,9 @@ question, the condition decides whether the question is asked at all. The key ne
 
 Inputs that uniquely identify the rule itself (such as `selectionId`, `grantId`, or `uuid`) are tagged with `identity: rule` in the mechanics descriptor and are **omitted from the authored YAML**. The engine derives them deterministically from the record path and rule key:
 `uuid5("<record-path>#rule/<key>/<input-name>")`.
+An effect inside a question's case derives them from the case and the effect too:
+`uuid5("<record-path>#rule/<key>/case/<case-key>/effect/<effect-key>/<input-name>")`, where an effect
+without a key counts by its place in the case, from 0. A value that a record writes is kept.
 
 An input that names a spellcasting source is written `source` and takes the source's **key**, such as
 `source: wizard-spellcasting` or `source: ranger-focus-spells`. The key is kebab-case after the source's
@@ -277,6 +280,10 @@ absent when the rule doesn't use it (`add-sense`'s `acuity` and `range`, `add-sp
   named after a declared fact. The choice holds one answer, and the field's value must match the input's value type. The
   rule waits until the choice is answered; a record without that field applies nothing and reports it. On the wire the
   source is `{kind: choiceField, name: $.cleric.domains, field: domain-spell}`.
+- `{ choice: $.sorcerer.bloodline, field: bloodline-tradition, ifStated: true }`: the same read, for a field that not
+  every record states. The rule applies nothing, and reports nothing, when the record doesn't state it. The field is one
+  that a publication declares, as for the bare path, and `field` with `choice` is refused without `ifStated`. On the wire
+  the source has `ifStated: true`. Add a rule of its own for each record that decides the value in another way.
 - `{ literal: ... }`: only an escape, for a payload that is itself a map whose keys are all `type` or a
   source key. A map that merely has a `type` key (`numeric: {amount: 1, type: item}`) is written bare.
 - `{ type: core/skill, … }`: names the input's value type where it isn't the one the descriptor declares.
