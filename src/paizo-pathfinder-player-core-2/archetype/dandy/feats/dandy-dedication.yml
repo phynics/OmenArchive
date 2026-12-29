@@ -16,13 +16,35 @@ description: You are a consummate student of dignity, etiquette, and fashion. Yo
 mechanicsScope: builder
 foundryID: 4M5zIlJ8EvjQDtg9
 rules:
-- key: deception-expert
+- key: deception-trained
+  asked: on-gain
   effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: deception, rank: trained}}
+  inputs:
+    skill: deception
+    rank: trained
+- key: deception-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: deception, rank: trained}
   inputs:
     skill: deception
     rank: expert
-- key: society-expert
+- key: society-trained
+  asked: on-gain
   effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: society, rank: trained}}
+  inputs:
+    skill: society
+    rank: trained
+- key: society-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: trained}
   inputs:
     skill: society
     rank: expert

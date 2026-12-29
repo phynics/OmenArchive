@@ -18,8 +18,19 @@ description: You have studied languages and their development. You become traine
 mechanicsScope: builder
 foundryID: u6SDVWbzHnBBPNMo
 rules:
-- key: society-expert
+- key: society-trained
+  asked: on-gain
   effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: society, rank: trained}}
+  inputs:
+    skill: society
+    rank: trained
+- key: society-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: trained}
   inputs:
     skill: society
     rank: expert

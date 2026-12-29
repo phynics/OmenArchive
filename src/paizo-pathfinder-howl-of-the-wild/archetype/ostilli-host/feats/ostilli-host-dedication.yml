@@ -31,10 +31,7 @@ description: '**Access** surki ancestry
   Your ostilli is constantly siphoning ambient magic from the surroundings, granting
   you the [Repel Ambient Magic](omen://action/repel-ambient-magic) and [Spit Ambient
   Magic](omen://action/spit-ambient-magic) actions.'
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Expert in Ostilli Lore, if you were already trained in it, is not
-  applied.
+mechanicsScope: builder
 foundryID: RxDq7SB7a97EMJbW
 rules:
 - key: repel-ambient-magic-action
@@ -46,7 +43,19 @@ rules:
   inputs:
     action: '@action.spit-ambient-magic'
 - key: ostilli-lore-trained
+  asked: on-gain
   effect: core/add-skill-increase@3
+  prerequisites:
+  - not:
+      hasSkillProficiency: {skill: {lore: ostilli}, rank: trained}
   inputs:
     skill: {lore: ostilli}
     rank: trained
+- key: ostilli-lore-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: {lore: ostilli}, rank: trained}
+  inputs:
+    skill: {lore: ostilli}
+    rank: expert
