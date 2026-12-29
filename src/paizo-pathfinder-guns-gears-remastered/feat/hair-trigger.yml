@@ -7,9 +7,12 @@ traits:
 - gunslinger
 prerequisites:
 - text: initial deed that allows you to Interact to draw a weapon
-  unsupported: Unsupported prerequisite for source aviDW7htxA77iarV "initial deed
-    that allows you to Interact to draw a weapon".
-  diagnostic: true
+  anyOf:
+  - has: '@action.energy-shot'
+  - has: '@action.into-the-fray'
+  - has: '@action.living-fortification'
+  - has: '@action.one-shot-one-kill'
+  - has: '@action.ten-paces'
 description: No one can react faster than you can pull your trigger. When using your
   initial deed, instead of Interacting to draw a weapon, you can Strike with a firearm
   or crossbow you're already wielding. If this Strike hits, the target is also [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
