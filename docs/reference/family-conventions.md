@@ -313,7 +313,23 @@ description: |
   You move faster on foot. You gain a +5-foot status bonus to your Speed.
 ```
 
-Feats can include `prerequisites`, `relatedArchetype`, `specialText`, and `action`.
+Feats can include `prerequisites`, `relatedArchetype`, `specialText`, `repeatPolicy`, and `action`.
+
+`repeatPolicy` marks a feat that can be taken more than once. `maxCount` is the number of copies, and `{}` is no limit.
+`instanceLevelGates` gives the level from which a further copy is open, as in Major Lesson:
+
+<!-- docs-check: not a whole example — one field on its own -->
+```yaml
+repeatPolicy:
+  maxCount: 3
+  instanceLevelGates:
+  - instanceNumber: 2
+    minimumLevel: 14
+  - instanceNumber: 3
+    minimumLevel: 18
+```
+
+A feat that can be taken only at 1st level has the prerequisite `{text: 1st level only, when: (lte $.level 1)}`.
 
 ---
 
