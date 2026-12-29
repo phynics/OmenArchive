@@ -1,0 +1,36 @@
+---
+name: hidden intentions
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Twilight Talon Dedication
+  has: '@archetype.twilight-talon.feats.twilight-talon-dedication'
+- text: master in Deception
+  hasSkillProficiency: {skill: deception, rank: master}
+description: You layer meanings in your words, and only those you've taken into your
+  confidence can divine your true plans. You gain the [Doublespeak](omen://feat/doublespeak?source=paizo-pathfinder-player-core-2)
+  and [Slippery Secrets](omen://feat/slippery-secrets?source=paizo-pathfinder-player-core)
+  skill feats. On the first round of combat, if you roll Deception for initiative,
+  creatures that haven't acted are [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  to you.
+mechanicsScope: builder
+foundryID: qJ4UbBYajh62SWDE
+rules:
+- key: doublespeak-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.doublespeak?source=paizo-pathfinder-player-core-2'
+- key: slippery-secrets-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.slippery-secrets?source=paizo-pathfinder-player-core'
+- key: deceptive-initiative-off-guard
+  effect: core/add-note
+  inputs:
+    target: initiative
+    when: when you roll Deception for initiative
+    text: During the first round of combat, creatures that have not acted are off-guard
+      to you.

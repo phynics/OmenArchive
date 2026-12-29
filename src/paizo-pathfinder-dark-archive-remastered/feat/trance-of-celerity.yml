@@ -1,0 +1,56 @@
+---
+name: trance of celerity
+level: 1
+rarity: common
+type: class
+traits:
+- cursebound
+- divine
+- oracle
+action:
+  count: one_action
+description: 'Your feet move faster, almost out of your conscious control. You gain
+  a +5-foot status bonus to your Speeds for 1 minute.
+
+  If you become [Cursebound 2](omen://condition/cursebound?source=paizo-pathfinder-player-core-2)
+  at any point during this duration, the bonus increases to a +10-foot status bonus.
+  If you become [Cursebound 3](omen://condition/cursebound?source=paizo-pathfinder-player-core-2)
+  at any point during this duration, this bonus increases to +15-foot status bonus
+  instead. Finally, if you become [Cursebound 4](omen://condition/cursebound?source=paizo-pathfinder-player-core-2)
+  at any point during this duration, this bonus increases to a +20-foot status bonus.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus to your Speeds other than your land Speed is not applied.
+foundryID: KANcYBVhzcpSat9s
+rules:
+- key: speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: status
+    when: for 1 minute after using Trance of Celerity
+- key: speed-status-bonus-cursebound-2
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: status
+    when: for 1 minute after using Trance of Celerity, if you become Cursebound 2
+      during this duration
+- key: speed-status-bonus-cursebound-3
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 15
+    type: status
+    when: for 1 minute after using Trance of Celerity, if you become Cursebound 3
+      during this duration
+- key: speed-status-bonus-cursebound-4
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 20
+    type: status
+    when: for 1 minute after using Trance of Celerity, if you become Cursebound 4
+      during this duration

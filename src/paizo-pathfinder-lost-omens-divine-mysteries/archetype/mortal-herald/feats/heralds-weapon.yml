@@ -1,0 +1,35 @@
+---
+name: herald's weapon
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Mortal Herald Dedication
+  has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
+action:
+  count: one_action
+  frequency: once per hour
+description: Your weapon becomes a wrathful instrument of your deity's power. Choose
+  a weapon you are currently wielding or an unarmed attack, which is wreathed in pure
+  spiritual energy for 1 minute. For the duration, the chosen weapon and unarmed attack
+  deals spirit damage instead of its regular damage. In addition, the chosen weapon
+  or unarmed attack gains the sanctified trait and deals an additional 2d4 spirit
+  damage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 5ELeiNtEDgXfBcwt
+rules:
+- key: strike-note-heralds-weapon
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: For 1 minute, the chosen weapon or unarmed attack deals spirit damage instead
+      of its regular damage, gains the sanctified trait, and deals an additional 2d4
+      spirit damage.
+    when: for 1 minute after using Herald's Weapon on the chosen weapon or unarmed
+      attack

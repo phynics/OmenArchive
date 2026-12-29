@@ -1,0 +1,46 @@
+---
+name: convocation of earth and moon
+level: 17
+rarity: common
+type: ancestry
+traits:
+- concentrate
+- occult
+- polymorph
+- sarangay
+action:
+  count: one_action
+  frequency: once per day
+description: 'You call upon Mother Earth and Father Moon to fill you with light. A
+  cocoon of moonlight momentarily envelops you, and you emerge in a towering form
+  made of swirling energy, tattooed in stardust and clad in regalia of silver and
+  mother of pearl. When you use this ability, you gain the benefits of both the 4th-rank
+  [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core) and [Fly](omen://spell/fly?source=paizo-pathfinder-player-core)
+  spells. This form lasts for 5 minutes or until you use this action again to return
+  to your normal form.
+
+  If you have your head gem, it radiates an aura of moonlight, causing creatures that
+  start their turn adjacent to you to become [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  until the beginning of their turn unless they succeed at a Will save against your
+  class DC or spell DC, whichever is higher.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Enlarge's size increase, extra reach, and clumsy 1 are not applied,
+  and the head gem's moonlight aura is in its text.
+foundryID: Jfq7VKkSc6TY7MEl
+rules:
+- key: convocation-fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: (max 20 $.speed.land)
+    when: while in the form from Convocation of Earth and Moon, for 5 minutes or until
+      you use this action again
+- key: convocation-melee-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 4
+    type: status
+    when: while in the form from Convocation of Earth and Moon, for 5 minutes or until
+      you use this action again

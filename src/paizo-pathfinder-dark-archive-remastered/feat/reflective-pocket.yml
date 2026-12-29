@@ -1,0 +1,30 @@
+---
+name: reflective pocket
+level: 5
+rarity: common
+type: ancestry
+traits:
+- extradimensional
+- reflection
+prerequisites:
+- text: Mirror-Risen
+  has: '@feat.mirror-risen'
+description: You've formed a connection with a small hand mirror, allowing you to
+  use it as an extradimensional storage space. You can store one item of light Bulk
+  in your mirror at a time. Storing or retrieving an item requires an Interact action
+  and any creature can do so. While an item is stored within the mirror, the mirror
+  reflects the item's image. You gain a +2 circumstance bonus to Stealth checks to
+  [Conceal the Object](omen://action/conceal-an-object?source=paizo-pathfinder-player-core)
+  unless someone checks the mirror's reflection.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Storing an item in the mirror is not applied.
+foundryID: EIbppwlEu11ltC7n
+rules:
+- key: stealth-circumstance-bonus-conceal
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: to Conceal the Object unless someone checks the mirror's reflection

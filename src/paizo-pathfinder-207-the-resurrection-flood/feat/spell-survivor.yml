@@ -1,0 +1,28 @@
+---
+name: spell survivor
+level: 5
+rarity: uncommon
+type: ancestry
+traits:
+- orc
+prerequisites:
+- text: Orc Superstition
+  has: '@feat.orc-superstition?source=paizo-pathfinder-player-core'
+description: Once you've resisted an opponent's magic, anything else they throw your
+  way becomes less effective. When you attempt a saving throw against a spell using
+  [Orc Superstition](omen://feat/orc-superstition?source=paizo-pathfinder-player-core)
+  or [Pervasive Superstition](omen://feat/pervasive-superstition?source=paizo-pathfinder-player-core)
+  and critically succeed, you gain resistance 1 to all damage dealt by that triggering
+  spell's caster until the end of their next turn. At 9th level and every 4 levels
+  thereafter, the resistance increases by 1.
+mechanicsScope: builder
+foundryID: QkDZ96UR3PzW8FDB
+rules:
+- key: resistance-all-damage-after-critical-success
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add 1 (floor (divide (subtract $.level 5) 4)))
+    when: when you critically succeed at a saving throw against a spell using Orc
+      Superstition or Pervasive Superstition, against damage dealt by that spell's
+      caster until the end of their next turn

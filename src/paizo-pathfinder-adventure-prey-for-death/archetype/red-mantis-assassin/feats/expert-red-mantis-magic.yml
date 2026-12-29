@@ -1,0 +1,42 @@
+---
+name: expert red mantis magic
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Red Mantis Magic
+  has: '@archetype.red-mantis-assassin.feats.basic-red-mantis-magic'
+- text: master in Religion
+  hasSkillProficiency: {skill: religion, rank: master}
+description: You gain the expert spellcasting benefits.
+mechanicsScope: builder
+foundryID: bzKBUK6CH8tuLCfo
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 12
+  inputs:
+    rank: expert
+- key: slot-12-4
+  effect: spellcasting/grant-slot
+  level: 12
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 4
+    count: 1
+- key: slot-14-5
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 5
+    count: 1
+- key: slot-16-6
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 6
+    count: 1

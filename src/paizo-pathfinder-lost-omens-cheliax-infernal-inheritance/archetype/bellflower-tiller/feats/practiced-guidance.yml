@@ -1,0 +1,32 @@
+---
+name: practiced guidance
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Bellflower Tiller Dedication
+  has: '@archetype.bellflower-tiller.feats.bellflower-tiller-dedication'
+description: Traveling to safety can be harrowing, but you are practiced at helping
+  others along that path. When you roll a success to Aid a member of your crop, you
+  get a critical success instead. When you roll a critical success, you gain a +1
+  circumstance bonus to one attack roll, Perception check, saving throw, or skill
+  check you attempt before the end of your next turn.
+mechanicsScope: mixed
+foundryID: 0Bu48kn3Deq9gHQE
+rules:
+- key: aid-critical-success-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, perception, saving-throws, skills]
+    amount: 1
+    type: circumstance
+    when: to one roll before the end of your next turn, after you roll a critical
+      success to Aid a member of your crop
+- key: aid-success-note
+  effect: core/add-note
+  inputs:
+    target: [skills, attack-rolls, perception]
+    text: When you roll a success, you get a critical success instead.
+    when: to Aid a member of your crop

@@ -1,0 +1,34 @@
+---
+name: sociable vow
+level: 4
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication'
+- text: expert in Diplomacy
+  hasSkillProficiency: {skill: diplomacy, rank: expert}
+description: You can leverage your vow in more social interactions. The circumstance
+  bonus from your Binding Vow also applies to attempts to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core),
+  [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core),
+  or [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core) you
+  make directly in service of fulfilling the vow.
+mechanicsScope: mixed
+foundryID: NADqgn78Rvl7TUG8
+rules:
+- key: binding-vow-diplomacy-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: Add your Binding Vow circumstance bonus.
+    when: to Gather Information or Make an Impression directly in service of your
+      vow
+- key: binding-vow-intimidation-note
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: Add your Binding Vow circumstance bonus.
+    when: to Demoralize directly in service of your vow

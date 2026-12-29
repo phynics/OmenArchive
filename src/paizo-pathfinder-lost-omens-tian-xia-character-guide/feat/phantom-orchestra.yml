@@ -1,0 +1,35 @@
+---
+name: phantom orchestra
+level: 9
+rarity: common
+type: ancestry
+traits:
+- tanuki
+description: An easy way to trick others is to throw your voice into a nearby forest
+  or thicket to make strange noises. You can cast 2nd-rank [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
+  as an innate primal spell once per day. You can also cast the [Figment](omen://spell/figment?source=paizo-pathfinder-player-core)
+  cantrip as a primal innate spell at will, heightened to a spell rank equal to half
+  your level rounded up.
+mechanicsScope: builder
+foundryID: 18B3fL77WgEY25M1
+rules:
+- key: ventriloquism-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: phantom-orchestra
+    sourceName: Phantom Orchestra
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: figment-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: phantom-orchestra
+    sourceName: Phantom Orchestra
+    spell: '@spell.figment?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

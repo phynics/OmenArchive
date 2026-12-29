@@ -1,0 +1,70 @@
+---
+name: adept storyteller
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magaambyan attendant
+prerequisites:
+- text: Uzunjati Storytelling
+  unsupported: Unsupported prerequisite for source Lj39KxIDs7irpOHs "Uzunjati Storytelling".
+  diagnostic: true
+- text: master in a Recall Knowledge skill
+  unsupported: Unsupported prerequisite for source Lj39KxIDs7irpOHs "master in a Recall
+    Knowledge skill".
+  diagnostic: true
+description: Your ability to tell stories rivals those of the finest bards. You can
+  use your proficiency rank in any skill that can be used to Recall Knowledge to meet
+  the requirements of skill feats that require a particular rank in Performance. You
+  gain two Performance skill feats of 7th level or lower that you meet the prerequisites
+  for.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Using your rank in a Recall Knowledge skill to meet a skill feat's
+  Performance requirement is not applied.
+foundryID: Lj39KxIDs7irpOHs
+rules:
+- key: performance-skill-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.adept-storyteller.performance-skills
+    valueType: core/skill
+- key: performance-skill
+  effect: core/add-to-list
+  inputs:
+    list: $.feats.adept-storyteller.performance-skills
+    value: {type: core/skill, literal: performance}
+- key: choice-performance-feat
+  choice:
+    name: $.feats.adept-storyteller.feat-one
+    label: Performance Skill Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: 7}
+        - {prerequisiteSkill: {in: $.feats.adept-storyteller.performance-skills}}
+- key: add-performance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.adept-storyteller.feat-one}
+- key: choice-other-performance-feat
+  choice:
+    name: $.feats.adept-storyteller.feat-two
+    label: Performance Skill Feat
+    distinct: $.feats.adept-storyteller.feat-one
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {trait: skill}
+        - {maxLevel: 7}
+        - {prerequisiteSkill: {in: $.feats.adept-storyteller.performance-skills}}
+- key: add-other-performance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.adept-storyteller.feat-two}

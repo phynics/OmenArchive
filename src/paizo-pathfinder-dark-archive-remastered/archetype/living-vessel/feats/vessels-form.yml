@@ -1,0 +1,86 @@
+---
+name: vessel's form
+level: 16
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- polymorph
+prerequisites:
+- text: Living Vessel Dedication
+  has: '@archetype.living-vessel.feats.living-vessel-dedication'
+action:
+  count: two_actions
+  frequency: once per day
+description: "You symbiotically combine your form with that of the entity within you,
+  taking a powerful hybrid form to temporarily boost your abilities in combat while
+  maintaining control. For 1 minute, you gain the following effects.\n\t•\tIf you
+  were Medium or smaller, you become Large, and your reach increases to 10 feet.\n\t•\tYou
+  gain a +2 status bonus to attack and damage rolls and a +1 status bonus on saving
+  throws against spells. If you use [Entity's Resurgence](omen://action/entitys-resurgence),
+  the status bonuses to attack and damage rolls increase to +3 during the time that
+  the two effects overlap.\n\t•\tIf you have the [Entity's Strike](omen://archetype/living-vessel/feats/entitys-strike)
+  feat, the unarmed attack you gained from that feat increases its damage die from
+  1d6 to 1d8.\n\t•\tYou gain 40 temporary Hit Points.\n\t•\tYou gain a fly Speed equal
+  to your Speed."
+specialText: This action has the tradition trait appropriate to your entity, typically
+  divine for a demon, occult for an aberration or outer entity, or primal for a fey.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Your size becoming Large, the 10-foot reach and the 40 temporary
+  Hit Points are not applied.
+foundryID: JezNf3xbCi8h2qKe
+rules:
+- key: attack-rolls-status-bonus-vessels-form
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: status
+    when: for 1 minute after using Vessel's Form
+- key: damage-rolls-status-bonus-vessels-form
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 2
+    type: status
+    when: for 1 minute after using Vessel's Form
+- key: attack-rolls-status-bonus-vessels-form-resurgence
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 3
+    type: status
+    when: for 1 minute after using Vessel's Form, while also under Entity's Resurgence
+- key: damage-rolls-status-bonus-vessels-form-resurgence
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 3
+    type: status
+    when: for 1 minute after using Vessel's Form, while also under Entity's Resurgence
+- key: saving-throws-status-bonus-against-spells-vessels-form
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: for 1 minute after using Vessel's Form, against spells
+- key: fly-speed-vessels-form
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+    when: for 1 minute after using Vessel's Form
+- key: entitys-strike-die-vessels-form
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@archetype.living-vessel.feats.entitys-strike'
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        from: {type: core/feat-id, value: '@archetype.living-vessel.feats.entitys-strike'}
+        when: {type: core/string, value: for 1 minute after using Vessel's Form}

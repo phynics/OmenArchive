@@ -1,0 +1,29 @@
+---
+name: aurochs-headed
+level: 3
+rarity: uncommon
+type: skill
+traits:
+- skill
+prerequisites:
+- text: trained in Diplomacy or Intimidation
+  anyOf:
+  - hasSkillProficiency: {skill: diplomacy, rank: trained}
+  - hasSkillProficiency: {skill: intimidation, rank: trained}
+description: Your words and body language can subconsciously unsettle orcs, giving
+  you an advantage when convincing them to see things your way. Many with this feat
+  use it to travel freely between holds, warning all but the toughest orcs to waylay
+  weaker prey. You gain a +1 circumstance bonus to skill checks to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  or [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core) creatures
+  with the orc trait. Enemy orcs who can see you at the start of combat take a –1
+  penalty to initiative rolls.
+mechanicsScope: mixed
+foundryID: nTHhkHfAItjrO9d9
+rules:
+- key: diplomacy-and-intimidation-circumstance-bonus-make
+  effect: core/add-modifier@2
+  inputs:
+    target: [diplomacy, intimidation]
+    amount: 1
+    type: circumstance
+    when: to Make an Impression on or Coerce an orc

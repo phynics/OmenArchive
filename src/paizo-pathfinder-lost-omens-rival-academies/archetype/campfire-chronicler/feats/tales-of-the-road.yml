@@ -1,0 +1,29 @@
+---
+name: tales of the road
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Campfire Chronicler Dedication
+  has: '@archetype.campfire-chronicler.feats.campfire-chronicler-dedication'
+description: The blessings of Isthralei connect you to the thrum of the stories that
+  underlie all settlements. When attempting a check to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about a city you have visited, you gain a +2 circumstance bonus and can use an associated
+  Lore skill \(such as Nerosyan Lore\) with your level as your proficiency bonus even
+  if you're untrained.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Using an associated Lore skill with your level as your proficiency
+  bonus is in its text.
+foundryID: N43qnnWMy2H6lsrm
+rules:
+- key: skills-circumstance-bonus-recall-knowledge-city
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Recall Knowledge about a city you have visited

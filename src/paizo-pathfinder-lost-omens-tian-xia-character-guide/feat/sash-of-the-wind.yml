@@ -1,0 +1,30 @@
+---
+name: sash of the wind
+level: 9
+rarity: uncommon
+type: ancestry
+traits:
+- leshy
+description: '**Access** Tian Xia origin
+
+  At your request, the nature spirits of the air and wind spin themselves into an
+  iridescent sash loosely draped around your shoulders that buoys you through the
+  sky. You can cast [Fly](omen://spell/fly?source=paizo-pathfinder-player-core) on
+  yourself as a 4th-rank innate primal spell once per day. If the sash created by
+  this feat is removed, the spell immediately ends.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that you can cast it only on yourself, and that
+  the spell ends if the sash is removed, are not applied.
+foundryID: e8DABlCNZ0h0i9OA
+rules:
+- key: fly-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sash-of-the-wind
+    sourceName: Sash of the Wind
+    spell: '@spell.fly?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

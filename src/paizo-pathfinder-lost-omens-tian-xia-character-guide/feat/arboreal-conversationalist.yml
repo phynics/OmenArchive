@@ -1,0 +1,31 @@
+---
+name: arboreal conversationalist
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- gnome
+prerequisites:
+- text: kijimuna gnome heritage or at least one primal innate spell from a gnome heritage
+    or feat
+  unsupported: Unsupported prerequisite for source AO45is6WXyK9XzMl "kijimuna gnome
+    heritage or at least one primal innate spell from a gnome heritage or feat".
+  diagnostic: true
+description: '**Access** kijimuna gnome heritage or Tian Xia origin
+
+  With your close connection to primal energies and the First World, you can communicate
+  with trees. You can cast [Speak with Plants](omen://spell/speak-with-plants?source=paizo-pathfinder-player-core)
+  as a 4th-rank innate primal spell twice per day.'
+mechanicsScope: builder
+foundryID: AO45is6WXyK9XzMl
+rules:
+- key: speak-with-plants-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: arboreal-conversationalist
+    sourceName: Arboreal Conversationalist
+    spell: '@spell.speak-with-plants?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 2}

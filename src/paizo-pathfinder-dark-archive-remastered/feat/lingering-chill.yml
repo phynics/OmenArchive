@@ -1,0 +1,41 @@
+---
+name: lingering chill
+level: 4
+rarity: rare
+type: class
+traits:
+- aftermath
+- cold
+- primal
+prerequisites:
+- text: You've been brought to 0 Hit Points by an enemy that has the cold trait or
+    an enemy's ability that has the cold trait.
+  unsupported: Unsupported prerequisite for source douVMHDuQQv8U8aq "You've been brought
+    to 0 Hit Points by an enemy that has the cold trait or an enemy's ability that
+    has the cold trait.".
+  diagnostic: true
+description: The chill of ice entered your veins and never left, adjusting the internal
+  temperature of your body. Your breath comes out in puffs, and your skin is as cold
+  and smooth as the ice in your veins. You can cast [Frostbite](omen://spell/frostbite?source=paizo-pathfinder-player-core)
+  as a primal innate cantrip. You gain resistance to cold damage equal to half your
+  level, and you're protected from severe cold temperatures.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The protection from severe cold temperatures is not applied.
+foundryID: douVMHDuQQv8U8aq
+rules:
+- key: resistance-cold
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: (floor (divide $.level 2))
+- key: frostbite-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: lingering-chill
+    sourceName: Lingering Chill
+    spell: '@spell.frostbite?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

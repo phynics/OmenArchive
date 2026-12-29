@@ -1,0 +1,26 @@
+---
+name: iivlar's boundary break
+level: 13
+rarity: common
+type: ancestry
+traits:
+- jotunborn
+description: You can bend the boundary between planes with the natural skill of an
+  iivlar. You can cast [Flicker](omen://spell/flicker?source=paizo-pathfinder-player-core)
+  as a 4th-rank occult innate spell once per day. When you Sustain the spell, increase
+  the distance you teleport to 15 feet.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The longer 15-foot teleport when you Sustain Flicker is not applied.
+foundryID: mBYXOPc37AawNza6
+rules:
+- key: flicker-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: iivlars-boundary-break
+    sourceName: Iivlar's Boundary Break
+    spell: '@spell.flicker?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

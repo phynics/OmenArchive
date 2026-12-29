@@ -1,0 +1,30 @@
+---
+name: manifold conduit
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Rivethun Emissary Dedication
+  has: '@archetype.rivethun-emissary.feats.rivethun-emissary-dedication'
+action:
+  count: one_action
+description: You can manifest multiple spirits at once in a cyclone around you. You
+  gain the [Entreat the Many](omen://spell/entreat-the-many) focus spell.
+mechanicsScope: builder
+foundryID: 2e2Rv6SN3D2nX5M2
+rules:
+- key: rivethun-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: rivethun-emissary-focus-spells
+    sourceName: Rivethun Emissary Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: entreat-the-many-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: rivethun-emissary-focus-spells
+    spell: '@spell.entreat-the-many'

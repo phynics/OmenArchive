@@ -1,0 +1,30 @@
+---
+name: water to water
+level: 13
+rarity: common
+type: ancestry
+traits:
+- samsaran
+description: You allow your body to collapse into water, then reconstitute your corporeal
+  form elsewhere. You can cast [Translocate](omen://spell/translocate?source=paizo-pathfinder-player-core)
+  as an occult innate spell twice per day; the spell additionally gains the water
+  trait. If you Cast this Spell while standing in a body of water of at least ankle
+  depth, you don't need to perform any incantations or gestures to Cast the Spell
+  \(typically preventing reactions, such as Reactive Strike\), and the spell gains
+  the subtle trait as you simply fall into the water without so much as a splash.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The spell's added water trait and its subtle casting while standing
+  in water are not applied yet.
+foundryID: yWt2Em1Cz7mgDS1R
+rules:
+- key: translocate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: water-to-water
+    sourceName: Water to Water
+    spell: '@spell.translocate?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 2}

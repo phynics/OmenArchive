@@ -1,0 +1,69 @@
+---
+name: sister of the golden erinys dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+description: '**Access** You''re from Isger or a member of the Sisterhood of the Golden
+  Erinys.
+
+  The fighting style of the Sisterhood of the Golden Erinys is rooted in their understanding
+  of devils. You gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Devil Lore. When you choose this feat, you can choose to become
+  sanctified as unholy.
+
+  You gain access to the asp coil. You have familiarity with the Asp Coil and [Scourge](omen://item/scourge?source=paizo-pathfinder-battlecry),
+  treating them as simple weapons for the purposes of proficiency. If you''re unholy,
+  your Strikes using those weapons and your unarmed Strikes gain the unholy trait.'
+specialText: If you have the [Monastic Weaponry](omen://feat/monastic-weaponry?source=paizo-pathfinder-player-core-2)
+  feat, the asp coil gains the monk trait for you.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The asp coil is a weapon the archive doesn't hold, so its familiarity
+  and its traits are not applied.
+foundryID: UChWjUmCHLTny5QA
+rules:
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: devil}
+- key: choice-sister-sanctification
+  choice:
+    name: $.feats.sister-of-the-golden-erinys-dedication.sanctification
+    label: Sanctification
+    type: core/string
+    cases:
+    - key: unholy
+      value: unholy
+      effects:
+      - key: add-unholy-trait
+        effect: core/add-trait
+        inputs:
+          trait: unholy
+      - key: scourge-unholy
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.changes
+          value:
+            entry:
+              addTraits: {type: core/trait-list, value: [unholy]}
+              weapon: {type: core/weapon-reference, value: '@item.scourge?source=paizo-pathfinder-battlecry'}
+      - key: unarmed-unholy
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.changes
+          value:
+            entry:
+              addTraits: {type: core/trait-list, value: [unholy]}
+              weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+                  weaponKind: unarmed}}
+    - {value: none}
+- key: scourge-familiarity
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: scourge}}
+    familiar: true

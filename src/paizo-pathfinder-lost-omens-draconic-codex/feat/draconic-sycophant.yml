@@ -1,0 +1,50 @@
+---
+name: draconic sycophant
+level: 1
+rarity: common
+type: ancestry
+traits:
+- kobold
+description: You possess features that dragons find particularly cute or charming,
+  making it easier to endear yourself to them, or at least cause them to momentarily
+  forgive your insolence. You gain a +2 circumstance bonus to Perception checks and
+  saving throws against dragons. In addition, whenever you meet a creature with the
+  dragon trait in a social situation, you can attempt a Diplomacy check to [Make An
+  Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on that creature immediately, rather than after conversing for 1 minute; you take
+  a –5 circumstance penalty to this check. If you fail, you can choose to engage in
+  1 minute of conversation and then attempt a new check rather than accept the failure
+  or critical failure result.
+mechanicsScope: mixed
+foundryID: HauCZuLvIthFe2we
+rules:
+- key: perception-circumstance-bonus-against-dragon
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: against a dragon
+- key: saving-throws-circumstance-bonus-against-dragon
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a dragon
+- key: diplomacy-circumstance-penalty-immediate-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: -5
+    type: circumstance
+    when: to Make an Impression immediately on a creature with the dragon trait in
+      a social situation
+- key: immediate-impression-retry
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    when: when you fail the immediate check to Make an Impression on a creature with
+      the dragon trait in a social situation
+    text: On a failure or critical failure, you can spend 1 minute conversing and
+      attempt a new check in place of that result.

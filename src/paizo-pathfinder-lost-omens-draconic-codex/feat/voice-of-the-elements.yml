@@ -1,0 +1,24 @@
+---
+name: voice of the elements
+level: 5
+rarity: common
+type: ancestry
+traits:
+- dragonblood
+prerequisites:
+- text: Primal Dragonblood
+  has: '@feat.primal-dragonblood?source=paizo-pathfinder-player-core-2'
+description: You inherit a primal dragon's bond to base elements. You gain a +1 circumstance
+  bonus to Diplomacy checks to [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on creatures with the elemental trait. You can also ask questions of, receive answers
+  from, and use the Diplomacy skill with elementals that don't speak any language.
+mechanicsScope: mixed
+foundryID: 2m94GSxJIkQZ5Xnt
+rules:
+- key: diplomacy-circumstance-bonus-make-impression
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: to Make an Impression on an elemental

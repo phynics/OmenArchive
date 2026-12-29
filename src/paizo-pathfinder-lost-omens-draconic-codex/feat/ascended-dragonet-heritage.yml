@@ -1,0 +1,30 @@
+---
+name: ascended dragonet heritage
+level: 5
+rarity: common
+type: ancestry
+traits:
+- dragonet
+prerequisites:
+- text: You have a versatile heritage
+  unsupported: Unsupported prerequisite for source glu6XiN7A3C5jMA9 "You have a versatile
+    heritage".
+  diagnostic: true
+description: You've awoken the power of your draconic heritage. You gain all the mechanical
+  benefits of the dragonet heritage you selected at first level, allowing you to take
+  feats and gain any benefits that require a specific dragonet heritage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That it must be the heritage you chose at 1st level is not checked.
+foundryID: glu6XiN7A3C5jMA9
+rules:
+- key: choice-feats-ascended-dragonet-heritage-heritage
+  choice:
+    name: $.feats.ascended-dragonet-heritage.heritage
+    label: Dragonet Heritage
+    type: core/heritage-id
+    records: {filter: {pathPrefix: '@ancestry.dragonet.heritages'}}
+- key: grant-heritage
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.ascended-dragonet-heritage.heritage}

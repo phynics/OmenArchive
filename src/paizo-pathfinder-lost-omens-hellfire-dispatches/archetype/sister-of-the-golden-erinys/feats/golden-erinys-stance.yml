@@ -1,0 +1,49 @@
+---
+name: golden erinys stance
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- stance
+prerequisites:
+- text: Sister of the Golden Erinys Dedication
+  has: '@archetype.sister-of-the-golden-erinys.feats.sister-of-the-golden-erinys-dedication'
+action:
+  count: one_action
+description: 'Whether you''re a keen student of vengeance or you picked up techniques
+  after being a common target for the sisters'' punishment, you''ve learned to dig
+  painfully into your opponent''s flesh. In this stance, you can make fury''s fang
+  unarmed attacks. These deal 1d6 piercing damage; are in the brawling group; and
+  have the agile, backstabber, finesse, forceful, nonlethal, and unarmed traits.
+
+  While in the stance, if you critically hit with a melee Strike that deals piercing
+  damage, the target is [Sickened 1](omen://condition/sickened?source=paizo-pathfinder-player-core)
+  \(with a DC to remove equal to your class DC\); this is in addition to any critical
+  specialization effect you might gain from the attack.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: BE5YNJooh0jfVVfM
+rules:
+- key: unarmed-attack-furys-fang
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: fury's fang}
+        traits: {type: core/trait-list, value: [agile, backstabber, finesse, forceful,
+            nonlethal, unarmed]}
+        when: {type: core/string, value: while in Golden Erinys Stance}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: When you critically hit, the target is sickened 1, with a DC to remove it
+      equal to your class DC.
+    when: with a melee Strike that deals piercing damage while in Golden Erinys Stance

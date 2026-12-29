@@ -1,0 +1,34 @@
+---
+name: flames of vision
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- goblin
+description: '**Access** dokkaebi goblin heritage or Tian Xia origin
+
+  Dokkaebi were among the first goblins to pioneer gazing through flames, spectral
+  or physical, to cast their senses far and wide. You can cast [Clairvoyance](omen://spell/clairvoyance?source=paizo-pathfinder-player-core)
+  as a 4th-rank innate occult spell twice per day. To see through the spell''s eye,
+  you must be staring into a source of fire.'
+specialText: If you can cast [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core),
+  including from the [Dokkaebi Fire](omen://feat/dokkaebi-fire) feat, then you can
+  cast that spell as part of casting clairvoyance. Instead of the cantrip's normal
+  effect, you conjure flames in your hand, which persist for the duration of your
+  clairvoyance spell for you to gaze through.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The requirement to stare into a source of fire and the option to
+  cast Ignition as part of Clairvoyance are not applied.
+foundryID: 3OmL54xnVTx1pW25
+rules:
+- key: clairvoyance-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: flames-of-vision
+    sourceName: Flames of Vision
+    spell: '@spell.clairvoyance?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 2}

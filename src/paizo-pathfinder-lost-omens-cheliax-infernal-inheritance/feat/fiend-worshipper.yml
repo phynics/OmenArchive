@@ -1,0 +1,34 @@
+---
+name: fiend worshipper
+level: 1
+rarity: uncommon
+type: ancestry
+traits:
+- bugbear
+prerequisites:
+- text: You have a fiendish patron deity
+  unsupported: Unsupported prerequisite for source 3tD1qyKmHH1XWK4G "You have a fiendish
+    patron deity".
+  diagnostic: true
+- text: you are not holy
+  not: {hasTrait: holy}
+description: You seek greater power through unholy communion, amplifying your sadism
+  into something supernaturally evil. You are sanctified as unholy. Your strikes against
+  frightened creatures deal 1 additional mental damage with the unholy trait.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 3tD1qyKmHH1XWK4G
+rules:
+- key: unholy-trait
+  effect: core/add-trait
+  inputs:
+    trait: unholy
+- key: strike-note-fiend-worshipper
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your Strikes against frightened creatures deal 1 additional mental damage
+      with the unholy trait.
+    when: against frightened creatures

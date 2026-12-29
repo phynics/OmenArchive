@@ -1,0 +1,93 @@
+---
+name: mortal herald dedication
+level: 12
+rarity: rare
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: worshipper of a specific deity
+  unsupported: Unsupported prerequisite for source XmvIQ4iJ2euOgLYb "worshipper of
+    a specific deity".
+  diagnostic: true
+- text: master in Religion or your deity's divine skill
+  unsupported: Unsupported prerequisite for source XmvIQ4iJ2euOgLYb "master in Religion
+    or your deity's divine skill".
+  diagnostic: true
+description: 'You become a mortal herald of your deity, gaining power in return for
+  your service. Others intuitively sense your connection with your deity, which subtly
+  influences the way they act around you. You become bound by your deity''s anathema.
+  Depending on your deity, their sanctification can make you holy or unholy. This
+  gives you the holy or unholy trait, which commits you to one side of a struggle
+  over the souls of the planes and can be referenced in other abilities. If you "can
+  be" holy or unholy according to your deity, you make that choice, and if you "must
+  be" holy or unholy you gain the trait automatically. If you gain the opposing trait
+  in some way, you lose the previous trait until you complete an [Atone](omen://spell/atone?source=paizo-pathfinder-player-core)
+  ritual.
+
+  In addition, once per day, you can cast [Heal](omen://spell/heal?source=paizo-pathfinder-player-core)
+  as a 6th-rank innate divine spell. You can only target yourself with the spell,
+  but you gain the benefits of the 2-action version when you spend 1 action to cast
+  it. In addition, if you would be reduced to 0 Hit Points but not immediately killed,
+  you can cast the spell as a free action before you become [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core).
+  This spell is automatically heightened to a rank equal to half your level.'
+specialText: If you have void healing, you instead cast [Harm](omen://spell/harm?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The self-only targeting, the 2-action benefit when spending 1 action,
+  the free-action casting when reduced to 0 Hit Points, and casting Harm instead if
+  you have void healing are not applied.
+foundryID: XmvIQ4iJ2euOgLYb
+rules:
+- key: choice-deity-name
+  choice:
+    name: $.deity.name
+    label: Deity's Name
+    type: core/string
+    freeText: true
+- key: choice-deity-sanctification
+  choice:
+    name: $.deity.sanctification
+    label: Sanctification
+    type: core/string
+    cases:
+    - key: holy
+      value: holy
+      effects:
+      - key: add-holy-trait
+        effect: core/add-trait
+        inputs:
+          trait: holy
+    - key: unholy
+      value: unholy
+      effects:
+      - key: add-unholy-trait
+        effect: core/add-trait
+        inputs:
+          trait: unholy
+    - {value: none}
+- key: choice-deity-edicts
+  choice:
+    name: $.deity.edicts
+    label: Edicts
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-anathema
+  choice:
+    name: $.deity.anathema
+    label: Anathema
+    optional: true
+    type: core/string
+    freeText: true
+- key: mortal-herald-heal-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: mortal-herald-dedication
+    sourceName: Mortal Herald Dedication
+    spell: '@spell.heal?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: (floor (divide (add $.level 1) 2))
+    castFrequency: {perDay: 1}

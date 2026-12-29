@@ -1,0 +1,26 @@
+---
+name: arise, ye worthy!
+level: 13
+rarity: common
+type: ancestry
+traits:
+- nephilim
+prerequisites:
+- text: Battleblooded
+  has: '@feat.battleblooded'
+description: A touch of valkyrie magic in your blood lets you hold back death's grasp.
+  You can cast [Breath of Life](omen://spell/breath-of-life?source=paizo-pathfinder-player-core)
+  as a divine innate spell once per day.
+mechanicsScope: builder
+foundryID: YryDlMt3zARg6j7T
+rules:
+- key: breath-of-life-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: arise-ye-worthy
+    sourceName: Arise, Ye Worthy!
+    spell: '@spell.breath-of-life?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

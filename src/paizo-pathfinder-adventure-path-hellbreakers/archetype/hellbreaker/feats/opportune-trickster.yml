@@ -1,0 +1,32 @@
+---
+name: opportune trickster
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- mental
+prerequisites:
+- text: Hellbreaker Dedication
+  has: '@archetype.hellbreaker.feats.hellbreaker-dedication'
+- text: trained in Deception
+  hasSkillProficiency: {skill: deception, rank: trained}
+action:
+  count: reaction
+  criticalFailure: You lose your balance in your attempt to assist your ally and fall
+    [Prone](omen://condition/prone?source=paizo-pathfinder-player-core).
+  criticalSuccess: The target is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+    \(including against the triggering attack\) until the end of your ally's turn.
+  requirements: You're adjacent to both your ally and the creature.
+  success: The target is off-guard against the triggering attack.
+  trigger: An adjacent ally makes a melee Strike against a creature.
+description: You aren't above using underhanded tactics to gain an advantage, easily
+  routing your opponents when they attack. Attempt a Deception check against the Perception
+  DC of the creature that's the target of the triggering attack. Regardless of the
+  result, the target is temporarily immune to your attempts to use Opportune Trickster
+  for the next 10 minutes.
+specialText: If you have the [Dirty Trick](omen://feat/dirty-trick?source=paizo-pathfinder-player-core-2)
+  skill feat, you can attempt a Thievery check instead of a Deception check; if you
+  do, this action loses the mental trait
+mechanicsScope: encounter
+foundryID: B51a2EwAD84xVX1n

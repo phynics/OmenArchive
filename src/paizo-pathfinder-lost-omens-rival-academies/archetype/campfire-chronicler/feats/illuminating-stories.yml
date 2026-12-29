@@ -1,0 +1,42 @@
+---
+name: illuminating stories
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Campfire Chronicler Dedication
+  has: '@archetype.campfire-chronicler.feats.campfire-chronicler-dedication'
+description: 'Stories serve as beacons in the night, illuminating valuable knowledge
+  even if the tale itself misses the mark. When you [Offer a Story](omen://action/offer-story)
+  about any topic, you can choose that illumination in place of the normal benefits
+  of Offer Story. You receive a +1 status bonus on checks to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  for the duration and can Recall Knowledge about the topic of the story as a free
+  action. The creature you share a story with can choose this benefit even if you
+  did not.
+
+  The bonus increases to +2 if you are a master of Religion and +3 if you are legendary.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The choice granted to the creature you share a story with is in
+  its text.
+foundryID: yRT94fGPaS1M9f9I
+rules:
+- key: skills-status-bonus-recall-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: (add 1 (gte $.skills.religion.rank master) (gte $.skills.religion.rank
+      legendary))
+    type: status
+    when: to Recall Knowledge until the end of your next turn after choosing illumination
+      with Offer a Story
+- key: skills-note-recall-knowledge-free-action
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You can Recall Knowledge about the topic of the story as a free action.
+    when: when you have chosen illumination with Offer a Story, until the end of your
+      next turn

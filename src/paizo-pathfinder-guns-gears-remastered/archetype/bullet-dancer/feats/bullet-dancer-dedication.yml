@@ -1,0 +1,64 @@
+---
+name: bullet dancer dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: expert in unarmored defense
+  hasChoice:
+    name: $.armor.unarmored.rank
+    oneOf:
+    - {type: core/int, value: 2}
+    - {type: core/int, value: 3}
+    - {type: core/int, value: 4}
+description: 'You mix guns and melee into a deadly art. You gain the Bullet Dancer
+  Stance action. You are also granted familiarity with bayonets, reinforced stocks,
+  martial firearms, and martial combination weapons; for the purposes of proficiency
+  and abilities from this archetype, you treat bayonets, reinforced stocks, martial
+  firearms, and martial combination weapons as simple weapons. You gain access to
+  uncommon combination weapons that have a firearm ranged form.
+
+  **[Bullet Dancer Stance](omen://action/bullet-dancer-stance)** [one-action] \(stance\)
+
+  **Requirements** You''re unarmored and wielding a simple firearm or simple combination
+  weapon
+
+  **Effect** You enter a specialized stance for a unique martial art centered around
+  the use of simple firearms. While in this stance, the only Strikes you can make
+  are those using bayonets, reinforced stocks, simple firearms, and simple combination
+  weapons. You can use Flurry of Blows with these weapons. You can use other monk
+  feats or monk abilities you have that normally require unarmed attacks with bayonets,
+  reinforced stocks, and the melee component of simple combination weapons, so long
+  as the feat or ability doesn''t require a single, specific Strike. You can also
+  use them with simple firearms when attacking within half the first range increment.'
+mechanicsScope: builder
+foundryID: j1hhTLOq7o80XCyV
+rules:
+- key: martial-combination-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, trait: combination}
+    familiar: true
+- key: martial-firearm-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: firearm}
+    familiar: true
+- key: bayonet
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: bayonet}}
+    familiar: true
+- key: reinforced-stock
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: reinforced
+          stock}}
+    familiar: true
+- key: bullet-dancer-stance-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.bullet-dancer-stance'

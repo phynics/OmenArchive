@@ -1,0 +1,31 @@
+---
+name: great bear
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: ursine avenger hood
+prerequisites:
+- text: Ursine Avenger Form
+  has: '@feat.ursine-avenger-form'
+action:
+  frequency: once per hour
+description: When you transform, you can take on a bear's bulk and size. You can spend
+  an additional action when using Ursine Avenger Form to gain the effects of a 1st-rank
+  [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core) spell, which
+  lasts for the spell's normal duration or until you leave your Ursine Avenger Form,
+  whichever comes first.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Enlarge's size Large, 5 more feet of reach and clumsy 1 are not
+  applied.
+foundryID: ysXXa8K9fa383HAD
+rules:
+- key: great-bear-melee-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 2
+    type: status
+    when: while in Ursine Avenger Form with the benefits of Great Bear

@@ -1,0 +1,30 @@
+---
+name: mooneater
+level: 17
+rarity: uncommon
+type: ancestry
+traits:
+- lizardfolk
+- primal
+prerequisites:
+- text: bakuwa lizardfolk heritage
+  has: '@ancestry.lizardfolk.heritages.bakuwa-lizardfolk'
+description: You call on the spirit of the dragon that devoured the moon to temporarily
+  swallow a celestial body and blind onlookers with its visage. You can cast [Eclipse
+  Burst](omen://spell/eclipse-burst?source=paizo-pathfinder-player-core) as a primal
+  innate spell once per day. When you Cast the Spell, the sun or moon appears to eclipse
+  to all creatures within 500 feet of you. For 1 round after Casting the Spell, the
+  area is reduced to dim light.
+mechanicsScope: builder
+foundryID: FKS9nLz07v9x49sE
+rules:
+- key: eclipse-burst-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: mooneater
+    sourceName: Mooneater
+    spell: '@spell.eclipse-burst?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

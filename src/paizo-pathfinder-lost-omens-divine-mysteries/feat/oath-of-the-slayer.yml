@@ -1,0 +1,34 @@
+---
+name: oath of the slayer
+level: 2
+rarity: common
+type: class
+traits:
+- champion
+- oath
+description: 'During your daily preparations, you can swear an oath to defeat, topple,
+  or destroy a certain kind of enemy during your deeds that day. Choose aberrations,
+  celestials, dragons, fiends, or undead. You can''t choose celestials if you''re
+  holy, nor can you choose fiends if you''re unholy. You gain an edict to banish or
+  slay creatures of that kind.
+
+  Your Strikes and devotion spells that deal damage do an additional 1 spirit damage
+  against a creature with the chosen trait. This damage increases to 2 at 7th level
+  and 3 at 14th level. If a creature with the chosen trait triggers your champion''s
+  reaction, this additional damage doubles until the end of your next turn.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The extra spirit damage is only a note, and the kind of enemy you
+  choose each day is not recorded.
+foundryID: vUBMjoOiZiMzdc18
+rules:
+- key: strike-note-oath-of-the-slayer
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your Strikes and devotion spells that deal damage deal an additional 1 spirit
+      damage against a creature with the trait you chose for the day. This damage
+      increases to 2 at 7th level and 3 at 14th level. If a creature with the trait
+      you chose for the day triggers your champion's reaction, this additional damage
+      doubles until the end of your next turn.
+    when: against a creature of the kind you swore your oath against

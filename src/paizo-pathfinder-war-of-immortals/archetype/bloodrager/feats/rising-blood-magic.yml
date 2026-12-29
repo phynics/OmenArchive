@@ -1,0 +1,77 @@
+---
+name: rising blood magic
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Bloodrager Dedication
+  has: '@archetype.bloodrager.feats.bloodrager-dedication'
+description: The power within your blood grows. You gain the Basic Spellcasting Feat
+  benefits. Each time you gain a spell slot of a new rank from the bloodrager archetype,
+  add a common spell of the appropriate tradition and rank to your repertoire. In
+  addition, when you Cast a Spell from your repertoire and you are at least [Drained
+  1](omen://condition/drained?source=paizo-pathfinder-player-core), increase the extra
+  damage dealt by that spell from Rage by 1.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The increase to the extra damage dealt by a spell from Rage when
+  you are at least drained 1 is left out.
+foundryID: QRqs9NIWeh0ONRSP
+rules:
+- key: slot-4-1
+  effect: spellcasting/grant-slot
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 1
+    count: 1
+- key: known-4-spell-1
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: bloodrager-archetype-spells
+    count: 1
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: bloodrager-archetype-spells}
+      - {rarity: common}
+- key: slot-6-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 2
+    count: 1
+- key: known-6-spell-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    source: bloodrager-archetype-spells
+    count: 1
+    pick: {rank: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: bloodrager-archetype-spells}
+      - {rarity: common}
+- key: slot-8-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: bloodrager-archetype-spells
+    spellRank: 3
+    count: 1
+- key: known-8-spell-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    source: bloodrager-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: bloodrager-archetype-spells}
+      - {rarity: common}

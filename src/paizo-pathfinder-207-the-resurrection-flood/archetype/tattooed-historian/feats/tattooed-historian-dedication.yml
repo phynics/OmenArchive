@@ -1,0 +1,53 @@
+---
+name: tattooed historian dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: Constitution +1
+  hasAttributeModifier: {attribute: constitution, modifier: 1}
+- text: trained in Belkzen Lore, Orc Lore, Orc Pantheon Lore, or (at the GM's discretion)
+    a related Lore skill
+  unsupported: Unsupported prerequisite for source oKjyD46NmkKx1OvO "trained in Belkzen
+    Lore, Orc Lore, Orc Pantheon Lore, or (at the GM's discretion) a related Lore
+    skill".
+  diagnostic: true
+description: 'You become trained in Diplomacy or Performance; if you are already trained
+  in both skills, you instead become trained in a skill of your choice. You gain access
+  to all uncommon magical tattoos with the orc trait.
+
+  You gain a [Storied Skin](omen://item/storied-skin) for free upon gaining this feat
+  \(or another magical tattoo of 2nd level or lower if you already have storied skin\).
+  You cannot have more than one storied skin tattoo, but the frequency of its Living
+  History ability increases by one use per minute for every three tattooed historian
+  feats you have. For every two tattooed historian feats you have, you can invest
+  one magical tattoo that does not count against the maximum number of items you can
+  have invested at one time.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Access to uncommon orc magical tattoos, another magical tattoo
+  of 2nd level or lower if you already have storied skin, the extra uses of Living
+  History, and the extra invested tattoos are not applied.
+foundryID: oKjyD46NmkKx1OvO
+rules:
+- key: choice-feats-tattooed-historian-dedication-skill
+  choice:
+    name: $.feats.tattooed-historian-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: diplomacy, value: diplomacy}
+    - {key: performance, value: performance}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.tattooed-historian-dedication.skill}
+    rank: trained
+- key: storied-skin-item
+  effect: core/add-item@3
+  inputs:
+    item: '@item.storied-skin'
+    quantity: 1

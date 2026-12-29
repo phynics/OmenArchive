@@ -1,0 +1,51 @@
+---
+name: lepidstadt surgeon dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Medicine
+  hasSkillProficiency: {skill: medicine, rank: trained}
+- text: attended the University of Lepidstadt
+  unsupported: Unsupported prerequisite for source 8KxcNpQhmUOj3vuV "attended the
+    University of Lepidstadt".
+  diagnostic: true
+description: 'Before everything else, before the blood and the monsters and the Stasian
+  technology and the horror, you are a doctor. You are, in fact, an exceptionally
+  good doctor. You become an expert in Medicine.
+
+  When you successfully [Administer First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core)
+  to stabilize a dying creature that doesn''t yet have the [Wounded](omen://condition/wounded?source=paizo-pathfinder-player-core)
+  condition, it regains 2d8 Hit Points; this healing increases by 10 when you are
+  a master of Medicine and by another 10 when you are legendary in Medicine.
+
+  When you successfully Administer First Aid to stop bleeding, the target rolls the
+  flat check \(with lowered DC for an assisted recovery\) twice and takes the better
+  result; this is a fortune effect.'
+mechanicsScope: builder
+foundryID: 8KxcNpQhmUOj3vuV
+rules:
+- key: medicine-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: medicine
+    rank: expert
+- key: medicine-note-stabilize-dying
+  effect: core/add-note
+  inputs:
+    target: medicine
+    text: When you successfully Administer First Aid to stabilize a dying creature
+      that doesn't yet have the Wounded condition, it regains 2d8 Hit Points, increased
+      by 10 if you are a master of Medicine and by another 10 if you are legendary.
+    when: to Administer First Aid to stabilize a dying creature that doesn't yet have
+      the Wounded condition
+- key: medicine-note-stop-bleeding
+  effect: core/add-note
+  inputs:
+    target: medicine
+    text: When you successfully Administer First Aid to stop bleeding, the target
+      rolls the flat check twice and takes the better result; this is a fortune effect.
+    when: to Administer First Aid to stop bleeding

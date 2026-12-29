@@ -1,0 +1,35 @@
+---
+name: siege ritualist
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: War Mage Dedication
+  has: '@archetype.war-mage.feats.war-mage-dedication'
+description: 'Sometimes, magical warfare requires the application of more complex
+  arcana. When you attempt a Warfare Lore check as one of the casters of a ritual,
+  you gain a +2 circumstance bonus to the check. You learn a siege ritual of 2nd rank
+  or lower. You must meet all prerequisites to be the primary caster of a ritual to
+  select it.
+
+  At 8th level and every 4 levels thereafter, you learn another siege ritual with
+  the same restriction and with a maximum rank of half that level.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The siege rituals you learn are not added.
+foundryID: L4PK2he79ikr4ToV
+rules:
+- key: warfare-lore-ritual-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target:
+      description:
+      - skill:
+          '_0':
+            lore:
+              '_0': warfare
+    amount: 2
+    type: circumstance
+    when: to a check you attempt as a caster in a ritual

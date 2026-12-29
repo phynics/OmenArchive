@@ -1,0 +1,74 @@
+---
+name: operatic adventurer
+level: 12
+rarity: uncommon
+type: skill
+traits:
+- archetype
+- skill
+relatedArchetype: shared archetype feats
+prerequisites:
+- text: Acrobat, Celebrity, Dandy, or Gladiator Dedication
+  anyOf:
+  - has: '@archetype.acrobat.feats.acrobat-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.celebrity.feats.celebrity-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.gladiator.feats.gladiator-dedication?source=paizo-pathfinder-player-core-2'
+description: Your training has focused you for the opera, and it certainly shows.
+  You become master in Performance, and at 15th level your skill in Performance increases
+  to Legendary. You also become expert in Theater Lore or become master in Theater
+  Lore if you were already expert. When you're on a stage, in an arena, or otherwise
+  at the focus of a crowd there to see you perform, your eagerness to begin grants
+  a +3 circumstance bonus to initiative rolls if you roll Acrobatics, Intimidation,
+  or Performance for initiative.
+mechanicsScope: builder
+foundryID: d86XC1EmGQ7erkul
+rules:
+- key: performance-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: trained
+- key: performance-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: expert
+- key: performance-master
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: master
+- key: performance-legendary
+  effect: core/add-skill-increase@3
+  level: 15
+  inputs:
+    skill: performance
+    rank: legendary
+- key: theater-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: theater}
+    rank: trained
+- key: theater-lore-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: theater}
+    rank: expert
+- key: theater-lore-master
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: {lore: theater}, rank: expert}
+  inputs:
+    skill: {lore: theater}
+    rank: master
+- key: initiative-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 3
+    type: circumstance
+    when: when you roll Acrobatics, Intimidation, or Performance for initiative on
+      a stage, in an arena, or otherwise at the focus of a crowd there to see you
+      perform

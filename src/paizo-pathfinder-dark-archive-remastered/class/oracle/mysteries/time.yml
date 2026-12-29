@@ -20,13 +20,12 @@ description: "Whether by accident, fate, or purposeful meddling, you exist sligh
   Spells**\n\t•\t**initial:** [Temporal Distortion](omen://spell/temporal-distortion)\n\t•\t**advanced:**
   [Time Skip](omen://spell/time-skip)\n\t•\t**greater:** [Manifold Lives](omen://spell/manifold-lives)\n**Related
   Domains** change, fate, nothingness, time\n**Mystery Skill** Occultism\n**Oracle
-  Feat** Trance of Celerity\n[Curse of Turbulent Moments](omen://class/oracle/curses/curse-of-turbulent-moments)"
+  Feat** [Trance of Celerity](omen://feat/trance-of-celerity)\n[Curse of Turbulent
+  Moments](omen://class/oracle/curses/curse-of-turbulent-moments)"
 facts: {advanced-revelation-spell: '@spell.time-skip', greater-revelation-spell: '@spell.manifold-lives',
   initial-revelation-spell: '@spell.temporal-distortion', mystery-curse: '@class.oracle.curses.curse-of-turbulent-moments',
   mystery-skill: occultism}
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its oracle feat, Trance of Celerity, is not in the archive yet.
 foundryID: EslxR2sbDK9XJaAl
 rules:
 - key: oracle-spellcasting-source
@@ -81,3 +80,7 @@ rules:
   inputs:
     source: oracle-spellcasting
     spells: ['@spell.time-beacon']
+- key: trance-of-celerity-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.trance-of-celerity'

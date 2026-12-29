@@ -1,0 +1,27 @@
+---
+name: home in the deep
+level: 9
+rarity: common
+type: ancestry
+traits:
+- dragonblood
+prerequisites:
+- text: Aqueous Dragonblood
+  has: '@feat.aqueous-dragonblood'
+description: You cut through the water, and dwell beneath the surface with ease. Increase
+  your swim Speed by 15 feet; you also gain the amphibious trait.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: If you had a swim Speed before Aqueous Dragonblood, the higher
+  total is not shown.
+foundryID: pYASxr38SiFDna45
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 30
+- key: amphibious-trait
+  effect: core/add-trait
+  inputs:
+    trait: amphibious

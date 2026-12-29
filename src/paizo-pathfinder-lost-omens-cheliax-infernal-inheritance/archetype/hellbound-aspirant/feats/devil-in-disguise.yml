@@ -1,0 +1,40 @@
+---
+name: devil in disguise
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbound Aspirant Dedication
+  has: '@archetype.hellbound-aspirant.feats.hellbound-aspirant-dedication'
+- text: trained in Deception
+  hasSkillProficiency: {skill: deception, rank: trained}
+description: Embracing your devilish nature, you've grown accustomed to changing your
+  appearance to deceive others. If you are [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core)
+  when you assemble a disguise to [Impersonate](omen://action/impersonate?source=paizo-pathfinder-player-core),
+  you gain a +2 circumstance bonus to your Deception checks to interact with someone
+  while disguised and to the DC for observers to detect your disguise. Additionally,
+  you can cast 3rd-rank [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  as a divine innate spell once per day.
+mechanicsScope: builder
+foundryID: oWABw81zqCAu5aDu
+rules:
+- key: deception-circumstance-bonus-devil-in-disguise
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 2
+    type: circumstance
+    when: while you are Doomed when you assemble a disguise to Impersonate, to interact
+      with someone while disguised or for observers to detect your disguise
+- key: illusory-disguise-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: devil-in-disguise
+    sourceName: Devil in Disguise
+    spell: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,58 @@
+---
+name: eagle knight dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Diplomacy and Society
+  allOf:
+  - hasSkillProficiency: {skill: diplomacy, rank: trained}
+  - hasSkillProficiency: {skill: society, rank: trained}
+description: '**Access** You''re invited by a current member of the Eagle Knights
+  or the People''s Council.
+
+  Eagle Knights are the marshals and envoys of Andoran and are committed to keeping
+  the peace. On the first round of combat, if you roll Diplomacy for initiative, creatures
+  that haven''t acted are [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  to you. You gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  skill feat for Politics Lore. If you were already trained in Politics Lore, you
+  also become trained in a Lore skill of your choice. You can use Politics Lore to
+  [Make An Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on or make a [Request](omen://action/request?source=paizo-pathfinder-player-core)
+  of government officials \(or similar figures\) or to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  about them. If you critically succeed at a check to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  with Politics Lore, you know the information without having to spend any time gathering
+  it.'
+mechanicsScope: builder
+foundryID: 2shqQYK6l3RUEqiQ
+rules:
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: politics}
+- key: diplomacy-initiative-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: On the first round of combat, if you roll Diplomacy for initiative, creatures
+      that haven't acted are off-guard to you.
+    when: when you roll Diplomacy for initiative on the first round of combat
+- key: skills-politics-lore-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You can use Politics Lore to Make an Impression on or make a Request of
+      government officials (or similar figures) or to Gather Information about them.
+    when: using Politics Lore
+- key: skills-gather-information-politics-lore-note
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: When you critically succeed at a check to Gather Information with Politics
+      Lore, you know the information without having to spend any time gathering it.
+    when: to Gather Information using Politics Lore

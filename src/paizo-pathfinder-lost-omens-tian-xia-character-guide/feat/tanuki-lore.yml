@@ -1,0 +1,33 @@
+---
+name: tanuki lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- tanuki
+description: 'Tanuki love to play two things: tricks and music. You become trained
+  in Deception and Performance. If you would automatically become trained in one of
+  those skills \(from your background or class, for example\), you instead become
+  trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Tanuki Lore.'
+mechanicsScope: builder
+foundryID: dH7ZyYArCHJfpKRi
+rules:
+- key: deception-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: deception
+    rank: trained
+- key: performance-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: trained
+- key: additional-lore-tanuki-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: tanuki}

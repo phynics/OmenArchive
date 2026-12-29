@@ -1,0 +1,37 @@
+---
+name: infiltration automaton
+level: 5
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You have quiet, well-oiled joints, and you move around as silently as
+  a shadow, though you sometimes use a magical boost. You gain a +2 circumstance bonus
+  to Stealth checks against hearing-based Perception checks. You can cast [Silence](omen://spell/silence?source=paizo-pathfinder-player-core)
+  once per day on yourself as a 2nd-rank arcane innate spell.
+
+  **Enhancement** You can cast silence twice per day on yourself, and you can choose
+  whether to cast it as a 2nd- or 4th-rank spell.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The limit to casting silence on yourself is not applied, nor is
+  the enhancement's second daily casting and 4th rank.
+foundryID: jVrTWydQgDxiGGGF
+rules:
+- key: stealth-hearing-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: against hearing-based Perception checks
+- key: silence-innate-spell-rank-2
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: infiltration-automaton
+    sourceName: Infiltration Automaton
+    spell: '@spell.silence?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

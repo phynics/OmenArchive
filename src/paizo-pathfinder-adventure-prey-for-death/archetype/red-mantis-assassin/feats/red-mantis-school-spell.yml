@@ -1,0 +1,29 @@
+---
+name: red mantis school spell
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Red Mantis Magic
+  has: '@archetype.red-mantis-assassin.feats.basic-red-mantis-magic'
+description: You gain the [Red Mantis magic school's](omen://class/wizard/schools/red-mantis-magic-school)
+  initial school spell. If you don't already have one, you gain a focus pool of 1
+  Focus Point.
+mechanicsScope: builder
+foundryID: aMNN3InBhiTjU6C0
+rules:
+- key: red-mantis-focus-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: red-mantis-focus-spells
+    sourceName: Red Mantis Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: debilitating-terror-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: red-mantis-focus-spells
+    spell: '@spell.debilitating-terror'

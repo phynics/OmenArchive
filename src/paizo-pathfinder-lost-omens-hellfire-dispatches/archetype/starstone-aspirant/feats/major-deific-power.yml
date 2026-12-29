@@ -1,0 +1,86 @@
+---
+name: major deific power
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Greater Deific Power
+  has: '@archetype.starstone-aspirant.feats.greater-deific-power'
+description: As your apotheosis into living godhood approaches, you accrue the strongest
+  of divine power. Choose three common divine spells, one of 6th rank, one of 7th
+  rank, and one of 8th rank. You can cast each of these spells as divine innate spells
+  once per day.
+mechanicsScope: builder
+foundryID: ol8PwEDWmkl5zdOy
+rules:
+- key: choice-feats-major-deific-power-spell-one
+  choice:
+    name: $.feats.major-deific-power.spell-one
+    label: 6th-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 6}
+- key: choice-feats-major-deific-power-spell-two
+  choice:
+    name: $.feats.major-deific-power.spell-two
+    label: 7th-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 7}
+- key: choice-feats-major-deific-power-spell-three
+  choice:
+    name: $.feats.major-deific-power.spell-three
+    label: 8th-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 8}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: major-deific-power
+    sourceName: Major Deific Power
+    spell: {choice: $.feats.major-deific-power.spell-one}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: major-deific-power
+    sourceName: Major Deific Power
+    spell: {choice: $.feats.major-deific-power.spell-two}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-three-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: major-deific-power
+    sourceName: Major Deific Power
+    spell: {choice: $.feats.major-deific-power.spell-three}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 8}
+    castFrequency: {perDay: 1}

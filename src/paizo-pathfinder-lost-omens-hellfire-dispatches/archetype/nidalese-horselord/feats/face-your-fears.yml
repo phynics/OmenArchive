@@ -1,0 +1,31 @@
+---
+name: face your fears
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- emotion
+- mental
+prerequisites:
+- text: Nidalese Horselord Dedication
+  has: '@archetype.nidalese-horselord.feats.nidalese-horselord-dedication'
+action:
+  count: one_action
+  frequency: once per hour
+description: A lifetime of facing Nidal's terrors has taught you to fight through
+  fear. Although you aren't immune to it, you can subdue the emotion to such an extent
+  that many believe it doesn't affect you. Reduce the value of your [Frightened](omen://condition/frightened?source=paizo-pathfinder-player-core)
+  condition by 1. If this would reduce the value to 0, you are no longer frightened
+  and gain a +1 circumstance bonus against fear effects for 1 minute.
+mechanicsScope: builder
+foundryID: tFoInIrUkGlWeNFF
+rules:
+- key: saving-throws-circumstance-bonus-against-fear
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against fear effects, for 1 minute after Face Your Fears reduces your frightened
+      value to 0

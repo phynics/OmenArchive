@@ -1,0 +1,30 @@
+---
+name: replicate
+level: 5
+rarity: common
+type: ancestry
+traits:
+- reflection
+prerequisites:
+- text: Clone-Risen
+  has: '@feat.clone-risen'
+description: You've learned to reshape your malleable form. You can cast [Illusory
+  Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core) once
+  per day as an innate occult spell. This is a morph effect, as your body physically
+  transforms, rather than an illusion effect.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That the spell is a morph effect instead of an illusion is not
+  applied.
+foundryID: bZGCOKLtCzMnrVwk
+rules:
+- key: illusory-disguise-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: replicate
+    sourceName: Replicate
+    spell: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

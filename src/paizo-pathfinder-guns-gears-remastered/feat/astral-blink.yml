@@ -1,0 +1,37 @@
+---
+name: astral blink
+level: 13
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You''ve attuned your core to allow you to phase in and out of the Astral
+  Plane, allowing you to teleport periodically. You can cast [Translocate](omen://spell/translocate?source=paizo-pathfinder-player-core)
+  once per hour as a 4th-rank innate arcane spell.
+
+  **Enhancement** Your attunement allows you to teleport in a series of quick jumps
+  rather than in one big leap. You can expend your hourly use of translocate as a
+  free action when you begin your turn. If you do, your Strides are augmented until
+  the end of your turn, allowing you to instantly teleport to any point you could
+  reach with your Speed instead of traversing normally to the location. While augmented,
+  your Strides gain the teleportation trait. Your augmented Strides don''t trigger
+  reactions that can be triggered by move actions or upon leaving or entering a square,
+  unless those reactions trigger on teleportation.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The enhancement that lets you expend the hourly use of translocate
+  as a free action to make augmented Strides teleport without triggering reactions
+  is not applied, and the once-per-hour limit on translocate is not represented, so
+  it is granted once per day.
+foundryID: BTQj2N5erpJDWNFA
+rules:
+- key: translocate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: astral-blink
+    sourceName: Astral Blink
+    spell: '@spell.translocate?source=paizo-pathfinder-player-core'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

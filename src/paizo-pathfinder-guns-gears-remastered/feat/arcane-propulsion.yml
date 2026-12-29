@@ -1,0 +1,30 @@
+---
+name: arcane propulsion
+level: 9
+rarity: common
+type: ancestry
+traits:
+- arcane
+- automaton
+action:
+  count: two_actions
+  frequency: once per day
+description: 'You redirect energy from your core to ports on your back or feet, allowing
+  you to fly for a short time. You can maintain this redirected energy for 5 minutes.
+  You gain a fly Speed equal to your Speed while redirecting the energy.
+
+  **Enhancement** You can maintain your flight for longer. You can redirect your energy
+  at all times, allowing you to fly whenever you want, rather than just once per day
+  for 5 minutes.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: flying whenever you want.'
+foundryID: YgytD4HGjWNFwiev
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+    when: while redirecting your core energy, for 5 minutes once per day

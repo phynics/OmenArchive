@@ -1,0 +1,23 @@
+---
+name: shadow's assault
+level: 13
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: Your shadow assaults your foes. You can cast [Shadow Blast](omen://spell/shadow-blast?source=paizo-pathfinder-player-core)
+  as a 5th-rank occult innate spell once per day. At 17th level, your shadow blast
+  is heightened to 6th level.
+mechanicsScope: builder
+foundryID: 8Qn80RunXaChOM5p
+rules:
+- key: shadow-blast-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: shadows-assault
+    sourceName: Shadow's Assault
+    spell: '@spell.shadow-blast?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: (add 5 (gte $.level 17))
+    castFrequency: {perDay: 1}

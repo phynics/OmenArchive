@@ -1,0 +1,29 @@
+---
+name: intercepting hand
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spirit Warrior Dedication
+  has: '@archetype.spirit-warrior.feats.spirit-warrior-dedication'
+description: Your particular martial art includes various defensive actions designed
+  to remove your opponent's ability to cause harm. Your fist unarmed attack gains
+  the disarm trait. You gain the [Disarming Interception](omen://action/disarming-interception)
+  action.
+mechanicsScope: builder
+foundryID: oyE933TmrbRyYqJY
+rules:
+- key: fist-disarm
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [disarm]}
+        attack: {type: core/string, value: fist}
+- key: disarming-interception-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.disarming-interception'

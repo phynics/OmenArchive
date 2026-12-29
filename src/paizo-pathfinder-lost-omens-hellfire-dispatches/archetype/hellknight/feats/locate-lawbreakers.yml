@@ -1,0 +1,32 @@
+---
+name: locate lawbreakers
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Gate
+  hasChoice: {name: $.hellknight.orders, contains: gate}
+description: Your pursuit is relentless, and you can magically locate stolen objects
+  and outlaws. You gain [Locate](omen://spell/locate?source=paizo-pathfinder-player-core)
+  as an innate spell of a tradition of your choice, which you can cast once per day.
+  If you're a member of the Order of the Gate, when you reach 14th level, the spell
+  is heightened to 5th rank.
+mechanicsScope: mixed
+foundryID: jrDCPvkruz8y740Z
+rules:
+- key: choice-locate-lawbreakers-tradition
+  choice:
+    name: $.feats.locate-lawbreakers.tradition
+    label: Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: locate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: locate-lawbreakers
+    sourceName: Locate Lawbreakers
+    spell: '@spell.locate?source=paizo-pathfinder-player-core'
+    tradition: {choice: $.feats.locate-lawbreakers.tradition}
+    attribute: charisma
+    rankPolicy: (add 3 (multiply 2 (gte $.level 14)))
+    castFrequency: {perDay: 1}

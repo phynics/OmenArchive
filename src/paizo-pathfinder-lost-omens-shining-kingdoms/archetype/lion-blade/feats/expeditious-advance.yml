@@ -1,0 +1,24 @@
+---
+name: expeditious advance
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Lion Blade Dedication
+  has: '@archetype.lion-blade.feats.lion-blade-dedication'
+action:
+  requirements: You are unarmored or wearing light armor.
+description: You advance and retreat quickly. You gain a +10-foot status bonus to
+  your speed.
+mechanicsScope: mixed
+foundryID: 0Gao1ez4dGH6dIZ2
+rules:
+- key: speed-status-bonus-armor
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: status
+    requires: (or (eq $.armor.worn.category unarmored) (eq $.armor.worn.category light))

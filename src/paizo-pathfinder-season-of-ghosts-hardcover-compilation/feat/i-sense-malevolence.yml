@@ -1,0 +1,23 @@
+---
+name: i sense malevolence
+level: 13
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: Your time in the River of Souls has given you deep insight into the machinations
+  of those who refuse to move on. You gain [Spirit Sense](omen://spell/spirit-sense?source=paizo-pathfinder-player-core-2)
+  as a 6th-rank occult innate spell, which you can cast once per day.
+mechanicsScope: builder
+foundryID: aEcK9cX64xDrbzwH
+rules:
+- key: spirit-sense-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: i-sense-malevolence
+    sourceName: I Sense Malevolence
+    spell: '@spell.spirit-sense?source=paizo-pathfinder-player-core-2'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}

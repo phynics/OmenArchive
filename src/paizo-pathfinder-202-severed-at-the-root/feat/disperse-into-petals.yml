@@ -1,0 +1,60 @@
+---
+name: disperse into petals
+level: 10
+rarity: rare
+type: class
+traits:
+- deviant
+- magical
+- plant
+- polymorph
+action:
+  count: two_actions
+description: 'You merge with the blossoms sprouting from you and disperse, becoming
+  a visible cloud of blossoms and petals. You''re amorphous. You lose any item bonus
+  to AC and all other effects and bonuses from armor, and you use your proficiency
+  modifier for unarmored defense. You gain resistance to physical damage equal to
+  half your level and are immune to precision damage. You can''t cast spells, activate
+  items, or use actions that have the attack or manipulate trait. You gain a fly Speed
+  of 10 feet. You can remain in this form for up to 1 minute. You can Dismiss this
+  effect.
+
+  **Awakening** You can maintain your form for a longer time. You can remain in this
+  form for up to 1 hour.
+
+  **Awakening** You''ve learned to harm others, even while in your blossom state.
+  You can occupy the same space as someone else. While occupying someone else''s space,
+  you can spend 1 action to spin around in a vortex of blossoms, dealing 1d4 slashing
+  damage for every 5 levels you have to the creature, with a basic Reflex save.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Being amorphous, the armor and AC changes, the inability to cast
+  spells, activate items or use attack and manipulate actions, and the Awakening changes
+  to duration and the vortex attack are not calculated or applied.
+foundryID: vUHDuKLKKZHzAqvZ
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (floor (divide $.level 2))
+    when: while in your blossom state
+- key: immunity-precision
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: precision
+    when: while in your blossom state
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: 10
+    when: while in your blossom state
+- key: armor-loss-note
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: You lose any item bonus to AC and all other effects and bonuses from armor,
+      and you use your proficiency modifier for unarmored defense.
+    when: while in your blossom state

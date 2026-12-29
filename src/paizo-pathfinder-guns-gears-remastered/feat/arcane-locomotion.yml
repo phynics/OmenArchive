@@ -1,0 +1,45 @@
+---
+name: arcane locomotion
+level: 13
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'You''ve modified your body to allow you to augment your movement. You
+  gain either a climb Speed of 20 feet or a swim Speed of 20 feet, your choice.
+
+  **Enhancement** Your body allows for even further forms of movement. You can either
+  select the option from this feat you haven''t chosen yet \(climb Speed or swim Speed\),
+  or you can increase your land Speed by 5 feet and increase the Speed you chose from
+  this feat increase to be equal to your adjusted land Speed.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The enhancement that gives the other Speed or increases your land
+  Speed by 5 feet and matches your chosen Speed to your adjusted land Speed is not
+  applied.
+foundryID: FI4MnH0KQfIKJRNT
+rules:
+- key: choice-feats-arcane-locomotion-speed
+  choice:
+    name: $.feats.arcane-locomotion.speed
+    label: Climb or Swim Speed
+    type: core/string
+    cases:
+    - key: climb
+      label: Climb Speed
+      value: climb
+      effects:
+      - key: climb-speed
+        effect: core/add-speed@2
+        inputs:
+          movement: climb
+          speed: 20
+    - key: swim
+      label: Swim Speed
+      value: swim
+      effects:
+      - key: swim-speed
+        effect: core/add-speed@2
+        inputs:
+          movement: swim
+          speed: 20

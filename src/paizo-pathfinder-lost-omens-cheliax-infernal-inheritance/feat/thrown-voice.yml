@@ -1,0 +1,40 @@
+---
+name: thrown voice
+level: 5
+rarity: common
+type: ancestry
+traits:
+- strix
+description: You've learned how to throw your voice through the winds, tricking others
+  as to your location. You can cast [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
+  as a primal innate spell once per day. If you're a [Songbird Strix](omen://ancestry/strix/heritages/songbird-strix),
+  you can cast it twice per day instead.
+mechanicsScope: builder
+foundryID: oEvcWFvBnsZ03OGW
+rules:
+- key: ventriloquism-innate-spell
+  asked: on-gain
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - not: {has: '@ancestry.strix.heritages.songbird-strix'}
+  inputs:
+    source: thrown-voice
+    sourceName: Thrown Voice
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: songbird-ventriloquism-innate-spell
+  asked: on-gain
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - has: '@ancestry.strix.heritages.songbird-strix'
+  inputs:
+    source: thrown-voice
+    sourceName: Thrown Voice
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 2}

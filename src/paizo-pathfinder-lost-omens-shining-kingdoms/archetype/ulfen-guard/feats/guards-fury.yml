@@ -1,0 +1,32 @@
+---
+name: guard's fury
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Ulfen Guard Dedication
+  has: '@archetype.ulfen-guard.feats.ulfen-guard-dedication'
+- text: you can't already use the Rage action
+  unsupported: Unsupported prerequisite for source AAhRUP6Uvy8gE1jA "you can't already
+    use the Rage action".
+  diagnostic: true
+description: Some Ulfen Guards tap into a well of fury to protect their charges. You
+  can use the [Rage](omen://action/rage?source=paizo-pathfinder-player-core-2) action.
+  While raging, you take a –1 penalty to AC. If you're adjacent to your designated
+  ally while raging, increase the additional damage from Rage from 2 to 4.
+mechanicsScope: builder
+foundryID: AAhRUP6Uvy8gE1jA
+rules:
+- key: grant-features-rage
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.barbarian.features.rage?source=paizo-pathfinder-player-core-2'
+- key: rage-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract 2 (contains $.strike.traits agile))
+    type: untyped
+    when: while raging and adjacent to your designated ally

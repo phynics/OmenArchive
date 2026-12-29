@@ -1,0 +1,54 @@
+---
+name: wake of devastation
+level: 20
+rarity: common
+type: class
+traits:
+- monk
+prerequisites:
+- text: Kaiju Stance
+  has: '@feat.kaiju-stance'
+action:
+  requirements: You are in [Kaiju Stance](omen://feat/kaiju-stance) and are touching
+    the ground.
+description: 'Like a kaiju, you leave a trail of destruction in your wake. Your shattering
+  earth attacks gain the razing trait. Whenever you succeed with a shattering earth
+  attack while standing on the ground, the earth buckles under the force of the blow,
+  and all the squares beneath you become difficult terrain.
+
+  Whenever you critically succeed with a shattering earth attack against a creature
+  standing on the ground in an area of difficult terrain, you pummel the creature
+  into the earth; they become [Immobilized](omen://condition/immobilized?source=paizo-pathfinder-player-core)
+  until they succeed at an [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  attempt against your class DC.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The difficult terrain and pinning a creature into the ground are
+  notes on your Strikes; you apply them yourself.
+foundryID: U2yGfKU47VZYP071
+rules:
+- key: shattering-earth-razing
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [razing]}
+        attack: {type: core/string, value: shattering earth}
+        from: {type: core/feat-id, value: '@feat.kaiju-stance'}
+        when: {type: core/string, value: while in Kaiju Stance and touching the ground}
+- key: shattering-earth-terrain-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you succeed, all the squares beneath you become difficult terrain.
+    when: with a shattering earth attack while in Kaiju Stance and standing on the
+      ground
+- key: shattering-earth-critical-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you critically succeed against a creature standing on the ground in
+      an area of difficult terrain, it becomes immobilized until it succeeds at an
+      Escape attempt against your class DC.
+    when: with a shattering earth attack while in Kaiju Stance and touching the ground

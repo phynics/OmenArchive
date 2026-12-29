@@ -1,0 +1,44 @@
+---
+name: hybrid study spell
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magus
+prerequisites:
+- text: Magus Dedication
+  unsupported: Unsupported prerequisite for source H2GlPobLyqgBYbd9 "Magus Dedication".
+  diagnostic: true
+description: You gain the conflux spell from a hybrid study of your choice. If you
+  don't already have one, you gain a focus pool of 1 Focus Point. You can Refocus
+  by studying your spellbook and performing a physical regimen. You don't gain any
+  of the hybrid study's other benefits.
+mechanicsScope: builder
+foundryID: H2GlPobLyqgBYbd9
+rules:
+- key: magus-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: magus-focus-spells
+    sourceName: Magus Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: choice-feats-hybrid-study-spell-spell
+  choice:
+    name: $.feats.hybrid-study-spell.spell
+    label: Conflux Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: focus}
+        - {trait: magus}
+        - {level: 1}
+- key: conflux-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: {choice: $.feats.hybrid-study-spell.spell}

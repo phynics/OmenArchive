@@ -1,0 +1,33 @@
+---
+name: inked panoply
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Tattooed Historian Dedication
+  has: '@archetype.tattooed-historian.feats.tattooed-historian-dedication'
+action:
+  count: reaction
+  trigger: A creature targets you with an attack, and you can see the attacker.
+description: Your tattoos can briefly animate and extend from your skin, granting
+  you a spectral shield-bearer who protects you from harm. Doing so expends one use
+  of your [Storied Skin](omen://item/storied-skin), granting you a +1 circumstance
+  bonus to AC against the triggering attack. In addition, you gain resistance to mental,
+  spirit, and void damage equal to twice your number of tattooed historian feats against
+  the triggering attack.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The resistance to mental, spirit and void damage equal to twice
+  your number of tattooed historian feats against the triggering attack is not applied,
+  nor is the use of Storied Skin.
+foundryID: m2A7S4BjZg94WPyr
+rules:
+- key: armor-class-circumstance-bonus-inked-panoply
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against the triggering attack, after using Inked Panoply

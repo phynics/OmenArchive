@@ -1,0 +1,47 @@
+---
+name: weight of experience
+level: 1
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: The experience you've accumulated over multiple lifetimes envelops you
+  like a weighted blanket, providing comfort and bestowing confidence under pressure.
+  You gain the trained proficiency rank in one skill of your choice and the [Assurance](omen://feat/assurance?source=paizo-pathfinder-player-core)
+  skill feat in that skill as a bonus feat.
+mechanicsScope: builder
+foundryID: rGU4nKAPCkC0lK4Z
+rules:
+- key: choice-feats-weight-of-experience-skill
+  choice:
+    name: $.feats.weight-of-experience.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.weight-of-experience.skill}
+    rank: trained
+- key: assurance-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.assurance?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.assurance.skill: {choice: $.feats.weight-of-experience.skill}

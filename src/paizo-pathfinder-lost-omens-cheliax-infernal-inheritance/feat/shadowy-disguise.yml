@@ -1,0 +1,25 @@
+---
+name: shadowy disguise
+level: 5
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: You wrap yourself in shadow to change your appearance. You can cast [Illusory
+  Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core) as
+  a 1st-rank occult innate spell once per day. This spell gains the shadow trait.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The shadow trait added to the spell is not applied.
+foundryID: oSA1Ii6gTRGobeSO
+rules:
+- key: illusory-disguise-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: shadowy-disguise
+    sourceName: Shadowy Disguise
+    spell: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

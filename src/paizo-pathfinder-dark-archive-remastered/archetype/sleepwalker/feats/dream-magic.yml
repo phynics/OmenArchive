@@ -1,0 +1,51 @@
+---
+name: dream magic
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Sleepwalker Dedication
+  has: '@archetype.sleepwalker.feats.sleepwalker-dedication'
+repeatPolicy:
+  maxCount: 2
+description: You learn dream-related magic to aid your studies. Choose [Dream Message](omen://spell/dream-message?source=paizo-pathfinder-player-core)
+  or [Sleep](omen://spell/sleep?source=paizo-pathfinder-player-core) upon taking this
+  feat; you learn this spell as a 4th-rank occult innate spell that you can cast once
+  per day. If you choose sleep, you can cast the spell only while in a [Daydream Trance](omen://action/daydream-trance).
+  You become trained in the spell attack modifier and spell DC statistics, and your
+  spellcasting attribute for these spells is Wisdom.
+specialText: You can take this feat twice, gaining the spell you didn't select initially
+  the second time.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Casting Sleep, once per day and only while in a Daydream Trance,
+  is not added.
+foundryID: lH8FwUM9bX9rpVsa
+rules:
+- key: choice-dream-magic-spell
+  choice:
+    name: $.feats.dream-magic.spell
+    label: Dream Magic Spell
+    type: spellcasting/spell-id
+    cases:
+    - key: dream-message
+      value: '@spell.dream-message?source=paizo-pathfinder-player-core'
+      effects:
+      - key: dream-message-innate-spell
+        effect: spellcasting/grant-innate-spell@2
+        inputs:
+          source: dream-magic
+          sourceName: Dream Magic
+          spell: '@spell.dream-message?source=paizo-pathfinder-player-core'
+          tradition: occult
+          attribute: wisdom
+          rankPolicy: {fixed: 4}
+          castFrequency: {perDay: 1}
+          grantId: 2708d5b2-0a48-5fb0-89e5-01db05a575f6
+    - {key: sleep, value: '@spell.sleep?source=paizo-pathfinder-player-core'}
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

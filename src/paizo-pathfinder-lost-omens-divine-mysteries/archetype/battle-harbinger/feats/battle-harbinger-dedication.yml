@@ -1,0 +1,45 @@
+---
+name: battle harbinger dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- class
+- dedication
+prerequisites:
+- text: battle creed
+  hasChoice:
+    name: $.cleric.doctrine
+    equals: {type: core/feature-id, value: '@class.cleric.doctrines.battle-creed'}
+description: You have trained extensively in combat, battlefield tactics, and stamina,
+  focusing on being an exceptional warrior for your faith in exchange for less time
+  studying the traditional spells and scriptures. You become trained in your choice
+  of Athletics or Acrobatics, if you are already trained in both skills, you instead
+  become trained in another skill of your choice. You gain the [Toughness](omen://feat/toughness?source=paizo-pathfinder-player-core)
+  general feat. If you already have this feat, you gain another general feat of your
+  choice.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you already have Toughness, you aren't offered another general
+  feat in its place.
+foundryID: K7YK5ESDoreohCe8
+rules:
+- key: choice-skill
+  level: 2
+  choice:
+    name: $.feats.battle-harbinger-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: athletics, value: athletics}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.battle-harbinger-dedication.skill}
+    rank: trained
+- key: toughness-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.toughness?source=paizo-pathfinder-player-core'

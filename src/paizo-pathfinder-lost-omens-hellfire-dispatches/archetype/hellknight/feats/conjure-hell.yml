@@ -1,0 +1,35 @@
+---
+name: conjure hell
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- divine
+- fire
+- manipulate
+- spirit
+- unholy
+prerequisites:
+- text: Hellknight Signifer Preferment
+  has: '@archetype.hellknight.feats.hellknight-signifer-preferment'
+action:
+  count: two_actions
+  frequency: once per day
+description: Though you might not worship Asmodeus or other devils, you've studied
+  enough of Hell to call forth a brief burst of its fire. Each creature in a 15-foot
+  burst within 120 feet takes 9d6 fire damage with a basic Fortitude save against
+  your spell DC. This fire damage ignores an amount of fire resistance equal to your
+  level, but not immunity to fire. A creature that fails its save also has its soul
+  set aflame, taking 2d6 persistent spirit damage \(or 4d6 persistent spirit damage
+  on a critical failure\). At 14th level and every 2 levels thereafter, the initial
+  fire damage increases by 2d6.
+mechanicsScope: mixed
+foundryID: hEcKcvcrnL7olmsc
+rules:
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: conjure-hell}

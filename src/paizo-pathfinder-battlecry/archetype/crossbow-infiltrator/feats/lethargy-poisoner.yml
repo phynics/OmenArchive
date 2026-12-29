@@ -1,0 +1,38 @@
+---
+name: lethargy poisoner
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Crossbow Infiltrator Dedication
+  has: '@archetype.crossbow-infiltrator.feats.crossbow-infiltrator-dedication'
+- text: trained in Crafting
+  hasSkillProficiency: {skill: crafting, rank: trained}
+description: You've learned more than the use of hand crossbows. During your daily
+  preparations, you can prepare a dose of [Lethargy Poison](omen://item/lethargy-poison?source=paizo-pathfinder-player-core-2)
+  from ordinary materials in a wilderness or urban area. If you're an expert in Crafting,
+  you can instead craft a dose of [Stupor Poison](omen://item/stupor-poison?source=paizo-pathfinder-treasure-vault-remastered).
+  You can prepare two doses \(of either poison\) if you're a master in Crafting and
+  three doses if you're legendary in Crafting. The save DC for this poison is equal
+  to your class DC. Only you can use these poisons, and they expire the next time
+  you make your daily preparations. The GM might decide that the area you're in is
+  too barren to provide the materials you need for this feat.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Making Stupor Poison instead, as an expert in Crafting, is not
+  offered. The poison's save DC is your class DC, only you can use it, and it expires
+  at your next daily preparations; these are not shown.
+foundryID: HlSwpxreIfsglTJ8
+rules:
+- key: lethargy-poison-pool
+  effect: core/add-resource-pool
+  inputs:
+    craftable:
+      any:
+      - {id: '@item.lethargy-poison?source=paizo-pathfinder-player-core-2'}
+    maximum: (add 1 (gte $.skills.crafting.rank master) (gte $.skills.crafting.rank
+      legendary))
+    name: lethargy-poison
+    refresh: daily

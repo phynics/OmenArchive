@@ -1,0 +1,52 @@
+---
+name: crossbow infiltrator dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Stealth
+  hasSkillProficiency: {skill: stealth, rank: trained}
+description: You have mastered stealthy weapons that allow you to strike carefully
+  from a distance far enough to avoid reprisal, yet close enough to confirm your kills.
+  You have familiarity with the [Gauntlet Bow](omen://item/gauntlet-bow), [Hand Crossbow](omen://item/hand-crossbow?source=paizo-pathfinder-player-core),
+  and [Repeating Hand Crossbow](omen://item/repeating-hand-crossbow), treating the
+  repeating hand crossbow as a martial weapon for the purposes of proficiency and
+  the gauntlet bow as a simple weapon for the purposes of proficiency. If you're at
+  least an expert in any of these weapons, you gain access to that weapon's critical
+  specialization effect. You also gain the [Infiltrator's Draw](omen://action/infiltrators-draw)
+  action.
+mechanicsScope: mixed
+foundryID: NwMiszlcqNZWtezq
+rules:
+- key: gauntlet-bow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: gauntlet
+          bow}}
+    familiar: true
+- key: hand-crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: hand
+          crossbow}}
+    familiar: true
+- key: weapon-critical-specialization-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: Whenever you get a critical hit with a hand crossbow, gauntlet bow or repeating
+      hand crossbow, you get its critical specialization effect if you are at least
+      an expert in it.
+- key: infiltrators-draw-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.infiltrators-draw'
+- key: repeating-hand-crossbow
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: repeating
+          hand crossbow}}
+    familiar: true

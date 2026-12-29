@@ -1,0 +1,30 @@
+---
+name: i will return
+level: 9
+rarity: common
+type: ancestry
+traits:
+- samsaran
+description: Your special connection to death and rebirth allows you to sense when
+  it's your time to enter the Great Beyond, and now isn't the time. You gain +2 status
+  bonus to saving throws against death effects. You gain the [Diehard](omen://feat/diehard?source=paizo-pathfinder-player-core)
+  feat. The first time each day that you lose the [Dying](omen://condition/dying?source=paizo-pathfinder-player-core)
+  condition, you do not increase your [Wounded](omen://condition/wounded?source=paizo-pathfinder-player-core)
+  condition.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Not increasing your Wounded condition the first time each day that
+  you lose the Dying condition is in its text.
+foundryID: 9GScusN2WjEh0afk
+rules:
+- key: saving-throws-status-bonus-against-death
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against a death effect
+- key: diehard-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.diehard?source=paizo-pathfinder-player-core'

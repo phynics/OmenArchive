@@ -1,0 +1,67 @@
+---
+name: draconic paragon
+level: 9
+rarity: common
+type: ancestry
+traits:
+- kobold
+prerequisites:
+- text: Benefactor's Strike, Dracomancer, or Kobold Breath
+  anyOf:
+  - has: '@feat.benefactors-strike'
+  - has: '@feat.dracomancer'
+  - has: '@feat.kobold-breath'
+description: "Your connection to your draconic benefactor becomes especially pronounced.
+  You gain additional effects for the prerequisite kobold feat. If you have more than
+  one of the prerequisite feats, you gain the appropriate additional effects.\n\t•\t**Benefactor's
+  Strike** Your unarmed strikes made with your jaws, claws, or tail gain the deadly
+  d6 trait.\n\t•\t**Dracomancer** Increase the number of times per day you can cast
+  each of the granted 1st- and 2nd-rank innate spells by 1.\n\t•\t**Kobold Breath**
+  Creatures that critically fail their save against your Kobold Breath take 3d4 persistent
+  damage of the type dealt by your draconic benefactor."
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The extra daily casting of each innate spell of Dracomancer is
+  not applied. The persistent damage it adds to Kobold Breath is in its text.
+foundryID: PF8qHT4zd0loLQeJ
+rules:
+- key: jaws-deadly
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@feat.benefactors-strike'
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d6]}
+        attack: {type: core/string, value: jaws}
+- key: claw-deadly
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@feat.benefactors-strike'
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d6]}
+        attack: {type: core/string, value: claw}
+- key: claws-deadly
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@feat.benefactors-strike'
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d6]}
+        attack: {type: core/string, value: claws}
+- key: tail-deadly
+  effect: core/add-to-list
+  prerequisites:
+  - has: '@feat.benefactors-strike'
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d6]}
+        attack: {type: core/string, value: tail}

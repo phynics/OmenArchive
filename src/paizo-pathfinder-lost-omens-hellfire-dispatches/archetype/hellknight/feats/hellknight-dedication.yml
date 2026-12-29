@@ -1,0 +1,87 @@
+---
+name: hellknight dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained by a Hellknight Order
+  unsupported: Unsupported prerequisite for source qhs0mWbaLKsdckZX "trained by a
+    Hellknight Order".
+  diagnostic: true
+description: '**Access** You''re from Old Cheliax.
+
+  You''ve started walking the path toward becoming a true Hellknight, though you''re
+  currently considered only an armiger. You''ve been taught how to terrorize others
+  into compliance, but you also continually study the structure and hierarchy of Hell.
+  You must survive painful tests of your body and mind called reckonings that steady
+  your willpower against all sorts of trauma.
+
+  You gain resistance to mental damage equal to 1 + your number of archetype class
+  feats from the Hellknight archetype. You become trained in Intimidation; if you
+  were already trained, you become an expert instead. In addition, you gain the [Additional
+  Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core) general feat
+  for Hell Lore; if you were already trained in Hell Lore, you also become trained
+  in a Lore skill of your choice.'
+mechanicsScope: mixed
+foundryID: qhs0mWbaLKsdckZX
+rules:
+- key: intimidation-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: intimidation, rank: trained}}
+  inputs:
+    rank: trained
+    skill: intimidation
+- key: intimidation-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: trained}
+  inputs:
+    rank: expert
+    skill: intimidation
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: hell}
+- key: hellknight-archetype-feats-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.hellknight.archetype-feats
+    valueType: core/string
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: hellknight-dedication}
+- key: mental-resistance-each-feat
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (add 1 (count $.hellknight.archetype-feats))
+- key: hellknight-orders-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.hellknight.orders
+    valueType: core/string
+- key: choice-hellknight-order
+  choice:
+    name: $.hellknight.order
+    label: Hellknight Order
+    addTo: $.hellknight.orders
+    type: core/string
+    cases:
+    - {label: Order of the Chain, value: chain}
+    - {label: Order of the Gate, value: gate}
+    - {label: Order of the Godclaw, value: godclaw}
+    - {label: Order of the Nail, value: nail}
+    - {label: Order of the Pyre, value: pyre}
+    - {label: Order of the Rack, value: rack}
+    - {label: Order of the Scourge, value: scourge}
+    - {label: Another Order, value: another}

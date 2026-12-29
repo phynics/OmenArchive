@@ -1,0 +1,29 @@
+---
+name: sanguine tenacity
+level: 11
+rarity: uncommon
+type: general
+traits:
+- general
+prerequisites:
+- text: Constitution +4
+  hasAttributeModifier: {attribute: constitution, modifier: 4}
+description: Your blood carries permanent regenerative properties. The penalties from
+  [Enfeebled](omen://condition/enfeebled?source=paizo-pathfinder-player-core) and
+  the penalties and lost HP from [Drained](omen://condition/drained?source=paizo-pathfinder-player-core)
+  both affect you as if the condition values were 1 lower than they actually are.
+  You also gain resistance 5 to persistent bleed damage and reduce the DC of checks
+  to recover from persistent bleed damage to 11, or 6 if you have particularly effective
+  assistance.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The reduced effect of Enfeebled and Drained and the lowered DC
+  to recover from persistent bleed damage are left out.
+foundryID: 2KVllUXqgWq7jCmX
+rules:
+- key: resistance-bleed
+  effect: core/add-resistance@4
+  inputs:
+    type: bleed
+    value: 5
+    when: against persistent bleed damage

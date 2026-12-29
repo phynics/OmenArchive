@@ -1,0 +1,24 @@
+---
+name: soaring dynamo
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Sterling Dynamo Dedication
+  has: '@archetype.sterling-dynamo.feats.sterling-dynamo-dedication'
+description: You've built clockwork wings or jets into your dynamo, allowing you to
+  use your prosthesis to fly. You gain a fly Speed equal to your Speed. Each minute
+  of flight reduces the operational time of your sterling dynamo by 1 hour, measured
+  from the first time you use the Fly action in a given minute.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The operational time that each minute of flight takes is not counted.
+foundryID: fyJ2slL98hnQH3On
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land

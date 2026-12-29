@@ -1,0 +1,40 @@
+---
+name: yaoguai historian
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+description: 'You know extensively about your own kind. You gain the trained proficiency
+  rank in Occultism. If you would automatically become trained in this skill \(from
+  your background or class, for example\), you instead become trained in a skill of
+  your choice. You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Yaoguai Lore.
+
+  Once per day, you can gain the benefits of the [Assurance](omen://feat/assurance?source=paizo-pathfinder-player-core)
+  feat for either Occultism or Yaoguai Lore. You choose to use this as a free action
+  when you attempt the affected skill check.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Using Assurance once a day is only a note on Occultism; it also
+  works with Yaoguai Lore.
+foundryID: FL3H9LtPQmuOKMvT
+rules:
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: yaoguai}
+- key: occultism-assurance-note
+  effect: core/add-note
+  inputs:
+    target: occultism
+    text: Once per day, you can gain the benefits of Assurance on an Occultism or
+      a Yaoguai Lore check. You choose this as a free action when you attempt the
+      check.

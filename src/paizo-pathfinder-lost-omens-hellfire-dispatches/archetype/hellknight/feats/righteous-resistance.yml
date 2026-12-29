@@ -1,0 +1,34 @@
+---
+name: righteous resistance
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Pyre
+  hasChoice: {name: $.hellknight.orders, contains: pyre}
+description: You can cast [Resist Energy](omen://spell/resist-energy?source=paizo-pathfinder-player-core)
+  as a divine innate spell twice per day, except you can target only yourself. If
+  you grant yourself resistance to fire damage, the resistance is equal to either
+  the spell's normal value or to your level, whichever is higher.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That you can target only yourself is not applied.
+foundryID: Kz4E8heU12IGcYoi
+rules:
+- key: resist-energy-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: righteous-resistance
+    sourceName: Righteous Resistance
+    spell: '@spell.resist-energy?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 2}
+- key: righteous-fire-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: (max 5 $.level)
+    when: while under the effects of the 2nd-rank Resist Energy from Righteous Resistance
+      after choosing fire

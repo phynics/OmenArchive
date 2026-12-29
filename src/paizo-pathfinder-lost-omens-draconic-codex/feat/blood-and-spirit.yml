@@ -1,0 +1,40 @@
+---
+name: blood and spirit
+level: 5
+rarity: common
+type: ancestry
+traits:
+- dragonblood
+prerequisites:
+- text: Divine Dragonblood
+  has: '@feat.divine-dragonblood?source=paizo-pathfinder-player-core-2'
+description: 'Your connection to the divine has sanctified your blood, but the power
+  only manifests when you are shedding it. Choose holy or unholy. While you are taking
+  persistent bleed damage, you can Interact to coat a piercing or slashing weapon
+  you''re wielding with your blood. Until the end of your turn, your Strikes with
+  that weapon deal an additional 1d6 spirit damage with the chosen trait to creatures
+  with the opposing trait.
+
+  Alternatively, you can deal 1d6 slashing damage to yourself \(which can''t be resisted
+  in any way\) as part of that Interact action if you aren''t taking persistent bleed
+  damage.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: iqgAmntmu3udEgEI
+rules:
+- key: choice-feats-blood-and-spirit-option
+  choice:
+    name: $.feats.blood-and-spirit.option
+    label: Blood and Spirit
+    type: core/string
+    cases: [holy, unholy]
+- key: blood-coated-weapon-strike-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    when: with the piercing or slashing weapon you coated in your blood, until the
+      end of that turn
+    text: Add 1d6 spirit damage with the holy or unholy trait you chose to Strikes
+      against creatures with the opposing trait.

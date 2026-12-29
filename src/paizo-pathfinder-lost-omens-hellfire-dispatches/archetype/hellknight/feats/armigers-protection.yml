@@ -1,0 +1,165 @@
+---
+name: armiger's protection
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+description: 'You''ve learned to wear the iconic Hellknight armor. You become trained
+  in light armor and [Hellknight Breastplate](omen://item/hellknight-breastplate?source=paizo-pathfinder-treasure-vault-remastered),
+  a medium armor. If you were already trained in light armor and medium armor, you
+  gain training in [Hellknight Half Plate](omen://item/hellknight-half-plate?source=paizo-pathfinder-treasure-vault-remastered)
+  and [Hellknight Plate](omen://item/hellknight-plate?source=paizo-pathfinder-treasure-vault-remastered).
+  Whenever you gain a class feature that grants you expert or greater proficiency
+  in any type of armor \(but not unarmored defense\), you also gain that proficiency
+  in the armor types granted to you by this feat. If you have a class feature that
+  grants you expert proficiency in unarmored defense and you''re 13th level or higher,
+  you also become an expert in the armor types granted to you by this feat.
+
+  In addition, when you choose this feat, you receive a non-magical suit of Hellknight
+  armor of a type you become trained in \([Hellknight Breastplate](omen://item/hellknight-breastplate?source=paizo-pathfinder-treasure-vault-remastered),
+  [Hellknight Half Plate](omen://item/hellknight-half-plate?source=paizo-pathfinder-treasure-vault-remastered),
+  or [Hellknight Plate](omen://item/hellknight-plate?source=paizo-pathfinder-treasure-vault-remastered)\).'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The training covers all medium or heavy armor, not only Hellknight
+  armor, and the suit of Hellknight armor you receive is not added.
+foundryID: h1TgAE6YeoiJnmex
+rules:
+- key: options-armor
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.armigers-protection.armor-options
+    valueType: core/string
+- key: allow-armor-light-and-medium
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.armor.light.rank
+        equals: {type: core/int, value: 0}
+    - hasChoice:
+        name: $.armor.medium.rank
+        equals: {type: core/int, value: 0}
+  inputs:
+    list: $.feats.armigers-protection.armor-options
+    value: {type: core/string, literal: light-and-medium}
+- key: allow-armor-heavy
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.armor.light.rank
+      oneOf:
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+      - {type: core/int, value: 4}
+  - hasChoice:
+      name: $.armor.medium.rank
+      oneOf:
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+      - {type: core/int, value: 4}
+  inputs:
+    list: $.feats.armigers-protection.armor-options
+    value: {type: core/string, literal: heavy}
+- key: choice-armor
+  prerequisites:
+  - anyOf:
+    - anyOf:
+      - hasChoice:
+          name: $.armor.light.rank
+          equals: {type: core/int, value: 0}
+      - hasChoice:
+          name: $.armor.medium.rank
+          equals: {type: core/int, value: 0}
+    - allOf:
+      - hasChoice:
+          name: $.armor.light.rank
+          oneOf:
+          - {type: core/int, value: 1}
+          - {type: core/int, value: 2}
+          - {type: core/int, value: 3}
+          - {type: core/int, value: 4}
+      - hasChoice:
+          name: $.armor.medium.rank
+          oneOf:
+          - {type: core/int, value: 1}
+          - {type: core/int, value: 2}
+          - {type: core/int, value: 3}
+          - {type: core/int, value: 4}
+  choice:
+    name: $.feats.armigers-protection.armor
+    label: Armor
+    optionsFrom: $.feats.armigers-protection.armor-options
+    type: core/string
+    cases:
+    - key: light-and-medium
+      label: Light and Medium
+      value: light-and-medium
+      effects:
+      - id: e983b837-db5a-51e8-99ad-c426c9d53057
+        key: active-effect-like-1
+        effect: core/add-armor-proficiency@3
+        inputs:
+          armor: {category: light}
+          rank: trained
+          selfScaling: true
+      - id: bd150633-9fa0-5b31-b223-01f4d4efadab
+        key: active-effect-like-2
+        effect: core/add-armor-proficiency@3
+        inputs:
+          armor: {category: medium}
+          rank: trained
+          selfScaling: true
+    - key: heavy
+      value: heavy
+      effects:
+      - id: 6be27aff-3409-56e2-82b2-73b597ccda92
+        key: active-effect-like-3
+        effect: core/add-armor-proficiency@3
+        inputs:
+          armor: {category: heavy}
+          rank: trained
+          selfScaling: true
+- key: armor-expert-light
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.armigers-protection.armor
+      equals: {type: core/string, value: light-and-medium}
+  inputs:
+    armor: {category: light}
+    rank: expert
+- key: armor-expert-medium
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.armigers-protection.armor
+      equals: {type: core/string, value: light-and-medium}
+  inputs:
+    armor: {category: medium}
+    rank: expert
+- key: armor-expert-heavy
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - hasChoice:
+      name: $.feats.armigers-protection.armor
+      equals: {type: core/string, value: heavy}
+  inputs:
+    armor: {category: heavy}
+    rank: expert
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: armigers-protection}

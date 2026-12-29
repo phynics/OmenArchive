@@ -1,0 +1,27 @@
+---
+name: dragonet immunities
+level: 17
+rarity: common
+type: ancestry
+traits:
+- dragonet
+prerequisites:
+- text: Dragonet Resistances
+  has: '@feat.dragonet-resistances'
+description: You will not fall asleep unless you choose to allow it, nor will you
+  sit still. Your resistances to sleep and paralysis increase, letting you completely
+  ignore such effects, as befits a dragon. You gain immunity to sleep effects and
+  effects that would make you [Paralyzed](omen://condition/paralyzed?source=paizo-pathfinder-player-core).
+mechanicsScope: builder
+foundryID: wYcpXyGuZQaBkv4w
+rules:
+- key: immunity-paralyzed
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: paralyzed
+- key: immunity-sleep
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: sleep

@@ -1,0 +1,39 @@
+---
+name: practical magic
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hedge Mage Dedication
+  has: '@archetype.hedge-mage.feats.hedge-mage-dedication'
+description: 'Want not, waste not; through a mix of frugality, inspiration, and sheer
+  resourcefulness, you maintain a catalog of materials with ambient, lingering magic,
+  which you can transform into temporary spell catalysts. Be it powder ground from
+  the burnt remains of hippogriff feathers or yarn drawn from the locks of an alicorn,
+  you have these materials at hand and, perhaps more importantly, know how to bend
+  them toward practical effects. These consumable items can change or enhance the
+  effects of specific spells. To get the most out of a spell catalyst, you or an ally
+  should be able to cast the affected spell.
+
+  You know the formulas for all common spell catalysts of your level or lower. You
+  remember spell catalyst formulas and don''t need a formula book for them. Each day
+  during your daily preparations, you can make two spell catalysts with an item level
+  no higher than half your level. You must know each spell catalyst''s formula. A
+  spell catalyst created this way is a temporary item and loses its magic the next
+  time you make your daily preparations if you haven''t already used it.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Knowing the formulas of all common spell catalysts of your level
+  or lower is not applied.
+foundryID: 3jJw8NKK9oM77qVZ
+rules:
+- key: daily-spell-catalysts-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: daily-spell-catalysts
+    maximum: 2
+    itemLevel: (floor (divide $.level 2))
+    refresh: daily
+    craftable: {trait: catalyst}

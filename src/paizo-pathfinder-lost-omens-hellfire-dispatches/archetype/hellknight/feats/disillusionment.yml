@@ -1,0 +1,29 @@
+---
+name: disillusionment
+level: 0
+rarity: common
+type: other
+prerequisites:
+- text: Order of the Rack
+  hasChoice: {name: $.hellknight.orders, contains: rack}
+description: Dreams are pointless illusions you seek to quash. If you roll a success
+  on a saving throw against an illusion or dream effect or a Perception check to disbelieve
+  an illusion, you get a critical success instead. If you roll a critical failure
+  on any of those checks, you get a failure instead.
+mechanicsScope: mixed
+foundryID: RkvAuikI0kIZlQTU
+rules:
+- key: saving-throws-against-dream-or-illusion-success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, the result is one degree better. When you roll
+      a critical failure, the result is one degree better.
+    when: against an illusion or dream effect
+- key: perception-disbelieve-success-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: When you roll a success, the result is one degree better. When you roll
+      a critical failure, the result is one degree better.
+    when: to disbelieve an illusion

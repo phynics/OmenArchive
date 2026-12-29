@@ -1,0 +1,32 @@
+---
+name: defy hell
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+- stance
+prerequisites:
+- text: Hellbreaker Dedication
+  has: '@archetype.hellbreaker.feats.hellbreaker-dedication'
+action:
+  count: one_action
+  requirements: You aren't unholy.
+description: Your devotion to your cause gives you endless strength and courage to
+  withstand the enemy's attacks. As long as you're in this stance, you gain a +2 status
+  bonus to saves against mental effects and can make [Hellbreaker Strikes](omen://action/hellbreaker-strike).
+mechanicsScope: mixed
+foundryID: rLAaQBIgnv6zeNvP
+rules:
+- key: saving-throws-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against mental effects while in Defy Hell
+- key: hellbreaker-strike-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.hellbreaker-strike'

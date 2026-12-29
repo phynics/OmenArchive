@@ -1,0 +1,98 @@
+---
+name: master captivator spellcasting
+level: 16
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Captivator Spellcasting
+  has: '@archetype.captivator.feats.expert-captivator-spellcasting'
+description: You master the most powerful spells that enchant and deceive. You learn
+  a 7th-rank occult spell. At 18th level, you learn an 8th-rank spell, and at 20th
+  level, you learn a 9th-rank spell. These spells must each have either the illusion
+  or mental trait. You cast these spells as innate occult spells. You become a master
+  in the spell attack modifier and spell DC statistics.
+mechanicsScope: builder
+foundryID: jI4Eoi6m0ogjXkGK
+rules:
+- key: choice-rank-7-spell
+  choice:
+    name: $.feats.master-captivator-spellcasting.spell-7
+    label: Rank 7 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 7}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-7-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: master-captivator-spellcasting
+    sourceName: Master Captivator Spellcasting
+    spell: {choice: $.feats.master-captivator-spellcasting.spell-7}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}
+- key: choice-rank-8-spell
+  level: 18
+  choice:
+    name: $.feats.master-captivator-spellcasting.spell-8
+    label: Rank 8 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 8}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-8-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 18
+  inputs:
+    source: master-captivator-spellcasting
+    sourceName: Master Captivator Spellcasting
+    spell: {choice: $.feats.master-captivator-spellcasting.spell-8}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 8}
+    castFrequency: {perDay: 1}
+- key: choice-rank-9-spell
+  level: 20
+  choice:
+    name: $.feats.master-captivator-spellcasting.spell-9
+    label: Rank 9 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 9}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-9-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 20
+  inputs:
+    source: master-captivator-spellcasting
+    sourceName: Master Captivator Spellcasting
+    spell: {choice: $.feats.master-captivator-spellcasting.spell-9}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 9}
+    castFrequency: {perDay: 1}
+- key: spell-proficiency-master
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: master

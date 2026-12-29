@@ -1,0 +1,23 @@
+---
+name: flowing palm deflection
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spirit Warrior Dedication
+  has: '@archetype.spirit-warrior.feats.spirit-warrior-dedication'
+description: The simple and precise movements of your hands allow you to deflect blows
+  with the same efficacy as a raised shield. When you parry with your fist, increase
+  the circumstance bonus to AC it grants from +1 to +2.
+mechanicsScope: builder
+foundryID: 74WUIwtTHHFrw0CM
+rules:
+- key: armor-class-circumstance-bonus-parry-fist
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: when you parry with your fist

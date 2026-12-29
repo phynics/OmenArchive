@@ -1,0 +1,35 @@
+---
+name: master red mantis magic
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: legendary in Religion
+  hasSkillProficiency: {skill: religion, rank: legendary}
+- text: Expert Red Mantis Magic
+  has: '@archetype.red-mantis-assassin.feats.expert-red-mantis-magic'
+description: You gain the master spellcasting benefits.
+mechanicsScope: builder
+foundryID: 4jl3w1ojlsnYVNZs
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 18
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 7
+    count: 1
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 8
+    count: 1

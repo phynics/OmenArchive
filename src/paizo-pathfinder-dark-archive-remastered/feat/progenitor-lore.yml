@@ -1,0 +1,38 @@
+---
+name: progenitor lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- reflection
+description: You didn't just inherit your physical form from your progenitor; you
+  also retained some of their knowledge. You're trained in Deception and Occultism.
+  If you would automatically become trained in one of those skills \(from your background
+  or class, for example\), you instead become trained in a skill of your choice. You
+  also become trained in a Lore corresponding to your ancestry \(e. g., Elf Lore if
+  your progenitor is an elf\).
+mechanicsScope: builder
+foundryID: NYcgVwO4xLerJ9lO
+rules:
+- key: deception-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: deception
+    rank: trained
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: choice-feats-progenitor-lore-lore
+  choice:
+    name: $.feats.progenitor-lore.lore
+    label: Lore of Your Progenitor's Ancestry
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: ancestry-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.progenitor-lore.lore}
+    rank: trained

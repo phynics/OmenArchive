@@ -1,0 +1,172 @@
+---
+name: modular dynamo
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Sterling Dynamo Dedication
+  has: '@archetype.sterling-dynamo.feats.sterling-dynamo-dedication'
+repeatPolicy: {}
+description: 'Your dynamo has modular configurations, allowing you to swap between
+  various different possibilities with ease in order to adapt to various situations
+  in combat. Your dynamo attack gains the modular trait, as well as one of the following
+  configurations of your choice: power driver \(1d6 bludgeoning damage; shove\), percussive
+  striker \(1d4 bludgeoning damage; agile, finesse\), rotating sickle \(1d6 slashing
+  damage; trip\), or entangling barbs \(1d6 piercing damage; grapple\). If you have
+  a manually controlled dynamo, these damage dice increase by 1 size, as usual, and
+  you can also choose the extendable baton \(1d4 bludgeoning damage; finesse, reach\),
+  which has the damage increase already factored in. When you use an Interact action
+  to switch configurations using the modular trait, you switch between the initial
+  configuration of dynamo you chose with the [Sterling Dynamo Dedication](omen://archetype/sterling-dynamo/feats/sterling-dynamo-dedication)
+  and the new configuration you chose with Modular Dynamo.'
+specialText: You can select this feat multiple times. Each time, you choose another
+  configuration and add it to the list of options you can choose when you use an Interact
+  action with the modular trait.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That the new configuration is controlled in the same way as your
+  first one, and differs from it, is not checked.
+foundryID: sVEF7j9Wh1KNGPUm
+rules:
+- key: modular-dynamo-trait
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [modular]}
+        from: {type: core/feat-id, value: '@archetype.sterling-dynamo.feats.sterling-dynamo-dedication'}
+- key: choice-dynamo-configuration
+  choice:
+    name: $.feats.modular-dynamo.configuration
+    label: Dynamo Configuration
+    type: core/string
+    cases:
+    - key: power-driver
+      value: power-driver
+      effects:
+      - key: unarmed-attack-dynamo-power-driver
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (power driver)}
+              traits: {type: core/trait-list, value: [shove, modular, unarmed]}
+    - key: manual-power-driver
+      value: manual-power-driver
+      effects:
+      - key: unarmed-attack-dynamo-manual-power-driver
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d8}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (power driver)}
+              traits: {type: core/trait-list, value: [shove, modular, unarmed]}
+    - key: percussive-striker
+      value: percussive-striker
+      effects:
+      - key: unarmed-attack-dynamo-percussive-striker
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (percussive striker)}
+              traits: {type: core/trait-list, value: [agile, finesse, modular, unarmed]}
+    - key: manual-percussive-striker
+      value: manual-percussive-striker
+      effects:
+      - key: unarmed-attack-dynamo-manual-percussive-striker
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (percussive striker)}
+              traits: {type: core/trait-list, value: [agile, finesse, modular, unarmed]}
+    - key: rotating-sickle
+      value: rotating-sickle
+      effects:
+      - key: unarmed-attack-dynamo-rotating-sickle
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: slashing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (rotating sickle)}
+              traits: {type: core/trait-list, value: [trip, modular, unarmed]}
+    - key: manual-rotating-sickle
+      value: manual-rotating-sickle
+      effects:
+      - key: unarmed-attack-dynamo-manual-rotating-sickle
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d8}
+              damageType: {type: core/damage-type, value: slashing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (rotating sickle)}
+              traits: {type: core/trait-list, value: [trip, modular, unarmed]}
+    - key: entangling-barbs
+      value: entangling-barbs
+      effects:
+      - key: unarmed-attack-dynamo-entangling-barbs
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d6}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (entangling barbs)}
+              traits: {type: core/trait-list, value: [grapple, modular, unarmed]}
+    - key: manual-entangling-barbs
+      value: manual-entangling-barbs
+      effects:
+      - key: unarmed-attack-dynamo-manual-entangling-barbs
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d8}
+              damageType: {type: core/damage-type, value: piercing}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (entangling barbs)}
+              traits: {type: core/trait-list, value: [grapple, modular, unarmed]}
+    - key: manual-extendable-baton
+      value: manual-extendable-baton
+      effects:
+      - key: unarmed-attack-dynamo-manual-extendable-baton
+        effect: core/add-to-list
+        inputs:
+          list: $.strikes.unarmed
+          value:
+            entry:
+              damageDice: {type: core/string, value: 1d4}
+              damageType: {type: core/damage-type, value: bludgeoning}
+              group: {type: core/weapon-group, value: brawling}
+              name: {type: core/string, value: dynamo (extendable baton)}
+              traits: {type: core/trait-list, value: [finesse, reach, modular, unarmed]}

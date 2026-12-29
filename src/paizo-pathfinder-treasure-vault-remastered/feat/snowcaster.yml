@@ -1,0 +1,83 @@
+---
+name: snowcaster
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: gelid shard
+description: Your magical power grows as the shard's icy influence spreads ever deeper
+  into your being. You gain the basic spellcasting benefits. Each time you gain a
+  spell slot of a new level from this archetype, add a spell of the appropriate spell
+  rank \(including heightened versions of lower-rank spells\) to your repertoire,
+  either a common spell of the arcane tradition that has the cold trait or another
+  cold spell you have access to.
+mechanicsScope: builder
+foundryID: 81pD03pQup9sPzXv
+rules:
+- key: gelid-shard-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: gelid-shard-archetype-spells
+    sourceName: Gelid Shard Archetype Spells
+    castingKind: spontaneous
+    tradition: arcane
+    attribute: charisma
+- key: slot-4-1
+  effect: spellcasting/grant-slot
+  inputs:
+    source: gelid-shard-archetype-spells
+    spellRank: 1
+    count: 1
+- key: known-4-spell-1
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: gelid-shard-archetype-spells
+    count: 1
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {trait: cold}
+      - {rarity: common}
+- key: slot-6-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    source: gelid-shard-archetype-spells
+    spellRank: 2
+    count: 1
+- key: known-6-spell-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    source: gelid-shard-archetype-spells
+    count: 1
+    pick: {rank: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {trait: cold}
+      - {rarity: common}
+- key: slot-8-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: gelid-shard-archetype-spells
+    spellRank: 3
+    count: 1
+- key: known-8-spell-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    source: gelid-shard-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {trait: cold}
+      - {rarity: common}

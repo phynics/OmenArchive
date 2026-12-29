@@ -1,0 +1,27 @@
+---
+name: slippery as an eel
+level: 6
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Undersea Privateer Dedication
+  has: '@archetype.undersea-privateer.feats.undersea-privateer-dedication'
+- text: trained in Acrobatics
+  hasSkillProficiency: {skill: acrobatics, rank: trained}
+description: You mimic the serpentine movements of an eel. While underwater, you gain
+  a +2 circumstance bonus to Acrobatics checks to [Escape](omen://action/escape?source=paizo-pathfinder-player-core),
+  [Squeeze](omen://action/squeeze?source=paizo-pathfinder-player-core), and [Tumble
+  Through](omen://action/tumble-through?source=paizo-pathfinder-player-core).
+mechanicsScope: mixed
+foundryID: lLYn6GtAbyns0ENC
+rules:
+- key: acrobatics-circumstance-bonus-escape-squeeze
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 2
+    type: circumstance
+    when: to Escape, Squeeze or Tumble Through while underwater

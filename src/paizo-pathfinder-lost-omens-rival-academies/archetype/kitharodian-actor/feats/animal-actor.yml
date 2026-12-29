@@ -1,0 +1,71 @@
+---
+name: animal actor
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Kitharodian Actor Dedication
+  has: '@archetype.kitharodian-actor.feats.kitharodian-actor-dedication'
+description: You participated in a performance of The Leaping Lion, a play focusing
+  on Cyricas, the animal-loving adventurer who traveled with his ape friend Mardu
+  and remains a favorite hero among Taldan youth. You become trained in Nature and
+  a Lore skill related to a particular type of animal commonly used in show business
+  \(such as Canine Lore, Ursine Lore, or Primate Lore\); if you were already trained
+  in either, you become an expert in that skill instead. You gain a +2 circumstance
+  bonus to all checks to Command an Animal and [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about creatures with the animal trait. You can use your chosen animal Lore to Command
+  an Animal of that type.
+mechanicsScope: builder
+foundryID: pShjDoTqAdX1m3DK
+rules:
+- key: choice-feats-animal-actor-lore
+  choice:
+    name: $.feats.animal-actor.lore
+    label: Animal Lore
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: nature-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: nature, rank: trained}}
+  inputs:
+    skill: nature
+    rank: trained
+- key: nature-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  inputs:
+    skill: nature
+    rank: expert
+- key: animal-lore-increase
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.animal-actor.lore}
+    rank: expert
+- key: nature-circumstance-bonus-command-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: nature
+    amount: 2
+    type: circumstance
+    when: to Command an Animal
+- key: skills-circumstance-bonus-recall-knowledge-animal
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Recall Knowledge about creatures with the animal trait
+- key: skills-note-animal-lore-command-animal
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: You can use your chosen animal Lore to Command an Animal of that type, with
+      the same +2 circumstance bonus.
+    when: when using your chosen animal Lore to Command an Animal of that type

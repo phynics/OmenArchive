@@ -1,0 +1,41 @@
+---
+name: eyes of god
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Mortal Herald Dedication
+  has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
+description: You can see things as they truly are. You are constantly under the effect
+  of 8th-rank [See the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core)
+  and [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core) spells.
+  Additionally, you gain a +4 status bonus to your [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
+  checks and to your Perception DC against Lies.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Apart from the bonus to disbelieve illusions, the constant 8th-rank
+  see the unseen and truesight spells are only a note on Perception.
+foundryID: EfIh3sGokwzAwYpQ
+rules:
+- key: perception-note-see-unseen-truesight
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You are constantly under the effect of 8th-rank see the unseen and truesight
+      spells.
+- key: perception-status-bonus-sense-motive-lies
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 4
+    type: status
+    when: to Sense Motive checks and to your Perception DC against Lies
+- key: disbelieve-illusions-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, will]
+    amount: 2
+    type: status
+    when: to disbelieve illusions

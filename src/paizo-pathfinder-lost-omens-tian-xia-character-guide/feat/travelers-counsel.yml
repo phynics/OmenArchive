@@ -1,0 +1,31 @@
+---
+name: traveler's counsel
+level: 1
+rarity: common
+type: ancestry
+traits:
+- sarangay
+prerequisites:
+- text: half moon sarangay
+  has: '@ancestry.sarangay.heritages.half-moon-sarangay'
+description: On your travels, you've resolved countless disputes and counseled those
+  in need. You're trained in Diplomacy. If you would automatically become trained
+  in Diplomacy \(from your background or class, for example\), you instead become
+  trained in a skill of your choice. The first time each day you would roll a critical
+  failure when [Gathering Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  or [Making an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core),
+  you get a failure instead.
+mechanicsScope: builder
+foundryID: 9Mmp4Pc2iBRsAbUl
+rules:
+- key: diplomacy-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: diplomacy
+    rank: trained
+- key: diplomacy-first-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: When you roll a critical failure, you get a failure instead.
+    when: to Gather Information or Make an Impression, the first time each day

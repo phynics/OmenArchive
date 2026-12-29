@@ -1,0 +1,46 @@
+---
+name: grief's fury
+level: 10
+rarity: rare
+type: archetype
+traits:
+- archetype
+- concentrate
+- emotion
+- mental
+relatedArchetype: warrior of legend
+prerequisites:
+- text: Hero-God's Bond
+  has: '@feat.hero-gods-bond'
+action:
+  count: reaction
+  frequency: once per day
+  trigger: Your bonded partner gains the dying condition or their dying value would
+    increase.
+description: 'A lost love. A broken spear. Rage burning through a hero-god. When a
+  myth speaks of a wounded partner, the hero-god often rejects the future. Too many
+  find themselves on a battlefield, clutching a body that they swore to protect. In
+  that moment, the wellspring of power ignites.
+
+  Increase the value of your [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core)
+  condition by 1, to a maximum of [Doomed 3](omen://condition/doomed?source=paizo-pathfinder-player-core).
+  You gain a +2 status bonus to attack rolls against any creature that attacked or
+  dealt damage to your partner in the last minute. If you reduce a creature to 0 HP
+  that attacked or damaged your partner, you gain temporary Hit Points equal to twice
+  their level. These benefits last until your bonded partner is no longer [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core)
+  or for 1 minute, whichever duration is shorter.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The increase to your Doomed condition (to a maximum of Doomed 3)
+  and the temporary Hit Points equal to twice the creature's level are not applied.
+foundryID: S6X3zFOCLVgRY2gd
+rules:
+- key: attack-rolls-status-bonus-griefs-fury
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: status
+    when: against any creature that attacked or dealt damage to your partner in the
+      last minute, after using Grief's Fury, until your bonded partner is no longer
+      Unconscious or for 1 minute, whichever duration is shorter

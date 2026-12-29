@@ -1,0 +1,82 @@
+---
+name: basic red mantis magic
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: trained in Religion
+  hasSkillProficiency: {skill: religion, rank: trained}
+- text: Red Mantis Assassin Dedication
+  has: '@archetype.red-mantis-assassin.feats.red-mantis-assassin-dedication'
+description: 'You have learned limited divine magic from your Red Mantis training.
+  You gain the Cast a Spell activity. You can prepare two common cantrips each day
+  from the divine spell list or any other divine cantrips you have access to. You
+  also gain the basic spellcasting benefits. You''re trained in the spell attack modifier
+  and spell DC statistics. Your key spellcasting attribute for the Red Mantis archetype
+  spells is Charisma, and they are divine Red Mantis spells. If you gain a Focus Pool
+  from any Red Mantis Assassin class feats, you can Refocus by praying to Achaekek
+  or researching your assigned kill.
+
+  You also have access to the [Red Mantis Magic School](omen://class/wizard/schools/red-mantis-magic-school).
+  In addition to preparing spells from the divine spell list, you can prepare spells
+  from this school. Regardless of their usual magic tradition, when you prepare spells
+  from this school, they are divine spells, as are any Red Mantis focus spells you
+  gain.'
+mechanicsScope: mixed
+foundryID: 6RjilN93bgy34y3H
+rules:
+- key: red-mantis-archetype-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: red-mantis-archetype-spells
+    sourceName: Red Mantis Archetype Spells
+    castingKind: prepared
+    tradition: divine
+    attribute: charisma
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 0
+    count: 2
+- key: slot-4-1
+  effect: spellcasting/grant-slot
+  level: 4
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 1
+    count: 1
+- key: slot-6-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 2
+    count: 1
+- key: slot-8-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: red-mantis-archetype-spells
+    spellRank: 3
+    count: 1
+- key: red-mantis-school-spell-list
+  effect: spellcasting/add-spell-list
+  inputs:
+    source: red-mantis-archetype-spells
+    spells: ['@spell.figment?source=paizo-pathfinder-player-core', '@spell.gouging-claw?source=paizo-pathfinder-player-core',
+      '@spell.fleet-step?source=paizo-pathfinder-player-core', '@spell.illusory-disguise?source=paizo-pathfinder-player-core',
+      '@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.invisibility?source=paizo-pathfinder-player-core',
+      '@spell.mist?source=paizo-pathfinder-player-core', '@spell.clairaudience?source=paizo-pathfinder-player-core',
+      '@spell.paralyze?source=paizo-pathfinder-player-core', '@spell.clairvoyance?source=paizo-pathfinder-player-core',
+      '@spell.translocate?source=paizo-pathfinder-player-core', '@spell.hallucination?source=paizo-pathfinder-player-core',
+      '@spell.illusory-scene?source=paizo-pathfinder-player-core', '@spell.mislead?source=paizo-pathfinder-player-core',
+      '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core', '@spell.duplicate-foe?source=paizo-pathfinder-player-core',
+      '@spell.project-image?source=paizo-pathfinder-player-core', '@spell.disappearance?source=paizo-pathfinder-player-core',
+      '@spell.unrelenting-observation?source=paizo-pathfinder-player-core', '@spell.phantasmagoria?source=paizo-pathfinder-player-core']

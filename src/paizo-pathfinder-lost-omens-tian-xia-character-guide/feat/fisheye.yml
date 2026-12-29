@@ -1,0 +1,37 @@
+---
+name: fisheye
+level: 1
+rarity: common
+type: ancestry
+traits:
+- gnome
+prerequisites:
+- text: kijimuna gnome heritage
+  has: '@ancestry.gnome.heritages.kijimuna-gnome'
+action:
+  frequency: once per day
+description: You can gain the magic of the seas by eating your favorite seafood. This
+  gives you an advantage when diving, escaping notice after pilfering a valuable artifact
+  from a local warlord, moving through poisonous fumes, or sleeping next to a particularly
+  gassy adventuring partner. If you eat the left eye of a fish, you gain the [Breath
+  Control](omen://feat/breath-control?source=paizo-pathfinder-player-core) feat for
+  the next hour, and that feat's benefits apply against effects that have the olfactory
+  trait in addition to those that have the inhaled trait. As this feat is temporary,
+  you can't use it as a prerequisite for a permanent character option like a feat
+  or access to a spell.
+mechanicsScope: mixed
+foundryID: 6k2wqSQrwThpW7mq
+rules:
+- key: saving-throws-circumstance-bonus-against-olfactory
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against an inhaled or olfactory effect for 1 hour after using Fisheye
+- key: saving-throws-against-olfactory-while-success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, the result is one degree better.
+    when: against an inhaled or olfactory effect for 1 hour after using Fisheye

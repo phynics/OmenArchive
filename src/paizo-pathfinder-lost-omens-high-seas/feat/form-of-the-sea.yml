@@ -1,0 +1,25 @@
+---
+name: form of the sea
+level: 17
+rarity: common
+type: ancestry
+traits:
+- athamaru
+description: You can call upon sea waters to empower you. Once per day, you can cast
+  7th-rank [Elemental Form](omen://spell/elemental-form?source=paizo-pathfinder-player-core)
+  as an innate primal spell, but you can only choose the water elemental form.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction to the water elemental form is not applied.
+foundryID: Gf8tvmmv7e72A2ws
+rules:
+- key: elemental-form-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: form-of-the-sea
+    sourceName: Form of the Sea
+    spell: '@spell.elemental-form?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

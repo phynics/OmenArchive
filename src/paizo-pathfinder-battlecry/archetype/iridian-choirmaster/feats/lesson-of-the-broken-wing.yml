@@ -1,0 +1,33 @@
+---
+name: lesson of the broken wing
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- flourish
+prerequisites:
+- text: Iridian Choirmaster Dedication
+  has: '@archetype.iridian-choirmaster.feats.iridian-choirmaster-dedication'
+action:
+  count: one_action
+description: You make yourself appear to be a tempting target to draw an enemy in,
+  distracting them from your student's attacks. Choose an enemy creature within 60
+  feet that you are aware of. You take a –1 penalty to your AC against that creature's
+  Strikes until the beginning of your next turn, and your student gains a +1 circumstance
+  bonus to their Strikes against the target creature during that time.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The +1 circumstance bonus your student gains to Strikes against
+  the chosen enemy is not applied.
+foundryID: CyvXimmSlpbOlBhX
+rules:
+- key: armor-class-penalty-against-chosen-enemy
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: -1
+    type: untyped
+    when: against the chosen enemy's Strikes after using Lesson of the Broken Wing,
+      until the beginning of your next turn

@@ -1,0 +1,49 @@
+---
+name: bloom cabaret entrance
+level: 10
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- incapacitation
+- mental
+- visual
+relatedArchetype: dandy
+prerequisites:
+- text: Dandy Dedication
+  has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+action:
+  count: free_action
+  frequency: once per day
+  trigger: You're about to roll initiative.
+description: 'In socially exclusive venues like the Ivy District''s Bloom Cabaret,
+  you''ve learned how to make an entrance. This confidence doesn''t betray you when
+  you find yourself about to enter combat, allowing you to throw enemies temporarily
+  off-balance. Once per day, you can choose to not roll initiative. Instead, you voluntarily
+  go last. If more than one character uses this ability or another ability to go last,
+  use the normal rules for resolving a tie: NPCs and monsters act before PCs, and
+  within those groups, the creature can choose whichever order they want.
+
+  Enemies who can see you must attempt a Will saving throw against your class DC or
+  spell DC, whichever is higher. On a failure, the enemy is overcome with anticipation
+  for what you''ll do or say next and can''t use reactions for 1 round.
+
+  In addition, during your first turn, you gain a +2 circumstance bonus to the first
+  Deception, Diplomacy, or Intimidation check you attempt.'
+mechanicsScope: builder
+foundryID: bgchp6d8tRwo1Uj2
+rules:
+- key: bloom-entrance-skill-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, diplomacy, intimidation]
+    amount: 2
+    type: circumstance
+    when: to your first Deception, Diplomacy, or Intimidation check on your first
+      turn after using Bloom Cabaret Entrance
+- key: bloom-entrance-initiative
+  effect: core/add-note
+  inputs:
+    target: initiative
+    text: Once per day, you can use Bloom Cabaret Entrance to go last without rolling
+      initiative. Resolve ties with other creatures going last using the normal rules.

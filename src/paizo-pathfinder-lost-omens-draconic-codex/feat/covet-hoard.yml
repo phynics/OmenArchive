@@ -1,0 +1,41 @@
+---
+name: covet hoard
+level: 1
+rarity: common
+type: ancestry
+traits:
+- dragonet
+description: 'You have a dragon''s desire for treasure. You gain the [Hefty Hauler](omen://feat/hefty-hauler?source=paizo-pathfinder-player-core)
+  skill feat, even if you don''t meet the prerequisites. You also gain a +2 circumstance
+  bonus to your Perception DC against attempts to [Steal](omen://action/steal?source=paizo-pathfinder-player-core)
+  from you and to any saving throw against an effect targeting an item you''re holding
+  or carrying.
+
+  At 11th level, you gain the [Incredible Investiture](omen://feat/incredible-investiture?source=paizo-pathfinder-player-core)
+  general feat, even if you don''t meet the prerequisites.'
+mechanicsScope: builder
+foundryID: zoZRiXMyAuULzChA
+rules:
+- key: hefty-hauler-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.hefty-hauler?source=paizo-pathfinder-player-core'
+- key: incredible-investiture-feat
+  effect: core/add-feat@3
+  level: 11
+  inputs:
+    feat: '@feat.incredible-investiture?source=paizo-pathfinder-player-core'
+- key: perception-dc-steal-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: against attempts to Steal from you
+- key: saving-throw-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against an effect targeting an item you're holding or carrying

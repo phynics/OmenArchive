@@ -1,0 +1,25 @@
+---
+name: tangle-tongue's wit
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaksha
+description: Your talent for language is a blessing from the yaksha makers of old.
+  You learn two new languages, chosen from languages you have access to. You also
+  gain a +2 circumstance bonus to your saving throws against linguistic effects.
+mechanicsScope: mixed
+foundryID: zxozwMyJgOzxADHh
+rules:
+- key: saving-throws-circumstance-bonus-against-linguistic
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a linguistic effect
+- key: language-picks
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.picks
+    value: {type: core/int, literal: 2}

@@ -1,0 +1,106 @@
+---
+name: firework technician dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Crafting
+  hasSkillProficiency: {skill: crafting, rank: trained}
+description: 'You''ve learned the secrets of making fire and sound bloom using black
+  powder, metals, and paper. You most likely came by this knowledge through formal
+  training with a fireworks house in Tian Xia or a fireworks company from Vudra, though
+  perhaps you mastered fireworks completely by yourself after finding a secret stash
+  in an old shipwreck.
+
+  You become trained in Fireworks Lore or become an expert if you were already trained
+  in it. You gain the quick alchemy benefits, creating up to 4 pyrotechnic versatile
+  vials during your daily preparations. These vials have the fire trait and deal fire
+  damage instead of acid. You can use pyrotechnic versatile vials only to throw as
+  bombs, for the [Launch Fireworks](omen://action/launch-fireworks) action or with
+  [Quick Alchemy](omen://action/quick-alchemy?source=paizo-pathfinder-player-core-2)
+  to create fireworks consumables, including [Doses](omen://item/black-powder-dose)
+  or rounds of black powder, the [Sparkler](omen://item/sparkler?source=paizo-pathfinder-treasure-vault-remastered)
+  item, and other items determined by the GM. You can replenish your versatile vials
+  during exploration the same way an alchemist can.
+
+  You can create fireworks displays to have distinctive effects you can use to make
+  onlookers marvel and even to gain an advantage in combat. You gain the Launch Fireworks
+  action and learn some basic effects. You can learn additional, more complex displays
+  that use your versatile vials through other firework technician feats. These add
+  a new fireworks display to your options for Launch Fireworks, each of which lists
+  its number of actions and effects. The DC for Launch Fireworks is equal to your
+  class DC or spell DC, whichever is higher.'
+specialText: If you have Quick Alchemy from another source \(such as the [alchemist](omen://class/alchemist?source=paizo-pathfinder-player-core-2)
+  class or multiclass archetype\), you can use standard versatile vials to Launch
+  Fireworks or create fireworks consumables. Each time you create a versatile vial,
+  you choose whether it's a standard vial or pyrotechnic vial. Both types count toward
+  your maximum number of versatile vials. You can replenish only pyrotechnic vials
+  during exploration unless another ability lets you replenish standard versatile
+  vials \(such as the benefit of the alchemist class\), in which case you can choose
+  the type each time you replenish.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: That the vials deal fire damage and work only as fireworks and
+  thrown bombs, how they refill while you explore, and the DC of Launch Fireworks
+  are not applied.
+foundryID: MVbNnjqQOK9d8Ki3
+rules:
+- key: fireworks-lore-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not:
+      hasSkillProficiency: {skill: {lore: fireworks}, rank: trained}
+  inputs:
+    skill: {lore: fireworks}
+    rank: trained
+- key: fireworks-lore-expert
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasSkillProficiency: {skill: {lore: fireworks}, rank: trained}
+  inputs:
+    skill: {lore: fireworks}
+    rank: expert
+- key: dedication-vial-1
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: firework-technician-1}
+- key: dedication-vial-2
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: firework-technician-2}
+- key: dedication-vial-3
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: firework-technician-3}
+- key: dedication-vial-4
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: firework-technician-4}
+- key: versatile-vials-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: versatile-vials
+    maximum: (add (count $.alchemy.vials) (multiply $.attributes.int (count $.alchemy.intelligence-vials)))
+    itemLevel: $.level
+    refresh: daily
+- key: alchemical-crafting-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.alchemical-crafting?source=paizo-pathfinder-player-core'
+- key: quick-alchemy-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.quick-alchemy?source=paizo-pathfinder-player-core-2'
+- key: launch-fireworks-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.launch-fireworks'

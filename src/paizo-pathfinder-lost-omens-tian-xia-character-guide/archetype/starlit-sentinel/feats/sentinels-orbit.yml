@@ -1,0 +1,22 @@
+---
+name: sentinel's orbit
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Starlit Sentinel Dedication
+  has: '@archetype.starlit-sentinel.feats.starlit-sentinel-dedication'
+description: Just as your constellation traverses the sky, so too can you. When in
+  your sentinel form, you gain a fly Speed equal to your land Speed or 20 feet, whichever
+  is higher.
+mechanicsScope: builder
+foundryID: RtqMWOyfNoruyoxK
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: (max 20 $.speed.land)
+    when: while in your sentinel form

@@ -1,0 +1,25 @@
+---
+name: crown of bone
+level: 1
+rarity: common
+type: ancestry
+traits:
+- sarangay
+description: When you came of age, you were blessed by the Mother Earth with a thickened
+  skull, which was celebrated as an auspicious sign among your community. Your horns
+  come together to form a bony plate that protects your head from heavy impacts. The
+  damage die for your horns unarmed attack increases to 1d8, and it gains the concussive
+  trait.
+mechanicsScope: builder
+foundryID: pC9sGxKBOGWQLOuw
+rules:
+- key: horns-change
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [concussive]}
+        attack: {type: core/string, value: horns}
+        damageDice: {type: core/string, value: 1d8}
+        from: {type: core/feature-id, value: '@ancestry.sarangay.features.horns-sarangay'}

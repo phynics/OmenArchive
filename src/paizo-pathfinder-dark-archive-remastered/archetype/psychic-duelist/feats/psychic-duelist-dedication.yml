@@ -1,0 +1,45 @@
+---
+name: psychic duelist dedication
+level: 4
+rarity: rare
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Occultism
+  hasSkillProficiency: {skill: occultism, rank: trained}
+- text: you have been in a psychic duel
+  unsupported: Unsupported prerequisite for source xKKyS9nEQqolJ0SF "you have been
+    in a psychic duel".
+  diagnostic: true
+description: "Through experience and in-depth visualizations of mental battles, you've
+  grown adept at psychic duels. You gain a +2 circumstance bonus to your initiative
+  rolls for psychic duels. Each time you enter a psychic duel, choose one of the following
+  benefits for the duration of that duel.\n\t•\t**Mind Mace** You gain a status bonus
+  to mental damage with spells you cast equal to the spell's rank.\n\t•\t**Psychic
+  Fist** You can use your standard attribute modifier for Strike damage instead of
+  your highest mental modifier, and you can use your full AC instead of using your
+  Will DC in place of your AC."
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The Mind Mace bonus to mental damage with spells, and the Psychic
+  Fist change to your Strike damage and AC, are not added to your numbers.
+foundryID: xKKyS9nEQqolJ0SF
+rules:
+- key: initiative-circumstance-bonus-psychic-duel
+  effect: core/add-modifier@2
+  inputs:
+    target: initiative
+    amount: 2
+    type: circumstance
+    when: for psychic duels
+- key: strike-damage-psychic-fist-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: When you enter a psychic duel and choose Psychic Fist, you can use your
+      standard attribute modifier for Strike damage instead of your highest mental
+      modifier, and you can use your full AC instead of using your Will DC in place
+      of your AC.
+    when: in a psychic duel after choosing Psychic Fist

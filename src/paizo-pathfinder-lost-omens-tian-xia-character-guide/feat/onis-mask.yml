@@ -1,0 +1,27 @@
+---
+name: oni's mask
+level: 5
+rarity: common
+type: ancestry
+traits:
+- hungerseed
+description: You aren't as malleable as your oni ancestors but still can disguise
+  yourself. You can cast [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
+  as a 1st-rank primal innate spell once per day. This spell can't disguise your horns,
+  though you can still hide them normally with a hairstyle or a hood.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that the spell can't disguise your horns is not
+  applied.
+foundryID: YrawssRNHsyqYuHi
+rules:
+- key: illusory-disguise-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: onis-mask
+    sourceName: Oni's Mask
+    spell: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

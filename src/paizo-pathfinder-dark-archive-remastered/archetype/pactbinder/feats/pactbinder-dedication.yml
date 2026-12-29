@@ -1,0 +1,91 @@
+---
+name: pactbinder dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Diplomacy
+  hasSkillProficiency: {skill: diplomacy, rank: trained}
+- text: trained in Arcana, Nature, Occultism, or Religion
+  anyOf:
+  - hasSkillProficiency: {skill: arcana, rank: trained}
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  - hasSkillProficiency: {skill: occultism, rank: trained}
+  - hasSkillProficiency: {skill: religion, rank: trained}
+description: 'The first step toward forming a successful pact is an understanding
+  of the magic behind it, along with skill at negotiation. It doesn''t hurt that you
+  also learned how to magically bind yourself to keep your word, enabling you to bargain
+  more easily. You increase your proficiency from trained to expert in Diplomacy and
+  in one of the following: Arcana, Nature, Occultism, or Religion. Many feats from
+  this archetype involve swearing specific pacts. You typically can''t retrain out
+  of these feats.
+
+  You gain the [Binding Vow](omen://action/binding-vow) action.'
+mechanicsScope: mixed
+foundryID: uD8J9wAE3KB2w0Cf
+rules:
+- key: diplomacy-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: diplomacy
+    rank: expert
+- key: skill-options
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.pactbinder-dedication.skill-options
+    valueType: core/skill
+- key: allow-arcana
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: arcana, rank: trained}
+  inputs:
+    list: $.feats.pactbinder-dedication.skill-options
+    value: {type: core/skill, literal: arcana}
+- key: allow-nature
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  inputs:
+    list: $.feats.pactbinder-dedication.skill-options
+    value: {type: core/skill, literal: nature}
+- key: allow-occultism
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: occultism, rank: trained}
+  inputs:
+    list: $.feats.pactbinder-dedication.skill-options
+    value: {type: core/skill, literal: occultism}
+- key: allow-religion
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: religion, rank: trained}
+  inputs:
+    list: $.feats.pactbinder-dedication.skill-options
+    value: {type: core/skill, literal: religion}
+- key: choice-pactbinder-dedication-skill
+  choice:
+    name: $.feats.pactbinder-dedication.skill
+    label: Skill
+    optionsFrom: $.feats.pactbinder-dedication.skill-options
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: chosen-skill-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.pactbinder-dedication.skill}
+    rank: expert
+- key: binding-vow-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.binding-vow'

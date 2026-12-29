@@ -1,0 +1,30 @@
+---
+name: bitter taste of betrayal
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: pirate
+prerequisites:
+- text: Pirate Dedication
+  has: '@archetype.pirate.feats.pirate-dedication?source=paizo-pathfinder-player-core-2'
+description: Spend enough time in Hell Harbor, and you pick up the paranoia encouraged
+  by Arronax Endymion. Maybe you served under him on the Tyrannous, escaped his executioners,
+  or had a friend who wasn't so lucky; whatever the reason, you have some of his wariness.
+  Unless you're a willing target, you gain a +2 circumstance bonus to AC and saves
+  against creatures you consider an ally and creatures who are undetected by you.
+  If a creature you thought was an ally reveals itself as an enemy, you get the same
+  bonus against them until the end of your next turn.
+mechanicsScope: mixed
+foundryID: k7KULu12b31htz5A
+rules:
+- key: armor-class-and-reflex-circumstance-bonus-bitter
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 2
+    type: circumstance
+    when: against a creature you consider an ally, a creature undetected by you, or
+      a former ally that revealed itself as an enemy, through the end of your next
+      turn, unless you are a willing target in the latter case

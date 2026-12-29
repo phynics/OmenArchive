@@ -1,0 +1,31 @@
+---
+name: stifle flames
+level: 1
+rarity: uncommon
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: trained in Nature or Survival
+  anyOf:
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  - hasSkillProficiency: {skill: survival, rank: trained}
+description: Your forestry experience helped you develop techniques for fighting wildfires.
+  Any time you attempt a skill check to extinguish a non-magical fire, you gain a
+  +2 circumstance bonus to the check. Your DC on flat checks to end persistent fire
+  damage is reduced from 15 to 10, or from 10 to 5 after receiving especially appropriate
+  assistance.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The reduced DC on flat checks to end your persistent fire damage
+  is in its text.
+foundryID: TZDQM59QbGDLheEM
+rules:
+- key: skills-circumstance-bonus-extinguish-fire
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to skill checks to extinguish a non-magical fire

@@ -1,0 +1,34 @@
+---
+name: meditate on this!
+level: 14
+rarity: uncommon
+type: class
+traits:
+- barbarian
+- concentrate
+- emotion
+- incapacitation
+- mental
+- rage
+prerequisites:
+- text: trained in Medicine or Tian Xia Lore
+  anyOf:
+  - hasSkillProficiency: {skill: medicine, rank: trained}
+  - hasSkillProficiency: {skill: {lore: tian xia}, rank: trained}
+action:
+  count: one_action
+  criticalFailure: The creature is [Frightened 3](omen://condition/frightened?source=paizo-pathfinder-player-core)
+    and [Fleeing](omen://condition/fleeing?source=paizo-pathfinder-player-core) until
+    the end of its next turn.
+  criticalSuccess: The creature is unaffected.
+  failure: The creature is [Frightened 2](omen://condition/frightened?source=paizo-pathfinder-player-core).
+  success: The creature is [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core).
+description: '**Access** Tian Xia origin
+
+  You meditate to alter your qi, coloring it with your resentment and anger. Until
+  the start of your next turn, whenever you hit a creature with an unarmed Strike,
+  or an adjacent creature deals piercing, slashing, or bleed damage to you, the creature
+  that you hit or that damaged you must attempt a Will save against your class DC.
+  The creature is then temporarily immune for 1 minute.'
+mechanicsScope: encounter
+foundryID: Q9tL7cRTpPD04iPa

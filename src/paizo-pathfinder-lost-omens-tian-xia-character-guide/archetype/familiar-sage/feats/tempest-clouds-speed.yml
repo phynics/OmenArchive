@@ -1,0 +1,37 @@
+---
+name: tempest cloud's speed
+level: 6
+rarity: common
+type: archetype
+traits:
+- air
+- archetype
+- magical
+prerequisites:
+- text: Familiar Sage Dedication
+  has: '@archetype.familiar-sage.feats.familiar-sage-dedication'
+action:
+  requirements: You aren't encumbered.
+description: 'You and your familiar coordinate to channel elemental air. Your familiar
+  gains the Path of the Tempest ability.
+
+  **Path of the Tempest** [two-actions] \(air\) **Frequency** once per 10 minutes;
+  **Effect** Your familiar summons winds that speed up and protect you. You gain a
+  +10-foot status bonus to your Speed until the end of your turn. When you Stride
+  this turn, you don''t trigger reactions. In addition, you don''t need to Stride
+  before a [Long Jump](omen://action/long-jump?source=paizo-pathfinder-player-core)
+  this turn.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: After your familiar uses Path of the Tempest, your Strides don't
+  trigger reactions that turn and you don't need to Stride before a Long Jump; both
+  are in its text.
+foundryID: DrZqTPcqSsmw55kb
+rules:
+- key: speed-status-bonus-path-of-the-tempest
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: status
+    when: when your familiar uses Path of the Tempest, until the end of your turn

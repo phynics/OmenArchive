@@ -1,0 +1,62 @@
+---
+name: advanced deific power
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Minor Deific Power
+  has: '@archetype.starstone-aspirant.feats.minor-deific-power'
+description: Like a muscle, the more you flex your divine power, the stronger it gets.
+  Choose two common divine spells, one of 2nd rank and one of 3rd rank. You can cast
+  each of these spells as divine innate spells once per day.
+mechanicsScope: builder
+foundryID: SHhuzlK4VkOMlZBh
+rules:
+- key: choice-feats-advanced-deific-power-spell-one
+  choice:
+    name: $.feats.advanced-deific-power.spell-one
+    label: 2nd-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 2}
+- key: choice-feats-advanced-deific-power-spell-two
+  choice:
+    name: $.feats.advanced-deific-power.spell-two
+    label: 3rd-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 3}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: advanced-deific-power
+    sourceName: Advanced Deific Power
+    spell: {choice: $.feats.advanced-deific-power.spell-one}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: advanced-deific-power
+    sourceName: Advanced Deific Power
+    spell: {choice: $.feats.advanced-deific-power.spell-two}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,38 @@
+---
+name: ulfen guard dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: member of the Ulfen Guard, trained in Athletics and Intimidation
+  unsupported: Unsupported prerequisite for source w9HxCfZLsFcwXJRS "member of the
+    Ulfen Guard, trained in Athletics and Intimidation".
+  diagnostic: true
+description: '**Access** At least one of your parents is Ulfen.
+
+  Central to your Ulfen Guard training is the ability to protect an ally. You gain
+  the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  skill feat for Warfare Lore. If you were already trained in Warfare Lore, you also
+  become trained in a Lore skill of your choice. You gain the [Designate Ally](omen://action/designate-ally)
+  action.
+
+  It''s anathema for you to abandon your designated ally or allow your designated
+  ally to die when you can prevent it. If you violate this anathema, you lose the
+  ability to Designate Ally and any feats that use this ability until you spend 1
+  day of downtime reaffirming your dedication to your allies.'
+mechanicsScope: builder
+foundryID: w9HxCfZLsFcwXJRS
+rules:
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: warfare}
+- key: designate-ally-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.designate-ally'

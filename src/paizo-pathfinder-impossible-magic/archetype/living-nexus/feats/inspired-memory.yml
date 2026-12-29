@@ -1,0 +1,34 @@
+---
+name: inspired memory
+level: 3
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Living Nexus Dedication
+  has: '@archetype.living-nexus.feats.living-nexus-dedication'
+description: A memory of each spell you have absorbed remains within your soul. You
+  gain a +1 circumstance bonus to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about creatures whose magic you have absorbed within the last minute. Additionally,
+  you gain a +1 circumstance bonus to [Learn a Spell](omen://action/learn-a-spell?source=paizo-pathfinder-player-core)
+  that you have absorbed within the last week.
+mechanicsScope: mixed
+foundryID: GSDnQyu7KdEx85aK
+rules:
+- key: skills-circumstance-bonus-recall-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: to Recall Knowledge about a creature whose magic you have absorbed within
+      the last minute
+- key: skills-circumstance-bonus-learn-a-spell
+  effect: core/add-modifier@2
+  inputs:
+    target: [arcana, nature, occultism, religion]
+    amount: 1
+    type: circumstance
+    when: to Learn a Spell that you have absorbed within the last week

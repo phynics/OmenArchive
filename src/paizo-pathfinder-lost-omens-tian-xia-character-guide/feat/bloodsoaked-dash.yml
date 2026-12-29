@@ -1,0 +1,22 @@
+---
+name: bloodsoaked dash
+level: 5
+rarity: common
+type: ancestry
+traits:
+- hungerseed
+description: Injuries don't bother you anymore—in fact, the pain invigorates you.
+  If you're at or below half of your maximum Hit Points, you gain a 10-foot status
+  bonus to all of your Speeds.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus to your Speeds other than your land Speed is not applied.
+foundryID: EW6uZKpD0axk3VTg
+rules:
+- key: speed-status-bonus-using-hp-percent-at
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: status
+    when: while at or below half your maximum Hit Points

@@ -1,0 +1,40 @@
+---
+name: rivethun devotion
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Rivethun Emissary Dedication
+  has: '@archetype.rivethun-emissary.feats.rivethun-emissary-dedication'
+description: Through study, dedication, and introspection, you've learned to wield
+  magic that affects the spirit. You gain [See the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core)
+  and [Spirit Link](omen://spell/spirit-link?source=paizo-pathfinder-player-core)
+  as 2nd-rank divine innate spells. You can cast each of these spells once per day.
+  If you're a master in Religion, spirit link is heightened to 3rd rank. If you're
+  legendary in Religion, spirit link is heightened to 4th rank.
+mechanicsScope: builder
+foundryID: ESSdufyTeO6h4H5W
+rules:
+- key: see-the-unseen-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rivethun-devotion
+    sourceName: Rivethun Devotion
+    spell: '@spell.see-the-unseen?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: spirit-link-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rivethun-devotion
+    sourceName: Rivethun Devotion
+    spell: '@spell.spirit-link?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: (add 2 (gte $.skills.religion.rank master) (gte $.skills.religion.rank
+      legendary))
+    castFrequency: {perDay: 1}

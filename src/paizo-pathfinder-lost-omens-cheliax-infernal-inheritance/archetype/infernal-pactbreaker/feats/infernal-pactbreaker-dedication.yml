@@ -1,0 +1,76 @@
+---
+name: infernal pactbreaker dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Legal Lore or Religion
+  anyOf:
+  - hasSkillProficiency: {skill: {lore: legal}, rank: trained}
+  - hasSkillProficiency: {skill: religion, rank: trained}
+description: '**Access** You''re from Isger.
+
+  Your studies allow you to wield the magic locked within infernal contracts without
+  surrendering your soul. You gain a contract folio with four common divine cantrips
+  of your choice, which functions as a spellbook; this folio may be a collection of
+  contracts you have already studied or the charred remains of one you were once bound
+  to. You gain the Cast a Spell activity. You can prepare two cantrips each day from
+  your folio. You''re trained in the spell attack modifier and spell DC statistics.
+  Your key spellcasting attribute for infernal pactbreaker spells is Intelligence,
+  and they are divine infernal pactbreaker spells. You can always use Legal Lore or
+  Religion to Decipher the Writing of a contract, and if you roll a critical failure
+  on such a check, you get a failure instead.'
+mechanicsScope: builder
+foundryID: GChkYVGsDVimNB40
+rules:
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    attribute: intelligence
+    castingKind: prepared
+    source: infernal-pactbreaker-archetype-spells
+    sourceName: Infernal Pactbreaker Archetype Spells
+    tradition: divine
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    count: 2
+    source: infernal-pactbreaker-archetype-spells
+    spellRank: 0
+- key: archetype-cantrips
+  effect: spellcasting/allow-known-spells
+  inputs:
+    count: 4
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: divine}
+      - {rarity: common}
+    pick: cantrip
+    source: infernal-pactbreaker-archetype-spells
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
+- key: decipher-writing-note
+  effect: core/add-note
+  inputs:
+    target:
+      description:
+      - skill:
+          '_0':
+            religion: {}
+      - skill:
+          '_0':
+            lore:
+              '_0': legal
+    text: You can always use Legal Lore or Religion to Decipher the Writing of a contract.
+      Your critical failure becomes a failure.
+    when: to Decipher the Writing of a contract

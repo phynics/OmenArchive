@@ -1,0 +1,34 @@
+---
+name: blazing mutagen
+level: 8
+rarity: uncommon
+type: class
+traits:
+- additive
+- alchemist
+prerequisites:
+- text: mutagenist research field
+  hasChoice:
+    name: $.alchemist.research-field
+    equals: {type: core/feature-id, value: '@class.alchemist.research-fields.mutagenist?source=paizo-pathfinder-player-core-2'}
+description: You can adulterate alchemical mutagens with volatile goblin oils that
+  spill from your pores, coating your weapons and skin. While under the effects of
+  the mutagen, your melee Strikes deal 1d4 additional persistent fire damage. When
+  you drink the mutagen, you take 2d4 persistent fire damage, which ignores resistances
+  and immunities to fire. If your persistent fire damage ends, you no longer deal
+  persistent fire damage with your Strikes.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their damage
+  rolls; the sheet's numbers don't include it. The persistent fire damage you take
+  when you drink the mutagen is left out.
+foundryID: pp04AVdROQXSeaA8
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: While under the effects of the mutagen, your melee Strikes deal 1d4 additional
+      persistent fire damage. If your persistent fire damage ends, you no longer deal
+      persistent fire damage with your Strikes.
+    when: while under the effects of the mutagen

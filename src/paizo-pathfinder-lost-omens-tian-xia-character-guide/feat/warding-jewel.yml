@@ -1,0 +1,29 @@
+---
+name: warding jewel
+level: 5
+rarity: common
+type: ancestry
+traits:
+- occult
+- sarangay
+description: A life of hunting and battle has caused your head gem to attune to the
+  waxing moon, which has manifested in the power to protect you from harm. Your head
+  gem protects you by making your skin difficult to pierce. While you possess your
+  head gem, you gain resistance 2 to piercing damage and resistance 1 to slashing
+  damage. The resistance to each type of damage increases by 1 at 9th level and every
+  4 levels thereafter.
+mechanicsScope: builder
+foundryID: vRX35YpaPqtwsAGD
+rules:
+- key: resistance-piercing
+  effect: core/add-resistance@4
+  inputs:
+    type: piercing
+    value: (add 1 (floor (divide (subtract $.level 1) 4)))
+    when: while you possess your head gem
+- key: resistance-slashing
+  effect: core/add-resistance@4
+  inputs:
+    type: slashing
+    value: (floor (divide (subtract $.level 1) 4))
+    when: while you possess your head gem

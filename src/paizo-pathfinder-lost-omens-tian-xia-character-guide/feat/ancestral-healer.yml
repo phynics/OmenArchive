@@ -1,0 +1,41 @@
+---
+name: ancestral healer
+level: 9
+rarity: common
+type: ancestry
+traits:
+- sarangay
+prerequisites:
+- text: Awakened Jewel
+  has: '@feat.awakened-jewel'
+description: Following the traditions of those who came before you, you've learned
+  how to banish effects that cloud the mind, body, and spirit. You can cast a 4th-rank
+  [Clear Mind](omen://spell/clear-mind?source=paizo-pathfinder-player-core) or [Sound
+  Body](omen://spell/sound-body?source=paizo-pathfinder-player-core) as an innate
+  occult spell once per day.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Clear mind and sound body share one casting a day; the sheet counts
+  one for each.
+foundryID: PajUTojvRtTTEPPQ
+rules:
+- key: clear-mind-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: ancestral-healer
+    sourceName: Ancestral Healer
+    spell: '@spell.clear-mind?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: sound-body-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: ancestral-healer
+    sourceName: Ancestral Healer
+    spell: '@spell.sound-body?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

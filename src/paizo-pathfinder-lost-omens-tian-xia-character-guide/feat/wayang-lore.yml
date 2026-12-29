@@ -1,0 +1,33 @@
+---
+name: wayang lore
+level: 1
+rarity: common
+type: ancestry
+traits:
+- wayang
+description: 'You can use your knowledge to enhance your performances or aid you in
+  hiding. You gain the trained proficiency rank in Performance and Stealth. If you
+  would automatically become trained in one of those skills \(from your background
+  or class, for example\), you instead become trained in a skill of your choice.
+
+  You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Wayang Lore.'
+mechanicsScope: builder
+foundryID: riuC44zpzZLGJUul
+rules:
+- key: performance-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: performance
+    rank: trained
+- key: stealth-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: additional-lore-wayang-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: wayang}

@@ -1,0 +1,61 @@
+---
+name: spiritual echo
+level: 9
+rarity: common
+type: ancestry
+traits:
+- occult
+- sarangay
+prerequisites:
+- text: Awakened Jewel
+  has: '@feat.awakened-jewel'
+description: "You possess the head gem of a deceased ancestor or loved one, which
+  has begun to resonate with your own. While you possess this gem, you gain the ability
+  to Cast a Spell as a 4th-rank occult innate spell once per day. The type of spell
+  is determined by the clan of the sarangay to whom the head gem belonged, which you
+  choose when you take this feat. In addition, choose a Lore skill to represent knowledge
+  the deceased had. You become trained in that Lore skill. If the gem is lost or destroyed,
+  it can be regrown as if it were your own head gem.\n\t•\t**Full Moon** [Spirit Sense](omen://spell/spirit-sense?source=paizo-pathfinder-player-core-2)\n\t•\t**Half
+  Moon** [Status](omen://spell/status?source=paizo-pathfinder-player-core)\n\t•\t**New
+  Moon** [Darkness](omen://spell/darkness?source=paizo-pathfinder-player-core)\n\t•\t**Waning
+  Moon** [Creation](omen://spell/creation?source=paizo-pathfinder-player-core)\n\t•\t**Waxing
+  Moon** [Blood Vendetta](omen://spell/blood-vendetta?source=paizo-pathfinder-player-core)"
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The requirement to possess your head gem to cast the innate spell
+  is not applied.
+foundryID: kHZ6OCP0Yj2xBvHB
+rules:
+- key: choice-feats-spiritual-echo-spell
+  choice:
+    name: $.feats.spiritual-echo.spell
+    label: Spell
+    type: spellcasting/spell-id
+    cases:
+    - {key: full-moon, value: '@spell.spirit-sense?source=paizo-pathfinder-player-core-2'}
+    - {key: half-moon, value: '@spell.status?source=paizo-pathfinder-player-core'}
+    - {key: new-moon, value: '@spell.darkness?source=paizo-pathfinder-player-core'}
+    - {key: waning-moon, value: '@spell.creation?source=paizo-pathfinder-player-core'}
+    - {key: waxing-moon, value: '@spell.blood-vendetta?source=paizo-pathfinder-player-core'}
+- key: chosen-spell-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: spiritual-echo
+    sourceName: Spiritual Echo
+    spell: {choice: $.feats.spiritual-echo.spell}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: choice-feats-spiritual-echo-lore
+  choice:
+    name: $.feats.spiritual-echo.lore
+    label: Lore Skill
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: chosen-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.spiritual-echo.lore}
+    rank: trained

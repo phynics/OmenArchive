@@ -1,0 +1,28 @@
+---
+name: multifaceted will
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Seneschal Witch Dedication
+  has: '@archetype.seneschal.feats.seneschal-witch-dedication'
+description: Without the firm hand of a patron, your power begins to reflect deeper
+  complexities, sometimes latching onto entirely unexpected sources of magical potency.
+  When you cast or Sustain [Manifest Will](omen://spell/manifest-will), you can choose
+  any tradition's manifestation. While the spell is active, you and allies in its
+  area gain a +1 status bonus to saves against spells with that tradition trait.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The bonus to allies in Manifest Will's area is not applied.
+foundryID: LBfLDfLnCFn1iy5h
+rules:
+- key: saving-throws-status-bonus-manifest-will
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: while Manifest Will is active, against spells with the tradition trait of
+      the manifestation you chose

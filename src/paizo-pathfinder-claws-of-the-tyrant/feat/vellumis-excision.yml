@@ -1,0 +1,39 @@
+---
+name: vellumis excision
+level: 16
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: halcyon speaker
+prerequisites:
+- text: Halcyon Spellcasting Adept
+  unsupported: Unsupported prerequisite for source EPqhCeCo1uOvJSTZ "Halcyon Spellcasting
+    Adept".
+  diagnostic: true
+description: '**Access** You''re a member of the Vellumis Scholars.
+
+  You seek to excise the rot from the Gravelands and have made progress to do so.
+  You can cast [Field of Life](omen://spell/field-of-life?source=paizo-pathfinder-player-core)
+  as a 6th-rank halcyon spell, and you gain a 6th-rank halcyon spell slot. When you
+  cast your halcyon field of life as a primal spell, any living creatures in the area
+  when you Sustain the spell gain a +2 status bonus to saving throws against curses,
+  diseases, and poisons for 1 round.'
+specialText: If you have the Halcyon Spellcasting Sage feat, you treat the field of
+  life halcyon spell gained from this feat as a signature spell, even though halcyon
+  spells normally can't be signature spells.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The 6th-rank halcyon Field of Life and the 6th-rank halcyon spell
+  slot are not added, nor is its use as a signature spell with Halcyon Spellcasting
+  Sage.
+foundryID: EPqhCeCo1uOvJSTZ
+rules:
+- key: field-of-life-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against curses, diseases, and poisons for 1 round if you are living and
+      inside your primal halcyon Field of Life when you Sustain it

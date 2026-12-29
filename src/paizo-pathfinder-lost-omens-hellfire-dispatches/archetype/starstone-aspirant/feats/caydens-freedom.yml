@@ -1,0 +1,32 @@
+---
+name: cayden's freedom
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Starstone Aspirant Dedication
+  has: '@archetype.starstone-aspirant.feats.starstone-aspirant-dedication'
+description: Even if you've never downed a tankard of ale nor indulged in a night
+  of rowdy revelry, you appreciate the dedication to freedom from Cayden Cailean and
+  his worshippers. After much physical practice, you've become difficult to restrain,
+  and if you're ever grabbed, you can access a little bit of the Accidental God's
+  luck. You gain a +2 circumstance bonus to your Fortitude DC when resisting an opponent's
+  attempts to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  you or Swallow you Whole. In addition, you gain the [Liberate Self](omen://action/liberate-self)
+  action.
+mechanicsScope: builder
+foundryID: NCoSf77e6etkfqtx
+rules:
+- key: fortitude-dc-circumstance-bonus-caydens-freedom
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 2
+    type: circumstance
+    when: when resisting an opponent's attempts to Grapple you or Swallow you Whole
+- key: liberate-self-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.liberate-self'

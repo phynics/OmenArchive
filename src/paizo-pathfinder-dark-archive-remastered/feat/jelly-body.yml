@@ -1,0 +1,37 @@
+---
+name: jelly body
+level: 6
+rarity: rare
+type: class
+traits:
+- aftermath
+- magical
+prerequisites:
+- text: You've been reduced to 0 Hit Points while engulfed by an ooze.
+  unsupported: Unsupported prerequisite for source MROG87PQmuBTdCaB "You've been reduced
+    to 0 Hit Points while engulfed by an ooze.".
+  diagnostic: true
+description: Some of the ooze that surrounded you made its way permanently into parts
+  of your body, turning you soft to the touch and semitransparent enough to show bones.
+  You gain resistance equal to your level to precision damage and damage from critical
+  hits. You can submerge up to 1 Bulk of items within your body by sticking them inside
+  of yourself. While the protrusion of the item is still visible from the outside,
+  the items don't count toward making you encumbered or your maximum Bulk while stored
+  in you. You can [Interact](omen://action/interact?source=paizo-pathfinder-player-core)
+  to retrieve or store an item submerged into your body.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The 1 Bulk of items you can store in your body is not taken off
+  the Bulk you carry.
+foundryID: MROG87PQmuBTdCaB
+rules:
+- key: resistance-critical-hits
+  effect: core/add-resistance@4
+  inputs:
+    type: critical-hits
+    value: $.level
+- key: resistance-precision
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: $.level

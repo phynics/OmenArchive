@@ -1,0 +1,58 @@
+---
+name: master hedge mage spellcasting
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Hedge Mage Spellcasting
+  has: '@archetype.hedge-mage.feats.expert-hedge-mage-spellcasting'
+description: You gain the master spellcasting benefits. When you add spells to your
+  keepsake from gaining a spell slot of a new rank from the hedge mage archetype,
+  you can choose 3rd-rank spells. Your keepsake can also hold 3rd-rank spells.
+mechanicsScope: builder
+foundryID: kaQToQHbAXuQOnlO
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 18
+  inputs:
+    rank: master
+- key: slot-7
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 7
+    count: 1
+- key: slot-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 8
+    count: 1
+- key: known-spell-7
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {upTo: 3}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: known-spell-8
+  effect: spellcasting/allow-known-spells
+  level: 20
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {upTo: 3}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}

@@ -1,0 +1,33 @@
+---
+name: lightless litheness
+level: 5
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: Your body is almost as flexible as your shadow. When you critically fail
+  at Squeezing, you get a failure instead. Additionally, when you roll a success at
+  an Escape check, you get a critical success instead; if you roll a critical success,
+  you can Step instead of Striding up to 5 feet.
+mechanicsScope: builder
+foundryID: oqoftwLB6tvoLjnL
+rules:
+- key: acrobatics-squeeze-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: When you critically fail at Squeezing, you get a failure instead.
+    when: to Squeeze
+- key: escape-success-note
+  effect: core/add-note
+  inputs:
+    target: [acrobatics, athletics, attack-rolls]
+    text: When you roll a success, you get a critical success instead.
+    when: to Escape
+- key: escape-critical-success-note
+  effect: core/add-note
+  inputs:
+    target: [acrobatics, athletics, attack-rolls]
+    text: When you roll a critical success, you can Step instead of Striding up to
+      5 feet.
+    when: to Escape

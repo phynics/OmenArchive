@@ -1,0 +1,36 @@
+---
+name: think twice
+level: 14
+rarity: common
+type: class
+traits:
+- auditory
+- concentrate
+- emotion
+- fear
+- fighter
+- gunslinger
+- mental
+prerequisites:
+- text: expert in Intimidation
+  hasSkillProficiency: {skill: intimidation, rank: expert}
+action:
+  count: reaction
+  trigger: A creature that's frightened targets you with an attack.
+description: You make a sudden threat toward a creature about to attack you that makes
+  them flinch, throwing off their aim. You gain a +4 circumstance bonus to AC against
+  the triggering attack. This reaction can't be triggered by the same creature again
+  for 1 day.
+specialText: If you have [Intimidating Glare](omen://feat/intimidating-glare?source=paizo-pathfinder-player-core),
+  when you use this feat, you can have it lose the auditory trait and gain the visual
+  trait.
+mechanicsScope: mixed
+foundryID: MpnYABI76mi1DlmQ
+rules:
+- key: armor-class-circumstance-bonus-think-twice
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 4
+    type: circumstance
+    when: Think Twice

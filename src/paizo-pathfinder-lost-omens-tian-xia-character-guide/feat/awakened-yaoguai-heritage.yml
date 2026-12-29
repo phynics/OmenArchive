@@ -1,0 +1,28 @@
+---
+name: awakened yaoguai heritage
+level: 5
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+prerequisites:
+- text: You have a versatile heritage
+  unsupported: Unsupported prerequisite for source s1XVDFbnP7visLI5 "You have a versatile
+    heritage".
+  diagnostic: true
+description: You've delved into the power of your legacy. You gain all the mechanical
+  benefits of the yaoguai heritage you selected at first level, allowing you to take
+  feats and gain any benefits that require a specific yaoguai heritage.
+mechanicsScope: builder
+foundryID: s1XVDFbnP7visLI5
+rules:
+- key: choice-feats-awakened-yaoguai-heritage-heritage
+  choice:
+    name: $.feats.awakened-yaoguai-heritage.heritage
+    label: Yaoguai Heritage
+    type: core/heritage-id
+    records: {filter: {pathPrefix: '@ancestry.yaoguai.heritages'}}
+- key: grant-heritage
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.awakened-yaoguai-heritage.heritage}

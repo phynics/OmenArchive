@@ -1,0 +1,45 @@
+---
+name: swordlord exile
+level: 20
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Aldori Duelist Dedication
+  has: '@archetype.aldori-duelist.feats.aldori-duelist-dedication'
+- text: you have broken or forsaken the Aldori swordpact
+  unsupported: Unsupported prerequisite for source i8lCqWJDng4c3Cgp "you have broken
+    or forsaken the Aldori swordpact".
+  diagnostic: true
+description: 'You are a swordlord exile. You have abandoned or been abandoned by the
+  Aldori Academy. Aldori swordlords are honor-bound to challenge you on sight. Additionally,
+  your unbridled skill strikes terror in those around you. You can use Dueling Lore
+  instead of Intimidation to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core)
+  and [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core) while
+  your [Aldori Dueling Sword](omen://item/aldori-dueling-sword) is visible to the
+  target of your attempt.
+
+  With broken pride, your blade is now a disgraced tool used to remove obstacles between
+  you and your goals, whatever they may be. The first time you hit a creature with
+  an Aldori dueling sword each round, you deal 5 additional precision damage.'
+specialText: You can't take both this feat and [Aldori Swordlord](omen://archetype/aldori-duelist/feats/aldori-swordlord).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The 5 additional precision damage is only noted; the damage numbers
+  do not include it.
+foundryID: i8lCqWJDng4c3Cgp
+rules:
+- key: dueling-lore-substitution
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: You can use Dueling Lore instead of Intimidation to Coerce and Demoralize.
+    when: while your Aldori Dueling Sword is visible to the target of your attempt
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The first time you hit a creature with an Aldori dueling sword each round,
+      you deal 5 additional precision damage.
+    when: with an Aldori dueling sword

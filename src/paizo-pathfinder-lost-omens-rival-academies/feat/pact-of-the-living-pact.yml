@@ -1,0 +1,25 @@
+---
+name: pact of the living pact
+level: 18
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: pactbinder
+prerequisites:
+- text: Pactbinder Dedication
+  has: '@archetype.pactbinder.feats.pactbinder-dedication?source=paizo-pathfinder-dark-archive-remastered'
+description: You've sworn a pact with a pact that has somehow survived long after
+  the death of the original pactbinder. You gain the [Forced Pact](omen://action/forced-pact)
+  action. In exchange, this and any other pact you have made seek longevity. Whenever
+  you become [Dying 3](omen://condition/dying?source=paizo-pathfinder-player-core)
+  or higher, all of your pacts abandon you and flee to the nearest safe space. You
+  can sense their direction at all times, and if you find them, you regain all of
+  your pacts.
+mechanicsScope: builder
+foundryID: nZtINeZbhGvbSUAg
+rules:
+- key: forced-pact-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.forced-pact'

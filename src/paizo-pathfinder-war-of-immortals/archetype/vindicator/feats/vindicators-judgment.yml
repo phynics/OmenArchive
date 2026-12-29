@@ -1,0 +1,23 @@
+---
+name: vindicator's judgment
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Vindicator Dedication
+  has: '@archetype.vindicator.feats.vindicator-dedication'
+- text: warden spells
+  has: '@class.ranger.features.warden-spells?source=paizo-pathfinder-player-core'
+description: You can pronounce judgment on your foes, making them magically susceptible
+  to your attacks. You gain the [Vindicator's Judgment](omen://spell/vindicators-judgment)
+  focus spell.
+mechanicsScope: builder
+foundryID: Z9hrpFRKfLGMJXFp
+rules:
+- key: vindicators-judgment-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: vindicator-focus-spells
+    spell: '@spell.vindicators-judgment'

@@ -1,0 +1,37 @@
+---
+name: linguistic revival
+level: 13
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: You achieved fluency in different languages with each reincarnation,
+  and your brain remembers much of the grammar, idioms, and obscenities that you spouted
+  in old lives. You gain [Truespeech](omen://spell/truespeech?source=paizo-pathfinder-player-core)
+  as a 5th-rank occult innate spell that you can cast once a day on only yourself.
+  While the spell is active, you get a +2 circumstance bonus to Diplomacy checks while
+  speaking to a creature in a language other than Common.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that Truespeech can be cast on only yourself is
+  not applied.
+foundryID: xSOpBaHbrjiaQsME
+rules:
+- key: truespeech-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: linguistic-revival
+    sourceName: Linguistic Revival
+    spell: '@spell.truespeech?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: diplomacy-language-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: while Truespeech is active, while speaking to a creature in a language other
+      than Common

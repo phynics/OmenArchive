@@ -1,0 +1,81 @@
+---
+name: hellknight signifer preferment
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellknight Dedication
+  has: '@archetype.hellknight.feats.hellknight-dedication'
+- text: passed the Hellknight Test
+  unsupported: Unsupported prerequisite for source 62hpJOuvYYSa4X7u "passed the Hellknight
+    Test".
+  diagnostic: true
+- text: trained in Hellknight breastplate
+  unsupported: Unsupported prerequisite for source 62hpJOuvYYSa4X7u "trained in Hellknight
+    breastplate".
+  diagnostic: true
+- text: you have a spellcasting class feature
+  hasSpellcasting: true
+description: You've bolstered your force of will with the power of the Measure and
+  the Chain. You've officially joined the ranks of Hellknight signifers, and you receive
+  a [Signifer's Mask](omen://item/signifers-mask), often devoid of eyeholes or other
+  decorative features. The mask doesn't obscure your vision, though it makes it impossible
+  for others to see your eyes. While wearing your signifer's mask, you gain a +1 circumstance
+  bonus to Deception checks to [Lie](omen://action/lie?source=paizo-pathfinder-player-core),
+  Intimidation checks to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core),
+  and Deception DCs against [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core).
+  You gain expert proficiency rank in Intimidation \(or in another skill in which
+  you're trained of your choice, if you were already an expert in Intimidation\),
+  as well as in your choice of Arcana, Nature, Occultism, or Religion.
+specialText: You can't take both this feat and [Hellknight-Errant](omen://archetype/hellknight/feats/hellknight-errant)
+  or [Hellknight Preferment](omen://archetype/hellknight/feats/hellknight-preferment).
+mechanicsScope: builder
+foundryID: 62hpJOuvYYSa4X7u
+rules:
+- key: signifers-mask
+  effect: core/add-item@3
+  inputs:
+    item: '@item.signifers-mask'
+    quantity: 1
+- key: deception-circumstance-bonus-lie
+  effect: core/add-modifier@2
+  inputs:
+    amount: 1
+    target: deception
+    type: circumstance
+    when: while wearing your signifer's mask, to Lie and to your Deception DC against
+      Sense Motive
+- key: intimidation-circumstance-bonus-coerce
+  effect: core/add-modifier@2
+  inputs:
+    amount: 1
+    target: intimidation
+    type: circumstance
+    when: while wearing your signifer's mask, to Coerce
+- key: intimidation-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: expert
+    skill: intimidation
+- key: choice-signifer-skill
+  choice:
+    name: $.feats.hellknight-signifer-preferment.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: signifer-skill-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: expert
+    skill: {choice: $.feats.hellknight-signifer-preferment.skill}
+- key: hellknight-archetype-feat
+  effect: core/add-to-list
+  inputs:
+    list: $.hellknight.archetype-feats
+    value: {type: core/string, literal: hellknight-signifer-preferment}

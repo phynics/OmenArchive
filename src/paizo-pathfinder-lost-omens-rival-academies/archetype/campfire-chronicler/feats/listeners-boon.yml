@@ -1,0 +1,50 @@
+---
+name: listener's boon
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Campfire Chronicler Dedication
+  has: '@archetype.campfire-chronicler.feats.campfire-chronicler-dedication'
+repeatPolicy: {}
+description: Isthralei has given you a gift to assist you on your journey. You gain
+  the [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat for the domain of fire, knowledge, protection, or travel. You can Refocus by
+  spending 10 minutes telling stories of your travels or listening to others' stories
+  of theirs. You gain the trained proficiency rank in spell attack modifier and spell
+  DC, increasing to expert at 11th level.
+specialText: You can select this feat multiple times, selecting a different domain
+  each time and gaining its domain spell.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Refocus activity and taking it again for another domain are
+  in its text.
+foundryID: 2KZG1KvQjBgcSSNA
+rules:
+- key: choice-listeners-domain
+  choice:
+    name: $.feats.listeners-boon.domain
+    label: Domain
+    type: core/domain-id
+    cases:
+    - {key: fire, value: '@domain.fire?source=paizo-pathfinder-player-core'}
+    - {key: knowledge, value: '@domain.knowledge?source=paizo-pathfinder-player-core'}
+    - {key: protection, value: '@domain.protection?source=paizo-pathfinder-player-core'}
+    - {key: travel, value: '@domain.travel?source=paizo-pathfinder-player-core'}
+- key: domain-initiate-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.domain-initiate?source=paizo-pathfinder-player-core'
+    with:
+      $.cleric.domains: {choice: $.feats.listeners-boon.domain}
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: spell-proficiency-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 11
+  inputs:
+    rank: expert

@@ -1,0 +1,36 @@
+---
+name: amorphous aspect
+level: 5
+rarity: common
+type: ancestry
+traits:
+- nephilim
+prerequisites:
+- text: Proteankin
+  has: '@feat.proteankin'
+description: Your body is supremely flexible. You gain a +1 circumstance bonus on
+  checks to Escape or Squeeze, and when you critically fail when Squeezing, you get
+  a failure instead.
+mechanicsScope: mixed
+foundryID: aZIdjtIYlLtJJP3g
+rules:
+- key: acrobatics-and-athletics-circumstance-bonus-escape
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    amount: 1
+    type: circumstance
+    when: to Escape
+- key: acrobatics-circumstance-bonus-squeeze
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 1
+    type: circumstance
+    when: to Squeeze
+- key: acrobatics-squeeze-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: acrobatics
+    text: When you roll a critical failure, the result is one degree better.
+    when: to Squeeze

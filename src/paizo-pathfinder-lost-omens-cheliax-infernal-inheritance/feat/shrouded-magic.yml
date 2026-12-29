@@ -1,0 +1,35 @@
+---
+name: shrouded magic
+level: 1
+rarity: common
+type: ancestry
+traits:
+- fetchling
+description: Choose one cantrip from the occult spell list. You can cast this cantrip
+  as an occult innate spell at will, heightened to a spell rank equal to half your
+  level rounded up.
+mechanicsScope: builder
+foundryID: gsDDw5KAb7qlPkms
+rules:
+- key: choice-feats-shrouded-magic-cantrip
+  choice:
+    name: $.feats.shrouded-magic.cantrip
+    label: Shrouded Magic Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: shrouded-magic
+    sourceName: Shrouded Magic
+    spell: {choice: $.feats.shrouded-magic.cantrip}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

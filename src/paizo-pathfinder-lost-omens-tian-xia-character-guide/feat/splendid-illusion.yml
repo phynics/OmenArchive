@@ -1,0 +1,23 @@
+---
+name: splendid illusion
+level: 13
+rarity: common
+type: ancestry
+traits:
+- tanuki
+description: You cover your surroundings in outlandish fantasy. You can cast 6th-rank
+  [Illusory Scene](omen://spell/illusory-scene?source=paizo-pathfinder-player-core)
+  as a primal innate spell once per day.
+mechanicsScope: builder
+foundryID: bft7gWfibx3BY5BK
+rules:
+- key: illusory-scene-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: splendid-illusion
+    sourceName: Splendid Illusion
+    spell: '@spell.illusory-scene?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}

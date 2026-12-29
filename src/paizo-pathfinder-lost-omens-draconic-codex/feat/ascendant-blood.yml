@@ -1,0 +1,43 @@
+---
+name: ascendant blood
+level: 17
+rarity: rare
+type: ancestry
+traits:
+- dragonblood
+prerequisites:
+- text: draconic exemplar associated with a specific plane (such as a diabolic dragon
+    or empyreal dragon)
+  unsupported: Unsupported prerequisite for source TafPYNuDBD2GEAxQ "draconic exemplar
+    associated with a specific plane (such as a diabolic dragon or empyreal dragon)".
+  diagnostic: true
+description: Twice per week, you can cast [Interplanar Teleport](omen://spell/interplanar-teleport?source=paizo-pathfinder-player-core)
+  as an innate spell of the tradition corresponding to your draconic exemplar. This
+  can be used only to travel to the plane associated with your draconic exemplar \(for
+  instance, Heaven if your draconic nature is tied to an empyreal dragon\) or from
+  that plane to the Universe. Due to your draconic blood, your body serves as the
+  locus, and you don't require a planar key. If there's any question about the plane
+  to which your draconic exemplar is associated, the GM determines the answer.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction to travel only to the plane associated with your
+  draconic exemplar or back, the absence of a planar key, and the twice-per-week frequency
+  are left out; the spell is granted once per day as the closest available frequency.
+foundryID: TafPYNuDBD2GEAxQ
+rules:
+- key: choice-feats-ascendant-blood-tradition
+  choice:
+    name: $.feats.ascendant-blood.tradition
+    label: Draconic Exemplar Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: ascendant-blood
+    sourceName: Ascendant Blood
+    spell: '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+    tradition: {choice: $.feats.ascendant-blood.tradition}
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

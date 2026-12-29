@@ -1,0 +1,65 @@
+---
+name: rose warden dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Stealth
+  hasSkillProficiency: {skill: stealth, rank: trained}
+- text: you worship Milani
+  unsupported: Unsupported prerequisite for source LlV0KHIebzdczgyD "you worship Milani".
+  diagnostic: true
+description: 'As a follower of the Everbloom, you stand up against tyranny and oppression,
+  understanding that revolution against an unjust ruler must sometimes be enacted
+  in secret. You become trained in Deception. If you''re already trained in Deception,
+  you become an expert in your choice of Deception or Stealth. When you get a critical
+  success to Lie to a figure of authority, you gain a +1 circumstance bonus to your
+  Fortitude DC and saving throws against being [Confused](omen://condition/confused?source=paizo-pathfinder-player-core),
+  [Controlled](omen://condition/controlled?source=paizo-pathfinder-player-core), [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core),
+  [Immobilized](omen://condition/immobilized?source=paizo-pathfinder-player-core),
+  or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core)
+  by that figure of authority for 24 hours.
+
+  You add the edicts and anathema of Milani to your own. Failing to uphold edicts
+  or committing acts that violate the anathema result in you losing access to any
+  abilities granted by this archetype, as determined by your GM. You can regain these
+  lost abilities through the atone ritual as normal.'
+mechanicsScope: builder
+foundryID: LlV0KHIebzdczgyD
+rules:
+- key: deception-trained
+  asked: on-gain
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - not: {hasSkillProficiency: {skill: deception, rank: trained}}
+  inputs:
+    rank: trained
+    skill: deception
+- key: choice-expert-skill
+  asked: on-gain
+  prerequisites:
+  - hasSkillProficiency: {skill: deception, rank: trained}
+  choice:
+    name: $.feats.rose-warden-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: deception, value: deception}
+    - {key: stealth, value: stealth}
+- key: saving-throws-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    amount: 1
+    target: saving-throws
+    type: circumstance
+    when: for 24 hours after you critically succeed at a check to Lie to a figure
+      of authority, to your saving throws and Fortitude DC against being confused,
+      controlled, grabbed, immobilized, or restrained by that figure of authority
+- key: expert-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    rank: expert
+    skill: {choice: $.feats.rose-warden-dedication.skill}

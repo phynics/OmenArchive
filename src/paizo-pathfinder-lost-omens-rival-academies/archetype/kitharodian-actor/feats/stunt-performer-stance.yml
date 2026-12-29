@@ -1,0 +1,51 @@
+---
+name: stunt performer stance
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- stance
+prerequisites:
+- text: Kitharodian Actor Dedication
+  has: '@archetype.kitharodian-actor.feats.kitharodian-actor-dedication'
+action:
+  count: one_action
+  requirements: You are unarmored.
+description: You clear your mind, regulate your breathing, and prepare your muscles
+  in a stance inspired by Kemen Kayton, a graduate of Zimar's Monastery of the Seven
+  Forms. Kemen controversially shunned monastic life and instead used his martial
+  skills as a death-defying stunt performer, winning acclaim for exhibitions that
+  saw him survive great falls and escape deadly traps. While in this stance, you gain
+  a +2 circumstance bonus to Reflex saving throws and skill checks to [Escape](omen://action/escape?source=paizo-pathfinder-player-core),
+  as well as resistance 2 to all physical damage.
+mechanicsScope: mixed
+foundryID: pfVTsZ2asd6cnVed
+rules:
+- key: reflex-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 2
+    type: circumstance
+    when: while in Stunt Performer Stance
+- key: acrobatics-circumstance-bonus-to-escape
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 2
+    type: circumstance
+    when: to Escape while in Stunt Performer Stance
+- key: athletics-circumstance-bonus-to-escape
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: circumstance
+    when: to Escape while in Stunt Performer Stance
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 2
+    when: while in Stunt Performer Stance

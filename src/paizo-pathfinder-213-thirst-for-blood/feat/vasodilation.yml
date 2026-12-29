@@ -1,0 +1,38 @@
+---
+name: vasodilation
+level: 2
+rarity: uncommon
+type: skill
+traits:
+- general
+- skill
+prerequisites:
+- text: trained in Medicine
+  hasSkillProficiency: {skill: medicine, rank: trained}
+description: 'Using the power of your own blood, you encourage increased blood flow
+  to nourish damaged tissue or stifle the flow to clot wounds or prevent the spread
+  of poison and disease. You no longer require a healer''s toolkit to [Administer
+  First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core),
+  [Treat Disease](omen://action/treat-disease?source=paizo-pathfinder-player-core),
+  [Treat Poison](omen://action/treat-poison?source=paizo-pathfinder-player-core),
+  or [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core),
+  though you take 1 damage each time you take one of these actions without the proper
+  tools from the expenditure of your blood. You can''t reduce or prevent this damage.
+
+  You gain a +1 item bonus when performing these actions using your blood, which increases
+  to +2 if you''re a master in Medicine and +3 if you''re legendary.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The waiver of the healer's toolkit and the 1 damage you take when
+  using your blood without tools are in its text.
+foundryID: X4T7pO25YgW5lHWJ
+rules:
+- key: medicine-item-bonus-blood-actions
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: (add 1 (gte $.skills.medicine.rank master) (gte $.skills.medicine.rank
+      legendary))
+    type: item
+    when: to Administer First Aid, Treat Disease, Treat Poison or Treat Wounds using
+      your blood

@@ -1,0 +1,51 @@
+---
+name: invoke offense
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- morph
+- spirit
+prerequisites:
+- text: Rivethun Invoker Dedication
+  has: '@archetype.rivethun-invoker.feats.rivethun-invoker-dedication'
+action:
+  count: one_action
+  requirements: You're under the effects of [Enter Spirit Trance](omen://action/enter-spirit-trance).
+description: 'You manifest a physical attack of the spirits all around you, such as
+  the claw of an animal spirit or the whipping vine of a nature spirit. You gain an
+  unarmed attack that deals 1d8 spirit damage for the duration of your spirit trance.
+  This unarmed attack is in the brawling weapon group and has the agile, finesse,
+  and magical traits.
+
+  At 5th level, this unarmed attack gains the benefits of a striking rune. At 12th
+  level, this unarmed attack gains the benefits of a greater striking rune. At 20th
+  level, this unarmed attack gains the benefits of a major striking rune.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The striking, greater striking and major striking runes at 5th,
+  12th and 20th level are a note on your damage, not added to the dice.
+foundryID: EEtezGRTZSHayQDR
+rules:
+- key: unarmed-attack-invoke-offense
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: spirit}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: invoke offense}
+        traits: {type: core/trait-list, value: [agile, finesse, magical, unarmed]}
+        when: {type: core/string, value: 'when you have used Invoke Offense, until
+            your spirit trance ends'}
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Invoke Offense's unarmed attack gains the benefits of a striking rune at
+      5th level, a greater striking rune at 12th level, and a major striking rune
+      at 20th level.
+    when: when you have used Invoke Offense, until your spirit trance ends

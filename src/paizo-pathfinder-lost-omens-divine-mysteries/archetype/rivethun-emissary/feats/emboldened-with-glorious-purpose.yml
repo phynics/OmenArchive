@@ -1,0 +1,64 @@
+---
+name: emboldened with glorious purpose
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+- fortune
+- mental
+prerequisites:
+- text: Consults the Spirits
+  unsupported: Unsupported prerequisite for source uYhaIKxlvGj4YNCc "Consults the
+    Spirits".
+  diagnostic: true
+description: "Communing with powerful spirits of the world and other powers far greater
+  than yourself fills your heart with purpose and inspires you to strive for greater
+  accomplishments. Whenever you [Consult the Spirits](omen://archetype/rivethun-emissary/feats/consult-the-spirits-rivethun-emissary),
+  you gain a +1 status bonus to Will saving throws until the next time you make your
+  daily preparations. This bonus increases to +2 against emotion and fear effects.\nIn
+  addition, until the next time you make your daily preparations, you can do each
+  of the following once.\n\t•\tRoll a Will save twice and use the better result.\n\t•\tRoll
+  an attack roll twice and use the better result.\n\t•\tRoll a skill check twice and
+  use the better result; this skill check must be made with the skill that the spirits
+  blessed during Consult the Spirits."
+mechanicsScope: builder
+foundryID: uYhaIKxlvGj4YNCc
+rules:
+- key: will-status-bonus-emboldened
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: status
+    when: when you have used Consult the Spirits, until your next daily preparations
+- key: will-status-bonus-emboldened-emotion-fear
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 2
+    type: status
+    when: against emotion and fear effects, after using Consult the Spirits, until
+      your next daily preparations
+- key: note-will-roll-twice-emboldened
+  effect: core/add-note
+  inputs:
+    target: will
+    text: Once until your next daily preparations, after using Consult the Spirits,
+      roll a Will save twice and use the better result.
+    when: when you have used Consult the Spirits, until your next daily preparations
+- key: note-attack-roll-twice-emboldened
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: Once until your next daily preparations, after using Consult the Spirits,
+      roll an attack roll twice and use the better result.
+    when: when you have used Consult the Spirits, until your next daily preparations
+- key: note-skill-check-twice-emboldened
+  effect: core/add-note
+  inputs:
+    target: skills
+    text: Once until your next daily preparations, after using Consult the Spirits,
+      roll a skill check twice and use the better result; the skill check must be
+      made with the skill that the spirits blessed during Consult the Spirits.
+    when: when you have used Consult the Spirits, until your next daily preparations

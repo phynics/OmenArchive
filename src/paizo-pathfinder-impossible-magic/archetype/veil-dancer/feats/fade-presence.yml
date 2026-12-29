@@ -1,0 +1,40 @@
+---
+name: fade presence
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Veil Dancer Dedication
+  has: '@archetype.veil-dancer.feats.veil-dancer-dedication'
+description: You weave magic around you to mask your presence from observers. Once
+  per hour each, you can cast [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core)
+  and [Silence](omen://spell/silence?source=paizo-pathfinder-player-core) as innate
+  2nd-rank occult spells. You can target only yourself with these spells.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: You can cast each spell once per hour, not only once a day, and
+  only on yourself; neither is shown.
+foundryID: RJUOhUSxkNuZabQi
+rules:
+- key: invisibility-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: fade-presence
+    sourceName: Fade Presence
+    spell: '@spell.invisibility?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: silence-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: fade-presence
+    sourceName: Fade Presence
+    spell: '@spell.silence?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

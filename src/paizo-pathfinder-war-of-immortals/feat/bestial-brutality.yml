@@ -1,0 +1,32 @@
+---
+name: bestial brutality
+level: 5
+rarity: common
+type: ancestry
+traits:
+- nephilim
+prerequisites:
+- text: Bestial Manifestation
+  has: '@feat.bestial-manifestation?source=paizo-pathfinder-player-core'
+description: Your animalistic unarmed attack grows more dangerous. The unarmed attack
+  you chose for Bestial Manifestation gains the deadly d6 trait. Whenever you score
+  a critical hit with this unarmed attack, you get the brawling critical specialization
+  effect.
+mechanicsScope: builder
+foundryID: w4CJl4oyNcMPIle1
+rules:
+- key: manifestation-deadly
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [deadly-d6]}
+        from: {type: core/feat-id, value: '@feat.bestial-manifestation?source=paizo-pathfinder-player-core'}
+- key: critical-specialization-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Whenever you score a critical hit with this unarmed attack, you get the
+      brawling critical specialization effect.
+    when: with the unarmed attack you chose for Bestial Manifestation

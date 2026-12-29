@@ -1,0 +1,56 @@
+---
+name: master beast gunner spellcasting
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Beast Gunner Spellcasting or Expert Wizard Spellcasting
+  anyOf: [{has: '@archetype.beast-gunner.feats.expert-beast-gunner-spellcasting'},
+    {has: '@archetype.wizard.feats.expert-wizard-spellcasting?source=paizo-pathfinder-player-core'}]
+description: You've learned the final truth of beast guns, making you a master in
+  the magic they grant you. You gain the master spellcasting benefits.
+mechanicsScope: builder
+foundryID: 6qNRVKwbnX381jVj
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  inputs:
+    source: beast-gunner-archetype-spells
+    spellRank: 7
+    count: 1
+- key: known-18-spell-7
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: beast-gunner-archetype-spells
+    count: 1
+    pick: {rank: 7}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: beast-gunner-archetype-spells}
+      - {rarity: common}
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: beast-gunner-archetype-spells
+    spellRank: 8
+    count: 1
+- key: known-20-spell-8
+  effect: spellcasting/allow-known-spells
+  level: 20
+  inputs:
+    source: beast-gunner-archetype-spells
+    count: 1
+    pick: {rank: 8}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: beast-gunner-archetype-spells}
+      - {rarity: common}

@@ -1,0 +1,32 @@
+---
+name: river adaptation
+level: 9
+rarity: common
+type: ancestry
+traits:
+- lizardfolk
+prerequisites:
+- text: makari lizardfolk heritage
+  has: '@ancestry.lizardfolk.heritages.makari-lizardfolk'
+description: Webbing sprouts on your legs and tail as you shift to a more aquatic
+  form. You can cast [Feet to Fins](omen://spell/feet-to-fins?source=paizo-pathfinder-player-core)
+  as an innate divine spell once per day. This innate magic relies on your makari
+  heritage, limiting the effect to yourself but allowing you to cast it more easily
+  than a common mage; you can target only yourself with the spell, but you can Cast
+  the Spell as a free action if you're within a body of water when you cast it.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The restriction that the spell targets only you and the ability
+  to cast it as a free action while within a body of water are not applied.
+foundryID: ruRhslwl9ReaVcY4
+rules:
+- key: feet-to-fins-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: river-adaptation
+    sourceName: River Adaptation
+    spell: '@spell.feet-to-fins?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

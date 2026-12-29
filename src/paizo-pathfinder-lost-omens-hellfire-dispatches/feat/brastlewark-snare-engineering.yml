@@ -1,0 +1,72 @@
+---
+name: brastlewark snare engineering
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: snarecrafter
+prerequisites:
+- text: Snare Crafting
+  has: '@feat.snare-crafting?source=paizo-pathfinder-player-core-2'
+- text: Snarecrafter Dedication
+  has: '@archetype.snarecrafter.feats.snarecrafter-dedication?source=paizo-pathfinder-player-core-2'
+description: You've trained with the Brastlewark gnomes or studied their teachings,
+  and learned the art of crafting their more magical snares. You learn the formulas
+  for crafting the pit illusion snare and the shadow cloak snare or two uncommon magical
+  snares of your level or lower that you have access to. When you set a magical snare,
+  the DC of any saving throw it requires uses your spell DC if that's higher. When
+  you craft a non-magical snare, you can choose to give it the magical trait. When
+  you do so and the snare is one that normally deals damage, it deals an additional
+  amount of force damage equal to its level.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its changes to the saving throw DC, traits, and force damage of
+  snares you set or craft are not applied.
+foundryID: OuEIsBtQD1Fgx6Gz
+rules:
+- key: choice-formula-set
+  choice:
+    name: $.feats.brastlewark-snare-engineering.formula-set
+    label: Snare Formula Set
+    type: core/string
+    cases:
+    - key: named
+      label: Pit Illusion Snare and Shadow Cloak Snare
+      value: named
+      effects:
+      - key: pit-illusion-snare-formula
+        effect: core/add-to-list
+        inputs:
+          list: $.crafting.formulas
+          value: {type: core/item-id, literal: '@item.pit-illusion-snare'}
+      - key: shadow-cloak-snare-formula
+        effect: core/add-to-list
+        inputs:
+          list: $.crafting.formulas
+          value: {type: core/item-id, literal: '@item.shadow-cloak-snare'}
+    - {label: Two Other Uncommon Magical Snares, value: other}
+- key: choice-feats-brastlewark-snare-engineering-formulas
+  prerequisites:
+  - hasChoice:
+      name: $.feats.brastlewark-snare-engineering.formula-set
+      equals: {type: core/string, value: other}
+  choice:
+    name: $.feats.brastlewark-snare-engineering.formulas
+    label: Snare Formulas
+    multiple: {min: 2, max: 2}
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {trait: snare}
+        - {trait: magical}
+        - {rarity: uncommon}
+        - {maxLevel: $.level}
+- key: brastlewark-snare-formulas
+  forEach: $.feats.brastlewark-snare-engineering.formulas
+  effect: core/add-to-list
+  inputs:
+    list: $.crafting.formulas
+    value: {item: true}

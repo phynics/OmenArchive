@@ -1,0 +1,38 @@
+---
+name: poisoned sticks and stones
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guerrilla Weaponry
+  has: '@archetype.guerrilla.feats.guerrilla-weaponry'
+description: 'You prepare your sling stones with small, edged grooves to enable them
+  to deliver poison, and you have learned other techniques for poisoning your weapons.
+  You can apply injury poisons to sling bullets, allowing them to deliver such poisons
+  on a successful Strike.
+
+  During your daily preparations, you can prepare a number of simple injury poisons
+  equal to your level that can only be applied to sling bullets or blowgun darts.
+  These follow the rules for injury poisons, except that they deal 1d4 poison damage
+  with no saving throw. Only you can apply these poisons properly, and they expire
+  at your next daily preparations.'
+specialText: If you later gain the [Poison Weapon](omen://feat/poison-weapon?source=paizo-pathfinder-player-core)
+  feat \(such as from the poisoner archetype or the rogue multiclass archetype\),
+  you can apply your injury poisons to any weapon that is normally a valid receptacle
+  for injury poisons, but you do not gain additional simple injury poisons during
+  your daily preparations.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The poisons deal 1d4 poison damage with no save and go only on
+  sling bullets and blowgun darts; that, applying injury poisons to sling bullets,
+  and using them on other weapons with Poison Weapon are not added.
+foundryID: U3YVN5oOd4mf18ry
+rules:
+- key: simple-injury-poisons-pool
+  effect: core/add-resource-pool
+  inputs:
+    maximum: $.level
+    name: simple-injury-poisons
+    refresh: daily

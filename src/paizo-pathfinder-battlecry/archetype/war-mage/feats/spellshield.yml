@@ -1,0 +1,30 @@
+---
+name: spellshield
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: War Mage Dedication
+  has: '@archetype.war-mage.feats.war-mage-dedication'
+description: Your shield becomes a bonded item capable of storing your spells. You
+  gain the [Arcane Bond](omen://class/wizard/features/arcane-bond?source=paizo-pathfinder-player-core)
+  class feature and the [Drain Bonded Item](omen://action/drain-bonded-item?source=paizo-pathfinder-player-core)
+  action. You must select a shield as your bonded item. When you make your daily preparations,
+  you can prepare one fewer wizard spell to infuse that magic into your bonded item.
+  This spell must be at least 1 rank lower than the highest-rank wizard spell slot
+  you have. When you Drain your Bonded Item to Cast a Spell, that spell is automatically
+  heightened to the rank of spell you infused into your shield, no matter what rank
+  you originally prepared it at.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Choosing a shield as your bonded item, preparing one fewer wizard
+  spell to infuse it, and the automatic heightening when you Drain your Bonded Item
+  are not applied.
+foundryID: 8T4MRIKN6t5FBeyN
+rules:
+- key: arcane-bond-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.wizard.features.arcane-bond?source=paizo-pathfinder-player-core'

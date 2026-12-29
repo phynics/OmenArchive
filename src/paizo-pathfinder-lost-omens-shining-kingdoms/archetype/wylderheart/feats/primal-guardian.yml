@@ -1,0 +1,54 @@
+---
+name: primal guardian
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Wyldsinger
+  has: '@archetype.wylderheart.feats.wyldsinger'
+repeatPolicy:
+  maxCount: 2
+description: You grow in power as a guardian of nature. You learn either the [Elemental
+  Sheath](omen://spell/elemental-sheath) or [Vicious Howl](omen://spell/vicious-howl)
+  focus spell.
+specialText: You can take this feat a second time, gaining the focus spell you didn't
+  gain the first time.
+mechanicsScope: builder
+foundryID: TopHlb1G3ZRDIWe6
+rules:
+- key: wylderheart-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wylderheart-focus-spells
+    sourceName: Wylderheart Focus Spells
+    castingKind: focus
+    tradition: primal
+    attribute: wisdom
+- key: trained-in-spells
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: choice-primal-guardian-spell
+  choice:
+    name: $.feats.primal-guardian.spell
+    label: Focus Spell
+    type: spellcasting/spell-id
+    cases:
+    - key: elemental-sheath
+      value: '@spell.elemental-sheath'
+      effects:
+      - key: elemental-sheath-focus-spell
+        effect: spellcasting/grant-focus-spell@2
+        inputs:
+          source: wylderheart-focus-spells
+          spell: '@spell.elemental-sheath'
+    - key: vicious-howl
+      value: '@spell.vicious-howl'
+      effects:
+      - key: vicious-howl-focus-spell
+        effect: spellcasting/grant-focus-spell@2
+        inputs:
+          source: wylderheart-focus-spells
+          spell: '@spell.vicious-howl'

@@ -1,0 +1,38 @@
+---
+name: three clear breaths
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Cultivator Dedication
+  has: '@archetype.cultivator.feats.cultivator-dedication'
+- text: Constitution +2
+  hasAttributeModifier: {attribute: constitution, modifier: 2}
+description: 'Through your disciplined condensations and circulations of qi, you''ve
+  caught a fleeting glimpse of cultivation''s promise, and your health has handsomely
+  profited along the way. You gain the [Breath Control](omen://feat/breath-control?source=paizo-pathfinder-player-core),
+  [Diehard](omen://feat/diehard?source=paizo-pathfinder-player-core), and [Fast Recovery](omen://feat/fast-recovery?source=paizo-pathfinder-player-core)
+  feats. You must meet the prerequisites for these feats as normal. For each of these
+  feats you already have, you can instead gain a different feat from the following
+  list: [Canny Acumen](omen://feat/canny-acumen?source=paizo-pathfinder-player-core),
+  [Fleet](omen://feat/fleet?source=paizo-pathfinder-player-core), and [Toughness](omen://feat/toughness?source=paizo-pathfinder-player-core).'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you already have one of the three feats, you aren't offered
+  Canny Acumen, Fleet or Toughness in its place.
+foundryID: FFHNGhVapUycx3f5
+rules:
+- key: breath-control-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.breath-control?source=paizo-pathfinder-player-core'
+- key: diehard-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.diehard?source=paizo-pathfinder-player-core'
+- key: fast-recovery-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.fast-recovery?source=paizo-pathfinder-player-core'

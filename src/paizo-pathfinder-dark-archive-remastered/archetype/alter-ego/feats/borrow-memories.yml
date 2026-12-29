@@ -1,0 +1,39 @@
+---
+name: borrow memories
+level: 14
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Alter Ego Dedication
+  has: '@archetype.alter-ego.feats.alter-ego-dedication'
+description: 'Knowing how someone thinks makes it much easier to know where they''ll
+  be, or even replace them altogether. You can cast [Mind Probe](omen://spell/mind-probe?source=paizo-pathfinder-player-core)
+  as an innate occult spell once per day, using your class DC or spell DC, whichever
+  is higher.
+
+  If you cast mind probe on a target you''re studying for the purpose of Assuming
+  their Role, and the target fails their save, you can delay the spell from coming
+  into effect until you Assume their Role. When you use the spell this way, you can
+  Sustain it up to 10 times during its duration, asking a question each time. The
+  spell lasts until you ask all 10 questions or are no longer Assuming the Role, whichever
+  comes first. You don''t need to Sustain the Spell to extend its duration-only when
+  asking a question-nor do you need to be in range or have line of effect to Sustain
+  it.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The option to use your class DC or spell DC, whichever is higher,
+  for Mind Probe is not applied.
+foundryID: kC92uxCvrxDkrCpO
+rules:
+- key: mind-probe-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: borrow-memories
+    sourceName: Borrow Memories
+    spell: '@spell.mind-probe?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

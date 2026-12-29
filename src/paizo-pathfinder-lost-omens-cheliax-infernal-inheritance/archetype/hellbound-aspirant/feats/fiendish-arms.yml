@@ -1,0 +1,45 @@
+---
+name: fiendish arms
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbound Aspirant Dedication
+  has: '@archetype.hellbound-aspirant.feats.hellbound-aspirant-dedication'
+description: Your devilish features develop, mutating your body. You gain a hoof unarmed
+  attack that deals 1d4 bludgeoning damage and a horn unarmed attack that deals 1d6
+  piercing damage. Both attacks are in the brawling group and have the finesse and
+  unarmed traits, and the hoof also has the agile trait. Strikes with these unarmed
+  attacks gain the sanctified trait. You also gain the [Invoke Infernal Flames](omen://action/invoke-infernal-flames)
+  action.
+mechanicsScope: builder
+foundryID: 7W5VJV9n6um3lBwu
+rules:
+- key: unarmed-attack-hoof
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: hoof}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed, sanctified]}
+- key: unarmed-attack-horn
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: horn}
+        traits: {type: core/trait-list, value: [finesse, unarmed, sanctified]}
+- key: invoke-infernal-flames-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.invoke-infernal-flames'

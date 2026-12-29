@@ -1,0 +1,33 @@
+---
+name: natural mutagen
+level: 1
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+description: You can distill your natural shapeshifting ability into an elixir that
+  grants a lesser ability to morph. When you gain this feat, select a common 1st-level
+  mutagen. Each day during your daily preparations, you can make one temporary vial
+  of the selected mutagen. It dissipates by your next daily preparations if not consumed.
+  If the mutagen has multiple versions \(such as a greater version\), your mutagen
+  automatically becomes this higher-level version when your level equals the mutagen's
+  level.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The temporary vial of your chosen mutagen that you make each day
+  is not applied.
+foundryID: UBAARc8Zo3Gzfhul
+rules:
+- key: choice-feats-natural-mutagen-mutagen
+  choice:
+    name: $.feats.natural-mutagen.mutagen
+    label: Mutagen
+    type: core/item-id
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {trait: alchemical}
+        - {trait: mutagen}
+        - {rarity: common}
+        - {level: 1}

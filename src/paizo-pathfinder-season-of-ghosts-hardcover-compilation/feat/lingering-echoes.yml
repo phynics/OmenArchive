@@ -1,0 +1,29 @@
+---
+name: lingering echoes
+level: 9
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+description: Not everyone is reincarnated, and you feel a strong connection with the
+  spiritual echoes of those who didn't receive the same opportunity as you. You gain
+  [Talking Corpse](omen://spell/talking-corpse?source=paizo-pathfinder-player-core)
+  as an occult innate spell that you can cast once per day. You can ask a fourth question
+  of a corpse when you cast this spell. The corpse attempts its Will save against
+  your spell DC or your class DC, whichever is higher.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The fourth question, and that the corpse saves against your class
+  DC when it is higher than your spell DC, are not applied.
+foundryID: ZTIM5YyCiNxIO3Mp
+rules:
+- key: talking-corpse-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: lingering-echoes
+    sourceName: Lingering Echoes
+    spell: '@spell.talking-corpse?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

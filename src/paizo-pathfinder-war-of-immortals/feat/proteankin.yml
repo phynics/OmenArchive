@@ -1,0 +1,27 @@
+---
+name: proteankin
+level: 1
+rarity: common
+type: ancestry
+traits:
+- lineage
+- nephilim
+description: Your blood bubbles with the roiling quintessence of the Maelstrom, the
+  infinite sea of primal chaos that long ago spawned the other Outer Planes. You gain
+  resistance to a single damage type equal to half your level; at the beginning of
+  each day, determine randomly whether this resistance applies to acid, electricity,
+  or sonic damage. You also gain a +1 circumstance bonus to saving throws against
+  effects that would cause you to gain the controlled condition.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The resistance to acid, electricity or sonic damage, determined
+  at random each day, is not added.
+foundryID: gNFPwTHDygxdf9pw
+rules:
+- key: saving-throws-circumstance-bonus-controlled
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against effects that would cause you to gain the controlled condition

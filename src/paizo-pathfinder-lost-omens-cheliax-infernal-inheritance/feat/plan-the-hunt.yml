@@ -1,0 +1,32 @@
+---
+name: plan the hunt
+level: 5
+rarity: common
+type: ancestry
+traits:
+- bugbear
+prerequisites:
+- text: expert in Survival
+  hasSkillProficiency: {skill: survival, rank: expert}
+description: You savor the anticipation of each hunt, carefully building it to your
+  preference, but also planning for contingencies. You gain the [Battle Planner](omen://feat/battle-planner?source=paizo-pathfinder-player-core-2)
+  feat, even if you don't meet its prerequisites, but you use Survival in place of
+  Warfare Lore. Additionally, you gain the [Prescient Planner](omen://feat/prescient-planner?source=paizo-pathfinder-player-core)
+  feat.
+mechanicsScope: builder
+foundryID: YLSkjQB0o4o3Gs1N
+rules:
+- key: battle-planner-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.battle-planner?source=paizo-pathfinder-player-core-2'
+- key: prescient-planner-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.prescient-planner?source=paizo-pathfinder-player-core'
+- key: survival-battle-planner-note
+  effect: core/add-note
+  inputs:
+    target: survival
+    text: You use Survival in place of Warfare Lore for Battle Planner.
+    when: for Battle Planner

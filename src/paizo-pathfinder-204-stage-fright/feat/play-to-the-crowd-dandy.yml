@@ -1,0 +1,26 @@
+---
+name: play to the crowd (dandy)
+level: 12
+rarity: uncommon
+type: skill
+traits:
+- archetype
+- skill
+relatedArchetype: dandy
+prerequisites:
+- text: Dandy Dedication
+  has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+- text: master in Deception
+  hasSkillProficiency: {skill: deception, rank: master}
+description: You have a knack for knowing just how to manipulate groups by saying
+  exactly what needs to be said. When you [Lie](omen://action/lie?source=paizo-pathfinder-player-core)
+  in a public area in front of a crowd, you can gauge the reactions of the crowd as
+  you speak to know how your Lie is working, and Lie loses its secret trait. You gain
+  the [Reactive Falsehood](omen://action/reactive-falsehood) reaction.
+mechanicsScope: builder
+foundryID: uiEoY3uGSEOCaftX
+rules:
+- key: reactive-falsehood-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.reactive-falsehood'

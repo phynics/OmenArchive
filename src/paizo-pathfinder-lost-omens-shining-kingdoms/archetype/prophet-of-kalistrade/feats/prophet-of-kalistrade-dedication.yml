@@ -1,0 +1,104 @@
+---
+name: prophet of kalistrade dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Mercantile Lore and Society
+  allOf:
+  - hasSkillProficiency: {skill: {lore: mercantile}, rank: trained}
+  - hasSkillProficiency: {skill: society, rank: trained}
+- text: Charisma +2
+  hasAttributeModifier: {attribute: charisma, modifier: 2}
+description: '**Access** You''re from Druma
+
+  After induction into the ranks of the Kalistocrats, you learned the skills necessary
+  to succeed in business and rise above others by following a set of detailed strictures.
+  Unless you take measures to hide your affiliation, anyone who has heard of the Prophets
+  of Kalistrade will know you''re one of them when they see you. You become an expert
+  in Society and can use [Society](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  instead of Diplomacy to [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core)
+  on merchants and traders.
+
+  Additionally, if you don''t already cast spells from spell slots, you learn to cast
+  spontaneous spells and gain the Cast a Spell activity. You gain a spell repertoire
+  with two common occult cantrips, plus either [Prestidigitation](omen://spell/prestidigitation?source=paizo-pathfinder-player-core)
+  or [Read Aura](omen://spell/read-aura?source=paizo-pathfinder-player-core). You''re
+  trained in the spell attack modifier and spell DC statistics. Your key spellcasting
+  attribute for these spells is Charisma, and they''re occult spells.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: If you already cast spells from spell slots, you don't gain the
+  cantrips and the spell repertoire; the sheet adds them anyway.
+foundryID: OGCb4N1RL0w6JkR8
+rules:
+- key: prophet-archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    sourceName: Prophet of Kalistrade Archetype Spells
+    castingKind: spontaneous
+    tradition: occult
+    attribute: charisma
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    spellRank: 0
+    count: 3
+- key: archetype-cantrips
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: choice-prophet-cantrip
+  choice:
+    name: $.feats.prophet-of-kalistrade-dedication.cantrip
+    label: Prophet Cantrip
+    type: spellcasting/spell-id
+    cases:
+    - key: prestidigitation
+      value: '@spell.prestidigitation?source=paizo-pathfinder-player-core'
+      effects:
+      - key: prestidigitation-known-spell
+        effect: spellcasting/add-known-spell
+        inputs:
+          source: prophet-of-kalistrade-archetype-spells
+          spells: ['@spell.prestidigitation?source=paizo-pathfinder-player-core']
+    - key: read-aura
+      value: '@spell.read-aura?source=paizo-pathfinder-player-core'
+      effects:
+      - key: read-aura-known-spell
+        effect: spellcasting/add-known-spell
+        inputs:
+          source: prophet-of-kalistrade-archetype-spells
+          spells: ['@spell.read-aura?source=paizo-pathfinder-player-core']
+- key: society-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: society
+    rank: expert
+- key: society-make-impression-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: You can use Society instead of Diplomacy to Make an Impression on merchants
+      and traders.
+    when: to Make an Impression on merchants and traders
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'

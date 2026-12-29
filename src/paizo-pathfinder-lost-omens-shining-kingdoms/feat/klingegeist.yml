@@ -1,0 +1,49 @@
+---
+name: klingegeist
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+- concentrate
+- possession
+relatedArchetype: ghost
+prerequisites:
+- text: Headless Haunt
+  has: '@feat.headless-haunt'
+action:
+  count: two_actions
+  frequency: once per day
+description: 'Your imprisonment inside a Final Blade used to perform countless executions
+  has instilled in you an aptitude for entering and possessing similar sharp implements
+  of murder. You project your mind and incorporeal body into an unattended weapon
+  of 2 Bulk or less that deals slashing damage.
+
+  While possessing a blade, you have a space of 5 feet, but you don''t block or impede
+  enemies attempting to move through your space, nor do you benefit from or provide
+  flanking. You''re trained in the use of the weapon, unless your proficiency was
+  already better, and you can make Strike actions with the weapon as if you were wielding
+  it.
+
+  You gain a Fly speed of 30 feet and can only take Strike and Fly actions, which
+  don''t trigger reactions. You have an AC of 18 + your level and the Hardness and
+  Hit Points of the weapon you''re possessing, which for most one-handed slashing
+  weapons is Hardness 5 and HP 20. You can''t be Disarmed, nor can your true body
+  be directly injured except by spirit damage, which bypasses both the weapon''s Hardness
+  and Hit Points to damage you directly.
+
+  If you''re reduced to 0 Hit Points or the weapon you''re inhabiting is broken or
+  destroyed, you''re immediately ejected from it and [Paralyzed](omen://condition/paralyzed?source=paizo-pathfinder-player-core)
+  for 1 round. Otherwise, the effect lasts for 10 minutes or until you Dismiss it.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The weapon proficiency, alternate AC, Hardness and Hit Points,
+  immunity to Disarm, and paralysis on ejection are not changes the sheet can track.
+foundryID: yFBan5ycDsdT96jN
+rules:
+- key: fly-speed-while-possessing-blade
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: 30
+    when: while possessing a blade with Klingegeist

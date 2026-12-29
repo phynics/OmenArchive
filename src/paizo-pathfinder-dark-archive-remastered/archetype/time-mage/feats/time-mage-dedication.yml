@@ -1,0 +1,63 @@
+---
+name: time mage dedication
+level: 6
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: You have a spellcasting class feature.
+  hasSpellcasting: true
+description: You might be a novice in the temporal arts now, but in the future, you'll
+  hold time in the palm of your hand. As some of your future knowledge leaks back
+  to your present self, you gain the [Delay Consequence](omen://spell/delay-consequence?source=paizo-pathfinder-lost-omens-divine-mysteries)
+  domain spell. You can Refocus by revisiting moments from your past and contemplating
+  futures yet to come. If you already knew delay consequence from a feat or ability
+  that allows you to gain your choice of domain spell, such as the [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  feat, then when you take Time Mage Dedication, you can retrain that option to select
+  a different domain spell instead as your personal timeline rearranges itself. You
+  also gain [Time Sense](omen://spell/time-sense) as an innate cantrip usable at will.
+  This innate spell and your focus spells from the time mage archetype are of the
+  same tradition as the spells you used to meet the archetype's prerequisites.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Retraining the domain spell option that granted delay consequence
+  is not applied.
+foundryID: bTQVvkEuPj9QAiAi
+rules:
+- key: choice-time-mage-dedication-tradition
+  choice:
+    name: $.feats.time-mage-dedication.tradition
+    label: Spellcasting Tradition
+    type: spellcasting/tradition
+    cases: [arcane, divine, occult, primal]
+- key: choice-time-mage-dedication-attribute
+  choice:
+    name: $.feats.time-mage-dedication.attribute
+    label: Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, wisdom, charisma]
+- key: time-mage-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    attribute: {choice: $.feats.time-mage-dedication.attribute}
+    castingKind: focus
+    source: time-mage-focus-spells
+    sourceName: Time Mage Focus Spells
+    tradition: {choice: $.feats.time-mage-dedication.tradition}
+- key: delay-consequence-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: time-mage-focus-spells
+    spell: '@spell.delay-consequence?source=paizo-pathfinder-lost-omens-divine-mysteries'
+- key: time-sense-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    attribute: charisma
+    castFrequency: atWill
+    rankPolicy: cantrip
+    source: time-mage-dedication
+    sourceName: Time Mage Dedication
+    spell: '@spell.time-sense'
+    tradition: {choice: $.feats.time-mage-dedication.tradition}

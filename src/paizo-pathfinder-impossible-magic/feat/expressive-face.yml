@@ -1,0 +1,29 @@
+---
+name: expressive face
+level: 1
+rarity: common
+type: ancestry
+traits:
+- automaton
+description: 'Your face is constructed to move organically and show your emotions,
+  making you more relatable to organic creatures. You become trained in Diplomacy.
+  If you are already trained in Diplomacy, you instead become trained in a skill of
+  your choice. Additionally, you gain the Glad-Hand skill feat, even if you do not
+  meet its prerequisites.
+
+  **Enhancement** You are particularly skilled at pouring your heart out to others.
+  You gain the Plaintive Plea action.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The enhancement's Plaintive Plea action is not applied.
+foundryID: EMHqmGu7ySkMrSoI
+rules:
+- key: diplomacy-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: diplomacy
+    rank: trained
+- key: glad-hand-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.glad-hand?source=paizo-pathfinder-player-core'

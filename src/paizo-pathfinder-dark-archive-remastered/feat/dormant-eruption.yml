@@ -1,0 +1,38 @@
+---
+name: dormant eruption
+level: 14
+rarity: rare
+type: class
+traits:
+- aftermath
+- fire
+- primal
+prerequisites:
+- text: You've been brought to 0 Hit Points by an enemy that has the fire trait or
+    an enemy's ability that has the fire trait
+  unsupported: Unsupported prerequisite for source eUv2L0CLidxtA3sh "You've been brought
+    to 0 Hit Points by an enemy that has the fire trait or an enemy's ability that
+    has the fire trait".
+  diagnostic: true
+description: A sweltering heat and sparks of flame that take the form of tiny copies
+  of you surround your body. You're hot to the touch, gaining resistance 5 to cold
+  and fire. Whenever an adjacent creature Strikes you with a melee attack or touches
+  you, it takes 1d6 persistent fire damage. You gain the [Thermal Eruption](omen://action/thermal-eruption)
+  action.
+mechanicsScope: builder
+foundryID: eUv2L0CLidxtA3sh
+rules:
+- key: resistance-cold
+  effect: core/add-resistance@4
+  inputs:
+    type: cold
+    value: 5
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 5
+- key: thermal-eruption-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.thermal-eruption'

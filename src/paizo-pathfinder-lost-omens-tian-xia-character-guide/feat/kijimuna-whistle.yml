@@ -1,0 +1,39 @@
+---
+name: kijimuna whistle
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- gnome
+prerequisites:
+- text: kijimuna gnome heritage or at least one primal innate spell from a gnome heritage
+    or feat
+  unsupported: Unsupported prerequisite for source Bekco7lCUkqyLi6S "kijimuna gnome
+    heritage or at least one primal innate spell from a gnome heritage or feat".
+  diagnostic: true
+description: '**Access** kijimuna gnome heritage or Tian Xia origin
+
+  Your connection to nature—and trees, in particular—has become so strong that you
+  can summon the plants you befriended in the forests of your youth. Once per day,
+  you can whistle the distinct, cheery sound that''s a signature of the kijimuna gnome
+  community to cast [Summon Plant or Fungus](omen://spell/summon-plant-or-fungus?source=paizo-pathfinder-player-core)
+  as a 5th-rank primal innate spell. The spell loses the manipulate trait as the incantations
+  and gestures used for this spell involve only whistling. Nearby kijimuna gnomes
+  automatically recognize this celebratory trill and will usually answer or join in
+  the music making if they can.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The spell's loss of the manipulate trait when cast by whistling
+  is not applied.
+foundryID: Bekco7lCUkqyLi6S
+rules:
+- key: summon-plant-or-fungus-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: kijimuna-whistle
+    sourceName: Kijimuna Whistle
+    spell: '@spell.summon-plant-or-fungus?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

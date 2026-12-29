@@ -1,0 +1,39 @@
+---
+name: tricksterbane oath
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spirit Warrior Dedication
+  has: '@archetype.spirit-warrior.feats.spirit-warrior-dedication'
+description: 'You''ve sworn an oath to ferret out and destroy malevolent shapechangers
+  who pose as mortals with evil intent. You gain a +4 circumstance bonus to Perception
+  checks to detect a shapechanged creature''s disguise, and a +2 circumstance bonus
+  to attempts to Recall Knowledge about shapechangers. Whenever you use [Overwhelming
+  Combination](omen://action/overwhelming-combination) against a shapechanged creature,
+  you attempt to counteract one polymorph effect on that creature. The counteract
+  rank is half your level rounded up, and the counteract check modifier is your Charisma
+  modifier + your proficiency bonus with the weapon used to Strike as part of your
+  Overwhelming Combination. You gain the following edict.
+
+  **Edict** You must reveal and slay evil or predatory shapechangers you discover
+  or encounter, as long as you have a reasonable chance of success.'
+mechanicsScope: mixed
+foundryID: VT94b8incDrn91ga
+rules:
+- key: perception-circumstance-bonus-tricksterbane-oath
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 4
+    type: circumstance
+    when: to detect a shapechanged creature's disguise
+- key: skills-circumstance-bonus-recall-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: circumstance
+    when: to Recall Knowledge about shapechangers

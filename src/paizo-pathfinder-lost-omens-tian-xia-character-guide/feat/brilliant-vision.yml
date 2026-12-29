@@ -1,0 +1,35 @@
+---
+name: brilliant vision
+level: 9
+rarity: common
+type: ancestry
+traits:
+- yaoguai
+description: You ignore concealment from clouds, dust, fog, mist, smoke, and similarly
+  loose matter. You can also cast [See the Unseen](omen://spell/see-the-unseen?source=paizo-pathfinder-player-core)
+  as an innate occult spell once per day.
+mechanicsScope: builder
+foundryID: b95x1RNTFtp5TCM3
+rules:
+- key: brilliant-vision-concealment-attack-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You ignore concealment from clouds, dust, fog, mist, smoke, and similarly
+      loose matter.
+- key: brilliant-vision-concealment-perception-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You ignore concealment from clouds, dust, fog, mist, smoke, and similarly
+      loose matter.
+- key: see-the-unseen-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: brilliant-vision
+    sourceName: Brilliant Vision
+    spell: '@spell.see-the-unseen?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

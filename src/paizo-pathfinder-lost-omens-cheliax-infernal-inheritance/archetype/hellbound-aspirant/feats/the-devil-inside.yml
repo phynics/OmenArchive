@@ -1,0 +1,34 @@
+---
+name: the devil inside
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbound Aspirant Dedication
+  has: '@archetype.hellbound-aspirant.feats.hellbound-aspirant-dedication'
+description: You've gained the ability to unleash your inner devil. Once per day,
+  you can cast 6th-rank [Devil Form](omen://spell/devil-form?source=paizo-pathfinder-impossible-magic)
+  as a divine innate spell. When you cast devil form, you add the fire resistance
+  you gain from Hellbound Aspirant Dedication to the fire resistance granted by the
+  spell.
+mechanicsScope: builder
+foundryID: Eo8YhsaxIA2KxxW2
+rules:
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: the-devil-inside
+    sourceName: The Devil Inside
+    spell: '@spell.devil-form?source=paizo-pathfinder-impossible-magic'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: (add 10 (floor (divide $.level 2)))
+    when: while in devil form

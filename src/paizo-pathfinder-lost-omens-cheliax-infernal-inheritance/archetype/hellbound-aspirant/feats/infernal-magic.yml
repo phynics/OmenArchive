@@ -1,0 +1,54 @@
+---
+name: infernal magic
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Hellbound Aspirant Dedication
+  has: '@archetype.hellbound-aspirant.feats.hellbound-aspirant-dedication'
+description: You have a few pieces of devilish magic at your disposal. You can cast
+  [Divine Lance](omen://spell/divine-lance?source=paizo-pathfinder-player-core) as
+  a divine innate spell at will, heightened to half your level rounded up. Additionally,
+  you can cast 1st-rank [Fear](omen://spell/fear?source=paizo-pathfinder-player-core)
+  and 2nd-rank [Spiritual Armament](omen://spell/spiritual-armament?source=paizo-pathfinder-player-core)
+  as divine innate spells once per day each. You also gain the [Invoke Infernal Potency](omen://action/invoke-infernal-potency)
+  action.
+mechanicsScope: builder
+foundryID: NzxKWwem1M4RmO7W
+rules:
+- key: divine-lance-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: infernal-magic
+    sourceName: Infernal Magic
+    spell: '@spell.divine-lance?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: fear-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: infernal-magic
+    sourceName: Infernal Magic
+    spell: '@spell.fear?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: spiritual-armament-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: infernal-magic
+    sourceName: Infernal Magic
+    spell: '@spell.spiritual-armament?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: invoke-infernal-potency-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.invoke-infernal-potency'

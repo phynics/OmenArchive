@@ -1,0 +1,27 @@
+---
+name: icy influence
+level: 1
+rarity: common
+type: ancestry
+traits:
+- bugbear
+prerequisites:
+- text: wikkawak bugbear heritage
+  has: '@ancestry.bugbear.heritages.wikkawak-bugbear'
+description: Your connection to your icy homeland is so great, you can use it to assault
+  your prey. You can cast [Frostbite](omen://spell/frostbite?source=paizo-pathfinder-player-core)
+  as a primal innate cantrip at will. A cantrip is heightened to a spell rank equal
+  to half your level rounded up.
+mechanicsScope: builder
+foundryID: CNljtxbhWMEGrHVr
+rules:
+- key: frostbite-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: icy-influence
+    sourceName: Icy Influence
+    spell: '@spell.frostbite?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

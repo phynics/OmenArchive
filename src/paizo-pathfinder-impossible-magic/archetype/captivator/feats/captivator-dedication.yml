@@ -1,0 +1,85 @@
+---
+name: captivator dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: Charisma +2
+  hasAttributeModifier: {attribute: charisma, modifier: 2}
+- text: trained in Deception or Diplomacy
+  anyOf:
+  - hasSkillProficiency: {skill: deception, rank: trained}
+  - hasSkillProficiency: {skill: diplomacy, rank: trained}
+description: 'Your ability to captivate others borders on the preternatural. You''re
+  seldom at a loss in social situations, and you can create minor charms or illusions.
+  Choose Deception or Diplomacy. You become trained in that skill or become an expert
+  if you were already trained.
+
+  Choose two cantrips from the occult list. Each cantrip must have the illusion trait,
+  mental trait, or both. You can cast these spells as innate occult spells.'
+mechanicsScope: builder
+foundryID: IrxtH1BFlUOS0DnQ
+rules:
+- key: choice-captivator-skill
+  choice:
+    name: $.feats.captivator-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+- key: captivator-skill
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.captivator-dedication.skill}
+    rank: expert
+- key: choice-cantrip-1
+  choice:
+    name: $.feats.captivator-dedication.cantrip-1
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: cantrip-1-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: captivator-dedication
+    sourceName: Captivator Dedication
+    spell: {choice: $.feats.captivator-dedication.cantrip-1}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: choice-cantrip-2
+  choice:
+    name: $.feats.captivator-dedication.cantrip-2
+    label: Cantrip
+    distinct: $.feats.captivator-dedication.cantrip-1
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: occult}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: cantrip-2-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: captivator-dedication
+    sourceName: Captivator Dedication
+    spell: {choice: $.feats.captivator-dedication.cantrip-2}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

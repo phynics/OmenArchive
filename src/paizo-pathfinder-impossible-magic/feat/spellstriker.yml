@@ -1,0 +1,25 @@
+---
+name: spellstriker
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magus
+prerequisites:
+- text: Magus Dedication
+  unsupported: Unsupported prerequisite for source 16QBDinolgG2M66d "Magus Dedication".
+  diagnostic: true
+description: You gain the magus's [Spellstrike](omen://action/spellstrike) activity.
+  You can recharge it only as an activity that takes 1 minute. This restriction applies
+  even if you gain another ability that normally recharges Spellstrike.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The limit to recharging your Spellstrike only by spending 1 minute
+  is not applied.
+foundryID: 16QBDinolgG2M66d
+rules:
+- key: spellstrike-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.spellstrike'

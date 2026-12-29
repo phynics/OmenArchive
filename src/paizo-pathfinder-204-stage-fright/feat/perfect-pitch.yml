@@ -1,0 +1,24 @@
+---
+name: perfect pitch
+level: 12
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: shared archetype feats
+prerequisites:
+- text: Celebrity or Dandy Dedication
+  anyOf: [{has: '@archetype.celebrity.feats.celebrity-dedication?source=paizo-pathfinder-player-core-2'},
+    {has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'}]
+description: Your ear for harmony has enhanced your ability with musical magic. You
+  can use Performance to [Learn a Spell](omen://action/learn-a-spell?source=paizo-pathfinder-player-core)
+  or [Identify Magic](omen://action/identify-magic?source=paizo-pathfinder-player-core)
+  spells and effects that are musical in nature. In addition, you gain the [Pitch-Perfect
+  Projection](omen://action/pitch-perfect-projection) action.
+mechanicsScope: builder
+foundryID: 31V4Qo4Vd0ghN0IY
+rules:
+- key: pitch-perfect-projection-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.pitch-perfect-projection'

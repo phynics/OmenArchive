@@ -1,0 +1,39 @@
+---
+name: first frost
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: gelid shard
+description: The gelid shard within your heart may sap your ability to feel and experience
+  emotion, but it also lets you create and manipulate cold. You learn to cast arcane
+  spontaneous spells, and you gain a spell repertoire with the [Frostbite](omen://spell/frostbite?source=paizo-pathfinder-player-core)
+  and [Frost's Touch](omen://spell/frosts-touch) cantrips. You're trained in spell
+  attack modifier and spell DC. Your key spellcasting attribute is Charisma.
+mechanicsScope: builder
+foundryID: j2XKVhDuhdcI15kD
+rules:
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: gelid-shard-archetype-spells
+    sourceName: Gelid Shard Archetype Spells
+    castingKind: spontaneous
+    tradition: arcane
+    attribute: charisma
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: gelid-shard-archetype-spells
+    spellRank: 0
+    count: 2
+- key: archetype-cantrips
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: gelid-shard-archetype-spells
+    spells: ['@spell.frostbite?source=paizo-pathfinder-player-core', '@spell.frosts-touch']

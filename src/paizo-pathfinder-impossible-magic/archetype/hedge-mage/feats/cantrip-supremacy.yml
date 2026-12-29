@@ -1,0 +1,33 @@
+---
+name: cantrip supremacy
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Hedge Mage Spellcasting
+  has: '@archetype.hedge-mage.feats.basic-hedge-mage-spellcasting'
+description: You know more than most how useful even the simplest of spells can be
+  during the course of a day. Add 10 additional cantrips to your keepsake. You can
+  also prepare 10 additional cantrips from your keepsake each day.
+mechanicsScope: builder
+foundryID: vQHnEkyBjcuER8Kf
+rules:
+- key: additional-cantrips-known
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 10
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: additional-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 0
+    count: 10

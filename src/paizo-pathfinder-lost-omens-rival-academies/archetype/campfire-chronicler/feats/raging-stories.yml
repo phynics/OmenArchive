@@ -1,0 +1,41 @@
+---
+name: raging stories
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- divine
+prerequisites:
+- text: Campfire Chronicler Dedication
+  has: '@archetype.campfire-chronicler.feats.campfire-chronicler-dedication'
+description: 'When you [Offer a Story](omen://action/offer-story) about wild chances
+  and fighting against all odds, you can wrap yourself in spectral flame in place
+  of the normal benefits. The action then gains the fire trait. Your melee Strikes
+  for the duration deal 2 additional fire damage. The creature you share a story with
+  can choose this benefit even if you did not.
+
+  The fire damage increases to 4 if you are a master of Religion and 6 if you are
+  legendary.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The action gaining the fire trait and the choice granted to the
+  creature you share a story with are in its text.
+foundryID: 3GmgFUL2xzt5vhCz
+rules:
+- key: melee-strike-damage-fire-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (max 2 (multiply 4 (eq $.skills.religion.rank master)) (multiply 6 (eq
+      $.skills.religion.rank legendary)))
+    type: untyped
+    when: while under the spectral flame benefit of Offer a Story about wild chances
+      and fighting against all odds, for its duration
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: The additional damage from Raging Stories is fire damage.
+    when: while under the spectral flame benefit of Offer a Story about wild chances
+      and fighting against all odds, for its duration

@@ -1,0 +1,29 @@
+---
+name: patch job
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Vehicle Mechanic Dedication
+  has: '@archetype.vehicle-mechanic.feats.vehicle-mechanic-dedication'
+description: You can patch up damage to an object with a quick fix. You gain the [Improvised
+  Repair](omen://feat/improvised-repair?source=paizo-pathfinder-player-core-2) general
+  feat. When you use Improvised Repair, you can attempt a Crafting check with the
+  same DC as Repair. If you succeed, you can use the object as a normal object of
+  its type until it takes damage rather than as a shoddy object of its type.
+mechanicsScope: builder
+foundryID: XgMV11C8W72SX9Yg
+rules:
+- key: improvised-repair-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.improvised-repair?source=paizo-pathfinder-player-core-2'
+- key: improvised-repair-crafting-note
+  effect: core/add-note
+  inputs:
+    target: crafting
+    when: when using Improvised Repair
+    text: You can attempt a Crafting check against the usual Repair DC. On a success
+      the object works normally instead of being shoddy until it takes damage.

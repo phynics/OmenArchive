@@ -1,0 +1,22 @@
+---
+name: leave no trace
+level: 5
+rarity: common
+type: ancestry
+traits:
+- bugbear
+description: You can move without leaving tracks. You can cast [Vanishing Tracks](omen://spell/vanishing-tracks?source=paizo-pathfinder-player-core)
+  as a primal innate spell once per day.
+mechanicsScope: builder
+foundryID: gEDi6gYNIozldcUe
+rules:
+- key: vanishing-tracks-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: leave-no-trace
+    sourceName: Leave No Trace
+    spell: '@spell.vanishing-tracks?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

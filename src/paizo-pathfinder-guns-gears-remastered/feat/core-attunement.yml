@@ -1,0 +1,70 @@
+---
+name: core attunement
+level: 9
+rarity: common
+type: ancestry
+traits:
+- automaton
+prerequisites:
+- text: mage automaton
+  has: '@ancestry.automaton.heritages.mage-automaton'
+description: 'Your core allows you to draw more power from it. Select one 1st-rank
+  arcane spell and one 2nd-rank or lower arcane spell, to which you have access. You
+  can cast your chosen spells as arcane innate spells each once per day.
+
+  **Enhancement** Your attunement grows stronger. Select one 5th-rank or lower arcane
+  spell and one 6th-rank or lower arcane spell, to which you have access. You can
+  cast them as arcane innate spells each once per day, in addition to the original
+  spells.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: 'The enhancement, gained through Lesser or Greater Augmentation,
+  is not applied: the two further spells of up to 5th and 6th rank.'
+foundryID: AYXqqeLSqCYhgUY7
+rules:
+- key: choice-feats-core-attunement-spell-one
+  choice:
+    name: $.feats.core-attunement.spell-one
+    label: 1st-Rank Arcane Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {level: 1}
+- key: choice-feats-core-attunement-spell-two
+  choice:
+    name: $.feats.core-attunement.spell-two
+    label: 2nd-Rank or Lower Arcane Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: arcane}
+        - {maxLevel: 2}
+- key: chosen-spell-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: core-attunement
+    sourceName: Core Attunement
+    spell: {choice: $.feats.core-attunement.spell-one}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: chosen-spell-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: core-attunement
+    sourceName: Core Attunement
+    spell: {choice: $.feats.core-attunement.spell-two}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

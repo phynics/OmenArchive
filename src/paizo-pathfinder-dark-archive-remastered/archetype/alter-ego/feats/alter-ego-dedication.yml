@@ -1,0 +1,29 @@
+---
+name: alter ego dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Deception and Stealth
+  allOf:
+  - hasSkillProficiency: {skill: deception, rank: trained}
+  - hasSkillProficiency: {skill: stealth, rank: trained}
+description: You make yourself into a living mirror, becoming a double of someone
+  unremarkable, and you slip into exactly the role that can get you past security
+  or into a sensitive facility. You become an expert in Deception. You gain the [Assume
+  a Role](omen://action/assume-a-role) activity.
+mechanicsScope: builder
+foundryID: 3r4v6W4abJnLg7dv
+rules:
+- key: deception-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: deception
+    rank: expert
+- key: assume-a-role-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.assume-a-role'

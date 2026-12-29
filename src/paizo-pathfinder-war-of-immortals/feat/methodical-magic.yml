@@ -1,0 +1,71 @@
+---
+name: methodical magic
+level: 9
+rarity: common
+type: ancestry
+traits:
+- nephilim
+prerequisites:
+- text: Aeonbound
+  has: '@feat.aeonbound'
+description: 'You can reorder the world with your magic. Choose two of the following
+  spells: [Calm](omen://spell/calm?source=paizo-pathfinder-player-core), [Dispel Magic](omen://spell/dispel-magic?source=paizo-pathfinder-player-core),
+  [Lock](omen://spell/lock?source=paizo-pathfinder-player-core), [Mending](omen://spell/mending?source=paizo-pathfinder-player-core),
+  [Shape Wood](omen://spell/shape-wood?source=paizo-pathfinder-player-core), or [Translate](omen://spell/translate?source=paizo-pathfinder-player-core).
+  You can use each of the chosen spells once per day as 2nd-rank divine innate spells.'
+mechanicsScope: builder
+foundryID: IJa7dQvH3HLCBUhC
+rules:
+- key: choice-feats-methodical-magic-spell-one
+  choice:
+    name: $.feats.methodical-magic.spell-one
+    label: First Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - any:
+          - {id: '@spell.calm?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.dispel-magic?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.lock?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.mending?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.shape-wood?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.translate?source=paizo-pathfinder-player-core'}
+- key: choice-feats-methodical-magic-spell-two
+  choice:
+    name: $.feats.methodical-magic.spell-two
+    label: Second Spell
+    distinct: $.feats.methodical-magic.spell-one
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - any:
+          - {id: '@spell.calm?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.dispel-magic?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.lock?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.mending?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.shape-wood?source=paizo-pathfinder-player-core'}
+          - {id: '@spell.translate?source=paizo-pathfinder-player-core'}
+- key: chosen-one-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: methodical-magic
+    sourceName: Methodical Magic
+    spell: {choice: $.feats.methodical-magic.spell-one}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: chosen-two-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: methodical-magic
+    sourceName: Methodical Magic
+    spell: {choice: $.feats.methodical-magic.spell-two}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

@@ -1,0 +1,37 @@
+---
+name: the taste of magic
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+- magical
+prerequisites:
+- text: Living Nexus Dedication
+  has: '@archetype.living-nexus.feats.living-nexus-dedication'
+description: Each working of magic has a unique scent and frequency of vibration.
+  You have trained yourself to recognize the minute differences in magics, as if distinguishing
+  between different odors. You gain scent as an imprecise sense with a range of 30
+  feet. This scent can only detect creatures, items, and effects that are currently
+  under the effect of a spell or have the arcane, divine, magical, occult, or primal
+  trait. In addition, you may use Arcana, Occultism, Nature, or Religion instead of
+  Survival to [Track](omen://action/track?source=paizo-pathfinder-player-core) creatures
+  you could sense with this ability.
+mechanicsScope: builder
+foundryID: NL0vHffso5kMOuf2
+rules:
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+    when: to detect creatures, items and effects that are under the effect of a spell
+      or have the arcane, divine, magical, occult or primal trait
+- key: magical-scent-track-note
+  effect: core/add-note
+  inputs:
+    target: [arcana, occultism, nature, religion, survival]
+    when: when Tracking a creature you can sense with The Taste of Magic
+    text: Use Arcana, Occultism, Nature or Religion instead of Survival for this Track
+      check.

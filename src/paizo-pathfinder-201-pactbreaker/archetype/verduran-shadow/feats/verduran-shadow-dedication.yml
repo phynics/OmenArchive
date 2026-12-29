@@ -1,0 +1,40 @@
+---
+name: verduran shadow dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Stealth
+  hasSkillProficiency: {skill: stealth, rank: trained}
+- text: trained in Survival
+  hasSkillProficiency: {skill: survival, rank: trained}
+description: Your awareness of primal energies allows you to explore forests with
+  preternatural ease. You become an expert in Survival. You can substitute your proficiency
+  in Survival for your proficiency in Stealth when meeting feat prerequisites and
+  gaining additional benefits from feats for being an expert, master, or legendary
+  in Stealth; however, unless you also fulfill the Stealth prerequisite, you can only
+  use those feats in forest terrain. While in forests, you can use your Survival modifier
+  in place of your Stealth modifier when you [Avoid Notice](omen://action/avoid-notice?source=paizo-pathfinder-player-core),
+  [Hide](omen://action/hide?source=paizo-pathfinder-player-core), [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core),
+  or would use Stealth to roll initiative.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Meeting prerequisites for Stealth with your proficiency rank in
+  Survival is not applied.
+foundryID: i2H0iiGYRr0fhzgz
+rules:
+- key: survival-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: expert
+- key: survival-for-stealth-note
+  effect: core/add-note
+  inputs:
+    target: [stealth, initiative]
+    text: You can use your Survival modifier in place of your Stealth modifier to
+      Avoid Notice, Hide, Sneak or roll initiative.
+    when: while in forests

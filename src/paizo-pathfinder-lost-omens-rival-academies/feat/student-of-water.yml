@@ -1,0 +1,44 @@
+---
+name: student of water
+level: 2
+rarity: uncommon
+type: class
+traits:
+- monk
+- water
+description: Following your studies of water, your qi stirs the water of the natural
+  world. If you're underwater, you have cover against creatures outside of the water.
+  As soon as you meet the prerequisites for [Underwater Marauder](omen://feat/underwater-marauder?source=paizo-pathfinder-player-core)
+  and [Water Sprint](omen://feat/water-sprint?source=paizo-pathfinder-player-core-2),
+  you gain those feats.
+mechanicsScope: builder
+foundryID: WHplmUTHN8L6q1b2
+rules:
+- key: underwater-marauder-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      oneOf:
+      - {type: core/int, value: 1}
+      - {type: core/int, value: 2}
+      - {type: core/int, value: 3}
+      - {type: core/int, value: 4}
+  inputs:
+    feat: '@feat.underwater-marauder?source=paizo-pathfinder-player-core'
+- key: water-sprint-feat
+  effect: core/add-feat@3
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      oneOf:
+      - {type: core/int, value: 3}
+      - {type: core/int, value: 4}
+  inputs:
+    feat: '@feat.water-sprint?source=paizo-pathfinder-player-core-2'
+- key: underwater-cover-note
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: You have cover against creatures outside of the water.
+    when: while you're underwater, against creatures outside of the water

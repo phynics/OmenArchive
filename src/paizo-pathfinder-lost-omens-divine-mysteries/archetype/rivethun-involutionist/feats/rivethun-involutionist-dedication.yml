@@ -1,0 +1,67 @@
+---
+name: rivethun involutionist dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in Nature and Religion
+  allOf:
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  - hasSkillProficiency: {skill: religion, rank: trained}
+description: '**Access** Followers of Rivethun have access to this feat.
+
+  You''re a practicing Rivethun involutionist, with a deep well of inner power. You
+  become an expert in Nature and Religion. You cast spells and gain the Cast a Spell
+  activity. You gain a spell repertoire with two common cantrips from the divine spell
+  list or any other divine cantrips you''ve learned or discovered. You''re trained
+  in the spell attack modifier and spell DC statistics. Your key spellcasting attribute
+  for Rivethun involutionist archetype spells is Wisdom.'
+mechanicsScope: builder
+foundryID: uiX2xS6vTBRBjxdA
+rules:
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: rivethun-involutionist-archetype-spells
+    sourceName: Rivethun Involutionist Archetype Spells
+    castingKind: spontaneous
+    tradition: divine
+    attribute: wisdom
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: rivethun-involutionist-archetype-spells
+    spellRank: 0
+    count: 2
+- key: archetype-cantrips
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: rivethun-involutionist-archetype-spells
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: divine}
+      - {rarity: common}
+- key: nature-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: nature
+    rank: expert
+- key: religion-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: expert
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'

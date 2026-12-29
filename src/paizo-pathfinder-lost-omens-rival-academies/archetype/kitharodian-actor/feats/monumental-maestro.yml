@@ -1,0 +1,33 @@
+---
+name: monumental maestro
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Kitharodian Actor Dedication
+  has: '@archetype.kitharodian-actor.feats.kitharodian-actor-dedication'
+description: You've studied the moving compositions of Andreas Romung, a legendary
+  maestro whose Shining Crusade anthems live on in the music for the play Echoes of
+  Glory. You gain a +2 circumstance bonus to Performance checks to [Perform](omen://action/perform?source=paizo-pathfinder-player-core)
+  with a musical instrument or sing. If you succeed, the DCs of subsequent Diplomacy
+  checks against any creature who observed your performance are reduced by 2 for the
+  next 24 hours.
+mechanicsScope: mixed
+foundryID: 6UeJLQ8tQP8E0kSn
+rules:
+- key: performance-circumstance-bonus-perform
+  effect: core/add-modifier@2
+  inputs:
+    target: performance
+    amount: 2
+    type: circumstance
+    when: to Perform with a musical instrument or by singing
+- key: diplomacy-observers-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: For 24 hours after you succeed, the DCs of your Diplomacy checks against
+      any creature who observed your performance are reduced by 2.
+    when: when you have Performed with a musical instrument or by singing

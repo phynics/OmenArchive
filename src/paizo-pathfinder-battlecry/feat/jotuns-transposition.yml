@@ -1,0 +1,30 @@
+---
+name: jotun's transposition
+level: 17
+rarity: uncommon
+type: ancestry
+traits:
+- jotunborn
+description: You've learned to fully move across planes, beginning with the Ethereal
+  Plane. You can cast [Interplanar Teleport](omen://spell/interplanar-teleport?source=paizo-pathfinder-player-core)
+  twice per week as an occult innate spell that can target only yourself. Your body
+  serves as the locus for the spell and allows you to travel between the Ethereal
+  Plane, the Universe, or the space between the planes known as the Fray without needing
+  a planar key. You can use these castings to travel to other planes if you have the
+  appropriate planar keys, as normal.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: You can cast it twice per week and only on yourself; the sheet
+  counts one casting per day.
+foundryID: TH4mB4nyHqmBAOnR
+rules:
+- key: interplanar-teleport-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: jotuns-transposition
+    sourceName: Jotun's Transposition
+    spell: '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

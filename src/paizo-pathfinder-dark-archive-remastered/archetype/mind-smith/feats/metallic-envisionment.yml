@@ -1,0 +1,44 @@
+---
+name: metallic envisionment
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Mind Smith Dedication
+  has: '@archetype.mind-smith.feats.mind-smith-dedication'
+description: You always account for every weakness, allowing your mind to imagine
+  just the right physical form to take advantage of your opponents. Choose between
+  cold iron or silver; all your mind weapon Strikes are treated as the chosen type
+  of metal.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: 8KUvJuAWCoxWg5FH
+rules:
+- key: mind-weapon-metal
+  choice:
+    name: $.feats.metallic-envisionment.metal
+    label: Mind Weapon Metal
+    type: core/string
+    cases:
+    - key: cold-iron
+      value: cold iron
+      effects:
+      - key: cold-iron-strike-note
+        effect: core/add-note
+        inputs:
+          target: strike-damage
+          text: Treat this Strike as cold iron.
+          when: with your mind weapon
+    - key: silver
+      value: silver
+      effects:
+      - key: silver-strike-note
+        effect: core/add-note
+        inputs:
+          target: strike-damage
+          text: Treat this Strike as silver.
+          when: with your mind weapon

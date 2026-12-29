@@ -1,0 +1,95 @@
+---
+name: basic captivator spellcasting
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Captivator Dedication
+  has: '@archetype.captivator.feats.captivator-dedication'
+description: Your innate ability to fascinate others develops into full-fledged spellcasting.
+  This spellcasting comes naturally and instinctively to you rather than as a product
+  of training. Choose a 1st-rank occult spell that has the illusion or mental trait.
+  You can cast this spell as an innate occult spell. At 6th level, you gain a 2nd-rank
+  occult spell, and at 8th level you gain a 3rd-rank occult spell. These spells must
+  also each have either the illusion or mental trait.
+mechanicsScope: builder
+foundryID: kmIgbWLbaarqmMaY
+rules:
+- key: choice-rank-1-spell
+  choice:
+    name: $.feats.basic-captivator-spellcasting.spell-1
+    label: Rank 1 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 1}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-1-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: basic-captivator-spellcasting
+    sourceName: Basic Captivator Spellcasting
+    spell: {choice: $.feats.basic-captivator-spellcasting.spell-1}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: choice-rank-2-spell
+  level: 6
+  choice:
+    name: $.feats.basic-captivator-spellcasting.spell-2
+    label: Rank 2 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 2}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-2-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 6
+  inputs:
+    source: basic-captivator-spellcasting
+    sourceName: Basic Captivator Spellcasting
+    spell: {choice: $.feats.basic-captivator-spellcasting.spell-2}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: choice-rank-3-spell
+  level: 8
+  choice:
+    name: $.feats.basic-captivator-spellcasting.spell-3
+    label: Rank 3 Occult Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {level: 3}
+        - {any: [{trait: illusion}, {trait: mental}]}
+- key: rank-3-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 8
+  inputs:
+    source: basic-captivator-spellcasting
+    sourceName: Basic Captivator Spellcasting
+    spell: {choice: $.feats.basic-captivator-spellcasting.spell-3}
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}

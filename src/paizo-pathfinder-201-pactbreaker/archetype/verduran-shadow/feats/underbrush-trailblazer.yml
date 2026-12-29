@@ -1,0 +1,31 @@
+---
+name: underbrush trailblazer
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Verduran Shadow Dedication
+  has: '@archetype.verduran-shadow.feats.verduran-shadow-dedication'
+description: You gain the [Terrain Stalker](omen://feat/terrain-stalker?source=paizo-pathfinder-player-core)
+  feat, selecting the underbrush terrain; if you already have Terrain Stalker for
+  underbrush, you can select a different type of difficult terrain. If you [Avoid
+  Notice](omen://action/avoid-notice?source=paizo-pathfinder-player-core) while exploring,
+  and if any allies use [Follow the Expert](omen://action/follow-the-expert?source=paizo-pathfinder-player-core)
+  to follow you as you do so, you can extend your Terrain Stalker feat's benefits
+  to one ally so long as they remain within 10 feet of you. If you have master proficiency
+  in Stealth, you can extend the effect to two allies. If you have legendary proficiency
+  in Stealth, you can extend it to four allies.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you already have Terrain Stalker for underbrush, choosing a
+  different type of difficult terrain is not applied.
+foundryID: qJzQUD3rCcWiuofd
+rules:
+- key: terrain-stalker-underbrush-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.terrain-stalker?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.terrain-stalker.terrain: {type: core/string, value: underbrush}

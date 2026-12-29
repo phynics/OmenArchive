@@ -1,0 +1,31 @@
+---
+name: fine print
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Contract Blade
+  has: '@archetype.infernal-pactbreaker.feats.contract-blade'
+action:
+  count: free_action
+  frequency: oncer per 10 minutes
+  trigger: You Strike and deal damage to an [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+    creature with your contract blade.
+description: The text of the contracts written across your papery blade contain hidden
+  clauses that can cause great pain for an unsuspecting foe. You deal an additional
+  2d4 precision damage to the off-guard creature.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: FFn6obt0uPkGsLvA
+rules:
+- key: strike-note-1
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Once per 10 minutes, when you Strike and deal damage to an off-guard creature
+      with your contract blade, you deal an additional 2d4 precision damage.
+    when: against an off-guard target with your contract blade

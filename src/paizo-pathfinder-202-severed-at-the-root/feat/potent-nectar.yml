@@ -1,0 +1,50 @@
+---
+name: potent nectar
+level: 17
+rarity: uncommon
+type: ancestry
+prerequisites:
+- text: Caustic Nectar
+  has: '@feat.caustic-nectar'
+description: "Your nectar becomes particularly dangerous. Select one of the following
+  benefits when you gain this feat. This choice is permanent and can't be changed.\n\t•\tYour
+  nectar is sticky, and clings to your target. Your nectar unarmed attack deals an
+  additional 1d4 persistent acid damage to the target. This persistent damage isn't
+  multiplied on a critical hit.\n\t•\tYour nectar is shot at a high velocity, and
+  splashes upon contact. Your nectar unarmed attack additionally deals 1d4 acid splash
+  damage. This splash damage isn't multiplied on a critical hit."
+specialText: This feat gains the trait for your ancestry.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: Pqk5ED2YU5O8nKLX
+rules:
+- key: choice-potent-nectar-benefit
+  choice:
+    name: $.feats.potent-nectar.benefit
+    label: Benefit
+    type: core/string
+    cases:
+    - key: sticky
+      label: Sticky Nectar
+      value: sticky
+      effects:
+      - key: sticky-nectar-note
+        effect: core/add-note
+        inputs:
+          target: strike-damage
+          text: Your nectar deals an additional 1d4 persistent acid damage to the
+            target. This persistent damage isn't multiplied on a critical hit.
+          when: with your nectar unarmed attack
+    - key: high-velocity
+      label: High-Velocity Nectar
+      value: high-velocity
+      effects:
+      - key: high-velocity-nectar-note
+        effect: core/add-note
+        inputs:
+          target: strike-damage
+          text: Your nectar additionally deals 1d4 acid splash damage. This splash
+            damage isn't multiplied on a critical hit.
+          when: with your nectar unarmed attack

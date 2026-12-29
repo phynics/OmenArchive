@@ -1,0 +1,31 @@
+---
+name: aura of confidence
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+- emotion
+- mental
+prerequisites:
+- text: Eagle Knight Dedication
+  has: '@archetype.eagle-knight.feats.eagle-knight-dedication'
+description: Your will and your faith in your nation is unassailable, and the feeling
+  is contagious. You gain resistance to mental damage equal to half your level. You
+  and all allies within 15 feet gain a +2 status bonus to saving throws against mental
+  effects.
+mechanicsScope: builder
+foundryID: RXs4YB6Kie4MbgDs
+rules:
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (floor (divide $.level 2))
+- key: saving-throws-status-bonus-against-mental
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against mental effects

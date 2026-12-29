@@ -1,0 +1,39 @@
+---
+name: waking dream
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Sleepwalker Dedication
+  has: '@archetype.sleepwalker.feats.sleepwalker-dedication'
+description: While in your trance, you can blur the line between dreams and reality
+  for others. You gain the [Waking Dream](omen://spell/waking-dream) focus spell,
+  which you can use only while you're in a [Daydream Trance](omen://action/daydream-trance).
+  You gain a pool of Focus Points with 1 Focus Point, and you can Refocus by taking
+  a nap for 10 minutes. You become trained in the spell attack modifier and spell
+  DC statistics, and your spellcasting attribute for these spells is Wisdom.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That the spell can be used only while you're in a Daydream Trance
+  is not noted on it.
+foundryID: 4Bum44iMs6tQz90v
+rules:
+- key: sleepwalker-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: sleepwalker-focus-spells
+    sourceName: Sleepwalker Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: wisdom
+- key: waking-dream-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: sleepwalker-focus-spells
+    spell: '@spell.waking-dream'
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

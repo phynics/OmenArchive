@@ -1,0 +1,77 @@
+---
+name: expert hedge mage spellcasting
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Hedge Mage Spellcasting
+  has: '@archetype.hedge-mage.feats.basic-hedge-mage-spellcasting'
+description: You gain the expert spellcasting benefits. When you add spells to your
+  keepsake from gaining a spell slot of a new rank from the hedge mage archetype,
+  you can choose 2nd-rank spells. Your keepsake can also hold 2nd-rank spells.
+mechanicsScope: builder
+foundryID: kICMuqy8BckRyN6p
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 12
+  inputs:
+    rank: expert
+- key: slot-4
+  effect: spellcasting/grant-slot
+  level: 12
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 4
+    count: 1
+- key: slot-5
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 5
+    count: 1
+- key: slot-6
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: hedge-mage-archetype-spells
+    spellRank: 6
+    count: 1
+- key: known-spell-4
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {upTo: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: known-spell-5
+  effect: spellcasting/allow-known-spells
+  level: 14
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {upTo: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}
+- key: known-spell-6
+  effect: spellcasting/allow-known-spells
+  level: 16
+  inputs:
+    source: hedge-mage-archetype-spells
+    count: 3
+    pick: {upTo: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: hedge-mage-archetype-spells}
+      - {rarity: common}

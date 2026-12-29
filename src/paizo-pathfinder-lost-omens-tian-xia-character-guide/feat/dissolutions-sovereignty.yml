@@ -1,0 +1,28 @@
+---
+name: dissolution's sovereignty
+level: 17
+rarity: common
+type: ancestry
+traits:
+- wayang
+description: With discipline born from a lifetime in darkness, you convince the shadow
+  of an enemy to fight by your side. You can cast [Duplicate Foe](omen://spell/duplicate-foe?source=paizo-pathfinder-player-core)
+  as an occult innate spell once per day. The duplicate is the target's shadow, which
+  takes three-dimensional form and grants it the shadow trait; for the duration of
+  the spell, the target loses their shadow. If the target is in an area of darkness
+  when the spell is cast, the created duplicate has 15 more Hit Points.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The extra 15 Hit Points of the duplicate in darkness are not applied.
+foundryID: PbSyQ8PRlG3x42zY
+rules:
+- key: duplicate-foe-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: dissolutions-sovereignty
+    sourceName: Dissolution's Sovereignty
+    spell: '@spell.duplicate-foe?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

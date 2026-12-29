@@ -1,0 +1,37 @@
+---
+name: lost in the crowd
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Lion Blade Dedication
+  has: '@archetype.lion-blade.feats.lion-blade-dedication'
+description: You've learned how to move as one with crowds and hide among them, vanishing
+  into a busy street in the flicker of an eye. You move at full Speed in crowds and
+  can use cover from crowds to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  and [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core), gaining a
+  +2 circumstance bonus to your Stealth checks when in a crowd of at least 10 creatures
+  and a +4 circumstance bonus to your Stealth checks when in a crowd of at least 100
+  creatures.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Moving at full Speed in crowds and using cover from crowds to Hide
+  or Sneak are not applied.
+foundryID: d8RfatiK9UOQANLz
+rules:
+- key: lost-in-the-crowd-stealth-10
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: in a crowd of at least 10 creatures
+- key: lost-in-the-crowd-stealth-100
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 4
+    type: circumstance
+    when: in a crowd of at least 100 creatures

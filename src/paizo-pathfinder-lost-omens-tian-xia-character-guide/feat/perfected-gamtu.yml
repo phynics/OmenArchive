@@ -1,0 +1,35 @@
+---
+name: perfected gamtu
+level: 17
+rarity: common
+type: ancestry
+traits:
+- goblin
+- occult
+prerequisites:
+- text: Glorious Gamtu
+  has: '@feat.glorious-gamtu'
+description: 'Your hat embodies the illusory grandeur of a master dokkaebi. Your gamtu
+  now grants its wearer a +1 item bonus to Stealth checks when worn, and its Hat Trick
+  activation can grant your choice of 2nd-rank [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core)
+  or 6th-rank invisibility.
+
+  In addition, the gamtu can be removed while Hat Trick is activated. Doing so removes
+  the effects of invisibility from the original wearer, but the spell doesn''t end.
+  Instead, the effect continues to elapse; if another creature puts the gamtu on,
+  they''re immediately affected by invisibility, which lasts for the remaining duration
+  of Hat Trick.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The changes to the gamtu's Hat Trick activation—the choice of 2nd-
+  or 6th-rank invisibility and the ability to remove the gamtu while it is active—are
+  not applied.
+foundryID: eVXepct8mhIynP3B
+rules:
+- key: stealth-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: item
+    when: while wearing your gamtu

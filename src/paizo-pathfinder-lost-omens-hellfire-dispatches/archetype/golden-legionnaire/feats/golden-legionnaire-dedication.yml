@@ -1,0 +1,48 @@
+---
+name: golden legionnaire dedication
+level: 4
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in heavy armor
+  hasChoice:
+    name: $.armor.heavy.rank
+    oneOf:
+    - {type: core/int, value: 1}
+    - {type: core/int, value: 2}
+    - {type: core/int, value: 3}
+    - {type: core/int, value: 4}
+description: '**Access** You''re invited by a current member of the Eagle Knights
+  or the People''s Council.
+
+  You''re a wall of metal standing against the tide of Andoran''s enemies. When you
+  Raise a Shield, you also gain your shield''s circumstance bonus to your Fortitude
+  DC against attempts to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core),
+  [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core), or [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  you. You also gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  general feat for Warfare Lore. If you were already trained in Warfare Lore, you
+  also become trained in a Lore skill of your choice.'
+specialText: You can take this dedication even if you haven't taken more than two
+  non-dedication feats from the [Eagle Knight](omen://archetype/eagle-knight?source=paizo-pathfinder-lost-omens-shining-kingdoms)
+  archetype.
+mechanicsScope: builder
+foundryID: 2z583cNP2e585eJC
+rules:
+- key: fortitude-circumstance-bonus-while-shield-raised
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: $.shield.held.ac-bonus
+    type: circumstance
+    when: against attempts to Grapple, Reposition, or Shove you, while your shield
+      is raised
+    requires: (gte $.shield.held.ac-bonus 1)
+- key: additional-lore-warfare-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: warfare}

@@ -1,0 +1,30 @@
+---
+name: eyes of night (midnight illusionist)
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Midnight Illusionist Dedication
+  has: '@archetype.midnight-illusionist.feats.midnight-illusionist-dedication'
+repeatPolicy:
+  maxCount: 2
+description: Scarification rituals around your eyes help you witness Zon-Kuthon's
+  domain. You gain darkvision. If you already had darkvision, you instead gain greater
+  darkvision.
+specialText: You can select this feat a second time.
+mechanicsScope: builder
+foundryID: 0FhAVgP4Z44BM6c5
+rules:
+- key: greater-darkvision
+  asked: on-gain
+  effect: core/add-sense@3
+  prerequisites:
+  - hasSense: darkvision
+  inputs:
+    sense: greater-darkvision
+- key: darkvision
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision

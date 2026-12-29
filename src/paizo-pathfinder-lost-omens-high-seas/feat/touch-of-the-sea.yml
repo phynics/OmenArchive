@@ -1,0 +1,37 @@
+---
+name: touch of the sea
+level: 1
+rarity: common
+type: ancestry
+traits:
+- elf
+description: The power of the sea flows through you, allowing you to manifest a portion
+  of its strength. Choose either the [Gale Blast](omen://spell/gale-blast?source=paizo-pathfinder-player-core-2)
+  or [Spout](omen://spell/spout?source=paizo-pathfinder-player-core-2) cantrip. You
+  can cast the chosen spell as a primal innate spell at will. A cantrip is heightened
+  to a spell rank equal to half your level rounded up.
+mechanicsScope: builder
+foundryID: va2ftf1UpJ01LXVD
+rules:
+- key: choice-feats-touch-of-the-sea-cantrip
+  choice:
+    name: $.feats.touch-of-the-sea.cantrip
+    label: Touch of the Sea Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - any:
+          - {id: '@spell.gale-blast?source=paizo-pathfinder-player-core-2'}
+          - {id: '@spell.spout?source=paizo-pathfinder-player-core-2'}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: touch-of-the-sea
+    sourceName: Touch of the Sea
+    spell: {choice: $.feats.touch-of-the-sea.cantrip}
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

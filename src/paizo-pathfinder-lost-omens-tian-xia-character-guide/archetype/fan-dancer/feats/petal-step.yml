@@ -1,0 +1,29 @@
+---
+name: petal step
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Fan Dancer Dedication
+  has: '@archetype.fan-dancer.feats.fan-dancer-dedication'
+description: You have a mastery over your own movement and can distribute your weight
+  to dance lightly over the ground like petals drifting on the water. You gain a +1
+  circumstance bonus to your Stealth checks to [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core)
+  and aren't detectable by tremorsense.
+mechanicsScope: mixed
+foundryID: 2cygD6uy4AxJ7XCj
+rules:
+- key: stealth-circumstance-bonus-sneak
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 1
+    type: circumstance
+    when: to Sneak
+- key: stealth-tremorsense-note
+  effect: core/add-note
+  inputs:
+    target: stealth
+    text: You aren't detectable by tremorsense.

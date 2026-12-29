@@ -1,0 +1,59 @@
+---
+name: master prophet spellcasting
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Prophet Spellcasting
+  has: '@archetype.prophet-of-kalistrade.feats.expert-prophet-spellcasting'
+- text: legendary in Society
+  hasSkillProficiency: {skill: society, rank: legendary}
+description: You gain the Master Spellcasting Benefits.
+mechanicsScope: builder
+foundryID: zQazwiELy8Vhb1tS
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 18
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    spellRank: 7
+    count: 1
+- key: known-18-spell-7
+  effect: spellcasting/allow-known-spells
+  level: 18
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    count: 1
+    pick: {rank: 7}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    spellRank: 8
+    count: 1
+- key: known-20-spell-8
+  effect: spellcasting/allow-known-spells
+  level: 20
+  inputs:
+    source: prophet-of-kalistrade-archetype-spells
+    count: 1
+    pick: {rank: 8}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}

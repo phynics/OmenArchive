@@ -1,0 +1,32 @@
+---
+name: more real than real
+level: 20
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: shared archetype feats
+prerequisites:
+- text: Acrobat, Celebrity, Dandy, or Gladiator Dedication
+  anyOf:
+  - has: '@archetype.acrobat.feats.acrobat-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.celebrity.feats.celebrity-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+  - has: '@archetype.gladiator.feats.gladiator-dedication?source=paizo-pathfinder-player-core-2'
+description: Your performances aren't just well-known, they're famous across the land
+  and beyond. Your ability to make people believe the stories you perform has taken
+  on supernatural power. You gain the ability to cast [Fabricated Truth](omen://spell/fabricated-truth?source=paizo-pathfinder-player-core)
+  once per day as an occult innate spell.
+mechanicsScope: builder
+foundryID: Bf5rqe6tJyR6GoS3
+rules:
+- key: fabricated-truth-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: more-real-than-real
+    sourceName: More Real Than Real
+    spell: '@spell.fabricated-truth?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 10}
+    castFrequency: {perDay: 1}

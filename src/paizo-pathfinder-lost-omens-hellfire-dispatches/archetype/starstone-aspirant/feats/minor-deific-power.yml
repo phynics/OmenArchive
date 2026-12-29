@@ -1,0 +1,63 @@
+---
+name: minor deific power
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Starstone Aspirant Dedication
+  has: '@archetype.starstone-aspirant.feats.starstone-aspirant-dedication'
+description: Your mental, physical, and spiritual training have granted you access
+  to divine magic that doesn't rely on any other deity or patron. Choose a common
+  divine cantrip and one common 1st-rank divine spell. You can cast the cantrip as
+  a divine innate spell at will and the 1st-rank spell as a divine innate spell once
+  per day.
+mechanicsScope: builder
+foundryID: TUeIJ8TVGxIyd8dr
+rules:
+- key: choice-feats-minor-deific-power-cantrip
+  choice:
+    name: $.feats.minor-deific-power.cantrip
+    label: Divine Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: divine}
+- key: choice-feats-minor-deific-power-spell
+  choice:
+    name: $.feats.minor-deific-power.spell
+    label: 1st-Rank Divine Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: divine}
+        - {level: 1}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: minor-deific-power
+    sourceName: Minor Deific Power
+    spell: {choice: $.feats.minor-deific-power.cantrip}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: chosen-spell-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: minor-deific-power
+    sourceName: Minor Deific Power
+    spell: {choice: $.feats.minor-deific-power.spell}
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

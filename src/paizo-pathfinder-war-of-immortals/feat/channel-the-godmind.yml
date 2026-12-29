@@ -1,0 +1,39 @@
+---
+name: channel the godmind
+level: 17
+rarity: common
+type: ancestry
+traits:
+- nephilim
+prerequisites:
+- text: Aeonbound
+  has: '@feat.aeonbound'
+action:
+  count: two_actions
+  frequency: once per day
+description: You tap into the collective consciousness of the Godmind, the governing
+  entity of axiomite society, to rapidly parse near-infinite variables to read your
+  surroundings. For 1 minute, you gain precise motion sense out to 60 feet, you can
+  see [Invisible](omen://condition/invisible?source=paizo-pathfinder-player-core)
+  creatures and objects, and you gain the benefits of [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)
+  \(with a counteract check modifier equal to your Perception modifier\).
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Seeing invisible creatures and the benefits of truesight are only
+  a note on Perception; their effects are not applied.
+foundryID: DYFOlJlMoDuHjrZx
+rules:
+- key: precise-motion-sense
+  effect: core/add-sense@3
+  inputs:
+    sense: motionsense
+    acuity: precise
+    range: 60
+    when: when you use Channel the Godmind, for 1 minute
+- key: channel-the-godmind-sight-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You can see invisible creatures and objects, and you gain the benefits of
+      truesight (with a counteract check modifier equal to your Perception modifier).
+    when: when you use Channel the Godmind, for 1 minute

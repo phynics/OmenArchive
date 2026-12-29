@@ -1,0 +1,21 @@
+---
+name: mighty dragonet
+level: 1
+rarity: common
+type: ancestry
+traits:
+- dragonet
+description: You've grown especially large and now tower over your fellow dragonets.
+  Instead of Tiny, your size is Small.
+specialText: Though you can grow larger at a higher level than 1st, you can't retrain
+  out of this feat.
+mechanicsScope: builder
+foundryID: txVv3rZuYyp0miFz
+rules:
+- key: size-small
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}

@@ -1,0 +1,41 @@
+---
+name: salt kissed
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Gray Corsair Training
+  has: '@archetype.steel-falcon.feats.gray-corsair-training'
+description: You have a supernatural ability to survive at sea and keep your companions
+  from drowning. You can cast [Air Bubble](omen://spell/air-bubble?source=paizo-pathfinder-player-core)
+  and [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core)
+  as 4th-rank divine innate spells once per day each. Add the water domain to those
+  that you can select with [Liberty's Promise](omen://archetype/steel-falcon/feats/libertys-promise).
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The water domain added to the domains you can select with Liberty's
+  Promise is not applied.
+foundryID: jyNLPVWczMYA1ZXR
+rules:
+- key: air-bubble-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: salt-kissed
+    sourceName: Salt Kissed
+    spell: '@spell.air-bubble?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: water-breathing-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: salt-kissed
+    sourceName: Salt Kissed
+    spell: '@spell.water-breathing?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

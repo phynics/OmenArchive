@@ -1,0 +1,28 @@
+---
+name: spiritual flurry
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Scion of Domora Dedication
+  has: '@archetype.scions-of-domora.feats.scion-of-domora-dedication'
+- text: Spiritual Strike
+  has: '@archetype.scions-of-domora.feats.spiritual-strike'
+description: When you use Spiritual Strike, hit targets become [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  until the end of your current turn. In addition, the additional force damage dealt
+  by the Strike increases by 2d6.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
+foundryID: CMDCWPC8m2b6HvEN
+rules:
+- key: spiritual-flurry-strike-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Increase the extra force damage by 2d6. A target you hit becomes off-guard
+      until the end of your current turn.
+    when: with Spiritual Strike

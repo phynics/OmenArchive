@@ -1,0 +1,51 @@
+---
+name: ursine avenger form
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- artifact
+- morph
+- primal
+relatedArchetype: ursine avenger hood
+action:
+  count: one_action
+description: You draw the Ursine Avenger Hood over your head and its fur over your
+  arms, assuming an ursine form that has traits of your original form as well as that
+  of a bear. In your ursine form, you gain a jaws unarmed attack that deals 1d8 piercing
+  damage and a claws unarmed attack that deals 1d6 slashing damage and has the agile
+  trait. Both unarmed attacks are in the brawling group. You lose the ability to speak
+  complex sentences while transformed and can only communicate through grunts and
+  gestures; this prevents you from using effects that require a shared or spoken language
+  until you revert back to your non-hybrid form. You can use this action while transformed
+  to remove the hood and return to your original form.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The loss of speech in the ursine form is not applied.
+foundryID: zV4vzcl7eoVewz5p
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}
+        when: {type: core/string, value: while in your ursine form}
+- key: unarmed-attack-claws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: claws}
+        traits: {type: core/trait-list, value: [agile, unarmed]}
+        when: {type: core/string, value: while in your ursine form}

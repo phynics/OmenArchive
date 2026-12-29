@@ -1,0 +1,65 @@
+---
+name: scrutinizing gaze
+level: 13
+rarity: uncommon
+type: ancestry
+traits:
+- dwarf
+description: '**Access** You are from Dongun Hold or Alkenstar.
+
+  Your family''s traditions of defending against Geb''s undead have granted you a
+  sixth sense for detecting spirits, haunts, and other restless dead, no matter their
+  form or the strength of their presence. You gain a +2 circumstance bonus to Perception
+  checks to [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
+  when trying to determine if a creature is possessed or under the influence of an
+  effect that would make them controlled, a +2 circumstance bonus to Perception checks
+  made to see through disguises worn by undead, and a +2 circumstance bonus when using
+  the [Seek](omen://action/seek?source=paizo-pathfinder-player-core) action to find
+  [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core) or undetected
+  haunts or undead within 30 feet of you.
+
+  If you aren''t using the [Seek](omen://action/seek?source=paizo-pathfinder-player-core)
+  action or searching, the GM automatically rolls a secret check for you to notice
+  haunts or undead within 30 feet anyway. This check doesn''t gain the usual +2 circumstance
+  bonus, and instead takes a –2 circumstance penalty.'
+mechanicsScope: mixed
+foundryID: HpAUTAzEAK7mGsJ8
+rules:
+- key: perception-circumstance-bonus-sense-motive
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: to Sense Motive whether a creature is possessed or under an effect that
+      would make it controlled
+- key: perception-circumstance-bonus-undead-disguise
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: to see through disguises worn by undead
+- key: perception-circumstance-bonus-seek-haunts-undead
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: to Seek hidden or undetected haunts or undead within 30 feet
+- key: perception-circumstance-penalty-passive-undead-and-haunts
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: -2
+    type: circumstance
+    when: when the GM secretly rolls for you to notice haunts or undead within 30
+      feet while you are neither Seeking nor Searching
+- key: perception-passive-undead-and-haunts-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: The GM rolls this check automatically. Do not apply the +2 circumstance
+      bonus for Seeking.
+    when: to notice haunts or undead within 30 feet while you are neither Seeking
+      nor Searching

@@ -1,0 +1,32 @@
+---
+name: venomous weapons
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Poisoned Sticks and Stones
+  has: '@archetype.guerrilla.feats.poisoned-sticks-and-stones'
+description: Your skill with poisons is such that your preferred weapons also contain
+  trace amounts of it, even when you don't actively apply a dose. Blowguns and slings
+  you are wielding have the venomous trait.
+mechanicsScope: builder
+foundryID: PdQ3wVgMqvBlC2at
+rules:
+- key: blowgun-venomous
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [venomous]}
+        weapon: {type: core/weapon-reference, value: '@item.blowgun?source=paizo-pathfinder-player-core'}
+- key: sling-venomous
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [venomous]}
+        weapon: {type: core/weapon-reference, value: '@item.sling?source=paizo-pathfinder-player-core'}

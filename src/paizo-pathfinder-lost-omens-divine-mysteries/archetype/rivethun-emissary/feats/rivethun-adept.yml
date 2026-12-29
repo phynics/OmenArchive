@@ -1,0 +1,38 @@
+---
+name: rivethun adept
+level: 16
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Rivethun Devotion
+  has: '@archetype.rivethun-emissary.feats.rivethun-devotion'
+description: Your ability to wield spirit magic has increased. You can cast [Speak
+  with Stones](omen://spell/speak-with-stones?source=paizo-pathfinder-player-core)
+  and [Spiritual Guardian](omen://spell/spiritual-guardian?source=paizo-pathfinder-player-core)
+  as a 5th-rank divine innate spells. You can cast each of these spells once per day.
+  If you're legendary in Religion, spiritual guardian is heightened to 7th rank.
+mechanicsScope: builder
+foundryID: PVx3D9ndoytRAPca
+rules:
+- key: speak-with-stones-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rivethun-adept
+    sourceName: Rivethun Adept
+    spell: '@spell.speak-with-stones?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}
+- key: spiritual-guardian-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: rivethun-adept
+    sourceName: Rivethun Adept
+    spell: '@spell.spiritual-guardian?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: (add 5 (multiply 2 (gte $.skills.religion.rank legendary)))
+    castFrequency: {perDay: 1}

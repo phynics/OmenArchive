@@ -1,0 +1,28 @@
+---
+name: shadowplay
+level: 5
+rarity: common
+type: ancestry
+traits:
+- illusion
+- occult
+- shadow
+- wayang
+action:
+  count: one_action
+  requirements: Your last action was a melee Strike that damaged your opponent.
+description: As your blow lands, you detach from your shadow to get the drop on your
+  enemy. You attempt to [Tumble Through](omen://action/tumble-through?source=paizo-pathfinder-player-core)
+  the opponent's space, with a +2 circumstance bonus to the Acrobatics check. If you
+  succeed, your shadow rises up from the ground, flanking your opponent until the
+  beginning of your next turn.
+mechanicsScope: mixed
+foundryID: Ic5C2y26H2mbUiUF
+rules:
+- key: acrobatics-circumstance-bonus-tumble-through
+  effect: core/add-modifier@2
+  inputs:
+    target: acrobatics
+    amount: 2
+    type: circumstance
+    when: to Tumble Through with Shadowplay

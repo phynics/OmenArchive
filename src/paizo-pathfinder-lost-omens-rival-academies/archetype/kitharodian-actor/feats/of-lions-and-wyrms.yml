@@ -1,0 +1,25 @@
+---
+name: of lions and wyrms
+level: 14
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Kitharodian Actor Dedication
+  has: '@archetype.kitharodian-actor.feats.kitharodian-actor-dedication'
+description: You starred in a war drama depicting First Emperor Taldaris's battles
+  against the Grogrisant, a massive six-eyed lion, and Verksaris the Kingeater, a
+  mighty dragon. To prepare for your role, you spent weeks in the wild observing and
+  occasionally scrapping with any creature resembling Taldaris's legendary foes. You
+  gain a +2 circumstance bonus to saving throws against effects from beasts and dragons.
+mechanicsScope: mixed
+foundryID: 5IYiVzVLwok0mT2A
+rules:
+- key: saving-throws-circumstance-bonus-against-beast
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: against a beast or dragon

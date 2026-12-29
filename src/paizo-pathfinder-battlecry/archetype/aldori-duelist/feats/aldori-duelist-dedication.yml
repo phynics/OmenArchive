@@ -1,0 +1,52 @@
+---
+name: aldori duelist dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in martial weapons
+  unsupported: Unsupported prerequisite for source pI97a5xSg4LbBY1g "trained in martial
+    weapons".
+  diagnostic: true
+description: '**Access** You are from the Broken Lands region.
+
+  Your Aldori duelist training teaches you martial techniques and increases your dedication
+  to the Aldori dueling sword. You become trained in your choice of Acrobatics or
+  Athletics; if you were already trained in that skill, you become an expert instead.
+  You gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  feat for Dueling Lore; if you were already trained in Dueling Lore, you also become
+  trained in a Lore skill of your choice.
+
+  You have familiarity with Aldori dueling swords, treating them as martial weapons
+  for the purposes of proficiency. You gain access to [Aldori dueling swords](omen://item/aldori-dueling-sword).'
+mechanicsScope: builder
+foundryID: pI97a5xSg4LbBY1g
+rules:
+- key: choice-skill
+  choice:
+    name: $.feats.aldori-duelist-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: athletics, value: athletics}
+- key: chosen-skill-increase
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.aldori-duelist-dedication.skill}
+    rank: expert
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.additional-lore.lore: {lore: dueling}
+- key: aldori-dueling-sword-familiarity
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {type: core/weapon-designation, literal: {kind: specific, name: aldori
+          dueling sword}}
+    familiar: true

@@ -1,0 +1,46 @@
+---
+name: howling aspect
+level: 1
+rarity: common
+type: ancestry
+traits:
+- morph
+- primal
+- yaksha
+action:
+  count: one_action
+  frequency: once per 10 minutes
+description: Pulling your hair loose into flames and gnashing your teeth into ragged
+  fangs, you howl a vow of ire, and your form surges to meet the demands of your deadly
+  promise. For the next minute, you gain two unarmed attacks. You gain a tusks melee
+  unarmed attack that deals 1d6 piercing damage, is in the brawling group, and has
+  the finesse and unarmed traits. You also gain a flame-hair melee unarmed attack
+  that deals 1d4 fire damage, is in the brawling group, and has the agile, finesse,
+  and unarmed traits.
+mechanicsScope: builder
+foundryID: rb0GCneYEzBi2LGr
+rules:
+- key: unarmed-attack-tusks
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: tusks}
+        traits: {type: core/trait-list, value: [finesse, unarmed]}
+        when: {type: core/string, value: for 1 minute after using Howling Aspect}
+- key: unarmed-attack-flame-hair
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: fire}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: flame-hair}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+        when: {type: core/string, value: for 1 minute after using Howling Aspect}

@@ -1,0 +1,75 @@
+---
+name: basic magus spellcasting
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+relatedArchetype: magus
+prerequisites:
+- text: Magus Dedication
+  unsupported: Unsupported prerequisite for source oIfCpkpH0Jb1mzj9 "Magus Dedication".
+  diagnostic: true
+description: You gain the Basic Spellcasting Benefits. Each time you gain a spell
+  slot of a new rank from the magus archetype, add two common spells of that rank
+  or lower to your spellbook.
+mechanicsScope: builder
+foundryID: oIfCpkpH0Jb1mzj9
+rules:
+- key: slot-4-1
+  effect: spellcasting/grant-slot
+  level: 4
+  inputs:
+    count: 1
+    source: magus-archetype-spells
+    spellRank: 1
+- key: known-4-spell-1
+  effect: spellcasting/allow-known-spells
+  level: 4
+  inputs:
+    count: 2
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}
+    pick: {rank: 1}
+    source: magus-archetype-spells
+- key: slot-6-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    count: 1
+    source: magus-archetype-spells
+    spellRank: 2
+- key: known-6-spell-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    count: 2
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}
+    pick: {upTo: 2}
+    source: magus-archetype-spells
+- key: slot-8-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    count: 1
+    source: magus-archetype-spells
+    spellRank: 3
+- key: known-8-spell-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    count: 2
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: arcane}
+      - {rarity: common}
+    pick: {upTo: 3}
+    source: magus-archetype-spells

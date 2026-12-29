@@ -1,0 +1,42 @@
+---
+name: speak for the gravelands
+level: 14
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+relatedArchetype: halcyon speaker
+prerequisites:
+- text: Halcyon Speaker Dedication
+  unsupported: Unsupported prerequisite for source Ogso0WqodeFG27L1 "Halcyon Speaker
+    Dedication".
+  diagnostic: true
+- text: trained in Nature
+  hasSkillProficiency: {skill: nature, rank: trained}
+- text: can cast at least one spell with the vitality trait
+  unsupported: Unsupported prerequisite for source Ogso0WqodeFG27L1 "can cast at least
+    one spell with the vitality trait".
+  diagnostic: true
+description: '**Access** You''re a member of the Vellumis Scholars.
+
+  You have learned much of what the Gravelands need and are confident in your ability
+  to speak for them. You gain the Geomancer Dedication archetype feat, even if you
+  normally couldn''t take another dedication feat until you take more feats from your
+  current archetype. You can benefit from the following Gravelands terrain attunement
+  when in the Gravelands.
+
+  **Gravelands** \(vitality\) You gain a +1 status bonus to saving throws against
+  the spells and abilities of haunts and undead creatures for 1 round.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The Geomancer Dedication feat it gives is not added.
+foundryID: Ogso0WqodeFG27L1
+rules:
+- key: saving-throws-status-bonus-gravelands
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: status
+    when: against the spells and abilities of haunts and undead creatures while you
+      benefit from the Gravelands terrain attunement in the Gravelands for 1 round

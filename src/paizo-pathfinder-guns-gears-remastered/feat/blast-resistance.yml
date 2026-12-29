@@ -1,0 +1,33 @@
+---
+name: blast resistance
+level: 5
+rarity: uncommon
+type: ancestry
+traits:
+- dwarf
+description: '**Access** You are from Dongun Hold or Alkenstar.
+
+  You''re used to the clamor of steel, the crack of a firearm, and the thunderous
+  blast of explosions. You gain resistance 3 to fire and sonic. If you roll a success
+  on a saving throw against an effect that causes the [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  or [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core) conditions,
+  you get a critical success instead.'
+mechanicsScope: mixed
+foundryID: 3fLfHrJbMy2ayLMQ
+rules:
+- key: saving-throws-blast-resistance-or-would-success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, you get a critical success instead.
+    when: against an effect that causes the dazzled or deafened condition
+- key: resistance-fire
+  effect: core/add-resistance@4
+  inputs:
+    type: fire
+    value: 3
+- key: resistance-sonic
+  effect: core/add-resistance@4
+  inputs:
+    type: sonic
+    value: 3

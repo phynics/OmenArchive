@@ -1,0 +1,41 @@
+---
+name: interrogate
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- auditory
+- concentrate
+- linguistic
+- mental
+prerequisites:
+- text: Vindicator Dedication
+  has: '@archetype.vindicator.feats.vindicator-dedication'
+action:
+  count: one_action
+  criticalFailure: The target refuses to answer you and becomes hostile if they weren't
+    already. You can't use Interrogate on the target again for 24 hours.
+  criticalSuccess: The target must directly answer your question. It doesn't have
+    to answer truthfully, but you gain a +4 circumstance bonus to your Perception
+    DC if the creature attempts to Lie to you.
+  failure: The target can refuse to answer you and becomes unfriendly if they weren't
+    already unfriendly or hostile.
+  success: As critical success, but the circumstance bonus is +2.
+description: You ask questions you know will be answered. Ask a question of a non-allied
+  creature that you can see and have been conversing with. Attempt an Intimidation
+  check against the creature's Will DC; if the creature is a member of the same religion
+  as you, or is an undead or werecreature pretending to be a member of your faith,
+  you get a +2 circumstance bonus on this check. The creature is then temporarily
+  immune for 1 hour.
+mechanicsScope: mixed
+foundryID: uFxUj8OgX04w5MXp
+rules:
+- key: intimidation-circumstance-bonus-interrogate
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 2
+    type: circumstance
+    when: to Interrogate a creature of your religion, or an undead or werecreature
+      pretending to be a member of your faith

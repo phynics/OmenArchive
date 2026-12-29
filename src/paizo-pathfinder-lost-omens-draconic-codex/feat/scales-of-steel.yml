@@ -1,0 +1,34 @@
+---
+name: scales of steel
+level: 1
+rarity: common
+type: ancestry
+traits:
+- dragonet
+description: Your scales are hard as armor, ensuring you always have some protection
+  in the dangerous world. When you're unarmored, your scales give you a +1 item bonus
+  to AC with a Dexterity cap of +3. The item bonus increases to +2 at 5th level. The
+  item bonus to AC from these scales is cumulative with armor potency runes on your
+  [Explorer's Clothing](omen://item/explorers-clothing?source=paizo-pathfinder-player-core),
+  the [Mystic Armor](omen://spell/mystic-armor?source=paizo-pathfinder-player-core)
+  spell, or [Bands of Force](omen://item/bands-of-force?source=paizo-pathfinder-gm-core).
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The bonus from mystic armor or bands of force is not added to its
+  item bonus to Armor Class.
+foundryID: R3erN2vKsjo84pen
+rules:
+- key: armor-class-item-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (add 1 (gte $.level 5) $.armor.worn.potency)
+    type: item
+    when: while unarmored
+- key: armor-class-dexterity-cap
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: (subtract (min $.attributes.dex 3) $.attributes.dex)
+    type: untyped
+    when: while unarmored

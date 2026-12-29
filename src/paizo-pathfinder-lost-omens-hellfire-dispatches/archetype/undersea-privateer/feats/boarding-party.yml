@@ -1,0 +1,27 @@
+---
+name: boarding party
+level: 8
+rarity: common
+type: skill
+traits:
+- archetype
+- skill
+prerequisites:
+- text: Undersea Privateer Dedication
+  has: '@archetype.undersea-privateer.feats.undersea-privateer-dedication'
+description: You're practiced at scaling ships, and even a wet and slippery exterior
+  won't stand in your way. You can [Climb](omen://action/climb?source=paizo-pathfinder-player-core)
+  a sea vehicle even if you have one hand occupied. If both your hands are free, you
+  gain a +2 circumstance bonus to your Athletics check. You aren't [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  while [Balancing](omen://action/balance?source=paizo-pathfinder-player-core) or
+  Climbing on any part of a sea vehicle.
+mechanicsScope: mixed
+foundryID: Bvwx5oKridmQErxh
+rules:
+- key: athletics-circumstance-bonus-balance-or-climb
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: circumstance
+    when: to Climb a sea vehicle with both hands free

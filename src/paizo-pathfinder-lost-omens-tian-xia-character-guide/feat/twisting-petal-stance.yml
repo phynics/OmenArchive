@@ -1,0 +1,67 @@
+---
+name: twisting petal stance
+level: 1
+rarity: common
+type: class
+traits:
+- monk
+- stance
+prerequisites:
+- text: trained in Deception
+  hasSkillProficiency: {skill: deception, rank: trained}
+action:
+  count: one_action
+  requirements: You're unarmored.
+description: Your body moves like a petal twisting on the wind, confounding your opponents
+  while using their energy against them. You can make gale blossom strikes that deal
+  1d6 slashing damage. These strikes are in the brawling group and have the agile,
+  finesse, nonlethal, shove, and unarmed traits. While in Twisting Petal Stance, you
+  gain a +1 circumstance bonus to Athletics checks to [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  and a +2 circumstance bonus to your Fortitude DC to avoid being Shoved. You also
+  gain a +1 circumstance bonus to Deception checks to [Feint](omen://action/feint?source=paizo-pathfinder-player-core)
+  and a +2 circumstance bonus to your Perception DC to resist an opponent's Feint
+  attempt.
+mechanicsScope: mixed
+foundryID: VN6Cws7BBta81AQ9
+rules:
+- key: unarmed-attack-gale-blossom
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: gale blossom}
+        traits: {type: core/trait-list, value: [agile, finesse, nonlethal, shove,
+            unarmed]}
+        when: {type: core/string, value: while in Twisting Petal Stance}
+- key: athletics-circumstance-bonus-to-shove
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 1
+    type: circumstance
+    when: to Shove while in Twisting Petal Stance
+- key: fortitude-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 2
+    type: circumstance
+    when: against being Shoved while in Twisting Petal Stance
+- key: deception-circumstance-bonus-to-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: to Feint while in Twisting Petal Stance
+- key: perception-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: against a Feint while in Twisting Petal Stance

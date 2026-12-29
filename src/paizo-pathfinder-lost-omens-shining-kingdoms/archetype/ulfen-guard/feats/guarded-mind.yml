@@ -1,0 +1,28 @@
+---
+name: guarded mind
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+- fortune
+prerequisites:
+- text: Ulfen Guard Dedication
+  has: '@archetype.ulfen-guard.feats.ulfen-guard-dedication'
+action:
+  count: free_action
+  frequency: once per 10 minutes
+  trigger: You fail a saving throw against an effect that has the mental trait.
+description: When your enemies try to turn your mind against you, thoughts of your
+  anathema bolster you. You can reroll the triggering saving throw with a +2 circumstance
+  bonus, but you must use the new result, even if it's worse.
+mechanicsScope: mixed
+foundryID: bbBUbigCqgxiIT4E
+rules:
+- key: saving-throws-circumstance-bonus-guarded-mind
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: circumstance
+    when: Guarded Mind

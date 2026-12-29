@@ -1,0 +1,35 @@
+---
+name: plant soul siblings
+level: 9
+rarity: rare
+type: ancestry
+traits:
+- reincarnated
+prerequisites:
+- text: Animal Soul Siblings
+  has: '@feat.animal-soul-siblings'
+description: You're now able to connect with the spirits present in the greenery of
+  the natural world. You gain [Speak with Plants](omen://spell/speak-with-plants?source=paizo-pathfinder-player-core)
+  as a primal innate spell that you can cast once per day. You get a +2 circumstance
+  bonus to Diplomacy checks to [Gather Information](omen://action/gather-information?source=paizo-pathfinder-player-core)
+  from animals or plants.
+mechanicsScope: builder
+foundryID: mlFDIQuh84VLj5IC
+rules:
+- key: speak-with-plants-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: plant-soul-siblings
+    sourceName: Plant Soul Siblings
+    spell: '@spell.speak-with-plants?source=paizo-pathfinder-player-core'
+    tradition: primal
+    attribute: charisma
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: diplomacy-gather-information-animals-plants-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 2
+    type: circumstance
+    when: to Gather Information from animals or plants

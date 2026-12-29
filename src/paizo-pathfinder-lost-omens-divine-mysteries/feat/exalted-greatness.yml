@@ -1,0 +1,70 @@
+---
+name: exalted greatness
+level: 14
+rarity: common
+type: class
+traits:
+- champion
+prerequisites:
+- text: exalted reaction
+  has: '@class.champion.features.exalted-reaction?source=paizo-pathfinder-player-core-2'
+description: 'You improve your exalted reaction with the benefit listed for your cause.
+
+  **Desecration** While you have the benefit, you also gain a +2 status bonus to saving
+  throws against effects created by enemies in your champion''s aura.
+
+  **Grandeur** Any revealing light created by your [Flash of Grandeur](omen://action/flash-of-grandeur?source=paizo-pathfinder-player-core-2)
+  lasts for 1 minute.
+
+  **Iniquity** The damage dealt to enemies other than the triggering creatures increases
+  by an amount equal to the damage dice of [Destructive Vengeance](omen://action/destructive-vengeance?source=paizo-pathfinder-player-core-2)
+  \(apply this after you halve the damage\).
+
+  **Justice** The penalty is –2 instead of –5.
+
+  **Liberation** You and all affected allies can attempt to break free, not just the
+  triggering ally.
+
+  **Obedience** The damage dealt to creatures other than the triggering creature who
+  refuse to drop [Prone](omen://condition/prone?source=paizo-pathfinder-player-core)
+  increases to half the damage the triggering creature would take \(roll the damage
+  only once for all affected creatures\).
+
+  **Redemption** The resistance isn''t reduced.'
+mechanicsScope: mixed
+foundryID: sJtsgS6lUBgvN02R
+rules:
+- key: saving-throws-status-bonus-exalted-reaction
+  effect: core/add-modifier@2
+  prerequisites:
+  - hasChoice:
+      name: $.champion.cause
+      equals: {type: core/feature-id, value: '@class.champion.causes.desecration?source=paizo-pathfinder-player-core-2'}
+  inputs:
+    target: saving-throws
+    amount: 2
+    type: status
+    when: against effects created by enemies in your champion's aura, while you have
+      the benefit of your exalted reaction
+- key: redemption-exalted-resistance
+  effect: core/add-resistance@4
+  prerequisites:
+  - hasChoice:
+      name: $.champion.cause
+      equals: {type: core/feature-id, value: '@class.champion.causes.redemption?source=paizo-pathfinder-player-core-2'}
+  inputs:
+    type: all-damage
+    value: (add 2 $.level)
+    when: against the triggering damage when you share the resistance from Glimpse
+      of Redemption and the enemy refuses
+- key: liberation-exalted-note
+  effect: core/add-note
+  prerequisites:
+  - hasChoice:
+      name: $.champion.cause
+      equals: {type: core/feature-id, value: '@class.champion.causes.liberation?source=paizo-pathfinder-player-core-2'}
+  inputs:
+    target: [acrobatics, athletics, attack-rolls, saving-throws]
+    text: You and all affected allies can attempt to break free, as the triggering
+      ally can.
+    when: when you have used your exalted Liberating Step

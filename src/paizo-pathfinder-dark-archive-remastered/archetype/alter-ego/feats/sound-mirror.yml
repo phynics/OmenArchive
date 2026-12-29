@@ -1,0 +1,57 @@
+---
+name: sound mirror
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Alter Ego Dedication
+  has: '@archetype.alter-ego.feats.alter-ego-dedication'
+description: You twist not just the visual, but the auditory as well, allowing you
+  to pass without a sound and create minor noises as distractions—perfect for misdirection
+  and infiltration. You can cast [Silence](omen://spell/silence?source=paizo-pathfinder-player-core)
+  on yourself as a 2nd-rank innate occult spell and [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
+  as a 1st-rank innate occult spell, each once per day. You also can cast [Figment](omen://spell/figment?source=paizo-pathfinder-player-core)
+  as an innate occult cantrip. You become trained in the spell attack modifier and
+  spell DC statistics, and your key spellcasting attribute for alter ego archetype
+  spells is Charisma.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The limit to casting silence on yourself is not applied.
+foundryID: dCCVqIcYrhCp3Bzl
+rules:
+- key: silence-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sound-mirror
+    sourceName: Sound Mirror
+    spell: '@spell.silence?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
+- key: ventriloquism-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sound-mirror
+    sourceName: Sound Mirror
+    spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: figment-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: sound-mirror
+    sourceName: Sound Mirror
+    spell: '@spell.figment?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained

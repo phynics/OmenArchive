@@ -1,0 +1,30 @@
+---
+name: ivy district influencer
+level: 3
+rarity: uncommon
+type: skill
+traits:
+- archetype
+- skill
+relatedArchetype: dandy
+prerequisites:
+- text: Dandy Dedication
+  has: '@archetype.dandy.feats.dandy-dedication?source=paizo-pathfinder-player-core-2'
+description: After mingling alongside the tastemakers of the Ivy District, you understand
+  how rumors spread through larger settlements. When you use the [Influence Rumor](omen://action/influence-rumor?source=paizo-pathfinder-player-core-2)
+  downtime activity in a city or metropolis, decrease the DC of the check by 5. When
+  you're in the metropolis of Absalom, the DC is reduced by an additional 5. At the
+  GM's discretion, this second reduction might apply to the DC of Influence Rumor's
+  skill check when you manipulate a rumor outside of Absalom but among a group of
+  Absalomians.
+mechanicsScope: builder
+foundryID: 2wq9XTY7YUnUWl0g
+rules:
+- key: influence-rumor-dc-reduction
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    when: when you use the Influence Rumor downtime activity
+    text: Reduce the DC by 5 in a city or metropolis and by 5 more in Absalom. At
+      the GM's discretion, the second reduction can apply when manipulating a rumor
+      outside Absalom among Absalomians.

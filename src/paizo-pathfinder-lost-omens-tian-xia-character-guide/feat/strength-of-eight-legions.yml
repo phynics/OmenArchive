@@ -1,0 +1,49 @@
+---
+name: strength of eight legions
+level: 17
+rarity: common
+type: ancestry
+traits:
+- polymorph
+- primal
+- yaksha
+description: You meditate for 24 hours in a one-time ceremony within a forest or cave;
+  after your seclusion, your frame and limbs swell with warlike might to enact your
+  vows. You permanently gain the effects of [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core),
+  and your maximum Hit Points increase by your level. The ceremony transforms most
+  of your gear to the appropriate size for your new body \(though powerful items like
+  artifacts or items strongly tied to their original size can't transform, at the
+  GM's discretion\).
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Clumsy 1 isn't applied to your numbers, and the 5 feet of extra
+  reach are only a note on your Strikes.
+foundryID: yQ3YBBgkMwK0wn5b
+rules:
+- key: enlarge-melee-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: 2
+    type: status
+- key: hit-points-per-level
+  effect: core/add-hit-points@2
+  inputs:
+    amount: $.level
+- key: size-large
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: large}
+- key: reach-note-eight-legions
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: Your reach increases by 5 feet.
+- key: clumsy-note-eight-legions
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: You have the Clumsy 1 condition from the permanent Enlarge.
