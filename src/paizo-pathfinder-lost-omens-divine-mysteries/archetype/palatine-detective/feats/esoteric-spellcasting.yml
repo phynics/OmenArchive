@@ -20,6 +20,18 @@ specialText: You can take this feat a second time, choosing spells from the othe
 mechanicsScope: builder
 foundryID: YtfmSKoUFjnqEH0T
 rules:
+- key: esoteric-traditions-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.palatine-detective.esoteric-traditions
+    valueType: spellcasting/tradition
+- key: choice-esoteric-spellcasting-tradition
+  choice:
+    name: $.feats.esoteric-spellcasting.tradition
+    label: Esoteric Spellcasting Tradition
+    addTo: $.palatine-detective.esoteric-traditions
+    type: spellcasting/tradition
+    cases: [divine, occult]
 - key: choice-esoteric-spellcasting-spell-1
   choice:
     name: $.feats.esoteric-spellcasting.spell-1
@@ -93,15 +105,3 @@ rules:
     sourceName: Esoteric Spellcasting
     spell: {choice: $.feats.esoteric-spellcasting.spell-3}
     tradition: {choice: $.feats.esoteric-spellcasting.tradition}
-- key: esoteric-traditions-list
-  effect: core/declare-list@2
-  inputs:
-    list: $.palatine-detective.esoteric-traditions
-    valueType: spellcasting/tradition
-- key: choice-esoteric-spellcasting-tradition
-  choice:
-    name: $.feats.esoteric-spellcasting.tradition
-    label: Esoteric Spellcasting Tradition
-    addTo: $.palatine-detective.esoteric-traditions
-    type: spellcasting/tradition
-    cases: [divine, occult]

@@ -20,6 +20,19 @@ specialText: You can take this feat a second time, choosing a different eligible
 mechanicsScope: builder
 foundryID: cIClNoUqtX2SGWfz
 rules:
+- key: greater-esoteric-traditions-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.greater-esoteric-spellcasting.traditions
+    valueType: spellcasting/tradition
+- key: choice-greater-esoteric-spellcasting-tradition
+  choice:
+    name: $.feats.greater-esoteric-spellcasting.tradition
+    label: Greater Esoteric Spellcasting Tradition
+    addTo: $.feats.greater-esoteric-spellcasting.traditions
+    optionsFrom: $.palatine-detective.esoteric-traditions
+    type: spellcasting/tradition
+    cases: [divine, occult]
 - key: archetype-spellcasting-expert
   effect: spellcasting/increase-spell-proficiency@2
   inputs:
@@ -95,16 +108,3 @@ rules:
     sourceName: Greater Esoteric Spellcasting
     spell: {choice: $.feats.greater-esoteric-spellcasting.spell-6}
     tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
-- key: greater-esoteric-traditions-list
-  effect: core/declare-list@2
-  inputs:
-    list: $.feats.greater-esoteric-spellcasting.traditions
-    valueType: spellcasting/tradition
-- key: choice-greater-esoteric-spellcasting-tradition
-  choice:
-    name: $.feats.greater-esoteric-spellcasting.tradition
-    label: Greater Esoteric Spellcasting Tradition
-    addTo: $.feats.greater-esoteric-spellcasting.traditions
-    optionsFrom: $.palatine-detective.esoteric-traditions
-    type: spellcasting/tradition
-    cases: [divine, occult]
