@@ -1,0 +1,21 @@
+---
+name: big sharp teeth
+traits:
+- dragonet
+description: Your mouth bristles with razor-sharp teeth. You gain a jaws unarmed attack
+  that deals 1d4 piercing damage. Your jaws are in the brawling group and have the
+  finesse and unarmed traits.
+mechanicsScope: builder
+foundryID: PCLnnWPbiiSzrxEo
+rules:
+- key: unarmed-attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [finesse, unarmed]}

@@ -10,16 +10,15 @@ prerequisites:
   has: '@archetype.thlipit-contestant.feats.thlipit-contestant-dedication'
 description: You've learned to swing your lash ever faster and in wider arcs. The
   damage die of your lash increases to 1d6 instead of 1d4 and it gains the sweep trait.
-mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to the character's Strikes is a note on their attack
-  or damage rolls; the sheet's numbers don't include it.
+mechanicsScope: builder
 foundryID: dtkOVLILY8Ywl90I
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: lash-change
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: The damage die of your lash increases to 1d6 instead of 1d4 and it gains
-      the sweep trait.
-    when: with your lash
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [sweep]}
+        attack: {type: core/string, value: lash}
+        damageDice: {type: core/string, value: 1d6}

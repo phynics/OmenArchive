@@ -1,0 +1,25 @@
+---
+name: lesson of bargains
+level: 10
+traits:
+- witch
+description: You gain the [Over the Coals](omen://spell/over-the-coals) hex, and your
+  familiar learns [Subconscious Suggestion](omen://spell/subconscious-suggestion?source=paizo-pathfinder-player-core).
+grantedSpells:
+- grant: focus
+  spell: '@spell.over-the-coals'
+- grant: known
+  spell: '@spell.subconscious-suggestion?source=paizo-pathfinder-player-core'
+mechanicsScope: builder
+foundryID: RcmqV0cuOLcnKQr0
+rules:
+- key: over-the-coals-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.over-the-coals'
+- key: subconscious-suggestion-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.subconscious-suggestion?source=paizo-pathfinder-player-core']

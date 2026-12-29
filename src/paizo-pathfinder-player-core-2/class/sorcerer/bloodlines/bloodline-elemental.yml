@@ -49,7 +49,9 @@ description: "An elemental influence has imbued your blood with primal fury. You
   3rd: [Wall of Thorns](omen://spell/wall-of-thorns?source=paizo-pathfinder-player-core);
   6th: [Tangling Creepers](omen://spell/tangling-creepers?source=paizo-pathfinder-player-core);
   Blood Magic Damage bludgeoning"
-facts: {advanced-bloodline-spell: '@spell.elemental-motion', greater-bloodline-spell: '@spell.elemental-blast'}
+facts: {advanced-bloodline-spell: '@spell.elemental-motion', bloodline-skill: intimidation,
+  bloodline-tradition: primal, greater-bloodline-spell: '@spell.elemental-blast',
+  initial-bloodline-spell: '@spell.elemental-toss', second-bloodline-skill: nature}
 mechanicsScope: builder
 foundryID: RXRnJcG4XSabZ35a
 rules:
@@ -109,6 +111,11 @@ rules:
     castingKind: spontaneous
     tradition: primal
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: primal}
 - key: intimidation-trained
   effect: core/add-skill-increase@3
   inputs:

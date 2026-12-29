@@ -1,0 +1,40 @@
+---
+name: verduran city folk
+rarity: uncommon
+attributes:
+  chooseFrom:
+  - dexterity
+  - intelligence
+  freeBoosts: 1
+skillOption: society
+loreSkill: games lore
+description: 'You hail from one of the few large settlements in or around the Verduran
+  Forest, such as Bellis or Wispil. It might be that you''re part of these towns''
+  timber operations or supporting industries, such as transporting supplies, overseeing
+  operations, or serving as a remote bureaucrat who reports to a distant capital and
+  enforces the Treaty of the Wildwood. Whatever the case, you''re part of a scattered
+  constellation of settlements that share cultural touchstones, including fey-inspired
+  games like Prismati.
+
+  Choose two attribute boosts. One must be to Dexterity or Intelligence, and one is
+  a free attribute boost.
+
+  You''re trained in the Society skill and the Games Lore skill. You gain either [Multilingual](omen://feat/multilingual?source=paizo-pathfinder-player-core)
+  or [Streetwise](omen://feat/streetwise?source=paizo-pathfinder-player-core) as a
+  skill feat.'
+mechanicsScope: builder
+rules:
+- key: choice-verduran-city-folk-skill-feat
+  choice:
+    name: $.verduran-city-folk.skill-feat
+    label: Skill feat
+    type: core/feat-id
+    records:
+      filter:
+        any:
+        - {id: '@feat.multilingual?source=paizo-pathfinder-player-core'}
+        - {id: '@feat.streetwise?source=paizo-pathfinder-player-core'}
+- key: chosen-skill-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.verduran-city-folk.skill-feat}

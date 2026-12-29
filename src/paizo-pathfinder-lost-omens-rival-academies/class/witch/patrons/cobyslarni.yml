@@ -1,0 +1,89 @@
+---
+name: cobyslarni
+level: 1
+rarity: rare
+traits:
+- witch
+description: 'Though Cobyslarni doesn''t often interact directly with mortals these
+  days, your quest for wisdom has drawn his attention. You studied at his academy,
+  encountered him on his travels throughout the planes, or responded to his strange
+  psychic call. However your meeting occurred, Cobyslarni empowered your studies.
+  Though Cobyslarni rarely demands anything directly from his witches, you may receive
+  visions of danger to the academy or its students in times of dire need.
+
+  Most witches chosen by Cobyslarni, if they''re not already students at the academy,
+  make their way there at some point. Some who follow these nudges remain at the academy
+  indefinitely, but most eventually move on to experience their own journeys or even
+  establish their own schools.
+
+  **Spell List** occult
+
+  **Patron Skill** Occultism
+
+  **Lesson of Wandering Mind** Cobyslarni has taught you to keep an open mind and
+  seek knowledge in all things, sifting through an array of facts that others would
+  find bewildering. You gain the [Information Overload](omen://spell/information-overload)
+  hex cantrip and your familiar learns [Déjà Vu](omen://spell/d%C3%A9j%C3%A0-vu?source=paizo-pathfinder-player-core-2).
+
+  **Familiar of Insightful Observation** Your familiar boasts a third eye upon their
+  head or body, resembling the one set in Cobyslarni''s forehead. When you Cast or
+  Sustain a hex, your familiar can attempt a check to Recall Knowledge as a free action
+  with any skill in which you are trained or better, using your bonus, and psychically
+  transmit the information to you.'
+facts: {patron-skill: occultism, patron-tradition: occult}
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.information-overload'
+- grant: known
+  spell: '@spell.déjà-vu?source=paizo-pathfinder-player-core-2'
+mechanicsScope: builder
+foundryID: CxvLFkrV5LlADQkx
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: information-overload-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.information-overload'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: deja-vu-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.déjà-vu?source=paizo-pathfinder-player-core-2']
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: occult
+    attribute: intelligence
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained

@@ -11,8 +11,19 @@ prerequisites:
 description: You gain your school's initial school spell. If you don't already have
   one, you gain a focus pool of 1 Focus Point, which you can [Refocus](omen://action/refocus)
   by studying.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Your school's initial school spell and its Focus Point are not
-  granted.
+mechanicsScope: builder
 foundryID: QrShJGrvmWPBj4oN
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: initial-school-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: $.wizard.school.initial-school-spell

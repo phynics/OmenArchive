@@ -29,7 +29,9 @@ description: 'Devils are evil with a silver tongue, and one of your ancestors da
   deals initial fire damage, combine this with the spell''s initial damage before
   determining weaknesses and resistances\), or you gain a +2 status bonus to Deception
   checks for 1 round.'
-facts: {advanced-bloodline-spell: '@spell.embrace-the-pit', greater-bloodline-spell: '@spell.hellfire-plume'}
+facts: {advanced-bloodline-spell: '@spell.embrace-the-pit', bloodline-skill: deception,
+  bloodline-tradition: divine, greater-bloodline-spell: '@spell.hellfire-plume', initial-bloodline-spell: '@spell.diabolic-edict',
+  second-bloodline-skill: religion}
 mechanicsScope: builder
 foundryID: o39zQMIdERWtmBSB
 rules:
@@ -41,6 +43,11 @@ rules:
     castingKind: spontaneous
     tradition: divine
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
 - key: deception-trained
   effect: core/add-skill-increase@3
   inputs:

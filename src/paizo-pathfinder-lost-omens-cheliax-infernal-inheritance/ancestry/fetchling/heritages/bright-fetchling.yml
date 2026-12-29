@@ -1,0 +1,34 @@
+---
+name: bright fetchling
+ancestry: fetchling
+rarity: common
+description: Your body proves that shadow can't exist without light. Perhaps your
+  eyes glow brighter or your veins occasionally pulse with light. You emit dim light
+  within 5 feet of you. You can activate or suppress this ability with a Sustain action.
+  Additionally, you can force fragments of your shadow to glow and even partially
+  solidify, allowing you to cast [Light](omen://spell/light?source=paizo-pathfinder-player-core)
+  and [Shield](omen://spell/shield?source=paizo-pathfinder-player-core) as occult
+  innate cantrips. Cantrips are heightened to a spell rank equal to half your level
+  rounded up.
+mechanicsScope: mixed
+rules:
+- key: innate-spell-light
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: bright-fetchling
+    sourceName: Bright Fetchling
+    spell: '@spell.light?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: innate-spell-shield
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: bright-fetchling
+    sourceName: Bright Fetchling
+    spell: '@spell.shield?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

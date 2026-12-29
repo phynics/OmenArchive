@@ -1,0 +1,79 @@
+---
+name: school of the reclamation
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: Whether it's been lost to war, abandoned during calamity, or simply buried
+  by the ages, there is as much important knowledge to be found in the hidden corners
+  of the world as in the schools and libraries of the academy. Your study of magic
+  in the service of rediscovering lost knowledge for the Sarkoris Reclamation has
+  taught you that much that was once lost can still be found, but only if someone
+  is willing to seek it out and retrieve it. You've focused your magic on reaching
+  the world's hidden and forgotten places, whether they are found in a distant ruin
+  or the depths of a lost memory, and bringing their knowledge back to the surface—whatever
+  the cost.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'
+  - '@spell.telekinetic-projectile?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.fleet-step?source=paizo-pathfinder-player-core'
+  - '@spell.gust-of-wind?source=paizo-pathfinder-player-core'
+  - '@spell.mending?source=paizo-pathfinder-player-core'
+- rank: 2
+  spells:
+  - '@spell.knock?source=paizo-pathfinder-player-core'
+  - '@spell.mental-map'
+- rank: 3
+  spells:
+  - '@spell.locate?source=paizo-pathfinder-player-core'
+  - '@spell.overwhelming-memory'
+- rank: 4
+  spells:
+  - '@spell.bridge-of-vines'
+  - '@spell.shape-stone?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.mind-probe?source=paizo-pathfinder-player-core'
+  - '@spell.scouting-eye?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.truesight?source=paizo-pathfinder-player-core'
+  - '@spell.wall-of-force?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.restore-ground'
+  - '@spell.retrocognition?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.pinpoint?source=paizo-pathfinder-player-core'
+  - '@spell.unrelenting-observation?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.metamorphosis?source=paizo-pathfinder-player-core'
+facts: {advanced-school-spell: '@spell.unsettling-knowledge', initial-school-spell: '@spell.grasping-vine'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.grasping-vine'
+mechanicsScope: builder
+foundryID: n2LRzksKVSzOuzqN
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: grasping-vine-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.grasping-vine'

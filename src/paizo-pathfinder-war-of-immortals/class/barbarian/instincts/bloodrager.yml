@@ -1,0 +1,88 @@
+---
+name: bloodrager
+level: 1
+traits:
+- barbarian
+description: 'You use the power of ingested blood to generate magical power and fuel
+  you in combat, transforming you into a horrifyingly fearsome opponent. You must
+  select Bloodrager Dedication as your 2nd-level class feat.
+
+  **Prerequisites:** You must be a barbarian.
+
+  **Bloodrager Adjustments:** You are trained in Athletics, Medicine, and a number
+  of additional skills equal to 2 plus your Intelligence modifier, instead of your
+  normal starting skill proficiencies. You must choose the bloodrager instinct for
+  your barbarian instinct.
+
+  Bloodrager Instinct
+
+  Drinking the potent magical blood of supernatural creatures has changed you and
+  awakened magical power within you, along with a grim thirst.
+
+  **Blood Rage \(Instinct Ability\):** When raging, your physical attacks deal extra
+  persistent bleed damage equal to half your additional damage from Rage. When you
+  Cast a Spell that requires a spell attack roll while raging, apply the additional
+  damage from Rage to that spell, even on a failure.
+
+  **Specialization Ability:** When using blood rage, increase the additional damage
+  from Rage from 2 to 4. If you have greater weapon specialization, instead increase
+  the damage from 4 to 8.
+
+  **Raging Resistance:** You resist slashing damage and persistent bleed damage, as
+  well as damage dealt by the creature whose blood you last drank using Harvest Blood
+  \(see below\), regardless of the damage type.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The damage from Rage that you add to a spell with a spell attack
+  roll is in the text. The dedication feat that you select at 2nd level is not in
+  the archive yet.
+foundryID: qwvO0B9t7LgQCVbV
+rules:
+- key: additional-skills
+  effect: core/add-to-list
+  inputs:
+    list: $.class.additional-skills
+    value: {type: core/int, literal: -1}
+- key: medicine-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: medicine
+    rank: trained
+- key: rage-damage
+  effect: core/add-modifier@2
+  level: 7
+  inputs:
+    target: melee-strike-damage
+    amount: (subtract (divide (add 4 (multiply 4 (gte $.level 15))) (add 1 (contains
+      $.strike.traits agile))) (subtract 2 (contains $.strike.traits agile)))
+    type: untyped
+    when: while raging
+- key: persistent-bleed-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You deal extra persistent bleed damage equal to half your additional damage
+      from Rage.
+    when: while raging
+- key: resistance-slashing
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: slashing
+    value: (add 3 $.attributes.con)
+    when: while raging
+- key: resistance-bleed
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: bleed
+    value: (add 3 $.attributes.con)
+    when: while raging
+- key: resistance-last-blood
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: all-damage
+    value: (add 3 $.attributes.con)
+    when: against the creature whose blood you last drank with Harvest Blood, while
+      raging

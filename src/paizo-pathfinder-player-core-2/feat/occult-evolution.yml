@@ -8,20 +8,7 @@ traits:
 - sorcerer
 prerequisites:
 - text: bloodline the grants occult spells
-  anyOf:
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-aberrant'}
-  - allOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-    - hasChoice:
-        name: $.sorcerer.draconic-tradition
-        equals: {type: core/string, value: occult}
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-hag'}
+  hasChoice: {name: $.sorcerer.traditions, contains: occult}
 description: You draw power from the obscure secrets of the universe. You become trained
   in one skill of your choice. Additionally, once per day, you can spend 1 minute
   to choose one mental occult spell you don't know and add it to your spell repertoire.

@@ -1,0 +1,20 @@
+---
+name: shoreline strix
+ancestry: strix
+rarity: common
+description: You're the descendant of strix who traveled to the coasts. Your feathers
+  are especially water-repellent and sleekly angled for diving, allowing you to catch
+  fish and other prey in the shallows. You are trained in Athletics, and you gain
+  the [Underwater Marauder](omen://feat/underwater-marauder?source=paizo-pathfinder-player-core)
+  skill feat as a bonus skill feat.
+mechanicsScope: builder
+rules:
+- key: athletics-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: trained
+- key: underwater-marauder-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.underwater-marauder?source=paizo-pathfinder-player-core'

@@ -1,0 +1,56 @@
+---
+name: supportive sponsor
+rarity: rare
+attributes:
+  chooseFrom:
+  - constitution
+  - wisdom
+  freeBoosts: 1
+skillOption: medicine
+loreSkill: herbalism lore
+skillFeat: '@feat.battle-medicine?source=paizo-pathfinder-player-core'
+description: 'You were responsible for caring for someone''s needs, be it a sibling
+  or other familial relation, a friend fallen on hard times, or someone who just needed
+  a helping hand at a time when you were there to offer assistance. The satisfaction
+  you get from protecting another, from helping them course-correct from a self-destructive
+  habit, or from assisting them in their recovery from a disaster is more than enough
+  for you, and the idea of being paid for such a service is unsettling and unsavory.
+  When presented with a problem that''s beyond your immediate ability to address or
+  resolve, you''ll spend days researching methods to provide what help the person
+  needs, either educating yourself on how to provide the aid yourself or by arranging
+  for others to step in to support the person in question.
+
+  Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a
+  free attribute boost.
+
+  You''re trained in the Medicine skill and the Herbalism Lore skill. You gain the
+  [Battle Medicine](omen://feat/battle-medicine?source=paizo-pathfinder-player-core)
+  skill feat.
+
+  If you have the Guardian persona trait, you also become trained in the Library Lore
+  skill.'
+mechanicsScope: builder
+rules:
+- key: choice-curtain-call-persona-trait
+  choice:
+    name: $.curtain-call.persona-trait
+    label: Persona trait
+    type: core/string
+    cases:
+    - flirt
+    - guardian
+    - leader
+    - scholar
+    - scoundrel
+    - underdog
+    - warrior
+    - wildcard
+- key: library-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.curtain-call.persona-trait
+      equals: {type: core/string, value: guardian}
+  inputs:
+    skill: {lore: library}
+    rank: trained

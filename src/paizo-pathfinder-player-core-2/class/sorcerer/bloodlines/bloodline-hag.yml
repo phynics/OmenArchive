@@ -28,7 +28,9 @@ description: 'A hag long ago cursed your family, or you are a descendant of a ha
   you in that time, you consume that spite to gain temporary Hit Points at the beginning
   of your next turn equal to the spell''s rank. These temporary Hit Points last until
   the beginning of your following turn.'
-facts: {advanced-bloodline-spell: '@spell.horrific-visage', greater-bloodline-spell: '@spell.youre-mine'}
+facts: {advanced-bloodline-spell: '@spell.horrific-visage', bloodline-skill: deception,
+  bloodline-tradition: occult, greater-bloodline-spell: '@spell.youre-mine', initial-bloodline-spell: '@spell.jealous-hex',
+  second-bloodline-skill: occultism}
 mechanicsScope: builder
 foundryID: O0uXZRWMNliDbkxU
 rules:
@@ -40,6 +42,11 @@ rules:
     castingKind: spontaneous
     tradition: occult
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: occult}
 - key: deception-trained
   effect: core/add-skill-increase@3
   inputs:

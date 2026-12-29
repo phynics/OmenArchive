@@ -1,0 +1,58 @@
+---
+name: bully or baiter?
+rarity: rare
+attributes:
+  chooseFrom:
+  - charisma
+  - strength
+  freeBoosts: 1
+skillOption: intimidation
+loreSkill: underworld lore
+skillFeat: '@feat.intimidating-glare?source=paizo-pathfinder-player-core'
+description: 'Force, be it as a physical presence or as a strength of personality,
+  has long given bullies power over others in their groups. Whether it''s the threat
+  of a physical beating or the actual assault itself, the bully''s methods are usually
+  efficient at establishing a network full of fearful followers and social power.
+  You may have been a bully yourself, and if so, you''ve never faced any significant
+  comeuppance or retribution for your nefarious actions, and the skills you developed
+  as a youth while bullying others serve you very well today. Yet maybe you weren''t
+  the bully—maybe you were a baiter of bullies instead? Someone who put on an irresistible-to-bullies
+  appearance only to turn their tactics back upon them with threats and violence.
+  Were you a champion of the picked-upon and downtrodden in schoolyard and back alley
+  alike, who lured the local bullies into traps that taught them lessons writ in blood
+  and pain?
+
+  Choose two attribute boosts. One must be to Strength or Charisma, and one is a free
+  attribute boost.
+
+  You''re trained in the Intimidation skill and the Underworld Lore skill. You gain
+  the [Intimidating Glare](omen://feat/intimidating-glare?source=paizo-pathfinder-player-core)
+  skill feat.
+
+  If you have the Warrior persona trait, you also become trained in the Warfare Lore
+  skill.'
+mechanicsScope: builder
+rules:
+- key: choice-curtain-call-persona-trait
+  choice:
+    name: $.curtain-call.persona-trait
+    label: Persona trait
+    type: core/string
+    cases:
+    - flirt
+    - guardian
+    - leader
+    - scholar
+    - scoundrel
+    - underdog
+    - warrior
+    - wildcard
+- key: warfare-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.curtain-call.persona-trait
+      equals: {type: core/string, value: warrior}
+  inputs:
+    skill: {lore: warfare}
+    rank: trained

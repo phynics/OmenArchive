@@ -1,0 +1,75 @@
+---
+name: school of gates
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: Some are content to stay in place and let the world shape them, but you
+  prefer to move at your own pace. You've studied the ancient aiudara and other structures
+  to learn the magic of transposition, using your knowledge to move across great distances
+  and even planes. With knowledge as your path and magic as your key, there's no door
+  you can't open, and no world you won't explore.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.message?source=paizo-pathfinder-player-core'
+  - '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'
+- rank: 1
+  spells:
+  - '@spell.fleet-step?source=paizo-pathfinder-player-core'
+  - '@spell.lock?source=paizo-pathfinder-player-core'
+  - '@spell.thoughtful-gift?source=paizo-pathfinder-player-core-2'
+- rank: 2
+  spells:
+  - '@spell.knock?source=paizo-pathfinder-player-core'
+  - '@spell.warping-pull'
+- rank: 3
+  spells:
+  - '@spell.echo-jump'
+  - '@spell.trade-items'
+- rank: 4
+  spells:
+  - '@spell.flicker?source=paizo-pathfinder-player-core'
+  - '@spell.translocate?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.kings-castle'
+  - '@spell.magic-passage?source=paizo-pathfinder-player-core'
+- rank: 6
+  spells:
+  - '@spell.collective-transposition?source=paizo-pathfinder-player-core-2'
+  - '@spell.teleport?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+  - '@spell.planar-seal?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.quandary?source=paizo-pathfinder-player-core'
+  - '@spell.sudden-transposition'
+- rank: 9
+  spells:
+  - '@spell.forest-of-gates'
+facts: {advanced-school-spell: '@spell.rapid-retreat', initial-school-spell: '@spell.friendly-push'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.friendly-push'
+mechanicsScope: builder
+foundryID: XXnGHBxNZvRsdkKM
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: friendly-push-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.friendly-push'

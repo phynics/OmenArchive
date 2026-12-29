@@ -10,7 +10,7 @@ description: 'You have an inborn ability to detect and understand magical phenom
   In addition, you gain a +1 circumstance bonus to checks to [Identify Magic](omen://action/identify-magic)
   and to [Decipher Writing](omen://action/decipher-writing) of a magical nature. These
   skill actions typically use the Arcana, Nature, Occultism, or Religion skill.'
-mechanicsScope: mixed
+mechanicsScope: builder
 rules:
 - key: skills-circumstance-bonus-identify-magic-or-decipher
   effect: core/add-modifier@2
@@ -19,3 +19,13 @@ rules:
     amount: 1
     type: circumstance
     when: to Identify Magic or Decipher Writing
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: seer-elf
+    sourceName: Seer Elf
+    spell: '@spell.detect-magic'
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

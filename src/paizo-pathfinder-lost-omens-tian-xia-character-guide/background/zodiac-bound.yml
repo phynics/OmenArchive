@@ -1,0 +1,321 @@
+---
+name: zodiac bound
+rarity: rare
+attributes:
+  freeBoosts: 1
+loreSkill: astrology lore
+description: 'Fortune tellers and oracles claim that a person''s zodiac sign influences
+  their personality and fate, and while it might not be true for all, it seems true
+  for you. You were born under a powerful manifestation of a specific constellation,
+  corresponding to a symbol of the zodiac. When you gain this background, choose a
+  specific constellation from those listed below. Your associated constellation determines
+  one of the attribute boosts you gain and an innate spell. The list includes benefits
+  for the constellations of the Dragon Empires Zodiac, but you might have been born
+  under a different constellation and gain different benefits as determined by the
+  GM.
+
+  Choose two attribute boosts. One must be to the attribute tied to your sign, and
+  one is a free attribute boost.
+
+  You''re trained in Astrology Lore. You also gain the ability to cast a divine innate
+  spell, as determined by your sign. The frequency with which you can cast this spell
+  is listed below; cantrips can be used as often as you wish. As normal, you cast
+  non-cantrip innate spells at the lowest rank available to that spell, such as 2nd
+  rank for water breathing, and cantrips are heightened to half your level. Additionally,
+  once during the prominent time for your sign \(typically once per year\), you can
+  cast your sign''s spell without expending its normal use.
+
+  **The Underworld Dragon \(Intelligence\)**: [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core);
+  at will
+
+  **The Swordswoman \(Dexterity\)**: [Gale Blast](omen://spell/gale-blast?source=paizo-pathfinder-player-core-2);
+  at will
+
+  **The Sea Dragon \(Constitution\)**: [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core);
+  once per week
+
+  **The Swallow \(Dexterity\)**: [Jump](omen://spell/jump?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Ox \(Strength\)**: [Ant Haul](omen://spell/ant-haul?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Sovereign Dragon \(Charisma\)**: [Command](omen://spell/command?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Ogre \(Strength\)**: [Fear](omen://spell/fear?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Forest Dragon \(Wisdom\)**: [Tangle Vine](omen://spell/tangle-vine?source=paizo-pathfinder-player-core);
+  at will
+
+  **The Blossom \(Charisma\)**: [Dizzying Colors](omen://spell/dizzying-colors?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Dog \(Constitution\)**: [Clear Mind](omen://spell/clear-mind?source=paizo-pathfinder-player-core);
+  once per week
+
+  **The Sky Dragon \(Intelligence\)**: [Bless](omen://spell/bless?source=paizo-pathfinder-player-core);
+  once per day
+
+  **The Archer \(Dexterity\)**: [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core);
+  once per day'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The Sea Dragon and the Dog cast their spell once per week, which
+  no spell source can say, so the sheet lists neither.
+rules:
+- key: choice-zodiac-bound-sign
+  choice:
+    name: $.zodiac-bound.sign
+    label: Zodiac sign
+    type: core/string
+    cases:
+    - key: underworld-dragon
+      label: The Underworld Dragon
+      value: underworld-dragon
+      effects:
+      - key: attribute-underworld-dragon
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: intelligence}
+    - key: swordswoman
+      label: The Swordswoman
+      value: swordswoman
+      effects:
+      - key: attribute-swordswoman
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: dexterity}
+    - key: sea-dragon
+      label: The Sea Dragon
+      value: sea-dragon
+      effects:
+      - key: attribute-sea-dragon
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: constitution}
+    - key: swallow
+      label: The Swallow
+      value: swallow
+      effects:
+      - key: attribute-swallow
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: dexterity}
+    - key: ox
+      label: The Ox
+      value: ox
+      effects:
+      - key: attribute-ox
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: strength}
+    - key: sovereign-dragon
+      label: The Sovereign Dragon
+      value: sovereign-dragon
+      effects:
+      - key: attribute-sovereign-dragon
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: charisma}
+    - key: ogre
+      label: The Ogre
+      value: ogre
+      effects:
+      - key: attribute-ogre
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: strength}
+    - key: forest-dragon
+      label: The Forest Dragon
+      value: forest-dragon
+      effects:
+      - key: attribute-forest-dragon
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: wisdom}
+    - key: blossom
+      label: The Blossom
+      value: blossom
+      effects:
+      - key: attribute-blossom
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: charisma}
+    - key: dog
+      label: The Dog
+      value: dog
+      effects:
+      - key: attribute-dog
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: constitution}
+    - key: sky-dragon
+      label: The Sky Dragon
+      value: sky-dragon
+      effects:
+      - key: attribute-sky-dragon
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: intelligence}
+    - key: archer
+      label: The Archer
+      value: archer
+      effects:
+      - key: attribute-archer
+        effect: core/add-to-list
+        inputs:
+          list: $.background.attribute-options
+          value: {type: core/attribute, literal: dexterity}
+- key: innate-spell-underworld-dragon
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: underworld-dragon}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.ignition?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: innate-spell-swordswoman
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: swordswoman}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.gale-blast?source=paizo-pathfinder-player-core-2'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: innate-spell-swallow
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: swallow}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.jump?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-ox
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: ox}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.ant-haul?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-sovereign-dragon
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: sovereign-dragon}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.command?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-ogre
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: ogre}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.fear?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-forest-dragon
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: forest-dragon}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.tangle-vine?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: innate-spell-blossom
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: blossom}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.dizzying-colors?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-sky-dragon
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: sky-dragon}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.bless?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: innate-spell-archer
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.zodiac-bound.sign
+      equals: {type: core/string, value: archer}
+  inputs:
+    source: zodiac-bound
+    sourceName: Zodiac Bound
+    spell: '@spell.sure-strike?source=paizo-pathfinder-player-core'
+    tradition: divine
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}

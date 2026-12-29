@@ -1,0 +1,88 @@
+---
+name: school of corentyn armada
+level: 1
+traits:
+- wizard
+description: "**Curriculum**\n\t•\t**cantrips:** [Message](omen://spell/message?source=paizo-pathfinder-player-core),
+  [Spout](omen://spell/spout?source=paizo-pathfinder-player-core-2)\n\t•\t**1st:**
+  [Gust of Wind](omen://spell/gust-of-wind?source=paizo-pathfinder-player-core), [Hydraulic
+  Push](omen://spell/hydraulic-push?source=paizo-pathfinder-player-core), [Rude Awakening](omen://spell/rude-awakening)\n\t•\t**2nd:**
+  [Water Breathing](omen://spell/water-breathing?source=paizo-pathfinder-player-core),
+  [Water Walk](omen://spell/water-walk?source=paizo-pathfinder-player-core)\n\t•\t**3rd:**
+  aquatic arsenal, [Crashing Wave](omen://spell/crashing-wave?source=paizo-pathfinder-player-core-2)\n\t•\t**4th:**
+  [Ice Storm](omen://spell/ice-storm?source=paizo-pathfinder-player-core-2), [Telepathy](omen://spell/telepathy?source=paizo-pathfinder-player-core)\n\t•\t**5th:**
+  [Control Water](omen://spell/control-water?source=paizo-pathfinder-player-core),
+  [Searing Rain](omen://spell/searing-rain)\n\t•\t**6th:** [Chain Lightning](omen://spell/chain-lightning?source=paizo-pathfinder-player-core),
+  [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)\n\t•\t**7th:**
+  [Energy Aegis](omen://spell/energy-aegis?source=paizo-pathfinder-player-core), [Project
+  Image](omen://spell/project-image?source=paizo-pathfinder-player-core)\n\t•\t**8th:**
+  [Arctic Rift](omen://spell/arctic-rift?source=paizo-pathfinder-player-core), [Desiccate](omen://spell/desiccate?source=paizo-pathfinder-player-core)\n\t•\t**9th:**
+  [Wrathful Storm](omen://spell/wrathful-storm?source=paizo-pathfinder-player-core)\n**School
+  Spells** initial: [Control Currents](omen://spell/control-currents); advanced: [Choking
+  Fog](omen://spell/choking-fog)"
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.message?source=paizo-pathfinder-player-core'
+  - '@spell.spout?source=paizo-pathfinder-player-core-2'
+- rank: 1
+  spells:
+  - '@spell.gust-of-wind?source=paizo-pathfinder-player-core'
+  - '@spell.hydraulic-push?source=paizo-pathfinder-player-core'
+  - '@spell.rude-awakening'
+- rank: 2
+  spells:
+  - '@spell.water-breathing?source=paizo-pathfinder-player-core'
+  - '@spell.water-walk?source=paizo-pathfinder-player-core'
+- rank: 3
+  spells:
+  - '@spell.crashing-wave?source=paizo-pathfinder-player-core-2'
+- rank: 4
+  spells:
+  - '@spell.ice-storm?source=paizo-pathfinder-player-core-2'
+  - '@spell.telepathy?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.control-water?source=paizo-pathfinder-player-core'
+  - '@spell.searing-rain'
+- rank: 6
+  spells:
+  - '@spell.chain-lightning?source=paizo-pathfinder-player-core'
+  - '@spell.truesight?source=paizo-pathfinder-player-core'
+- rank: 7
+  spells:
+  - '@spell.energy-aegis?source=paizo-pathfinder-player-core'
+  - '@spell.project-image?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.arctic-rift?source=paizo-pathfinder-player-core'
+  - '@spell.desiccate?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.wrathful-storm?source=paizo-pathfinder-player-core'
+facts: {advanced-school-spell: '@spell.choking-fog', initial-school-spell: '@spell.control-currents'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.control-currents'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Aquatic Arsenal is not offered as a curriculum spell, because no
+  book in the archive holds it.
+foundryID: a7yKDVnAYduaKIrL
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: control-currents-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.control-currents'

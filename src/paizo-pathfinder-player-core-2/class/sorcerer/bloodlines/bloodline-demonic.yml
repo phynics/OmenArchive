@@ -25,7 +25,9 @@ description: 'Demons debase all they touch. One of your ancestors fell victim to
   **Blood Magic—Corruption of Sin** You mentally broadcast brief glimpses into the
   darkest desires of the mind. Either a target takes a –1 status penalty to AC for
   1 round, or you gain a +2 status bonus to Intimidation checks for 1 round.'
-facts: {advanced-bloodline-spell: '@spell.swamp-of-sloth', greater-bloodline-spell: '@spell.chthonian-wrath'}
+facts: {advanced-bloodline-spell: '@spell.swamp-of-sloth', bloodline-skill: intimidation,
+  bloodline-tradition: divine, greater-bloodline-spell: '@spell.chthonian-wrath',
+  initial-bloodline-spell: '@spell.gluttons-jaws', second-bloodline-skill: religion}
 mechanicsScope: builder
 foundryID: w5koctOVrEcpxTIq
 rules:
@@ -37,6 +39,11 @@ rules:
     castingKind: spontaneous
     tradition: divine
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
 - key: intimidation-trained
   effect: core/add-skill-increase@3
   inputs:

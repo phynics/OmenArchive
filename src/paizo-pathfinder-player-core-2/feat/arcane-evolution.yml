@@ -8,17 +8,7 @@ traits:
 - sorcerer
 prerequisites:
 - text: bloodline that grants arcane spells
-  anyOf:
-  - allOf:
-    - hasChoice:
-        name: $.sorcerer.bloodline
-        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-draconic'}
-    - hasChoice:
-        name: $.sorcerer.draconic-tradition
-        equals: {type: core/string, value: arcane}
-  - hasChoice:
-      name: $.sorcerer.bloodline
-      equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
+  hasChoice: {name: $.sorcerer.traditions, contains: arcane}
 description: 'Your arcane legacy allows you to perceive how magic affects everything.
   You become trained in one skill of your choice.
 

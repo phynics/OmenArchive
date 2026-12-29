@@ -29,7 +29,9 @@ description: 'The touch of undeath runs through your blood. Your family tree mig
   the start of your next turn, or a target takes 1 void damage per spell rank \(if
   the spell already deals initial void damage, combine this with the spell''s initial
   damage before determining weaknesses and resistances\).'
-facts: {advanced-bloodline-spell: '@spell.drain-life', greater-bloodline-spell: '@spell.grasping-grave'}
+facts: {advanced-bloodline-spell: '@spell.drain-life', bloodline-skill: intimidation,
+  bloodline-tradition: divine, greater-bloodline-spell: '@spell.grasping-grave', initial-bloodline-spell: '@spell.undeaths-blessing',
+  second-bloodline-skill: religion}
 mechanicsScope: builder
 foundryID: 7WBZ2kkhZ7JorWu2
 rules:
@@ -41,6 +43,11 @@ rules:
     castingKind: spontaneous
     tradition: divine
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
 - key: intimidation-trained
   effect: core/add-skill-increase@3
   inputs:

@@ -13,7 +13,20 @@ description: You gain your mystery's initial revelation spell. If you don't have
   nature of your mystery, which also reduces your [Cursebound](omen://condition/cursebound)
   value by 1.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: You gain your mystery's initial revelation spell and, without a
-  focus pool, 1 Focus Point; neither is granted.
+unsupportedCategory: text
+unsupportedReason: The Cursebound reduction when Refocusing is in its text.
 foundryID: HdhnAm9SNfDqxRSN
+rules:
+- key: oracle-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: oracle-focus-spells
+    sourceName: Oracle Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: charisma
+- key: initial-revelation-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: $.oracle.mystery.initial-revelation-spell

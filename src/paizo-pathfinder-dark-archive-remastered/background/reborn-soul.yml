@@ -1,0 +1,133 @@
+---
+name: reborn soul
+rarity: rare
+attributes:
+  chooseFrom:
+  - constitution
+  - intelligence
+  freeBoosts: 1
+description: 'You were given a second opportunity at life by mysterious forces in
+  the Lands of Second Souls. You remember your life before your death and now live
+  with an extra lifetime of knowledge.
+
+  Choose two attribute boosts. One must be to Constitution or Intelligence, and one
+  is a free attribute boost.
+
+  You become trained in two Lore skills, which you and your GM choose from Lore skills
+  associated with your past life. At 3rd level, 7th level, and 15th level, you receive
+  skill increases, which you can apply only to these Lore skills. In certain situations
+  analogous to your past life, fragments of memories resurface, potentially helping
+  or distracting you. The GM can offer you a +1 circumstance bonus on skill checks
+  with either of these Lore skills or on other skill checks that echo your past life.
+  If you accept but fail the check, you''re [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  for 1 minute by the mental distraction of your past-life memories, or [Stupefied
+  2](omen://condition/stupefied?source=paizo-pathfinder-player-core) for 1 minute
+  on a critical failure.'
+mechanicsScope: mixed
+rules:
+- key: lore-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.reborn-soul.lores
+    valueType: core/skill
+    label: Lores of your past life
+- key: choice-reborn-soul-first-lore
+  choice:
+    name: $.reborn-soul.first-lore
+    label: First Lore of your past life
+    addTo: $.reborn-soul.lores
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: choice-reborn-soul-second-lore
+  choice:
+    name: $.reborn-soul.second-lore
+    label: Second Lore of your past life
+    addTo: $.reborn-soul.lores
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: first-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.reborn-soul.first-lore}
+    rank: trained
+- key: second-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.reborn-soul.second-lore}
+    rank: trained
+- key: choice-reborn-soul-increase-3
+  level: 3
+  choice:
+    name: $.reborn-soul.increase-3
+    label: Lore to increase
+    cases:
+    - key: first-lore
+      label: First Lore of your past life
+      effects:
+      - key: first-lore-increase-3
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.first-lore}
+          rank: expert
+    - key: second-lore
+      label: Second Lore of your past life
+      effects:
+      - key: second-lore-increase-3
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.second-lore}
+          rank: expert
+- key: choice-reborn-soul-increase-7
+  level: 7
+  choice:
+    name: $.reborn-soul.increase-7
+    label: Lore to increase
+    cases:
+    - key: first-lore
+      label: First Lore of your past life
+      effects:
+      - key: first-lore-increase-7
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.first-lore}
+          rank: master
+    - key: second-lore
+      label: Second Lore of your past life
+      effects:
+      - key: second-lore-increase-7
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.second-lore}
+          rank: master
+- key: choice-reborn-soul-increase-15
+  level: 15
+  choice:
+    name: $.reborn-soul.increase-15
+    label: Lore to increase
+    cases:
+    - key: first-lore
+      label: First Lore of your past life
+      effects:
+      - key: first-lore-increase-15
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.first-lore}
+          rank: legendary
+    - key: second-lore
+      label: Second Lore of your past life
+      effects:
+      - key: second-lore-increase-15
+        effect: core/add-skill-increase@3
+        inputs:
+          skill: {choice: $.reborn-soul.second-lore}
+          rank: legendary
+- key: skills-circumstance-bonus-past-life
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: with a Lore of your past life, or in a check that echoes it, when the GM
+      offers it

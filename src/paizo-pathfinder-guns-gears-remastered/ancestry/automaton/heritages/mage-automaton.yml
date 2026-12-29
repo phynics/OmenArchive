@@ -1,0 +1,33 @@
+---
+name: mage automaton
+ancestry: automaton
+rarity: common
+description: The chamber housing your core has a more direct connection to the rest
+  of your humanoid shape, allowing you to tap into your core's magical energy. You
+  gain one cantrip from the arcane spell list. You can cast this spell as an arcane
+  innate spell at will. A cantrip is heightened to a spell rank equal to half your
+  level rounded up.
+mechanicsScope: builder
+rules:
+- key: choice-automaton-mage-cantrip
+  choice:
+    name: $.automaton.mage-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: cantrip}
+        - {spell.tradition: arcane}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: mage-automaton
+    sourceName: Mage Automaton
+    spell: {choice: $.automaton.mage-cantrip}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

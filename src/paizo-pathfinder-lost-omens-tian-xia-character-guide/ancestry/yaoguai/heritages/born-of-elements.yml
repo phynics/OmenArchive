@@ -1,0 +1,64 @@
+---
+name: born of elements
+ancestry: yaoguai
+rarity: common
+traits:
+- yaoguai
+description: "You were an aspect of nature—the rain, the wind, a ray of light—until
+  the wild essences gave you a soul. Due to your natural connection, the tradition
+  of any spells or magical abilities you gain from a yaoguai heritage or ancestry
+  feat is primal instead of its normal tradition \\(usually occult\\).\n\t•\t**Humanoid
+  Form** You remain attuned to the natural world. You gain a +1 circumstance bonus
+  to Survival checks to [Sense Direction](omen://action/sense-direction?source=paizo-pathfinder-player-core),
+  and you don't take a penalty if you don't have a compass.\n\t•\t**Yaoguai Form**
+  The power of nature flows through you, ready to lash out. Choose [Electric Arc](omen://spell/electric-arc?source=paizo-pathfinder-player-core),
+  [Frostbite](omen://spell/frostbite?source=paizo-pathfinder-player-core), [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core),
+  Needle Darts, Timber, [Scatter Scree](omen://spell/scatter-scree?source=paizo-pathfinder-player-core-2),
+  Slashing Gust, or [Spout](omen://spell/spout?source=paizo-pathfinder-player-core-2).
+  You can cast this spell as an innate primal cantrip at will. A cantrip is heightened
+  to a spell rank equal to half your level rounded up."
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Needle Darts, Timber and Slashing Gust are not offered, because
+  no book in the archive holds them.
+rules:
+- key: survival-circumstance-bonus-sense-direction
+  effect: core/add-modifier@2
+  inputs:
+    target: survival
+    amount: 1
+    type: circumstance
+    when: to Sense Direction while in humanoid form
+- key: choice-yaoguai-elements-cantrip
+  choice:
+    name: $.yaoguai.elements-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.electric-arc?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.frostbite?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.ignition?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.scatter-scree?source=paizo-pathfinder-player-core-2'}
+        - {id: '@spell.spout?source=paizo-pathfinder-player-core-2'}
+- key: chosen-cantrip-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: born-of-elements
+    sourceName: Born of Elements
+    spell: {choice: $.yaoguai.elements-cantrip}
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: modify-innate-sources
+  effect: spellcasting/modify-innate-sources
+  inputs:
+    grantedBy:
+      all:
+      - {type: feat}
+      - {feat.type: ancestry}
+      - {trait: yaoguai}
+    tradition: occult
+    setTradition: primal

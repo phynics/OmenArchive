@@ -1,0 +1,28 @@
+---
+name: born of animal
+ancestry: yaoguai
+rarity: common
+traits:
+- yaoguai
+description: "You were a simple animal until the sun enlightened you.\n\t•\t**Humanoid
+  Form** Animals can sense the power of your presence. You gain a +1 circumstance
+  bonus to Intimidation checks against animals and beasts and don't take a penalty
+  for attempting to Intimidate animals or beasts you don't share a language with.\n\t•\t**Yaoguai
+  Form** You can dash like an animal. If you have both hands free, you can increase
+  your Speed to 30 feet as you run on all fours."
+mechanicsScope: mixed
+rules:
+- key: intimidation-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: against an animal or beast while in humanoid form
+- key: speed-bonus-on-all-fours
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: untyped
+    when: while you run on all fours in yaoguai form with both hands free

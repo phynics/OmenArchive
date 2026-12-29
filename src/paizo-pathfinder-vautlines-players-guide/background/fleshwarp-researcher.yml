@@ -1,0 +1,37 @@
+---
+name: fleshwarp researcher
+rarity: rare
+attributes:
+  chooseFrom:
+  - constitution
+  - wisdom
+  freeBoosts: 1
+skillOption: medicine
+loreSkill: fleshwarping lore
+description: 'Though fleshwarping is more common in the Darklands than it is on the
+  surface, the practice remains despised by many Darklands cultures. Sadly, the unwilling
+  subjects of fleshwarping are often viewed with as much suspicion as the practitioners
+  themselves. Fairly or not, you''ve been imprisoned either because of your obsession
+  with fleshwarping or because you are a fleshwarp yourself.
+
+  Choose two attribute boosts. One must be to Constitution or Wisdom, and one is a
+  free attribute boost.
+
+  You''re trained in the Medicine skill and the Fleshwarping Lore skill. You gain
+  a +1 circumstance bonus to Medicine checks made to [Administer First Aid](omen://action/administer-first-aid?source=paizo-pathfinder-player-core),
+  [Treat Disease](omen://action/treat-disease?source=paizo-pathfinder-player-core),
+  [Treat Poison](omen://action/treat-poison?source=paizo-pathfinder-player-core),
+  or [Treat Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core)
+  on any creature with the fleshwarp trait. This bonus increases to +2 if you become
+  a master in Medicine and to +3 if you become legendary.'
+mechanicsScope: builder
+rules:
+- key: medicine-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: medicine
+    amount: (add 1 (gte $.skills.medicine.rank master) (gte $.skills.medicine.rank
+      legendary))
+    type: circumstance
+    when: to Administer First Aid, Treat Disease, Treat Poison or Treat Wounds on
+      a creature with the fleshwarp trait

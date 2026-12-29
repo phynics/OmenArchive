@@ -8,10 +8,7 @@ traits:
 description: You can make your voice reverberate off any surface. Once per day, you
   can cast [Ventriloquism](omen://spell/ventriloquism?source=paizo-pathfinder-player-core)
   as an occult innate spell. At 7th level, this spell is heightened to 2nd rank.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: At 7th level the spell is heightened to 2nd rank; this heightening
-  is not applied.
+mechanicsScope: builder
 foundryID: 1rPcBoqCsmgFjily
 rules:
 - key: ventriloquism-innate-spell
@@ -22,5 +19,5 @@ rules:
     spell: '@spell.ventriloquism?source=paizo-pathfinder-player-core'
     tradition: occult
     attribute: charisma
-    rankPolicy: {fixed: 1}
+    rankPolicy: (add 1 (gte $.level 7))
     castFrequency: {perDay: 1}

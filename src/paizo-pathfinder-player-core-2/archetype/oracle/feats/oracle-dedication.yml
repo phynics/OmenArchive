@@ -60,128 +60,15 @@ rules:
     label: Mystery
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.oracle.mysteries'}}
-- key: mystery-skill-acrobatics
+- key: mystery-skill
   effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.flames'}
   inputs:
-    skill: acrobatics
+    skill: $.oracle.mystery.mystery-skill
     rank: trained
-- key: mystery-skill-athletics
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.battle'}
-  inputs:
-    skill: athletics
-    rank: trained
-- key: mystery-skill-medicine
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      oneOf:
-      - {type: core/feature-id, value: '@class.oracle.mysteries.bones'}
-      - {type: core/feature-id, value: '@class.oracle.mysteries.life'}
-  inputs:
-    skill: medicine
-    rank: trained
-- key: mystery-skill-nature
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      oneOf:
-      - {type: core/feature-id, value: '@class.oracle.mysteries.cosmos'}
-      - {type: core/feature-id, value: '@class.oracle.mysteries.tempest'}
-  inputs:
-    skill: nature
-    rank: trained
-- key: mystery-skill-occultism
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.lore'}
-  inputs:
-    skill: occultism
-    rank: trained
-- key: mystery-skill-society
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.ancestors'}
-  inputs:
-    skill: society
-    rank: trained
-- key: grant-curses-curse-of-ancestral-meddling
+- key: mystery-curse
   effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.ancestors'}
   inputs:
-    feature: '@class.oracle.curses.curse-of-ancestral-meddling'
-- key: grant-curses-curse-of-the-mortal-warrior
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.battle'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-the-mortal-warrior'
-- key: grant-curses-curse-of-the-living-death
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.bones'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-the-living-death'
-- key: grant-curses-curse-of-the-skys-call
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.cosmos'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-the-skys-call'
-- key: grant-curses-curse-of-engulfing-flames
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.flames'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-engulfing-flames'
-- key: grant-curses-curse-of-outpouring-life
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.life'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-outpouring-life'
-- key: grant-curses-curse-of-torrential-knowledge
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.lore'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-torrential-knowledge'
-- key: grant-curses-curse-of-inclement-headwinds
-  effect: core/add-feature@2
-  prerequisites:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.tempest'}
-  inputs:
-    feature: '@class.oracle.curses.curse-of-inclement-headwinds'
+    feature: $.oracle.mystery.mystery-curse
 - key: religion-trained
   effect: core/add-skill-increase@3
   inputs:

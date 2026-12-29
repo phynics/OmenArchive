@@ -1,0 +1,25 @@
+---
+name: lesson of favors
+level: 6
+traits:
+- witch
+description: You gain the [Return the Favor](omen://spell/return-the-favor) hex, and
+  your familiar learns [Mind of Menace](omen://spell/mind-of-menace?source=paizo-pathfinder-impossible-magic).
+grantedSpells:
+- grant: focus
+  spell: '@spell.return-the-favor'
+- grant: known
+  spell: '@spell.mind-of-menace?source=paizo-pathfinder-impossible-magic'
+mechanicsScope: builder
+foundryID: 2IhZbkx889pATIjq
+rules:
+- key: return-the-favor-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.return-the-favor'
+- key: mind-of-menace-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.mind-of-menace?source=paizo-pathfinder-impossible-magic']

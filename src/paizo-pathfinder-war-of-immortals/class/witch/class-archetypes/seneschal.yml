@@ -1,0 +1,44 @@
+---
+name: seneschal
+level: 1
+traits:
+- witch
+description: 'Your witch patron has gone mysteriously silent. You still have access
+  to your abilities, and your familiar is still funneling your patron''s power to
+  you. As you learn how to tap into that power, you influence your familiar to mold
+  the power by itself, continuing to learn new spells and provide you with other witch
+  class features.
+
+  Without your patron watching over your power, you gain more control but also miss
+  important lessons. You must select Seneschal Witch Dedication as your 2nd-level
+  class feat.
+
+  **Prerequisites:** You must be a witch who has lost contact with your patron.
+
+  **Adjustments:** Instead of your patron''s lesson, you gain the [Manifest Will](omen://spell/manifest-will)
+  hex cantrip and your familiar learns one common 1st-rank spell of your choice from
+  your spell list.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Your patron's lesson and its hex cantrip are not taken away. The
+  dedication feat that you select at 2nd level is not in the archive yet.
+foundryID: DFDonF73QRMkEPu7
+rules:
+- key: manifest-will-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.manifest-will'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: seneschal-known-spell
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: witch-spellcasting
+    count: 1
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {hasSourceTradition: witch-spellcasting}
+      - {rarity: common}

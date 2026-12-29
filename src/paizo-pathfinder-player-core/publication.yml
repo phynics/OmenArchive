@@ -31,6 +31,7 @@ spellcastingSources:
   druid-focus-spells: 81e74f02-2bec-54d4-9883-4708f5f35ccb
   druid-spellcasting: 07979a9a-87e9-57c5-a5ea-b7e350edfc07
   extraplanar-supplication: f92603a2-6d36-5e92-b4e6-378cbd8a7895
+  fey-touched-gnome: 2f9ea611-ca74-5f53-852c-407136284ca8
   fiendish-magic: d3b0e1fd-c5df-5faf-b809-39c4c12ec10a
   first-world-adept: f0cbda3b-2317-5d56-9406-6de65af13136
   first-world-magic: f9fc550d-e6c9-5b90-9142-c5607ad4e3fd
@@ -42,6 +43,7 @@ spellcastingSources:
   otherworldly-magic: ca0eb87b-2e8d-528e-8794-9689682b8ab1
   ranger-focus-spells: ad075a6c-56ec-5561-ae46-5a8565022188
   regrowth: c96cd523-08d9-5931-a9c6-58107f368114
+  seer-elf: 3fb1c7ab-df56-5c86-931d-b3dd64c6ac13
   slip-sideways: b15995a9-ca64-5c0b-9286-1b6b46c6b754
   sorcerer-spellcasting: f53548c3-b3c7-5ca2-8687-afc0c6268877
   stonegate: 6eb2710c-a55c-512e-8642-7481436ff978
@@ -56,11 +58,19 @@ spellcastingSources:
   wizard-archetype-spells: a9a9515e-d583-508b-a1cb-bbb8df968b64
   wizard-focus-spells: df20e95c-0996-52fa-acbb-6ba6afa79aaf
   wizard-spellcasting: c78cb906-1cd7-57cc-b713-288becbb7f90
+vocabularies:
+  skill: {terms: [acrobatics, arcana, athletics, crafting, deception, diplomacy, intimidation, medicine, nature, occultism, performance, religion, society, stealth, survival, thievery]}
+  tradition: {terms: [arcane, divine, occult, primal]}
 facts:
 - {collection: '@domain', name: domain-spell, type: '@spell'}
 - {collection: '@domain', name: advanced-domain-spell, type: '@spell'}
 - {collection: '@class.wizard.schools', name: advanced-school-spell, type: '@spell'}
 - {collection: '@item', name: base-weapon, type: bool}
+- {collection: '@class.druid.orders', name: order-spell, type: '@spell'}
+- {collection: '@class.druid.orders', name: order-skill, type: skill}
+- {collection: '@class.wizard.schools', name: initial-school-spell, type: '@spell'}
+- {collection: '@class.witch.patrons', name: patron-tradition, type: tradition}
+- {collection: '@class.witch.patrons', name: patron-skill, type: skill}
 optionLists:
 - {collection: '@class.bard.muses', noun: {one: muse, other: muses}}
 - {collection: '@class.cleric.divine-fonts', noun: {one: divine font, other: divine fonts}}
@@ -76,6 +86,8 @@ optionLists:
 - {collection: '@class.witch.greater-lessons', noun: {one: greater lesson, other: greater lessons}}
 - {collection: '@class.witch.major-lessons', noun: {one: major lesson, other: major lessons}}
 - {collection: '@class.witch.patrons', noun: {one: patron, other: patrons}}
+- {collection: '@class.wizard.branches', noun: {one: branch, other: branches}}
 - {collection: '@class.wizard.class-archetypes', noun: {one: class archetype, other: class archetypes}}
 - {collection: '@class.wizard.schools', noun: {one: arcane school, other: arcane schools}}
+- {collection: '@class.wizard.sins', noun: {one: sin, other: sins}}
 - {collection: '@class.wizard.theses', noun: {one: arcane thesis, other: arcane theses}}

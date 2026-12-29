@@ -34,99 +34,18 @@ rules:
     label: Patron
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.witch.patrons'}}
-- key: archetype-source-arcane
+- key: archetype-source
   effect: spellcasting/configure-source
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      equals: {type: core/feature-id, value: '@class.witch.patrons.inscribed-one'}
   inputs:
     source: witch-archetype-spells
     sourceName: Witch Archetype Spells
     castingKind: prepared
-    tradition: arcane
+    tradition: $.witch.patron.patron-tradition
     attribute: intelligence
-- key: archetype-source-divine
-  effect: spellcasting/configure-source
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      equals: {type: core/feature-id, value: '@class.witch.patrons.faiths-flamekeeper'}
-  inputs:
-    source: witch-archetype-spells
-    sourceName: Witch Archetype Spells
-    castingKind: prepared
-    tradition: divine
-    attribute: intelligence
-- key: archetype-source-occult
-  effect: spellcasting/configure-source
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      oneOf:
-      - {type: core/feature-id, value: '@class.witch.patrons.spinner-of-threads'}
-      - {type: core/feature-id, value: '@class.witch.patrons.starless-shadow'}
-      - {type: core/feature-id, value: '@class.witch.patrons.resentment'}
-  inputs:
-    source: witch-archetype-spells
-    sourceName: Witch Archetype Spells
-    castingKind: prepared
-    tradition: occult
-    attribute: intelligence
-- key: archetype-source-primal
-  effect: spellcasting/configure-source
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      oneOf:
-      - {type: core/feature-id, value: '@class.witch.patrons.silence-in-snow'}
-      - {type: core/feature-id, value: '@class.witch.patrons.wilding-steward'}
-  inputs:
-    source: witch-archetype-spells
-    sourceName: Witch Archetype Spells
-    castingKind: prepared
-    tradition: primal
-    attribute: intelligence
-- key: patron-skill-arcana
+- key: patron-skill
   effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      equals: {type: core/feature-id, value: '@class.witch.patrons.inscribed-one'}
   inputs:
-    skill: arcana
-    rank: trained
-- key: patron-skill-nature
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      oneOf:
-      - {type: core/feature-id, value: '@class.witch.patrons.silence-in-snow'}
-      - {type: core/feature-id, value: '@class.witch.patrons.wilding-steward'}
-  inputs:
-    skill: nature
-    rank: trained
-- key: patron-skill-occultism
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      oneOf:
-      - {type: core/feature-id, value: '@class.witch.patrons.spinner-of-threads'}
-      - {type: core/feature-id, value: '@class.witch.patrons.starless-shadow'}
-      - {type: core/feature-id, value: '@class.witch.patrons.resentment'}
-  inputs:
-    skill: occultism
-    rank: trained
-- key: patron-skill-religion
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.witch.patron
-      equals: {type: core/feature-id, value: '@class.witch.patrons.faiths-flamekeeper'}
-  inputs:
-    skill: religion
+    skill: $.witch.patron.patron-skill
     rank: trained
 - key: archetype-spellcasting-trained
   effect: spellcasting/increase-spell-proficiency@2

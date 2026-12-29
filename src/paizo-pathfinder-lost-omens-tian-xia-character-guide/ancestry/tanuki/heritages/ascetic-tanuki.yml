@@ -1,0 +1,27 @@
+---
+name: ascetic tanuki
+ancestry: tanuki
+rarity: common
+traits:
+- tanuki
+description: It's said your round form is the result of calmness and restraint, not
+  indulgence. You gain scent as an imprecise sense with a range of 30 feet. The GM
+  will usually double the range if you're downwind from something you're trying to
+  smell or halve the range if you're upwind. In addition, you gain a +2 circumstance
+  bonus to Perception checks whenever you're trying to locate food, drink, or a consumable
+  item that's ingested \(such as a potion or elixir\) using your scent.
+mechanicsScope: builder
+rules:
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: perception-circumstance-bonus-locate-food
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 2
+    type: circumstance
+    when: to locate food, drink or an ingested consumable using your scent

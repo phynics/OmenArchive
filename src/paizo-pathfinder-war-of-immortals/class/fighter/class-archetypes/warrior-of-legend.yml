@@ -1,0 +1,151 @@
+---
+name: warrior of legend
+level: 1
+traits:
+- fighter
+description: 'You have received a blessing that will ensure your ascension to legend,
+  and a curse that foretells your inevitable fall. You must select Warrior of Legend
+  Dedication as your 2nd-level class feat.
+
+  **Prerequisites:** You must be a fighter.
+
+  **Warrior of Legend Adjustments:** You aren''t trained in heavy armor.
+
+  The armor expertise and armor mastery class features only improve your proficiency
+  rank for light armor, medium armor, and unarmored defense. You don''t gain Shield
+  Block as a class feature. You are trained in both Acrobatics and Athletics, rather
+  than one or the other.
+
+  Choose one physical damage type, which becomes your cursed weakness: bludgeoning,
+  piercing, or slashing. You gain weakness to this damage type equal to half your
+  level \(minimum 1\).
+
+  You gain [Diehard](omen://feat/diehard?source=paizo-pathfinder-player-core) as a
+  bonus feat, but you become [Doomed 2](omen://condition/doomed?source=paizo-pathfinder-player-core)
+  whenever you take damage from your cursed weakness \(unless your doomed value is
+  already higher\).
+
+  Your fighter weapon mastery and weapon legend class features grant you increased
+  proficiency in both spears and polearms, but you can''t choose any other weapon
+  group with these class features.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The dedication feat that you select at 2nd level is not in the
+  archive yet. The questions for your weapon groups still offer every group. That
+  damage from your cursed weakness makes you doomed 2 is in the text.
+foundryID: HssOCNIpcsmoeQ8T
+rules:
+- key: no-shield-block
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-features
+    value: {type: core/feature-id, literal: '@class.fighter.features.shield-block?source=paizo-pathfinder-player-core'}
+- key: no-heavy-armor
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-armor
+    value: {type: core/armor-designation, literal: {armorKind: heavy, kind: type}}
+- key: additional-skills
+  effect: core/add-to-list
+  inputs:
+    list: $.class.additional-skills
+    value: {type: core/int, literal: -1}
+- key: acrobatics-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: trained
+- key: athletics-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: trained
+- key: choice-fighter-cursed-weakness
+  choice:
+    name: $.fighter.cursed-weakness
+    label: Cursed weakness
+    type: core/damage-type
+    cases:
+    - key: bludgeoning
+      value: bludgeoning
+      effects:
+      - key: bludgeoning-weakness
+        effect: core/add-defense
+        inputs:
+          defense: weakness
+          type: bludgeoning
+          value: (max 1 (floor (divide $.level 2)))
+    - key: piercing
+      value: piercing
+      effects:
+      - key: piercing-weakness
+        effect: core/add-defense
+        inputs:
+          defense: weakness
+          type: piercing
+          value: (max 1 (floor (divide $.level 2)))
+    - key: slashing
+      value: slashing
+      effects:
+      - key: slashing-weakness
+        effect: core/add-defense
+        inputs:
+          defense: weakness
+          type: slashing
+          value: (max 1 (floor (divide $.level 2)))
+- key: diehard-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.diehard?source=paizo-pathfinder-player-core'
+- key: polearm-master
+  effect: core/add-weapon-proficiency@4
+  level: 5
+  inputs:
+    weapons: {group: polearm}
+    rank: master
+    category: any-non-advanced
+- key: advanced-polearm-expert
+  effect: core/add-weapon-proficiency@4
+  level: 5
+  inputs:
+    weapons: {group: polearm}
+    rank: expert
+- key: spear-master
+  effect: core/add-weapon-proficiency@4
+  level: 5
+  inputs:
+    weapons: {group: spear}
+    rank: master
+    category: any-non-advanced
+- key: advanced-spear-expert
+  effect: core/add-weapon-proficiency@4
+  level: 5
+  inputs:
+    weapons: {group: spear}
+    rank: expert
+- key: polearm-legendary
+  effect: core/add-weapon-proficiency@4
+  level: 13
+  inputs:
+    weapons: {group: polearm}
+    rank: legendary
+    category: any-non-advanced
+- key: advanced-polearm-master
+  effect: core/add-weapon-proficiency@4
+  level: 13
+  inputs:
+    weapons: {group: polearm}
+    rank: master
+- key: spear-legendary
+  effect: core/add-weapon-proficiency@4
+  level: 13
+  inputs:
+    weapons: {group: spear}
+    rank: legendary
+    category: any-non-advanced
+- key: advanced-spear-master
+  effect: core/add-weapon-proficiency@4
+  level: 13
+  inputs:
+    weapons: {group: spear}
+    rank: master

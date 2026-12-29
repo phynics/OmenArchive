@@ -1,0 +1,42 @@
+---
+name: toymaker
+rarity: common
+attributes:
+  chooseFrom:
+  - charisma
+  - intelligence
+  freeBoosts: 1
+skillOption: crafting
+loreSkill: mercantile lore
+description: 'You delight in making little trinkets for children of all ages, and
+  seeing their faces light up thanks to one of your creations brings joy to your heart.
+  Perhaps you sell your wares from a particular shop or from the back of a wagon as
+  you travel from town to town.
+
+  Choose two attribute boosts. One must be to Intelligence or Charisma, and one is
+  a free attribute boost.
+
+  You''re trained in the Crafting skill and the Mercantile Lore skill. You gain the
+  [Specialty Crafting](omen://feat/specialty-crafting?source=paizo-pathfinder-player-core)
+  skill feat, choosing Artistry, Blacksmithing, Glassmaking, Leatherworking, Tailoring,
+  or Woodworking as your specialty.'
+mechanicsScope: builder
+rules:
+- key: choice-toymaker-specialty
+  choice:
+    name: $.toymaker.specialty
+    label: Specialty
+    type: core/crafting-specialty
+    cases:
+    - artistry
+    - blacksmithing
+    - glassmaking
+    - leatherworking
+    - tailoring
+    - woodworking
+- key: specialty-crafting-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.specialty-crafting?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.specialty-crafting.specialty: {choice: $.toymaker.specialty}

@@ -1,0 +1,84 @@
+---
+name: fated rival
+rarity: rare
+attributes:
+  freeBoosts: 2
+description: 'You are bound in an adversarial relationship with another person or
+  creature. You might have been close once, before everything went wrong, or they
+  might have drastically altered your life at a crucial moment. Perhaps you are mystically
+  bound by the red string of destiny, or perhaps your clash was preordained by the
+  oracles of Po Li. Whatever the case, either fate or your own will keeps you driving
+  forward to fight with them once more.
+
+  You and your GM work out who your rival is and how they fit in to your story. You
+  become trained in two Lore skills related to your rival, which you and your GM choose.
+
+  You gain two free attribute boosts; you choose one, and the GM chooses one to complement
+  your rival. So long as you are not in the presence of your rival, you gain the Diehard
+  general feat and a +1 circumstance bonus to saving throws against the doomed condition.
+  When in the presence of your rival, you lose these benefits but gain a +1 circumstance
+  bonus to attack rolls and damage. If your rival becomes your ally or a member of
+  your party, you gain the Diehard and save bonus benefits, as long as that''s the
+  case.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Diehard is listed also while your rival is present, when you lose
+  it.
+rules:
+- key: lore-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.fated-rival.lores
+    valueType: core/skill
+    label: Lores of your rival
+- key: choice-fated-rival-first-lore
+  choice:
+    name: $.fated-rival.first-lore
+    label: First Lore of your rival
+    addTo: $.fated-rival.lores
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: choice-fated-rival-second-lore
+  choice:
+    name: $.fated-rival.second-lore
+    label: Second Lore of your rival
+    addTo: $.fated-rival.lores
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: first-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.fated-rival.first-lore}
+    rank: trained
+- key: second-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.fated-rival.second-lore}
+    rank: trained
+- key: diehard-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.diehard?source=paizo-pathfinder-player-core'
+- key: saving-throws-circumstance-bonus-doomed
+  effect: core/add-modifier@2
+  inputs:
+    target: saving-throws
+    amount: 1
+    type: circumstance
+    when: against the doomed condition while your rival is not present
+- key: attack-rolls-circumstance-bonus-rival
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: while in your rival's presence
+- key: strike-damage-circumstance-bonus-rival
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 1
+    type: circumstance
+    when: while in your rival's presence

@@ -9,7 +9,7 @@ description: Your fur is as pale as death, possibly from some connection you or 
   to half your level rounded up. In addition, you gain a +1 circumstance bonus against
   spells or effects that cause the [Confused](omen://condition/confused?source=paizo-pathfinder-player-core)
   condition.
-mechanicsScope: mixed
+mechanicsScope: builder
 rules:
 - key: saving-throws-circumstance-bonus-against-would-make
   effect: core/add-modifier@2
@@ -18,3 +18,13 @@ rules:
     amount: 1
     type: circumstance
     when: against an effect that would make you confused
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: ghost-bull-minotaur
+    sourceName: Ghost Bull Minotaur
+    spell: '@spell.know-the-way?source=paizo-pathfinder-player-core'
+    tradition: occult
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

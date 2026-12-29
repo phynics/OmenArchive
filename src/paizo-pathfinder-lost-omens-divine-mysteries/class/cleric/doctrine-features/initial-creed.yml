@@ -1,0 +1,53 @@
+---
+name: initial creed
+level: 1
+traits:
+- cleric
+description: You're trained in light and medium armor, and you have expert proficiency
+  in Fortitude saves. You're trained in martial weapons. If your deity's favored weapon
+  is a simple weapon or an unarmed attack, you gain the [Deadly Simplicity](omen://feat/deadly-simplicity?source=paizo-pathfinder-player-core)
+  cleric feat. At 13th level when you gain the [Divine Defense](omen://class/cleric/features/divine-defense?source=paizo-pathfinder-player-core)
+  class feature, you also gain expert proficiency in light and medium armor.
+mechanicsScope: builder
+foundryID: BoZ3nSssFYcwuLIT
+rules:
+- key: fortitude-expert
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: expert
+- key: light-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: light}
+    rank: trained
+- key: medium-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: trained
+- key: light-armor-expert
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - has: '@class.cleric.features.divine-defense?source=paizo-pathfinder-player-core'
+  inputs:
+    armor: {category: light}
+    rank: expert
+- key: medium-armor-expert
+  effect: core/add-armor-proficiency@3
+  level: 13
+  prerequisites:
+  - has: '@class.cleric.features.divine-defense?source=paizo-pathfinder-player-core'
+  inputs:
+    armor: {category: medium}
+    rank: expert
+- key: martial-weapons-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial}
+    rank: trained
+- key: deadly-simplicity-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.deadly-simplicity?source=paizo-pathfinder-player-core'

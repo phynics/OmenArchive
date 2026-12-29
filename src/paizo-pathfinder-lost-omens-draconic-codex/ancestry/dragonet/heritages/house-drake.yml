@@ -1,0 +1,24 @@
+---
+name: house drake
+ancestry: dragonet
+rarity: common
+description: You have bright blue and purple scales, with silvery teeth and claws.
+  Your jaws count as silver and you gain a +1 circumstance bonus to damage rolls against
+  fiends. You add Diabolic to your list of known languages.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That its jaws count as silver, and its bonus to damage rolls other
+  than Strikes, is only in its text.
+rules:
+- key: strike-damage-circumstance-bonus-fiend
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 1
+    type: circumstance
+    when: against a fiend
+- key: language-diabolic
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.granted
+    value: {type: core/language, literal: diabolic}

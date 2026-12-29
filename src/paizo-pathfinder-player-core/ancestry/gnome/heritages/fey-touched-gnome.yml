@@ -15,3 +15,24 @@ rules:
   effect: core/add-trait
   inputs:
     trait: fey
+- key: choice-gnome-fey-touched-cantrip
+  choice:
+    name: $.gnome.fey-touched-cantrip
+    label: Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: cantrip}
+        - {spell.tradition: primal}
+- key: innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: fey-touched-gnome
+    sourceName: Fey-Touched Gnome
+    spell: {choice: $.gnome.fey-touched-cantrip}
+    tradition: primal
+    attribute: charisma
+    rankPolicy: cantrip
+    castFrequency: atWill

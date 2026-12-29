@@ -1,0 +1,59 @@
+---
+name: always chosen last
+rarity: rare
+attributes:
+  chooseFrom:
+  - intelligence
+  - wisdom
+  freeBoosts: 1
+skillOption: society
+loreSkill: games lore
+skillFeat: '@feat.streetwise?source=paizo-pathfinder-player-core'
+description: 'When you were young, for whatever reason, you were always the last pick
+  when it came to choosing teammates for a game, selecting someone for an important
+  job, or the final person in your social circle to achieve an important milestone.
+  As a result, you''ve come to expect being overlooked, and that''s helped to shape
+  your worldview. Maybe you take advantage of this to get away with things that no
+  one would suspect you of, or perhaps it has encouraged you to focus on your training
+  and become even better at what you do. Nothing''s worked, exactly, but that''s just
+  left you with more time to watch and learn how everyone else behaves, which has
+  given you greater insights into the societies that always seem to forget about you.
+  You''ve studied the rules of countless games and competitions so that you''re always
+  ready to capitalize on a technicality to make up for being regarded as a weak link.
+  When you do succeed at a task, it''s often to the surprise of observers, and it''s
+  happened enough by now that there are those who, perhaps as a result of also always
+  being chosen last, have come to view you as an inspiration to look up to.
+
+  Choose two attribute boosts. One must be to Intelligence or Wisdom, and one is a
+  free attribute boost.
+
+  You''re trained in the Society skill and the Games Lore skill. You gain the [Streetwise](omen://feat/streetwise?source=paizo-pathfinder-player-core)
+  skill feat.
+
+  If you have the Underdog persona trait, you also become trained in the Scouting
+  Lore skill.'
+mechanicsScope: builder
+rules:
+- key: choice-curtain-call-persona-trait
+  choice:
+    name: $.curtain-call.persona-trait
+    label: Persona trait
+    type: core/string
+    cases:
+    - flirt
+    - guardian
+    - leader
+    - scholar
+    - scoundrel
+    - underdog
+    - warrior
+    - wildcard
+- key: scouting-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - hasChoice:
+      name: $.curtain-call.persona-trait
+      equals: {type: core/string, value: underdog}
+  inputs:
+    skill: {lore: scouting}
+    rank: trained

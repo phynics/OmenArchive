@@ -56,41 +56,10 @@ rules:
     addTo: $.druid.orders
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.druid.orders'}}
-- key: order-skill-acrobatics
+- key: order-skill
   effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.druid.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.storm'}
   inputs:
-    skill: acrobatics
-    rank: trained
-- key: order-skill-athletics
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.druid.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.animal'}
-  inputs:
-    skill: athletics
-    rank: trained
-- key: order-skill-diplomacy
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.druid.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.leaf'}
-  inputs:
-    skill: diplomacy
-    rank: trained
-- key: order-skill-intimidation
-  effect: core/add-skill-increase@3
-  prerequisites:
-  - hasChoice:
-      name: $.druid.order
-      equals: {type: core/feature-id, value: '@class.druid.orders.untamed'}
-  inputs:
-    skill: intimidation
+    skill: $.druid.order.order-skill
     rank: trained
 - key: nature-trained
   effect: core/add-skill-increase@3

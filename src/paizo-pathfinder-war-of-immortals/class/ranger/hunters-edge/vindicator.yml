@@ -1,0 +1,162 @@
+---
+name: vindicator
+level: 1
+traits:
+- ranger
+description: 'You have been specially trained to use guile and magic to reveal hidden
+  threats. You must select Vindicator Dedication as your 2nd-level class feat.
+
+  **Prerequisites:** You must be a ranger.
+
+  **Vindicator Adjustments:** You must choose a deity to be a follower of, and you
+  gain your deity''s sanctification.
+
+  You are trained in Religion instead of Nature.
+
+  You are trained in your deity''s favored weapon. If your deity''s favored weapon
+  is a simple weapon or unarmed attack with a damage die smaller than d6, you gain
+  the [Deadly Simplicity](omen://feat/deadly-simplicity?source=paizo-pathfinder-player-core)
+  feat. If your deity''s favored weapon is an advanced weapon, your proficiency with
+  it is equal to your proficiency with martial weapons.
+
+  You must choose the vindication edge for your hunter''s edge.
+
+  You learn warden spells as divine spells instead of primal spells, and your spellcasting
+  attribute is Wisdom. When you gain domain spells via the [Domain Initiate](omen://feat/domain-initiate?source=paizo-pathfinder-player-core)
+  or [Advanced Domain](omen://feat/advanced-domain?source=paizo-pathfinder-player-core)
+  feats, they are warden spells for the purposes of all your vindicator feats and
+  abilities.
+
+  Vindication Edge
+
+  Your specialized training gives you a unique edge that allows you to more effectively
+  bring the tools of your faith to bear against the monsters that lurk in the night
+  or hide among the faithful.
+
+  You gain a +1 status bonus to your spell attack rolls against your hunted prey,
+  and they take a –1 status penalty to their saving throws against divine spells you
+  cast. You gain the [Vindicator''s Mark](omen://spell/vindicators-mark) warden spell.
+
+  [Trackless Journey](omen://class/ranger/features/trackless-journey?source=paizo-pathfinder-player-core)
+
+  5th
+
+  Vindicators can choose to gain the benefits of this class feature in either urban
+  or natural terrain, chosen at the time the class feature is gained.
+
+  [Masterful Hunter](omen://class/ranger/features/masterful-hunter?source=paizo-pathfinder-player-core)
+
+  17th
+
+  The masterful hunter class feature gives an additional benefit based on your hunter''s
+  edge. Included here is the additional benefit for the vindication edge.
+
+  **Vindication:** You combine skill and magic to swiftly defeat your prey. The status
+  bonus to divine spell attack rolls against your hunted prey increases to +2, and
+  the status penalty to their saving throws against divine spells you cast is –2.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The status bonus to your spell attack rolls and the penalty to
+  your prey's saving throws are in the text. The warden spells that feats give you
+  are still primal spells. The dedication feat that you select at 2nd level is not
+  in the archive yet.
+foundryID: QOOwC3S41CKGkxlN
+rules:
+- key: no-nature
+  effect: core/add-to-list
+  inputs:
+    list: $.class.withheld-skills
+    value: {type: core/skill, literal: nature}
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained
+- key: choice-deity-name
+  choice:
+    name: $.deity.name
+    label: Deity's name
+    type: core/string
+    freeText: true
+- key: choice-deity-sanctification
+  choice:
+    name: $.deity.sanctification
+    label: Sanctification
+    type: core/string
+    cases:
+    - key: holy
+      value: holy
+      effects:
+      - key: add-holy-trait
+        effect: core/add-trait
+        inputs:
+          trait: holy
+    - key: unholy
+      value: unholy
+      effects:
+      - key: add-unholy-trait
+        effect: core/add-trait
+        inputs:
+          trait: unholy
+    - {value: none}
+- key: choice-deity-edicts
+  choice:
+    name: $.deity.edicts
+    label: Edicts
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-anathema
+  choice:
+    name: $.deity.anathema
+    label: Anathema
+    optional: true
+    type: core/string
+    freeText: true
+- key: choice-deity-favored-weapon
+  choice:
+    name: $.deity.favored-weapon
+    label: Favored weapon
+    type: core/weapon-reference
+    additionalCases:
+    - {value: fist}
+    records:
+      filter:
+        all:
+        - {type: item}
+        - {item.kind: weapon}
+        - {fact.base-weapon: true}
+- key: deity-favored-weapon-proficiency
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {choice: $.deity.favored-weapon}
+    rank: trained
+    selfScaling: true
+- key: deadly-simplicity-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.deadly-simplicity?source=paizo-pathfinder-player-core'
+- key: vindicator-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: vindicator-focus-spells
+    sourceName: Vindicator Focus Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: vindicators-mark-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: vindicator-focus-spells
+    spell: '@spell.vindicators-mark'
+- key: spell-proficiency-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: choice-ranger-trackless-terrain
+  level: 5
+  choice:
+    name: $.ranger.trackless-terrain
+    label: Terrain of Trackless Journey
+    type: core/string
+    cases: [natural, urban]

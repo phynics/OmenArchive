@@ -5,9 +5,7 @@ rarity: common
 description: You are smaller than most other centaurs, though no less fleet of foot.
   Instead of Large, your size is Medium. You gain a +1 circumstance bonus to Reflex
   saving throws.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its size change from Large to Medium is not applied.
+mechanicsScope: builder
 rules:
 - key: reflex-circumstance-bonus
   effect: core/add-modifier@2
@@ -15,3 +13,10 @@ rules:
     target: reflex
     amount: 1
     type: circumstance
+- key: size-medium
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: medium}

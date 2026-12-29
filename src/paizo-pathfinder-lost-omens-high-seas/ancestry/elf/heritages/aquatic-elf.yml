@@ -1,0 +1,23 @@
+---
+name: aquatic elf
+ancestry: elf
+rarity: common
+traits:
+- amphibious
+description: You are an aquatic elf who spends most of your life underwater. You have
+  the ability to breathe both air and water, but you cannot live indefinitely on the
+  surface. You gain the amphibious trait, and you have a swim Speed of 30 feet. At
+  least once a week, you must take an 8-hour period of rest underwater. If you do
+  not, you become [Fatigued](omen://condition/fatigued?source=paizo-pathfinder-player-core),
+  and you cannot recover from this fatigue until you rest underwater.
+mechanicsScope: mixed
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 30
+- key: amphibious-trait
+  effect: core/add-trait
+  inputs:
+    trait: amphibious

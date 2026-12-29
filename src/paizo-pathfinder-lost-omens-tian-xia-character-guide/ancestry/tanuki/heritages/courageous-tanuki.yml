@@ -1,0 +1,26 @@
+---
+name: courageous tanuki
+ancestry: tanuki
+rarity: common
+traits:
+- tanuki
+description: Your heart beats with the courage of those who came before you, giving
+  you the kind of bravery only a tanuki can demonstrate. Whenever you gain the [Fleeing](omen://condition/fleeing?source=paizo-pathfinder-player-core)
+  condition, you also gain a +10-foot circumstance bonus to your Speeds that lasts
+  as long as you're fleeing. When you have the fleeing condition, instead of having
+  to spend all your actions trying to escape, you can act normally for one action
+  but must still spend the remainder of your actions fleeing. You also gain the [Tactical
+  Retreat](omen://action/tactical-retreat) ability.
+mechanicsScope: mixed
+rules:
+- key: tactical-retreat-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.tactical-retreat'
+- key: speed-circumstance-bonus-fleeing
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: circumstance
+    when: while fleeing

@@ -1,0 +1,88 @@
+---
+name: baba yaga
+level: 1
+rarity: rare
+traits:
+- witch
+description: 'Your patron is Baba Yaga, the Queen of Witches. You are most likely
+  a young woman who has been thrown into events far above your head, though you might
+  also be a young man or a brave knight who has sworn your loyalty to the old witch.
+  You may have demanded Baba Yaga''s aid, and somehow escaped unscathed for your audacity.
+  She may have reached out to you by sending a messenger in the form of an animated
+  object, such as a mortar that had grown legs. She may have instead appeared before
+  you herself, demanding you aid her with some nigh-impossible chore. While many fail
+  these tasks and end up becoming a meal for Baba Yaga or meet even worse fates, you
+  prevailed and earned her respect. Her gift to you is her patronage \(and your life\).
+
+  **Spell List** occult
+
+  **Patron Skill** Occultism
+
+  **Lesson of Baba''s Understanding** Baba Yaga teaches you to be more like her, allowing
+  you to transfer spirits into objects and freeze your foes. You gain the [Spirit
+  Object](omen://spell/spirit-object?source=paizo-pathfinder-lost-omens-divine-mysteries)
+  hex cantrip and your familiar learns [Chilling Spray](omen://spell/chilling-spray?source=paizo-pathfinder-player-core-2).
+
+  **Familiar of Obscuring Snowfall** Your familiar is always covered in a thin layer
+  of snow, which it sheds as needed. When you Cast or Sustain a hex, you can cause
+  clinging snow to fall in a 5-foot burst centered on a square of your familiar''s
+  space. This snowfall remains until the start of your next turn, and enemies that
+  enter these squares during that period are [Dazzled](omen://condition/dazzled?source=paizo-pathfinder-player-core)
+  until the start of your next turn.'
+facts: {patron-skill: occultism, patron-tradition: occult}
+grantedSpells:
+- grant: focus-cantrip
+  spell: '@spell.spirit-object?source=paizo-pathfinder-lost-omens-divine-mysteries'
+- grant: known
+  spell: '@spell.chilling-spray?source=paizo-pathfinder-player-core-2'
+mechanicsScope: builder
+foundryID: VVMMJdIWL7fAsQf3
+rules:
+- key: witch-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-focus-spells
+    sourceName: Witch Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: spirit-object-spell
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.spirit-object?source=paizo-pathfinder-lost-omens-divine-mysteries'
+    rankPolicy: cantrip
+    castFrequency: atWill
+- key: chilling-spray-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.chilling-spray?source=paizo-pathfinder-player-core-2']
+- key: choice-witch-first-hex
+  choice:
+    name: $.witch.first-hex
+    label: First Hex
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {id: '@spell.patrons-puppet?source=paizo-pathfinder-player-core'}
+        - {id: '@spell.phase-familiar?source=paizo-pathfinder-player-core'}
+- key: chosen-first-hex-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: {choice: $.witch.first-hex}
+- key: witch-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: witch-spellcasting
+    sourceName: Witch Spellcasting
+    castingKind: prepared
+    tradition: occult
+    attribute: intelligence
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained

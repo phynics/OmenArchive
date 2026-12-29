@@ -1,0 +1,75 @@
+---
+name: school of nexian spaces
+level: 1
+traits:
+- wizard
+description: Whether your goal is immortality or creating a world with every detail
+  tailored to your liking, retracing Nex's experiments with demiplanes is the road
+  to achieving your desires. Your formal learning starts with reshaping your current
+  reality and drawing power from other planes of existence. You graduate to creating
+  extraplanar spaces and traveling between planes, making time and space yours to
+  mold like clay.
+curriculum:
+- rank: 0
+  spells:
+  - '@spell.phase-bolt?source=paizo-pathfinder-dark-archive-remastered'
+  - '@spell.warp-step?source=paizo-pathfinder-dark-archive-remastered'
+- rank: 1
+  spells:
+  - '@spell.alarm?source=paizo-pathfinder-player-core'
+  - '@spell.pet-cache?source=paizo-pathfinder-player-core'
+  - '@spell.thoughtful-gift?source=paizo-pathfinder-player-core-2'
+- rank: 2
+  spells:
+  - '@spell.dimensional-drop'
+  - '@spell.vanish-weapon'
+- rank: 3
+  spells:
+  - '@spell.cozy-cabin?source=paizo-pathfinder-player-core'
+  - '@spell.far-reach'
+- rank: 4
+  spells:
+  - '@spell.flicker?source=paizo-pathfinder-player-core'
+  - '@spell.liminal-doorway?source=paizo-pathfinder-player-core'
+- rank: 5
+  spells:
+  - '@spell.banishment?source=paizo-pathfinder-player-core'
+  - '@spell.space-fold-gate'
+- rank: 6
+  spells:
+  - '@spell.collective-transposition?source=paizo-pathfinder-player-core-2'
+  - '@spell.proximal-shift'
+- rank: 7
+  spells:
+  - '@spell.interplanar-teleport?source=paizo-pathfinder-player-core'
+  - '@spell.planar-palace?source=paizo-pathfinder-player-core'
+- rank: 8
+  spells:
+  - '@spell.stars-of-another-sky'
+  - '@spell.quandary?source=paizo-pathfinder-player-core'
+- rank: 9
+  spells:
+  - '@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2'
+facts: {advanced-school-spell: '@spell.unbounded-sphere', initial-school-spell: '@spell.extradimensional-cover'}
+grantedSpells:
+- grant: focus
+  spell: '@spell.extradimensional-cover'
+mechanicsScope: builder
+foundryID: Eygg2xIAFtc4xZgQ
+spellcasting:
+  source: wizard-spellcasting
+  spellbook: {from: curriculum}
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: extradimensional-cover-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.extradimensional-cover'

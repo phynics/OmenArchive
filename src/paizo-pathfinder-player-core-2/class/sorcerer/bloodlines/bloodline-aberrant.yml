@@ -26,7 +26,9 @@ description: 'Something ancient and unknowable speaks to you from beyond the sta
   **Blood Magic—Eerie Veil** An ominous pall spills from your mind. Either one target
   takes a –1 status penalty to Will saving throws for 1 round or you gain a +2 status
   bonus to Will saving throws for 1 round.'
-facts: {advanced-bloodline-spell: '@spell.aberrant-whispers', greater-bloodline-spell: '@spell.unusual-anatomy'}
+facts: {advanced-bloodline-spell: '@spell.aberrant-whispers', bloodline-skill: intimidation,
+  bloodline-tradition: occult, greater-bloodline-spell: '@spell.unusual-anatomy',
+  initial-bloodline-spell: '@spell.tentacular-limbs', second-bloodline-skill: occultism}
 mechanicsScope: builder
 foundryID: 3qqvnC2U8W26yae7
 rules:
@@ -38,6 +40,11 @@ rules:
     castingKind: spontaneous
     tradition: occult
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: occult}
 - key: intimidation-trained
   effect: core/add-skill-increase@3
   inputs:

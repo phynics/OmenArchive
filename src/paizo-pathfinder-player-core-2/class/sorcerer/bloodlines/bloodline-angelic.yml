@@ -26,7 +26,9 @@ description: 'One of your forebears hailed from a celestial realm, or your ances
 
   **Blood Magic—Divine Aura** You project a warming aura that protects you or one
   target, granting a +1 status bonus to saving throws for 1 round'
-facts: {advanced-bloodline-spell: '@spell.angelic-wings', greater-bloodline-spell: '@spell.celestial-brand'}
+facts: {advanced-bloodline-spell: '@spell.angelic-wings', bloodline-skill: diplomacy,
+  bloodline-tradition: divine, greater-bloodline-spell: '@spell.celestial-brand',
+  initial-bloodline-spell: '@spell.angelic-halo', second-bloodline-skill: religion}
 mechanicsScope: builder
 foundryID: vhW3glAaEfq2DKrw
 rules:
@@ -38,6 +40,11 @@ rules:
     castingKind: spontaneous
     tradition: divine
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: divine}
 - key: diplomacy-trained
   effect: core/add-skill-increase@3
   inputs:

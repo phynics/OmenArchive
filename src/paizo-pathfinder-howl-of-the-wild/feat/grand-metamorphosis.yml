@@ -13,8 +13,7 @@ specialText: You can take this feat multiple times, gaining a new evolution each
   The evolution can be for a heritage you've already evolved or a different one.
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: The digging wedge's change to your claw is only a note, and an
-  evolution you already have is not left out.
+unsupportedReason: An evolution you already have is not left out.
 foundryID: Ds4MuyTe7t2Xosks
 rules:
 - key: choice-feats-grand-metamorphosis-evolution
@@ -27,14 +26,17 @@ rules:
     - key: digging-wedge
       value: digging-wedge
       effects:
-      - key: digging-wedge-note
-        effect: core/add-note
+      - key: digging-wedge-claw
+        effect: core/add-to-list
         inputs:
-          target: strike-damage
-          text: Interact to raise your claw unarmed attack's damage to 1d6, give it
-            the magical, razing and versatile force traits and remove agile; another
-            action returns it to normal.
-          when: while the digging wedge is active
+          list: $.strikes.changes
+          value:
+            entry:
+              addTraits: {type: core/trait-list, value: [magical, razing, versatile-force]}
+              attack: {type: core/string, value: claw}
+              damageDice: {type: core/string, value: 1d6}
+              removeTraits: {type: core/trait-list, value: [agile]}
+              when: {type: core/string, value: while the digging wedge is active}
     - key: claw-spikes
       label: Grounding Claw Spikes
       value: claw-spikes

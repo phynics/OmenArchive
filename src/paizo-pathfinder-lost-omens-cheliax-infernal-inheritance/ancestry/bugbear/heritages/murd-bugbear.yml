@@ -1,0 +1,22 @@
+---
+name: murd bugbear
+ancestry: bugbear
+rarity: common
+description: Your blueish-brown fur helps you blend into swamps, rivers, and coastlines.
+  Your webbed hands and feet enable you to move through those same terrains. You gain
+  a swim Speed of 10 feet. Additionally, you gain a +2 circumstance bonus to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core) in aquatic environments.
+mechanicsScope: builder
+rules:
+- key: swim-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 10
+- key: stealth-circumstance-bonus-hide-or-sneak-aquatic
+  effect: core/add-modifier@2
+  inputs:
+    target: stealth
+    amount: 2
+    type: circumstance
+    when: to Hide or Sneak in aquatic terrain

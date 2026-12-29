@@ -10,6 +10,11 @@ description: You have begun to prepare yourself to become an athamaru matriarch,
   circumstance bonus to saving throws against fear; this is an emotion and mental
   effect.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: Its change to the character's size is not applied yet. Its aura
-  bonus applies only to allies.
+rules:
+- key: size-large
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: large}

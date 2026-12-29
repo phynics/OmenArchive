@@ -1,0 +1,30 @@
+---
+name: final creed
+level: 19
+traits:
+- cleric
+description: Your proficiency ranks for light and medium armor, as well as for unarmed
+  defense, increase to master. Your proficiency rank for your class DC increases to
+  legendary.
+mechanicsScope: builder
+foundryID: 11Prk28b1Ux9eBLR
+rules:
+- key: light-armor-master
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: light}
+    rank: master
+- key: medium-armor-master
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: master
+- key: unarmored-defense-master
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: unarmored}
+    rank: master
+- key: class-dc-legendary
+  effect: core/add-class-dc@2
+  inputs:
+    rank: legendary

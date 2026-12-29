@@ -5,14 +5,21 @@ rarity: common
 description: Though no less powerful, your frame \(and your horns\) are smaller than
   those of most other minotaurs. Instead of Large, your size is Medium. Your horns
   unarmed attack deals 1d6 piercing damage instead of 1d8, but it has the agile trait.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Your size stays Large, and the horns Strike keeps 1d8 damage without
-  agile; the change is only a note.
+mechanicsScope: builder
 rules:
-- key: strike-note-1
-  effect: core/add-note
+- key: size-medium
+  effect: core/add-to-list
   inputs:
-    target: strike-damage
-    text: Your horns deal 1d6 piercing damage instead of 1d8 and have the agile trait.
-    when: with your horns
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: medium}
+- key: horns-change
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [agile]}
+        attack: {type: core/string, value: horns}
+        damageDice: {type: core/string, value: 1d6}

@@ -26,7 +26,9 @@ description: 'One of your ancestors was a mortal who mastered magic.
   **Blood Magic—Imperious Defense** Raw magic emanates from every cell in your body,
   protecting you. Until the start of your next turn, you gain your choice of either
   a +1 status bonus to AC or a +1 status bonus to saving throws.'
-facts: {advanced-bloodline-spell: '@spell.extend-blood-magic', greater-bloodline-spell: '@spell.arcane-countermeasure'}
+facts: {advanced-bloodline-spell: '@spell.extend-blood-magic', bloodline-skill: arcana,
+  bloodline-tradition: arcane, greater-bloodline-spell: '@spell.arcane-countermeasure',
+  initial-bloodline-spell: '@spell.ancestral-memories', second-bloodline-skill: society}
 mechanicsScope: builder
 foundryID: ZEtJJ5UOlV5oTWWp
 rules:
@@ -38,6 +40,11 @@ rules:
     castingKind: spontaneous
     tradition: arcane
     attribute: charisma
+- key: bloodline-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.sorcerer.traditions
+    value: {type: core/string, literal: arcane}
 - key: arcana-trained
   effect: core/add-skill-increase@3
   inputs:

@@ -1,0 +1,40 @@
+---
+name: born of item
+ancestry: yaoguai
+rarity: common
+traits:
+- yaoguai
+description: "You were an object until the moon breathed life into you. Choose one
+  Lore skill related to what kind of tool you were; for instance, Cooking Lore for
+  a cleaver or Farming Lore for a rake. You become trained in this skill.\n\t•\t**Humanoid
+  Form** You retain memories of the tasks you performed as an object. You gain a +1
+  circumstance bonus to the Lore skill you obtained through this heritage.\n\t•\t**Yaoguai
+  Form** Your time as a mindless object makes it harder to affect you mentally. If
+  you roll a success on a mental effect, you gain a critical success instead."
+mechanicsScope: builder
+rules:
+- key: choice-yaoguai-item-lore
+  choice:
+    name: $.yaoguai.item-lore
+    label: Lore of the tool you were
+    type: core/skill
+    freeText: true
+    freeTextKind: lore
+- key: item-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.yaoguai.item-lore}
+    rank: trained
+- key: skills-circumstance-bonus-item-lore
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: with {$.yaoguai.item-lore} while in humanoid form
+- key: success-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: When you roll a success, you get a critical success instead.
+    when: against a mental effect while in yaoguai form

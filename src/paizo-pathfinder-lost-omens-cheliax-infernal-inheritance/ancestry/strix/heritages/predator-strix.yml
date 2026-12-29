@@ -1,0 +1,20 @@
+---
+name: predator strix
+ancestry: strix
+rarity: common
+description: You come from a line of strix with exceptionally broad wings and lengthy
+  talons. You gain a talon melee unarmed attack that deals 1d4 slashing damage. Your
+  talon attack is in the brawling group and has the agile, finesse, and unarmed traits.
+mechanicsScope: builder
+rules:
+- key: unarmed-attack-talon
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: talon}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}

@@ -1,0 +1,52 @@
+---
+name: school of rooted wisdom
+level: 1
+rarity: uncommon
+traits:
+- wizard
+description: "You've studied at the Magaambya or under one of its traveling professors,
+  learning the ancient magic of Golarion's oldest academy. Your curriculum is self-directed,
+  allowing you to choose a branch of study and personalize your learning. If you choose
+  the School of Rooted Wisdom, you gain the below curriculum and school spells.\n**Curriculum**\n\t•\t**cantrips:**
+  [Detect Magic](omen://spell/detect-magic?source=paizo-pathfinder-player-core)\n\t•\t**1st:**
+  [Alarm](omen://spell/alarm?source=paizo-pathfinder-player-core)\n\t•\t**2nd:** [Dispel
+  Magic](omen://spell/dispel-magic?source=paizo-pathfinder-player-core)\n\t•\t**3rd:**
+  [Safe Passage](omen://spell/safe-passage?source=paizo-pathfinder-player-core)\n\t•\t**4th:**
+  [Mountain Resilience](omen://spell/mountain-resilience?source=paizo-pathfinder-player-core)\n\t•\t**5th:**
+  [Control Water](omen://spell/control-water?source=paizo-pathfinder-player-core)\n\t•\t**6th:**
+  [Truesight](omen://spell/truesight?source=paizo-pathfinder-player-core)\n\t•\t**7th:**
+  [Energy Aegis](omen://spell/energy-aegis?source=paizo-pathfinder-player-core)\n\t•\t**8th:**
+  [Quandary](omen://spell/quandary?source=paizo-pathfinder-player-core)\n\t•\t**9th:**—\n**School
+  Spells** initial: [Halcyon Mists](omen://spell/halcyon-mists); advanced: [Call the
+  Ten](omen://spell/call-the-ten)\nThis is your primary trunk of study, to which you
+  add one of the following five secondary branches, granting you additional curriculum
+  spells.\n\t•\t**[Cascade Bearers](omen://class/wizard/branches/cascade-bearers)**\n\t•\t**[Emerald
+  Boughs](omen://class/wizard/branches/emerald-boughs)**\n\t•\t**[Rain-Scribes](omen://class/wizard/branches/rain-scribes)**\n\t•\t**[Tempest-Sun
+  Mages](omen://class/wizard/branches/tempest-sun-mages)**\n\t•\t**[Uzunjati](omen://class/wizard/branches/uzunjati)**"
+facts: {advanced-school-spell: '@spell.call-the-ten', initial-school-spell: '@spell.halcyon-mists'}
+mechanicsScope: builder
+foundryID: KGkWSv9rARpwWzXW
+rules:
+- key: wizard-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: wizard-focus-spells
+    sourceName: Wizard Focus Spells
+    castingKind: focus
+    tradition: arcane
+    attribute: intelligence
+- key: halcyon-mists-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: wizard-focus-spells
+    spell: '@spell.halcyon-mists'
+- key: choice-wizard-branch
+  choice:
+    name: $.wizard.branch
+    label: Branch of study
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.wizard.branches'}}
+- key: chosen-branch-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.wizard.branch}

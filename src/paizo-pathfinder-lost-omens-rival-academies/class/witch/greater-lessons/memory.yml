@@ -1,0 +1,26 @@
+---
+name: lesson of memory
+level: 6
+traits:
+- witch
+description: Cobyslarni has untold years of memories, which he's learned how to shape,
+  recalling information—or obliterating it. You gain the [Unravel Knowledge](omen://spell/unravel-knowledge)
+  hex, and your familiar learns [Hypercognition](omen://spell/hypercognition?source=paizo-pathfinder-player-core).
+grantedSpells:
+- grant: focus
+  spell: '@spell.unravel-knowledge'
+- grant: known
+  spell: '@spell.hypercognition?source=paizo-pathfinder-player-core'
+mechanicsScope: builder
+foundryID: e6nZuYDbRffnJwHZ
+rules:
+- key: unravel-knowledge-focus-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: witch-focus-spells
+    spell: '@spell.unravel-knowledge'
+- key: hypercognition-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: witch-spellcasting
+    spells: ['@spell.hypercognition?source=paizo-pathfinder-player-core']
