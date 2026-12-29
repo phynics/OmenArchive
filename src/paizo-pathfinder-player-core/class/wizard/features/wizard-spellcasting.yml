@@ -97,14 +97,3 @@ rules:
   effect: core/add-action@2
   inputs:
     action: '@action.cast-a-spell'
-- key: choice-wizard-class-archetype
-  choice:
-    name: $.wizard.class-archetype
-    label: Class Archetype
-    optional: true
-    type: core/feature-id
-    records: {filter: {pathPrefix: '@class.wizard.class-archetypes'}}
-- key: chosen-class-archetype-feature
-  effect: core/add-feature@2
-  inputs:
-    feature: {choice: $.wizard.class-archetype}
