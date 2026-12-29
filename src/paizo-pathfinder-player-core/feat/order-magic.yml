@@ -21,8 +21,8 @@ rules:
   choice:
     name: $.feats.order-magic.order
     label: Order
-    allowedFrom: $.druid.orders
-    lockedReason: You aren't a member of that order.
+    allowedFrom: $.feats.order-explorer.orders
+    lockedReason: You haven't chosen that order with Order Explorer.
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.druid.orders'}}
 - key: order-magic-spell

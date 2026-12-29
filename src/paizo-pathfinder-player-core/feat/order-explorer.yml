@@ -25,6 +25,16 @@ rules:
     addTo: $.druid.orders
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.druid.orders'}}
+- key: explored-orders
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.order-explorer.orders
+    valueType: {records: '@class.druid.orders'}
+- key: explored-order
+  effect: core/add-to-list
+  inputs:
+    list: $.feats.order-explorer.orders
+    value: {type: core/feature-id, choice: $.feats.order-explorer.order}
 - key: choice-feats-order-explorer-feat
   choice:
     name: $.feats.order-explorer.feat
