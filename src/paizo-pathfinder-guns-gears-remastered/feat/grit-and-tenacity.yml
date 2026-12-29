@@ -1,0 +1,25 @@
+---
+name: grit and tenacity
+level: 8
+rarity: common
+type: class
+traits:
+- fortune
+- gunslinger
+action:
+  count: reaction
+  frequency: once per hour
+  trigger: You fail a Fortitude or Will save.
+description: You call upon deep reserves of toughness and mental fortitude to power
+  through an otherwise debilitating effect. Reroll the triggering save with a +2 circumstance
+  bonus; you must use the second result.
+mechanicsScope: mixed
+foundryID: 94PGauGdzrVARMLc
+rules:
+- key: fortitude-and-will-circumstance-bonus-grit
+  effect: core/add-modifier@2
+  inputs:
+    target: [fortitude, will]
+    amount: 2
+    type: circumstance
+    when: Grit and Tenacity

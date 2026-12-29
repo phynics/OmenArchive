@@ -1,0 +1,37 @@
+---
+name: way of the drifter
+level: 1
+traits:
+- gunslinger
+description: 'You''re a wanderer traveling from land to land with your gun and a melee
+  weapon as company. Maybe you learned to fight with blade and pistol as a Shackles
+  pirate, mastered the hand cannon and katana in Minkai, or practiced with a hatchet
+  and clan pistol in Dongun Hold. You win battles by relying on mobility and flexible
+  use of your weapons.
+
+  **Slinger''s Reload** [Reloading Strike](omen://action/reloading-strike)
+
+  **Deeds** Initial [Into the Fray](omen://action/into-the-fray); Advanced [Finish
+  The Job](omen://action/finish-the-job); Greater [Drifter''s Wake](omen://action/drifters-wake)
+
+  **Way Skill** Acrobatics'
+mechanicsScope: builder
+foundryID: a3pSIKkDVTvvNSRO
+rules:
+- key: acrobatics-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: trained
+- key: into-the-fray-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.into-the-fray'
+- key: reloading-strike-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.reloading-strike'

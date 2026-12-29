@@ -1,0 +1,47 @@
+---
+name: slinger's readiness
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Gunslinger Dedication
+  has: '@archetype.gunslinger.feats.gunslinger-dedication'
+description: You've learned a gunslinger's tricks for staking out your territory in
+  a fight. You gain the initial deed for the way you selected with [Gunslinger Dedication](omen://archetype/gunslinger/feats/gunslinger-dedication).
+mechanicsScope: builder
+foundryID: JxSxCTJOOayIdO4B
+rules:
+- key: into-the-fray-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-drifter'}
+  inputs:
+    action: '@action.into-the-fray'
+- key: ten-paces-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-pistolero'}
+  inputs:
+    action: '@action.ten-paces'
+- key: one-shot-one-kill-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-sniper'}
+  inputs:
+    action: '@action.one-shot-one-kill'
+- key: living-fortification-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-vanguard'}
+  inputs:
+    action: '@action.living-fortification'

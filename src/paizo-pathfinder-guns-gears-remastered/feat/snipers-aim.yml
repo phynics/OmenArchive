@@ -1,0 +1,28 @@
+---
+name: sniper's aim
+level: 6
+rarity: common
+type: class
+traits:
+- concentrate
+- gunslinger
+prerequisites:
+- text: Way of the Sniper
+  has: '@class.gunslinger.ways.way-of-the-sniper'
+action:
+  count: two_actions
+description: You take an extra moment to carefully sync your aim and breathing, then
+  fire a shot with great accuracy. Make a ranged weapon Strike. You gain a +2 circumstance
+  bonus to this Strike's attack roll and ignore the target's concealment. If you're
+  using a kickback firearm, you don't take the normal circumstance penalty on this
+  Strike for not having the required Strength modifier or firing without using a stabilizer.
+mechanicsScope: mixed
+foundryID: Wn3DWAXo2TRxrhI6
+rules:
+- key: aimed-shot
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: circumstance
+    when: with the Strike of Sniper's Aim

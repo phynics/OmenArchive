@@ -1,0 +1,45 @@
+---
+name: way of the pistolero
+level: 1
+traits:
+- gunslinger
+description: 'Whether you''re a professional duelist or a pistol-twirling entertainer,
+  you have quick feet and quicker hands that never seem to let you down, and an equally
+  sharp wit and tongue that jab your foes. You might leave a hand free or cultivate
+  the ambidexterity for twin weapons. Either way, you stay close enough to your enemies
+  to leverage your superior reflexes while leaving enough space to safely fire.
+
+  **Slinger''s Reload** [Raconteur''s Reload](omen://action/raconteurs-reload)
+
+  **Deeds** Initial [Ten Paces](omen://action/ten-paces); Advanced [Pistolero''s Retort](omen://action/pistoleros-retort);
+  Greater [Grim Swagger](omen://action/grim-swagger)
+
+  **Way Skill** choose Deception or Intimidation'
+mechanicsScope: builder
+foundryID: qRLRrHf0kzaJ7xt0
+rules:
+- key: choice-way-skill
+  choice:
+    name: $.gunslinger.pistolero-skill
+    label: Way Skill
+    type: core/skill
+    cases:
+    - {key: deception, value: deception}
+    - {key: intimidation, value: intimidation}
+- key: way-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.gunslinger.pistolero-skill}
+    rank: trained
+- key: raconteurs-reload-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.raconteurs-reload'
+- key: ten-paces-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.ten-paces'

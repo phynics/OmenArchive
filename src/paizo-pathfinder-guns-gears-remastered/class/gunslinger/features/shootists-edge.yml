@@ -1,0 +1,23 @@
+---
+name: shootist's edge
+level: 17
+traits:
+- gunslinger
+description: You make shots others find impossible. Your proficiency rank for your
+  gunslinger class DC increases to master. When using a ranged weapon in which you
+  have master or greater proficiency, you ignore the penalty for attacking within
+  the weapon's second and third range increments.
+mechanicsScope: mixed
+foundryID: RkofVX55ciXZyfAA
+rules:
+- key: range-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You ignore the penalty for attacking within the weapon's second and third
+      range increments.
+    when: with a ranged weapon in which you have master or greater proficiency
+- key: class-dc-master
+  effect: core/add-class-dc@2
+  inputs:
+    rank: master

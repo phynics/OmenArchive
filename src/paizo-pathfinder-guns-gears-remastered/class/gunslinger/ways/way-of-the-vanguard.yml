@@ -1,0 +1,35 @@
+---
+name: way of the vanguard
+level: 1
+traits:
+- gunslinger
+description: 'You practice a unique combat style originated by dwarven siege engineers,
+  using heavy weapons with wide attack areas to blast holes through enemy lines, clear
+  an opening for your allies, and defend the conquered territory.
+
+  **Slinger''s Reload** [Clear a Path](omen://action/clear-a-path)
+
+  **Deeds** Initial [Living Fortification](omen://action/living-fortification); Advanced
+  [Spinning Crush](omen://action/spinning-crush); Greater [Siegebreaker](omen://action/siegebreaker)
+
+  **Way Skill** Athletics'
+mechanicsScope: builder
+foundryID: vB0yVFxJVZwalt2g
+rules:
+- key: athletics-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: trained
+- key: clear-a-path-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.clear-a-path'
+- key: living-fortification-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.living-fortification'

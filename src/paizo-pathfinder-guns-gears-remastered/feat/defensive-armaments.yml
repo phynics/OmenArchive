@@ -1,0 +1,39 @@
+---
+name: defensive armaments
+level: 2
+rarity: common
+type: class
+traits:
+- gunslinger
+description: You use bulky firearms or crossbows to shield your body. Any two-handed
+  firearms and two-handed crossbows you wield gain the parry trait. If an appropriate
+  weapon already has the parry trait, increase the circumstance bonus to AC it grants
+  when used to parry from +1 to +2. While parrying with your weapon, you are immune
+  to splash damage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The sheet doesn't add the parry trait to your two-handed firearms
+  and crossbows.
+foundryID: corjPSTUKB02gkqN
+rules:
+- key: parry-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: while parrying with a two-handed firearm or crossbow
+- key: parry-trait-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: while parrying with a two-handed firearm or crossbow that already has the
+      parry trait
+- key: immunity-splash
+  effect: core/add-defense
+  inputs:
+    defense: immunity
+    type: splash
+    when: while parrying with a two-handed firearm or crossbow

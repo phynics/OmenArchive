@@ -13,8 +13,22 @@ description: You gain one oracle feat. For meeting its prerequisites, your oracl
   level is equal to half your level.
 specialText: You can select this feat more than once. Each time, you gain another
   oracle feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: PxTRE0mFEO3tyt8h
+rules:
+- key: choice-feats-advanced-mysteries-feat
+  choice:
+    name: $.feats.advanced-mysteries.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: oracle}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-mysteries.feat}

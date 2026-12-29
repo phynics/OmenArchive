@@ -1,0 +1,24 @@
+---
+name: advanced firearm familiarity
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Gunslinger Dedication
+  has: '@archetype.gunslinger.feats.gunslinger-dedication'
+- text: expert in any kind of weapon or unarmed attack
+  unsupported: Unsupported prerequisite for source UotFrqA7zAxtpJdE "expert in any
+    kind of weapon or unarmed attack".
+  diagnostic: true
+description: You have familiarity with advanced firearms, treating them as martial
+  weapons for the purposes of proficiency. You gain access to all uncommon firearms.
+mechanicsScope: builder
+foundryID: UotFrqA7zAxtpJdE
+rules:
+- key: advanced-firearm-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: advanced, group: firearm}
+    familiar: true

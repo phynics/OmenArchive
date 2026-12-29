@@ -1,0 +1,72 @@
+---
+name: slinger's precision
+level: 1
+traits:
+- gunslinger
+description: 'You deal an extra +2 precision damage with Strikes made using non-repeating
+  crossbows and you deal an extra 1d4 precision damage on Strikes using non-repeating
+  firearms.
+
+  If you have gunslinging legend, you instead deal +3 additional precision damage
+  with Strikes using non-repeating crossbows and an additional 1d6 precision damage
+  with Strikes using non-repeating firearms.
+
+  If you are using a combination weapon whose ranged form is a firearm or crossbow,
+  you use your proficiency with firearms and crossbows for attacks made with the melee
+  configuration of that weapon.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its extra damage with firearms is a note on Strike damage; the
+  sheet's numbers don't include it.
+foundryID: vXbk7Nm1TOTTUNvF
+rules:
+- key: simple-crossbows-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: simple, group: crossbow}
+    rank: expert
+- key: simple-firearms-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: simple, group: firearm}
+    rank: expert
+- key: martial-crossbows-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: crossbow}
+    rank: expert
+- key: martial-firearms-expert
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: firearm}
+    rank: expert
+- key: advanced-crossbows-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: advanced, group: crossbow}
+    rank: trained
+- key: advanced-firearms-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: advanced, group: firearm}
+    rank: trained
+- key: crossbow-precision-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: (add 2 (gte $.level 13))
+    type: untyped
+    when: with a crossbow that doesn't have the repeating trait
+- key: firearm-precision-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You deal an extra 1d4 precision damage, or 1d6 from 13th level.
+    when: with a firearm that doesn't have the repeating trait
+- key: combination-weapon-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You use your proficiency with firearms and crossbows.
+    when: with the melee form of a combination weapon whose ranged form is a firearm
+      or crossbow

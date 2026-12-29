@@ -13,8 +13,22 @@ description: You gain one cleric feat. For the purpose of meeting its prerequisi
   your cleric level is equal to half your character level.
 specialText: You can select this feat more than once. Each time you select it, you
   gain another cleric feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: tkMEdh0gM07teWkx
+rules:
+- key: choice-feats-advanced-dogma-feat
+  choice:
+    name: $.feats.advanced-dogma.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: cleric}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-dogma.feat}

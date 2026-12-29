@@ -1,0 +1,131 @@
+---
+name: gunslinger dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+- multiclass
+prerequisites:
+- text: Dexterity +2
+  hasAttributeModifier: {attribute: dexterity, modifier: 2}
+- text: not a member of the gunslinger class
+  not: {hasClassWithName: gunslinger}
+description: 'You excel in using specific types of ranged weapons. You have familiarity
+  with martial crossbows and firearms, treating them as simple weapons for the purposes
+  of proficiency.
+
+  You gain access to uncommon martial and simple crossbows and firearms that do not
+  have an ancestry trait. You become trained in gunslinger class DC.
+
+  Choose a gunslinger way. You become trained in your way''s associated skill; if
+  you were already trained in this skill, you become trained in a skill of your choice.
+  You don''t gain any other abilities from your choice of way.'
+mechanicsScope: builder
+foundryID: USt0jwK8XI5loG4E
+rules:
+- key: martial-crossbow-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: crossbow}
+    familiar: true
+- key: martial-firearm-weapons
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial, group: firearm}
+    familiar: true
+- key: dedication-class-dc
+  effect: core/add-class-dc@2
+  inputs:
+    rank: trained
+    className: gunslinger
+    keyAttribute: dexterity
+- key: choice-way
+  level: 2
+  choice:
+    name: $.feats.gunslinger-dedication.way
+    label: Way
+    type: core/feature-id
+    cases:
+    - {key: drifter, value: '@class.gunslinger.ways.way-of-the-drifter'}
+    - {key: pistolero, value: '@class.gunslinger.ways.way-of-the-pistolero'}
+    - {key: sniper, value: '@class.gunslinger.ways.way-of-the-sniper'}
+    - {key: vanguard, value: '@class.gunslinger.ways.way-of-the-vanguard'}
+- key: way-skill-list
+  effect: core/declare-list@2
+  level: 2
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    valueType: core/skill
+    label: Skills
+- key: add-acrobatics-skill
+  effect: core/add-to-list
+  level: 2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-drifter'}
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    value: {type: core/skill, literal: acrobatics}
+- key: add-deception-skill
+  effect: core/add-to-list
+  level: 2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-pistolero'}
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    value: {type: core/skill, literal: deception}
+- key: add-intimidation-skill
+  effect: core/add-to-list
+  level: 2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-pistolero'}
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    value: {type: core/skill, literal: intimidation}
+- key: add-stealth-skill
+  effect: core/add-to-list
+  level: 2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-sniper'}
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    value: {type: core/skill, literal: stealth}
+- key: add-athletics-skill
+  effect: core/add-to-list
+  level: 2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-vanguard'}
+  inputs:
+    list: $.feats.gunslinger-dedication.skills
+    value: {type: core/skill, literal: athletics}
+- key: choice-skill
+  level: 2
+  choice:
+    name: $.feats.gunslinger-dedication.skill
+    label: Way Skill
+    prerequisites:
+    - $.feats.gunslinger-dedication.way
+    optionsFrom: $.feats.gunslinger-dedication.skills
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: deception, value: deception}
+    - {key: intimidation, value: intimidation}
+    - {key: stealth, value: stealth}
+    - {key: athletics, value: athletics}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.gunslinger-dedication.skill}
+    rank: trained

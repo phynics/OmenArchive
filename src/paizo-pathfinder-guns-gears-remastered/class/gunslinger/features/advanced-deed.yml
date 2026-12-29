@@ -1,0 +1,40 @@
+---
+name: advanced deed
+level: 9
+traits:
+- gunslinger
+description: You've learned a powerful new technique of your chosen way. You gain
+  the advanced deed ability of the way you chose at 1st level.
+mechanicsScope: builder
+foundryID: 3JLW5vPshsJf3nCY
+rules:
+- key: finish-the-job-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-drifter'
+  inputs:
+    action: '@action.finish-the-job'
+- key: pistoleros-retort-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-pistolero'
+  inputs:
+    action: '@action.pistoleros-retort'
+- key: vital-shot-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-sniper'
+  inputs:
+    action: '@action.vital-shot'
+- key: recall-ammunition-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-spellshot'
+  inputs:
+    action: '@action.recall-ammunition'
+- key: spinning-crush-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-vanguard'
+  inputs:
+    action: '@action.spinning-crush'
