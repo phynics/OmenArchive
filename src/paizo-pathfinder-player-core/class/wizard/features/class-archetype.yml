@@ -1,0 +1,22 @@
+---
+name: class archetype
+level: 1
+traits:
+- wizard
+description: 'A class archetype changes what your class gives you: it takes some
+  of its features away and gives you others in their place. You choose it at 1st
+  level, and a wizard doesn''t need one. If you choose one, you take its
+  dedication feat as your 2nd-level class feat.'
+mechanicsScope: builder
+rules:
+- key: choice-wizard-class-archetype
+  choice:
+    name: $.wizard.class-archetype
+    label: Class Archetype
+    optional: true
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.wizard.class-archetypes'}}
+- key: chosen-class-archetype-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.wizard.class-archetype}
