@@ -11,6 +11,11 @@ description: You have a pet rat that has become magically bonded to you. You gai
 mechanicsScope: builder
 foundryID: W2LmEXJH75tyeCSn
 rules:
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: familiar-abilities
   effect: core/declare-list@2
   inputs:

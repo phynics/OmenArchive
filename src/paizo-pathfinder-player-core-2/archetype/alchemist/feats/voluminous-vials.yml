@@ -24,9 +24,9 @@ specialText: At 12th level or higher, you can select this feat a second time to 
 mechanicsScope: builder
 foundryID: soHLtpMM9h3AE7PD
 rules:
-- key: versatile-vials-pool
-  effect: core/add-resource-pool
+- key: vial-each-copy
+  forEach: $.feats.voluminous-vials.copies
+  effect: core/add-to-list
   inputs:
-    name: versatile-vials
-    maximum: (add 4 (count $.feats.voluminous-vials.copies))
-    refresh: daily
+    list: $.alchemy.vials
+    value: {type: core/string, literal: 'voluminous-vials-{item}'}

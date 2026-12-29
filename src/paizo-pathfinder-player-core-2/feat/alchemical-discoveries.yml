@@ -20,10 +20,24 @@ unsupportedCategory: benefit
 unsupportedReason: The formulas it adds to your formula book are not applied yet.
 foundryID: 0FNLI8APwj9NsBDa
 rules:
-- key: versatile-vials-pool
-  effect: core/add-resource-pool
+- key: expert-vial
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: expert}
   inputs:
-    name: versatile-vials
-    maximum: (add $.attributes.int (subtract $.skills.crafting.rank 1))
-    itemLevel: $.level
-    refresh: daily
+    list: $.alchemy.vials
+    value: {type: core/string, literal: alchemical-discoveries-expert}
+- key: master-vial
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: master}
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: alchemical-discoveries-master}
+- key: legendary-vial
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: legendary}
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: alchemical-discoveries-legendary}

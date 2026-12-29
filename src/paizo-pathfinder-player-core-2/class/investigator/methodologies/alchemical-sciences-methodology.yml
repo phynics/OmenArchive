@@ -48,10 +48,15 @@ rules:
     entryId: 16a165bd-7b93-5aac-8540-d4dcaee6f9de
     item: '@item.formula-book-blank?source=paizo-pathfinder-player-core'
     quantity: 1
+- key: methodology-intelligence-vials
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.intelligence-vials
+    value: {type: core/string, literal: alchemical-sciences}
 - key: versatile-vials-pool
   effect: core/add-resource-pool
   inputs:
     name: versatile-vials
-    maximum: $.attributes.int
+    maximum: (add (count $.alchemy.vials) (multiply $.attributes.int (count $.alchemy.intelligence-vials)))
     itemLevel: $.level
     refresh: daily

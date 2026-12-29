@@ -24,10 +24,35 @@ description: 'You know how to prepare fast-acting chemicals into versatile vials
 mechanicsScope: builder
 foundryID: PBQh0amk1FlomV0r
 rules:
+- key: vials
+  effect: core/declare-list@2
+  inputs:
+    list: $.alchemy.vials
+    valueType: core/string
+- key: intelligence-vials
+  effect: core/declare-list@2
+  inputs:
+    list: $.alchemy.intelligence-vials
+    valueType: core/string
+- key: alchemist-vial-1
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: alchemist-1}
+- key: alchemist-vial-2
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: alchemist-2}
+- key: alchemist-intelligence-vials
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.intelligence-vials
+    value: {type: core/string, literal: alchemist}
 - key: versatile-vials-pool
   effect: core/add-resource-pool
   inputs:
     name: versatile-vials
-    maximum: (add 2 $.attributes.int)
+    maximum: (add (count $.alchemy.vials) (multiply $.attributes.int (count $.alchemy.intelligence-vials)))
     itemLevel: $.level
     refresh: daily

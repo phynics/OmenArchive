@@ -16,7 +16,9 @@ prerequisites:
     - has: '@archetype.beastmaster.feats.beastmaster-dedication'
     - has: '@archetype.cavalier.feats.cavalier-dedication'
     - has: '@feat.faithful-steed'
-  - has: '@feat.familiar?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.kinds
+      contains: familiar
 - text: expert in Deception
   hasSkillProficiency: {skill: deception, rank: expert}
 - text: Vigilante Dedication
