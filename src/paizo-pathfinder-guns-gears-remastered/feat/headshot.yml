@@ -8,7 +8,9 @@ traits:
 - gunslinger
 prerequisites:
 - text: way of the sniper
-  has: '@class.gunslinger.ways.way-of-the-sniper'
+  hasChoice:
+    name: $.gunslinger.way
+    equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-sniper'}
 action:
   count: two_actions
   requirements: You're wielding a loaded firearm or crossbow.

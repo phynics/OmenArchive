@@ -11,7 +11,9 @@ traits:
 - mental
 prerequisites:
 - text: Way of the Pistolero
-  has: '@class.gunslinger.ways.way-of-the-pistolero'
+  hasChoice:
+    name: $.gunslinger.way
+    equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-pistolero'}
 action:
   count: one_action
   criticalFailure: You become [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core)
