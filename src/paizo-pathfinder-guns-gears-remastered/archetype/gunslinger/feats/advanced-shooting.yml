@@ -1,0 +1,34 @@
+---
+name: advanced shooting
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Shooting
+  has: '@archetype.gunslinger.feats.basic-shooting'
+repeatPolicy: {}
+description: You gain one gunslinger feat. For the purpose of meeting its prerequisites,
+  your gunslinger level is equal to half your level.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another gunslinger feat.
+mechanicsScope: builder
+foundryID: XkemuXgSQtxFAhZ8
+rules:
+- key: choice-feats-advanced-shooting-feat
+  choice:
+    name: $.feats.advanced-shooting.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: gunslinger}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-shooting.feat}

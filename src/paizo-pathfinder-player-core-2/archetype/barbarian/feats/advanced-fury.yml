@@ -13,8 +13,22 @@ description: You gain one barbarian feat. For the purpose of meeting its prerequ
   your barbarian level is equal to half your character level.
 specialText: You can select this feat more than once. Each time you select it, you
   gain another barbarian feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: lt9bQDI7ZXPA7wPw
+rules:
+- key: choice-feats-advanced-fury-feat
+  choice:
+    name: $.feats.advanced-fury.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: barbarian}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-fury.feat}

@@ -1,0 +1,29 @@
+---
+name: guardian mastery
+level: 19
+traits:
+- guardian
+description: You are known for your suit of armor more than the person inside. Your
+  proficiency rank for your guardian class DC increases to master. While wearing armor,
+  when you attempt a Reflex save to avoid a damaging effect, such as a [Fireball](omen://spell/fireball?source=paizo-pathfinder-player-core),
+  you can add your armor's item bonus to AC instead of your Dexterity modifier; if
+  your armor has the bulwark trait, increase this bonus by 1. If you get a success
+  when you do this, you get a critical success instead.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Its use of your armor's bonus in place of your Dexterity modifier
+  is a note on Reflex saves; the sheet's number doesn't include it.
+foundryID: CdDcUXv9J3aEo9HR
+rules:
+- key: reflex-armor-note
+  effect: core/add-note
+  inputs:
+    target: reflex
+    text: You can add your armor's item bonus to AC in place of your Dexterity modifier,
+      and 1 more if the armor has the bulwark trait. When you then roll a success,
+      you get a critical success instead.
+    when: to avoid a damaging effect while you wear armor
+- key: class-dc-master
+  effect: core/add-class-dc@2
+  inputs:
+    rank: master

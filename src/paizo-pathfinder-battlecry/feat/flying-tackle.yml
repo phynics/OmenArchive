@@ -1,0 +1,30 @@
+---
+name: flying tackle
+level: 4
+rarity: common
+type: class
+traits:
+- flourish
+- guardian
+prerequisites:
+- text: trained in Athletics
+  hasSkillProficiency: {skill: athletics, rank: trained}
+action:
+  count: two_actions
+description: You barrel forward, gathering enough momentum to take down a threatening
+  foe. Stride and then [Leap](omen://action/leap?source=paizo-pathfinder-player-core),
+  or attempt to [High Jump](omen://action/high-jump?source=paizo-pathfinder-player-core)
+  or [Long Jump](omen://action/long-jump?source=paizo-pathfinder-player-core). If
+  you end your movement adjacent to a foe, you can attempt to [Trip](omen://action/trip?source=paizo-pathfinder-player-core)
+  that foe. If you succeed at the Athletics check to Trip, you get a critical success
+  instead. You can use Flying Tackle while Burrowing, Climbing, Flying, or Swimming
+  instead of Striding if you have the corresponding movement type.
+mechanicsScope: mixed
+foundryID: zEvU1ZlqSsXNPghw
+rules:
+- key: athletics-trip-flying-tackle-success-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: When you roll a success, you get a critical success instead.
+    when: to Trip with Flying Tackle

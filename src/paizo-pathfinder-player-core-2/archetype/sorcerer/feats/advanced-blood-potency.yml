@@ -13,8 +13,22 @@ description: You gain one sorcerer feat. For the purpose of prerequisites, your 
   level is half your character level.
 specialText: You can select this feat more than once. Each time you do, you gain another
   sorcerer feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: S25iRw2X9hmGRMyO
+rules:
+- key: choice-feats-advanced-blood-potency-feat
+  choice:
+    name: $.feats.advanced-blood-potency.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: sorcerer}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-blood-potency.feat}

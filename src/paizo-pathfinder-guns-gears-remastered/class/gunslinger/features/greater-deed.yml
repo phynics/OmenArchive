@@ -1,0 +1,40 @@
+---
+name: greater deed
+level: 15
+traits:
+- gunslinger
+description: You've mastered the pinnacle technique of your chosen way. You gain the
+  greater deed ability of the way you chose at 1st level.
+mechanicsScope: builder
+foundryID: yc9RuXXxmZ9YidH6
+rules:
+- key: drifters-wake-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-drifter'
+  inputs:
+    action: '@action.drifters-wake'
+- key: grim-swagger-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-pistolero'
+  inputs:
+    action: '@action.grim-swagger'
+- key: ghost-shot-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-sniper'
+  inputs:
+    action: '@action.ghost-shot'
+- key: dispelling-bullet-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-spellshot'
+  inputs:
+    action: '@action.dispelling-bullet'
+- key: siegebreaker-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.gunslinger.ways.way-of-the-vanguard'
+  inputs:
+    action: '@action.siegebreaker'

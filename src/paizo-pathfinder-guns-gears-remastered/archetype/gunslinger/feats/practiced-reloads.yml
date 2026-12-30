@@ -1,0 +1,48 @@
+---
+name: practiced reloads
+level: 10
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Gunslinger Dedication
+  has: '@archetype.gunslinger.feats.gunslinger-dedication'
+description: You've mastered the reloading techniques and methods usually practiced
+  by only the most dedicated firearm professionals. You gain the slinger's reload
+  for the way you selected with [Gunslinger Dedication](omen://archetype/gunslinger/feats/gunslinger-dedication).
+mechanicsScope: builder
+foundryID: 6dJokwhIMvjAHL52
+rules:
+- key: reloading-strike-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-drifter'}
+  inputs:
+    action: '@action.reloading-strike'
+- key: raconteurs-reload-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-pistolero'}
+  inputs:
+    action: '@action.raconteurs-reload'
+- key: covered-reload-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-sniper'}
+  inputs:
+    action: '@action.covered-reload'
+- key: clear-a-path-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gunslinger-dedication.way
+      equals: {type: core/feature-id, value: '@class.gunslinger.ways.way-of-the-vanguard'}
+  inputs:
+    action: '@action.clear-a-path'

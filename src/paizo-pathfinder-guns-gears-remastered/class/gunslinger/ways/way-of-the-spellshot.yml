@@ -1,0 +1,46 @@
+---
+name: way of the spellshot
+level: 1
+rarity: uncommon
+traits:
+- gunslinger
+description: 'You''ve learned the intricacies of magic and technology, blending the
+  two together with deadly results. You combine a knowledge of arcane theories with
+  a strong connection to your chosen weapon that allows you to manifest unique effects,
+  combining deadly skill with a firearm alongside an array of moderate spellcasting.
+  You can imbue energy into your weapon and conjure bullets from thin air. As you
+  progress, you eventually learn to phase bullets through walls or even to teleport
+  yourself along the path of your bullets. You must select [Spellshot Dedication](omen://archetype/spellshot/feats/spellshot-dedication)
+  as your 2nd-level class feat.
+
+  **Prerequisites** You must be a gunslinger.
+
+  **Spellshot Adjustments** Instead of choosing a way from the options listed in the
+  gunslinger class, you have the way of the spellshot. It has the following way skill,
+  slinger''s reload, and deeds. You gain these abilities at the same levels as normal
+  for the class. You use Intelligence for your class DC.
+
+  **Way Skill** Arcana
+
+  **Slinger''s Reload** [Thoughtful Reload](omen://action/thoughtful-reload)
+
+  **Deeds** Initial [Energy Shot](omen://action/energy-shot); Advanced [Recall Ammunition](omen://action/recall-ammunition);
+  Greater [Dispelling Bullet](omen://action/dispelling-bullet)'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Your class DC still uses Dexterity.
+foundryID: OmgtSDV1FubDUqWR
+rules:
+- key: arcana-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: arcana
+    rank: trained
+- key: thoughtful-reload-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.thoughtful-reload'
+- key: energy-shot-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.energy-shot'

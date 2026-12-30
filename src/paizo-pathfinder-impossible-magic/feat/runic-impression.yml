@@ -1,0 +1,22 @@
+---
+name: runic impression
+level: 8
+rarity: common
+type: class
+traits:
+- magus
+prerequisites:
+- text: focus pool
+  unsupported: Unsupported prerequisite for source ZlL18xGsa76isqkX "focus pool".
+  diagnostic: true
+description: You can temporarily replicate the effects of a property rune for your
+  weapon or unarmed attacks. You learn the [Runic Impression](omen://spell/runic-impression)
+  conflux spell.
+mechanicsScope: builder
+foundryID: ZlL18xGsa76isqkX
+rules:
+- key: runic-impression-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.runic-impression'

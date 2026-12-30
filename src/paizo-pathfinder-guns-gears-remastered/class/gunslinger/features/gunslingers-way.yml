@@ -1,0 +1,35 @@
+---
+name: gunslinger's way
+level: 1
+traits:
+- gunslinger
+description: 'All gunslingers have a particular way they follow, a combination of
+  philosophy and combat style that defines both how they fight and the weapons they
+  excel with. At 1st level, your way grants you an initial deed, a unique reload action
+  called a slinger''s reload, and proficiency with a particular skill. You also gain
+  advanced and greater deeds at later levels, as well as access to way-specific feats.
+
+  **[Way of the Drifter](omen://class/gunslinger/ways/way-of-the-drifter)** You wander
+  across the battlefield, equally at home in and out of the fray.
+
+  **[Way of the Pistolero](omen://class/gunslinger/ways/way-of-the-pistolero)** You
+  carefully maintain your distance at a duelist''s 10 paces with pistol in hand.
+
+  **[Way of the Sniper](omen://class/gunslinger/ways/way-of-the-sniper)** You practice
+  a methodical style of shooting, striking from far cover.
+
+  **[Way of the Vanguard](omen://class/gunslinger/ways/way-of-the-vanguard)** You
+  rely on a brutal combat style that uses heavy weapons and explosive attacks.'
+mechanicsScope: builder
+foundryID: LDqVxLKrwEqSegiu
+rules:
+- key: choice-gunslinger-way
+  choice:
+    name: $.gunslinger.way
+    label: Way
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.gunslinger.ways'}}
+- key: chosen-way-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.gunslinger.way}

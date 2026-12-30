@@ -1,0 +1,24 @@
+---
+name: hit the dirt!
+level: 1
+rarity: common
+type: class
+traits:
+- gunslinger
+action:
+  count: reaction
+  trigger: A creature you can see attempts a ranged Strike against you.
+description: You fling yourself out of harm's way. You [Leap](omen://action/leap?source=paizo-pathfinder-player-core).
+  Your movement gives you a +2 circumstance bonus to AC against the triggering attack.
+  Regardless of whether or not the triggering attack hits, you land [Prone](omen://condition/prone?source=paizo-pathfinder-player-core)
+  after completing your Leap.
+mechanicsScope: mixed
+foundryID: 6LFBPpPPJjDq07fg
+rules:
+- key: leap-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against the ranged Strike that triggers Hit the Dirt!

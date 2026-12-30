@@ -1,0 +1,31 @@
+---
+name: unbreakable legend
+level: 15
+traits:
+- guardian
+description: You have become an almost-impenetrable bulwark. Your proficiency ranks
+  for medium and heavy armor increase to legendary. Your proficiency ranks for light
+  armor and unarmored defense increase to master.
+mechanicsScope: builder
+foundryID: QqgWFjBWbiK2fS1A
+rules:
+- key: heavy-armor-legendary
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: heavy}
+    rank: legendary
+- key: light-armor-master
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: light}
+    rank: master
+- key: medium-armor-legendary
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: legendary
+- key: unarmored-defense-master
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: unarmored}
+    rank: master

@@ -1,0 +1,79 @@
+---
+name: unfurling brocade
+level: 1
+rarity: uncommon
+traits:
+- magus
+description: "You disdain others' reliance on crude contrivances of iron, instead
+  favoring the elegance of fabric, with thread and brocade your panoply. Your mastery
+  of qinggong allows qi-infused fabric to tear flesh, bind blades, and pierce steel.\nYou
+  can create a special weapon, qi-infused fabric, by Interacting to grip a length
+  of cloth of 1 Bulk or less and filling it with your qi. If you Interact to draw
+  the object, you can do this as part of that action. For most unfurling brocade magi,
+  this item is a scarf, sash, ribbon, or a similarly voluminous article of worn clothing,
+  such as long sleeves. You can use the fabric as a [Bladed Scarf](omen://item/bladed-scarf?source=paizo-pathfinder-treasure-vault-remastered).
+  Unlike a normal bladed scarf, you have the option to wield the fabric in one hand
+  instead of two. Its damage die is d4 if held in one hand. If you're wearing [Handwraps
+  of Mighty Blows](omen://item/handwraps-of-mighty-blows?source=paizo-pathfinder-gm-core),
+  you can apply any of its runes to the fabric, provided those runes could be added
+  to a bladed scarf. This begins when you wield the fabric and ends when you cease
+  doing so.\nWhile in [Arcane Cascade](omen://action/arcane-cascade?source=paizo-pathfinder-impossible-magic)
+  stance, the magical energy flowing through your fabric partially animates it to
+  accomplish an even greater range of tricks.\n\t•\tIf you critically succeed at an
+  Athletics check to [Disarm](omen://action/disarm?source=paizo-pathfinder-player-core),
+  you can spend a single action immediately afterward to flick your fabric, causing
+  the disarmed object to fall to the ground in your space rather than in your opponent's.\n\t•\tYour
+  fabric gains the grapple trait. If you succeed at an Athletics check to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
+  using your fabric, you can spend a single action immediately afterward to pull the
+  creature 5 feet toward you.\n\t•\tWhen you attempt to [Trip](omen://action/trip?source=paizo-pathfinder-player-core)
+  a foe using your fabric, the target can be two sizes larger than you instead of
+  one.\n**Conflux Spell** [Home Among Mulberry Leaves](omen://spell/home-among-mulberry-leaves)\n**Studious
+  Spells** 7th: [Web](omen://spell/web?source=paizo-pathfinder-player-core-2); 11th:
+  [Whirling Scarves](omen://spell/whirling-scarves?source=paizo-pathfinder-lost-omens-divine-mysteries);
+  13th: [Planar Tether](omen://spell/planar-tether?source=paizo-pathfinder-player-core)"
+mechanicsScope: mixed
+foundryID: y0WQzzshwGIymZsr
+rules:
+- key: home-among-mulberry-leaves-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.home-among-mulberry-leaves'
+- key: fabric-in-one-hand
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        weapon: {type: core/weapon-reference, value: '@item.bladed-scarf?source=paizo-pathfinder-treasure-vault-remastered'}
+        when: {type: core/string, value: while you wield qi-infused fabric in one
+            hand}
+- key: fabric-in-cascade
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [grapple]}
+        weapon: {type: core/weapon-reference, value: '@item.bladed-scarf?source=paizo-pathfinder-treasure-vault-remastered'}
+        when: {type: core/string, value: while you wield qi-infused fabric in Arcane
+            Cascade}
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.web?source=paizo-pathfinder-player-core-2']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.whirling-scarves?source=paizo-pathfinder-lost-omens-divine-mysteries']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.planar-tether?source=paizo-pathfinder-player-core']

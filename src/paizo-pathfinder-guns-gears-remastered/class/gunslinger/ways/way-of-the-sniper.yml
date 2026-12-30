@@ -1,0 +1,35 @@
+---
+name: way of the sniper
+level: 1
+traits:
+- gunslinger
+description: 'You practice a style of shooting that relies on unerring accuracy and
+  perfect placement of your first shot. You keep hidden or at a distance, staying
+  out of the fray and bringing unseen death to your foes.
+
+  **Slinger''s Reload** [Covered Reload](omen://action/covered-reload)
+
+  **Deeds** Initial [One Shot, One Kill](omen://action/one-shot-one-kill); Advanced
+  [Vital Shot](omen://action/vital-shot); Greater [Ghost Shot](omen://action/ghost-shot)
+
+  **Way Skill** Stealth'
+mechanicsScope: builder
+foundryID: QWXvksGJhOjXbBqi
+rules:
+- key: stealth-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: covered-reload-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.covered-reload'
+- key: one-shot-kill-action
+  effect: core/add-action@2
+  prerequisites:
+  - hasClassWithName: gunslinger
+  inputs:
+    action: '@action.one-shot-one-kill'

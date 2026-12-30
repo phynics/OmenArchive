@@ -1,0 +1,40 @@
+---
+name: shield your eyes
+level: 2
+rarity: common
+type: class
+traits:
+- guardian
+description: You reflexively place your shield between your eyes and visual dangers.
+  While your shield is raised, you gain a +2 circumstance bonus to all defenses against
+  effects with the light or visual trait. If you critically fail your save against
+  such an effect while your shield is raised, you fail instead. Likewise, if such
+  an effect critically succeeds against your DC, it's a success instead.
+mechanicsScope: mixed
+foundryID: 3SiZ4hrNi8aWjP8J
+rules:
+- key: defenses-against-light-and-visual
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, fortitude, reflex, will]
+    amount: 2
+    type: circumstance
+    when: against a light or visual effect while your shield is raised
+- key: fortitude-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: When you roll a critical failure, you get a failure instead.
+    when: against a light or visual effect while your shield is raised
+- key: reflex-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: reflex
+    text: When you roll a critical failure, you get a failure instead.
+    when: against a light or visual effect while your shield is raised
+- key: will-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: When you roll a critical failure, you get a failure instead.
+    when: against a light or visual effect while your shield is raised

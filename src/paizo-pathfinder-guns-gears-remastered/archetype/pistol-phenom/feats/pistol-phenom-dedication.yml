@@ -1,0 +1,33 @@
+---
+name: pistol phenom dedication
+level: 2
+rarity: uncommon
+type: archetype
+traits:
+- archetype
+- dedication
+prerequisites:
+- text: trained in at least one type of one-handed firearm
+  unsupported: Unsupported prerequisite for source PFMsj4LtdAIuGn4R "trained in at
+    least one type of one-handed firearm".
+  diagnostic: true
+- text: trained in Deception
+  hasSkillProficiency: {skill: deception, rank: trained}
+- text: trained in Performance
+  hasSkillProficiency: {skill: performance, rank: trained}
+description: You catch an opponent [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  by spinning your weapon. You gain the Pistol Twirl gunslinger feat, enabling you
+  to [Feint](omen://action/feint?source=paizo-pathfinder-player-core) against creatures
+  within your weapon's first range increment. This otherwise serves as [Pistol Twirl](omen://feat/pistol-twirl)
+  for the purpose of meeting prerequisites, although as normal, it doesn't count as
+  another pistol phenom feat for the purpose of meeting Pistol Phenom Dedication's
+  special entry and taking another archetype. Whenever you Feint with a one-handed
+  firearm, you can choose to attempt a [Performance](omen://action/feint?source=paizo-pathfinder-player-core)
+  check instead of a Deception check.
+mechanicsScope: mixed
+foundryID: PFMsj4LtdAIuGn4R
+rules:
+- key: pistol-twirl-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.pistol-twirl'

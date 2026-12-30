@@ -1,0 +1,65 @@
+---
+name: laughing shadow
+level: 1
+traits:
+- magus
+description: 'Magic is freeing, a means to your ends, and you can use it to go where
+  you want, do as you please, and avoid the consequences. You are a laughing shadow
+  of spell and blade, always one step ahead of your foes, always with a trick up your
+  sleeve.
+
+  While in Arcane Cascade stance, you gain a +5-foot status bonus to your Speeds,
+  or a +10-foot bonus if you''re unarmored. If you Strike an [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  creature while you''re in the stance and have a free hand, that Strike''s extra
+  damage from Arcane Cascade is increased to 3. The increased extra damage is 5 if
+  you have weapon specialization, or 7 if you have greater weapon specialization.
+  You must have your other hand completely free; the extra damage doesn''t apply if
+  you have a free-hand weapon or other item in that hand, even if you would normally
+  be able to use the hand for other things.
+
+  **Conflux Spell** [Dimensional Assault](omen://spell/dimensional-assault)
+
+  **Studious Spells** 7th: [Blur](omen://spell/blur?source=paizo-pathfinder-player-core);
+  11th: [Ghostly Weapon](omen://spell/ghostly-weapon?source=paizo-pathfinder-player-core);
+  13th: [Translocate](omen://spell/translocate?source=paizo-pathfinder-player-core)'
+mechanicsScope: mixed
+foundryID: 3gVDqDPSz4fB5T9G
+rules:
+- key: dimensional-assault-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.dimensional-assault'
+- key: cascade-speed
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: (add 5 (multiply 5 (eq $.armor.worn.category unarmored)))
+    type: status
+    when: while in Arcane Cascade
+- key: off-guard-damage-note
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: The Strike's extra damage from Arcane Cascade is 3 instead of 1, or 5 with
+      weapon specialization, or 7 with greater weapon specialization.
+    when: against an off-guard creature with your other hand free, while in Arcane
+      Cascade
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.blur?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.ghostly-weapon?source=paizo-pathfinder-player-core']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.translocate?source=paizo-pathfinder-player-core']

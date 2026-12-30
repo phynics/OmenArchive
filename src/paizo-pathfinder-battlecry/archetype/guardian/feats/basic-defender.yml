@@ -1,0 +1,30 @@
+---
+name: basic defender
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guardian Dedication
+  has: '@archetype.guardian.feats.guardian-dedication'
+description: You gain a 1st- or 2nd-level guardian feat.
+mechanicsScope: builder
+foundryID: FQEV0unwDlvPkyGo
+rules:
+- key: choice-feats-basic-defender-feat
+  choice:
+    name: $.feats.basic-defender.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: guardian}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-defender.feat}

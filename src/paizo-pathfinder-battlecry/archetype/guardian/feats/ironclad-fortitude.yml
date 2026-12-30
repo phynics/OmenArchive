@@ -1,0 +1,21 @@
+---
+name: ironclad fortitude
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guardian Dedication
+  has: '@archetype.guardian.feats.guardian-dedication'
+- text: expert in Fortitude saves
+  hasSavingThrowProficiency: {savingThrow: fortitude, rank: expert}
+description: Your proficiency rank in Fortitude saves increases to master.
+mechanicsScope: builder
+foundryID: vtYJJCQKOffjd6L7
+rules:
+- key: fortitude-master
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: master

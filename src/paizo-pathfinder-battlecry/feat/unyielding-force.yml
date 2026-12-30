@@ -1,0 +1,19 @@
+---
+name: unyielding force
+level: 20
+rarity: common
+type: class
+traits:
+- guardian
+description: Thanks to your armor, almost nothing can stop you. While you are wearing
+  medium or heavy armor, the resistance you receive from guardian's armor increases
+  to 6 + half your level.
+mechanicsScope: builder
+foundryID: kMB1fIU6SVbHUgXn
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (add 6 (floor (divide $.level 2)))
+    requires: (or (eq $.armor.worn.category medium) (eq $.armor.worn.category heavy))

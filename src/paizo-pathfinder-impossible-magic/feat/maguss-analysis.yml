@@ -1,0 +1,28 @@
+---
+name: magus's analysis
+level: 1
+rarity: common
+type: class
+traits:
+- magus
+prerequisites:
+- text: Spellstrike
+  has: '@action.spellstrike'
+action:
+  count: one_action
+description: You make an assessment informed by your knowledge of how a creature fights.
+  Attempt a check to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  about a creature, then recharge your Spellstrike. You gain a +1 circumstance bonus
+  to your check if you previously hit the creature with a Strike this turn. The subject
+  of your check is temporarily immune to Magus's Analysis for 1 day.
+mechanicsScope: mixed
+foundryID: 0yPbPVEESwB6Bdfw
+rules:
+- key: analysis-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 1
+    type: circumstance
+    when: to Recall Knowledge with Magus's Analysis about a creature you hit with
+      a Strike this turn

@@ -1,0 +1,24 @@
+---
+name: shield warfare
+level: 1
+rarity: common
+type: class
+traits:
+- guardian
+description: You know how to use shields offensively far better than most. Increase
+  the weapon damage die of any shield bash, shield boss, or shield spikes you wield
+  by one step.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The sheet has no Strike for a shield bash, so its larger die is
+  not shown.
+foundryID: ixB3oIqCxKwW0VzG
+rules:
+- key: shield-attacks-die-step
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dieStep: {type: core/int, value: 1}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: shield}}

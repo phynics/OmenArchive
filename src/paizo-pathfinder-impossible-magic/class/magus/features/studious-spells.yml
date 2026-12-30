@@ -1,0 +1,38 @@
+---
+name: studious spells
+level: 7
+traits:
+- magus
+description: 'You''ve deeply studied certain beneficial spells to speedily enter Arcane
+  Cascade when you cast them. When you cast a studious spell, you can use [Arcane
+  Cascade](omen://action/arcane-cascade) as a free action as your next action this
+  turn. Add any studious spell you gain to your spellbook if you don''t know it already.
+  Your studious spells are [Gecko Grip](omen://spell/gecko-grip?source=paizo-pathfinder-player-core)
+  and an additional spell depending on your hybrid study, listed in the hybrid study''s
+  entry.
+
+  At 11th level, add [Haste](omen://spell/haste?source=paizo-pathfinder-player-core)
+  and an additional spell depending on your hybrid study to your studious spells.
+  At 13th level, add [Fly](omen://spell/fly?source=paizo-pathfinder-player-core) and
+  an additional spell depending on your hybrid study to your studious spells.'
+mechanicsScope: mixed
+foundryID: 6HCI2iHyBZAr7a4P
+rules:
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.gecko-grip?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.haste?source=paizo-pathfinder-player-core']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.fly?source=paizo-pathfinder-player-core']

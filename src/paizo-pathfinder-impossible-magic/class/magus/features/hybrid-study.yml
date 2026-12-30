@@ -1,0 +1,30 @@
+---
+name: hybrid study
+level: 1
+traits:
+- magus
+description: "Your extensive physical training and carefully chosen magic combine
+  to form a unique and dangerous fighting style that's more than the sum of its parts.
+  You choose one field of hybrid study to represent your particular combination of
+  skills. Your hybrid study gives you a special ability, usually tied to [Spellstrike](omen://action/spellstrike)
+  or [Arcane Cascade](omen://action/arcane-cascade), and it determines your initial
+  conflux spell. Your hybrid study will also grant you the listed [Studious Spells](omen://class/magus/features/studious-spells),
+  starting when you gain that class feature at 7th level.\n\t•\t[Aloof Firmament](omen://class/magus/hybrid-studies/aloof-firmament?source=paizo-pathfinder-lost-omens-tian-xia-character-guide)\n\t•\t[Inexorable
+  Iron](omen://class/magus/hybrid-studies/inexorable-iron)\n\t•\t[Laughing Shadow](omen://class/magus/hybrid-studies/laughing-shadow)\n\t•\t[Sparkling
+  Targe](omen://class/magus/hybrid-studies/sparkling-targe)\n\t•\t[Starlit Span](omen://class/magus/hybrid-studies/starlit-span)\n\t•\t[Twisting
+  Tree](omen://class/magus/hybrid-studies/twisting-tree)\n\t•\t[Unfurling Brocade](omen://class/magus/hybrid-studies/unfurling-brocade?source=paizo-pathfinder-lost-omens-tian-xia-character-guide)\n\t•\t[Resurgent
+  Maelstrom](omen://class/magus/hybrid-studies/resurgent-maelstrom?source=paizo-pathfinder-lost-omens-rival-academies)\n\t•\t[Twofold
+  Tine](omen://class/magus/hybrid-studies/twofold-tine)\n\t•\t[Volatile Spark](omen://class/magus/hybrid-studies/volatile-spark)"
+mechanicsScope: builder
+foundryID: FTeIs1Z1Qeli4BIF
+rules:
+- key: choice-magus-hybrid-study
+  choice:
+    name: $.magus.hybrid-study
+    label: Hybrid Study
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.magus.hybrid-studies'}}
+- key: chosen-hybrid-study-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.magus.hybrid-study}

@@ -13,8 +13,22 @@ description: You gain one witch feat. For the purpose of meeting its prerequisit
   your witch level is equal to half your character level.
 specialText: You can select this feat more than once. Each time you select it, you
   gain another witch feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: pIG5hWjZtzZJ3VOZ
+rules:
+- key: choice-feats-advanced-witchcraft-feat
+  choice:
+    name: $.feats.advanced-witchcraft.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: witch}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-witchcraft.feat}

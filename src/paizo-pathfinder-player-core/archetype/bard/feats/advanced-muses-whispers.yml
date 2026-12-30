@@ -13,8 +13,22 @@ description: You gain one bard feat. For the purpose of meeting its prerequisite
   your bard level is equal to half your character level.
 specialText: You can select this feat more than once. Each time you select it, you
   gain another bard feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: eTqWgfojpvuigdvx
+rules:
+- key: choice-feats-advanced-muses-whispers-feat
+  choice:
+    name: $.feats.advanced-muses-whispers.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: bard}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-muses-whispers.feat}

@@ -1,0 +1,31 @@
+---
+name: unshakable grit
+level: 12
+rarity: common
+type: class
+traits:
+- gunslinger
+prerequisites:
+- text: Grit and Tenacity
+  has: '@feat.grit-and-tenacity'
+description: You've become hardened by conflict after everything you've faced, and
+  you possess a certain intractable stubbornness. If the reroll granted to you by
+  your [Grit and Tenacity](omen://feat/grit-and-tenacity) reaction is a success, you
+  get a critical success instead; if it's a critical failure, you get a failure instead.
+mechanicsScope: mixed
+foundryID: eGZzifQWCf5gSq2y
+rules:
+- key: fortitude-using-grit-and-tenacity-success-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: When you roll a success, the result is one degree better. When you roll
+      a critical failure, the result is one degree better.
+    when: using Grit and Tenacity
+- key: will-using-grit-and-tenacity-success-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: When you roll a success, the result is one degree better. When you roll
+      a critical failure, the result is one degree better.
+    when: using Grit and Tenacity

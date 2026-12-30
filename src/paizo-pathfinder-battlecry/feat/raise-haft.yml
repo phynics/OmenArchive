@@ -1,0 +1,29 @@
+---
+name: raise haft
+level: 2
+rarity: common
+type: class
+traits:
+- guardian
+description: You know how to use the haft of larger weapons to block your enemies'
+  attacks. Two-handed weapons you wield gain the parry trait. If the weapon already
+  has the parry trait, you increase the circumstance bonus to AC it provides to +2.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The sheet doesn't add the parry trait to your two-handed weapons.
+foundryID: MpydlJhlBYYXq50r
+rules:
+- key: parry-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: while parrying with a two-handed weapon
+- key: parry-trait-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: while parrying with a two-handed weapon that already has the parry trait

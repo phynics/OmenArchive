@@ -1,0 +1,23 @@
+---
+name: armored resistance
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Guardian's Intercept
+  has: '@archetype.guardian.feats.guardians-intercept'
+description: While you are wearing medium or heavy armor, you gain resistance to physical
+  damage equal to half your character level when you use the [Intercept Attack](omen://action/intercept-attack)
+  reaction to take damage instead of your ally.
+mechanicsScope: builder
+foundryID: xACFBsq6c48R0BNF
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (floor (divide $.level 2))
+    when: when you take an ally's damage with Intercept Attack
+    requires: (or (eq $.armor.worn.category medium) (eq $.armor.worn.category heavy))

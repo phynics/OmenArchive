@@ -13,8 +13,22 @@ description: You gain one monk feat. For the purpose of meeting its prerequisite
   your monk level is equal to half your character level.
 specialText: You can select this feat more than once. Each time you select it, you
   gain another monk feat.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The class feat it grants, of up to half your level, is not offered
-  yet.
+mechanicsScope: builder
 foundryID: TYP0Ee4o3p9LDodd
+rules:
+- key: choice-feats-advanced-kata-feat
+  choice:
+    name: $.feats.advanced-kata.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: monk}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-kata.feat}

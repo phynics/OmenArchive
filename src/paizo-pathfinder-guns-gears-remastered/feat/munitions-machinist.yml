@@ -1,0 +1,50 @@
+---
+name: munitions machinist
+level: 6
+rarity: common
+type: class
+traits:
+- gunslinger
+prerequisites:
+- text: Munitions Crafter
+  has: '@feat.munitions-crafter'
+- text: expert in Crafting
+  hasSkillProficiency: {skill: crafting, rank: expert}
+description: You gain the quick alchemy benefits, creating up to 4 versatile vials
+  during your daily preparations. You can use [Quick Alchemy](omen://action/quick-alchemy?source=paizo-pathfinder-player-core-2)
+  only to create bombs or alchemical ammunition. Using Quick Alchemy to create alchemical
+  ammunition also counts as 1 action toward activating that ammunition.
+mechanicsScope: mixed
+foundryID: lh3STEvbGnP7jVMr
+rules:
+- key: vial-1
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: munitions-machinist-1}
+- key: vial-2
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: munitions-machinist-2}
+- key: vial-3
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: munitions-machinist-3}
+- key: vial-4
+  effect: core/add-to-list
+  inputs:
+    list: $.alchemy.vials
+    value: {type: core/string, literal: munitions-machinist-4}
+- key: versatile-vials-pool
+  effect: core/add-resource-pool
+  inputs:
+    name: versatile-vials
+    maximum: (add (count $.alchemy.vials) (multiply $.attributes.int (count $.alchemy.intelligence-vials)))
+    itemLevel: $.level
+    refresh: daily
+- key: quick-alchemy-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.quick-alchemy?source=paizo-pathfinder-player-core-2'
