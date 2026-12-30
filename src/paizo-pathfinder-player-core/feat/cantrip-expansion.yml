@@ -16,8 +16,8 @@ description: '**Bard, Oracle, Sorcerer** Study broadens your range of simple spe
 
   **Cleric** You study a wider range of simple spells.
 
-  **Wizard** Dedicated study allows you to prepare a wider range of simple spells
-  for every situation.
+  **Magus, Wizard** Dedicated study allows you to prepare a wider range of simple
+  spells for every situation.
 
   **Witch** Your patron recognizes your need for flexibility and versatility, and
   grants you the power to prepare a wider range of simple spells.
@@ -27,8 +27,8 @@ description: '**Bard, Oracle, Sorcerer** Study broadens your range of simple spe
   **Spontaneous** Add two additional cantrips from your spell list to your repertoire.'
 mechanicsScope: mixed
 unsupportedCategory: scope
-unsupportedReason: The additional prepared cantrips for magus and the additional repertoire
-  cantrips for psychic are left out because those classes are not in the archive.
+unsupportedReason: The additional repertoire cantrips for psychic are left out because
+  that class is not in the archive.
 foundryID: A7ofsoPva0UtjqrX
 rules:
 - key: cleric-cantrip-slots
@@ -53,6 +53,14 @@ rules:
   - has: '@class.wizard.features.wizard-spellcasting'
   inputs:
     source: wizard-spellcasting
+    spellRank: 0
+    count: 2
+- key: magus-cantrip-slots
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasClassWithName: magus
+  inputs:
+    source: magus-spellcasting
     spellRank: 0
     count: 2
 - key: bard-repertoire-cantrips

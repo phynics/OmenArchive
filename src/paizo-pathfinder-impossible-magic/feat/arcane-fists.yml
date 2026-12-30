@@ -1,0 +1,41 @@
+---
+name: arcane fists
+level: 1
+rarity: common
+type: class
+traits:
+- magus
+description: Your physical training encompasses unarmed combat forms. The damage die
+  for your fist changes to 1d6 instead of 1d4. You don't take the normal –2 circumstance
+  penalty when making a lethal attack with your fist or any other unarmed attacks.
+  Your unarmed attacks gain the arcane trait, making them magical. At 5th level, you
+  also gain the critical specialization effects of unarmed attacks in the brawling
+  group and weapons in the brawling group, using your spell DC instead of class DC.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: 'Its critical specialization effects from 5th level are not applied:
+  the text says which attacks gain them, and you apply them on a critical hit.'
+foundryID: L5nSP8CkHWSLp2vV
+rules:
+- key: fist-die
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        attack: {type: core/string, value: fist}
+        damageDice: {type: core/string, value: 1d6}
+- key: arcane-unarmed-attacks
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [arcane]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}
+- key: lethal-unarmed-attack
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You take no penalty for making a lethal attack with an unarmed attack.

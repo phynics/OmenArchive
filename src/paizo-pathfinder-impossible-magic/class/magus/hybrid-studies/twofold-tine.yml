@@ -1,0 +1,46 @@
+---
+name: twofold tine
+level: 1
+traits:
+- magus
+description: 'Magic dances between the two weapons you wield. Fighting groups of enemies
+  takes full advantage of your capabilities as you move from one foe to another.
+
+  While in [Arcane Cascade](omen://action/arcane-cascade) stance, if you make a Strike
+  with a melee weapon you''re holding, you can intensify the stance''s power for another
+  melee weapon of your choice you''re holding in a different hand. Until the end of
+  your turn, any extra damage the chosen weapon gains from Arcane Cascade is increased
+  to 2. The extra damage increases to 4 if you have weapon specialization or 6 if
+  you have greater weapon specialization.
+
+  **Conflux Spell** [Force Fling](omen://spell/force-fling)
+
+  **Studious Spells** 7th: [Blur](omen://spell/blur?source=paizo-pathfinder-player-core);
+  11th: [Gravity Well](omen://spell/gravity-well?source=paizo-pathfinder-player-core-2);
+  13th: [Unfettered Movement](omen://spell/unfettered-movement?source=paizo-pathfinder-player-core)'
+mechanicsScope: mixed
+foundryID: h6WJ9Se8ahvOG3XB
+rules:
+- key: force-fling-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.force-fling'
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.blur?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.gravity-well?source=paizo-pathfinder-player-core-2']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.unfettered-movement?source=paizo-pathfinder-player-core']

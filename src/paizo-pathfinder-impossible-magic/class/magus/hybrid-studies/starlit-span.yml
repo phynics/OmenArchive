@@ -1,0 +1,48 @@
+---
+name: starlit span
+level: 1
+traits:
+- magus
+description: 'With magic, the sky''s the limit, and you can''t be bound by the confines
+  of physical proximity. Your power reaches as far as your senses can perceive, transcending
+  the space between you and your target even with spells that normally require direct
+  physical contact.
+
+  When you use Spellstrike, you can make a ranged weapon or ranged unarmed Strike,
+  as long as the target is within the first range increment of your ranged weapon
+  or ranged unarmed attack. This overrides the actual range of the spell.
+
+  While you''re in [Arcane Cascade](omen://action/arcane-cascade) stance, your ranged
+  attacks ignore any lesser cover your allies would grant to your target.
+
+  **Conflux Spell** [Shooting Star](omen://spell/shooting-star)
+
+  **Studious Spells** 7th: [Telekinetic Maneuver](omen://spell/telekinetic-maneuver?source=paizo-pathfinder-player-core);
+  11th: [Wall of Wind](omen://spell/wall-of-wind?source=paizo-pathfinder-player-core);
+  13th: [Unfettered Movement](omen://spell/unfettered-movement?source=paizo-pathfinder-player-core)'
+mechanicsScope: mixed
+foundryID: Pew7duAozEeAemif
+rules:
+- key: shooting-star-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.shooting-star'
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.telekinetic-maneuver?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.wall-of-wind?source=paizo-pathfinder-player-core']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.unfettered-movement?source=paizo-pathfinder-player-core']

@@ -1,0 +1,68 @@
+---
+name: aloof firmament
+level: 1
+rarity: uncommon
+traits:
+- magus
+description: 'You''re a philosopher of the sword who codifies your study of qinggong
+  along principles arcane and martial. Your blade teaches morality and immortality,
+  and you illustrate its lessons with an academician''s rigor. Through your training,
+  you''ve learned to move about with grace and create opportunity to strike foes.
+
+  You gain the [Cat Fall](omen://feat/cat-fall?source=paizo-pathfinder-player-core)
+  general feat, though you benefit from it only as long as you aren''t using a shield
+  and are wearing light or no armor.
+
+  While in [Arcane Cascade](omen://action/arcane-cascade?source=paizo-pathfinder-impossible-magic)
+  stance, your steps become even lighter, giving you the benefits of the [Quick Jump](omen://feat/quick-jump?source=paizo-pathfinder-player-core)
+  general feat. When you Fly, [Leap](omen://action/leap?source=paizo-pathfinder-player-core),
+  [High Jump](omen://action/high-jump?source=paizo-pathfinder-player-core), or [Long
+  Jump](omen://action/long-jump?source=paizo-pathfinder-player-core) while in that
+  stance, your movement doesn''t trigger reactions. If you take one of these actions,
+  the next Strike you make before the end of your turn with a one-handed weapon in
+  the sword group has greater damage from Arcane Cascade. Increase the extra damage
+  to 4; increase it to 6 if you have weapon specialization, or to 8 if you have greater
+  weapon specialization. You must have your other hand completely free; the extra
+  damage doesn''t apply if you have a free-hand weapon or other item in that hand,
+  even if you would normally be able to use the hand for other things.
+
+  **Conflux Spell** [Sky Laughs at Waves](omen://spell/sky-laughs-at-waves)
+
+  **Studious Spells** 7th: [Water Walk](omen://spell/water-walk?source=paizo-pathfinder-player-core);
+  11th: [Wall of Wind](omen://spell/wall-of-wind?source=paizo-pathfinder-player-core);
+  13th: Variable Gravity'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Variable Gravity, the studious spell of 13th level, is in no book
+  of the archive.
+foundryID: 9CC5Ek0Mq768Lhgx
+rules:
+- key: cat-fall-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.cat-fall?source=paizo-pathfinder-player-core'
+- key: sky-laughs-at-waves-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.sky-laughs-at-waves'
+- key: jump-damage-note
+  effect: core/add-note
+  inputs:
+    target: melee-strike-damage
+    text: After you Fly, Leap, High Jump or Long Jump, the extra damage of your next
+      Strike from Arcane Cascade is 4 instead of 1, or 6 with weapon specialization,
+      or 8 with greater weapon specialization.
+    when: with a one-handed sword and your other hand free, while in Arcane Cascade
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.water-walk?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.wall-of-wind?source=paizo-pathfinder-player-core']

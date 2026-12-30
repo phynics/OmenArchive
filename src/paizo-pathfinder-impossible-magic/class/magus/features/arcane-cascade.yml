@@ -1,0 +1,46 @@
+---
+name: arcane cascade
+level: 1
+traits:
+- magus
+description: 'You can enter a special stance to blend magic into your attacks and
+  defend against spells.
+
+  [Arcane Cascade](omen://action/arcane-cascade) [one-action]
+
+  Concentrate
+
+  Magus
+
+  Stance
+
+  You cycle arcane power through your body and weapon using specialized forms, breathing,
+  or footwork. While you''re in the stance, your melee Strikes gain the arcane trait
+  \(making them magical\) and deal 1 extra force damage, and you gain resistance 1
+  to damage from spells. If you have the Weapon Specialization class feature, the
+  damage and resistance increase to 2, and if you have Greater Weapon Specialization,
+  they increase to 3.
+
+  If you Cast a Spell and then enter Arcane Cascade on the same turn, you can change
+  the damage from the stance to any one damage type that spell could deal instead
+  of force.'
+mechanicsScope: mixed
+foundryID: 09iL38CZZEa0q0Mt
+rules:
+- key: arcane-cascade-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.arcane-cascade'
+- key: cascade-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: melee-strike-damage
+    amount: (add 1 (gte $.level 7) (gte $.level 15))
+    type: untyped
+    when: while in Arcane Cascade
+- key: cascade-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (add 1 (gte $.level 7) (gte $.level 15))
+    when: against damage from spells while in Arcane Cascade

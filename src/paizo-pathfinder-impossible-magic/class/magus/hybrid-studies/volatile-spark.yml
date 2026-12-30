@@ -1,0 +1,61 @@
+---
+name: volatile spark
+level: 1
+rarity: uncommon
+traits:
+- magus
+description: 'Your crashing spells meet their match with booming gunshots in a magical
+  fusillade. By modifying your shots with your magic, you create explosions and cut
+  through defenses.
+
+  When you use [Spellstrike](omen://action/spellstrike), you can make a ranged firearm
+  Strike, as long as the target is within the first range increment of your firearm.
+  This overrides the actual range of the spell. If your firearm has the concussive
+  trait, any damage from the spell you use in the Spellstrike uses the target''s weakest
+  resistance to any of the following: the spell''s damage type, piercing, or bludgeoning.
+  This benefit applies only to creatures you target with your firearm Strike during
+  the Spellstrike, so it wouldn''t apply to other creatures damaged with [Expansive
+  Spellstrike](omen://feat/expansive-spellstrike) or similar abilities.
+
+  In addition, you gain the [Reloading Cascade](omen://action/reloading-cascade) action.
+
+  **Reloading Cascade** [one-action]
+
+  You use [Arcane Cascade](omen://action/arcane-cascade) and Interact to reload a
+  firearm.
+
+  **Conflux Spell** [Booming Blast](omen://spell/booming-blast)
+
+  **Studious Spells** 7th: [Entangling Flora](omen://spell/entangling-flora?source=paizo-pathfinder-player-core);
+  11th: [Earthbind](omen://spell/earthbind?source=paizo-pathfinder-player-core); 13th:
+  [Seal Fate](omen://spell/seal-fate?source=paizo-pathfinder-player-core-2)'
+mechanicsScope: mixed
+foundryID: aRDNtB0mh6MMRSKf
+rules:
+- key: booming-blast-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.booming-blast'
+- key: reloading-cascade-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.reloading-cascade'
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.entangling-flora?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.earthbind?source=paizo-pathfinder-player-core']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.seal-fate?source=paizo-pathfinder-player-core-2']

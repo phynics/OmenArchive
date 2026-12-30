@@ -1,0 +1,44 @@
+---
+name: inexorable iron
+level: 1
+traits:
+- magus
+description: 'Once you begin along a path, nothing can stop you from reaching its
+  end. You transform the mass of an enormous weapon into an unstoppable force to augment
+  your own striking power or keep you standing on the battlefield.
+
+  When you enter Arcane Cascade stance and at the start of each of your turns while
+  you''re in that stance, if you''re wielding a melee weapon in two hands, you gain
+  temporary Hit Points equal to half your level \(minimum 1 temporary HP\).
+
+  **Conflux Spell** [Thunderous Strike](omen://spell/thunderous-strike)
+
+  **Studious Spells** 7th: [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core);
+  11th: [Earthbind](omen://spell/earthbind?source=paizo-pathfinder-player-core); 13th:
+  [Planar Tether](omen://spell/planar-tether?source=paizo-pathfinder-player-core)'
+mechanicsScope: mixed
+foundryID: ZslXrvYRxHBXc1Ds
+rules:
+- key: thunderous-strike-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: magus-focus-spells
+    spell: '@spell.thunderous-strike'
+- key: studious-spell-7
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.enlarge?source=paizo-pathfinder-player-core']
+- key: studious-spell-11
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.earthbind?source=paizo-pathfinder-player-core']
+- key: studious-spell-13
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: magus-spellcasting
+    spells: ['@spell.planar-tether?source=paizo-pathfinder-player-core']

@@ -1,0 +1,35 @@
+---
+name: distracting spellstrike
+level: 4
+rarity: common
+type: class
+traits:
+- magus
+prerequisites:
+- text: laughing shadow hybrid study
+  has: '@class.magus.hybrid-studies.laughing-shadow'
+- text: Spellstrike
+  has: '@action.spellstrike'
+action:
+  count: two_actions
+  requirements: You have a hand free, and your Spellstrike is charged.
+description: 'You weave distracting magic with one hand to enhance the efficacy of
+  your Spellstrike. Make a Spellstrike and [Feint](omen://action/feint?source=paizo-pathfinder-player-core)
+  against the target of your Strike. Execute your Feint immediately before making
+  the Strike, but after choosing your target. The Feint gains the arcane and visual
+  traits, and it always has the basic effects of a Feint, rather than applying any
+  adjustments or alternate effects from other feats or abilities.
+
+  If you''re in the Arcane Cascade stance, you gain a status bonus to your Deception
+  check equal to your extra damage from Arcane Cascade \(typically 1, increasing to
+  2 if you have weapon specialization and 3 if you have greater weapon specialization\).'
+mechanicsScope: mixed
+foundryID: tIeVe9jOmxW7NgCK
+rules:
+- key: distracting-feint
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: (add 1 (gte $.level 7) (gte $.level 15))
+    type: status
+    when: to Feint with Distracting Spellstrike while in Arcane Cascade
