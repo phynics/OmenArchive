@@ -1,0 +1,36 @@
+---
+name: plunderer of the hive's riches
+level: 7
+traits:
+- exemplar
+description: 'You take what''s yours, even if an army should stand in your way. You
+  gain the [Energized Spark](omen://feat/energized-spark?source=paizo-pathfinder-war-of-immortals)
+  feat, with your choice of either poison or sonic damage. When you critically succeed
+  at a Strike, the taste of honey fills your mouth as you plunder part of your foe''s
+  vitality for yourself, gaining temporary Hit Points equal to half the creature''s
+  level that last for 1 minute.
+
+  When you Spark Transcendence, a mass of buzzing insects fill the air around you,
+  granting you [Concealment](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  until the beginning of your next turn. You can''t use this concealment to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core), as normal for
+  concealment when your position is still obvious.'
+mechanicsScope: mixed
+foundryID: YL3yActlXBpXrSBl
+rules:
+- key: energized-spark-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.energized-spark?source=paizo-pathfinder-war-of-immortals'
+    with:
+      $.feats.energized-spark.damage-type:
+        from:
+        - {type: core/string, value: poison}
+        - {type: core/string, value: sonic}
+- key: critical-hit-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You gain temporary Hit Points equal to half the creature's level, which
+      last for 1 minute.
+    when: when you critically succeed on a Strike

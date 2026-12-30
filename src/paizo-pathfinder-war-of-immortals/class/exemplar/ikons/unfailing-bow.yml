@@ -1,0 +1,43 @@
+---
+name: unfailing bow
+level: 1
+traits:
+- ikon
+description: '**Usage** a ranged weapon
+
+  The shots fired by this weapon seem guided by divine accuracy, finding the swiftest
+  targets.
+
+  **Immanence** The unfailing bow deals 1 additional spirit damage per weapon damage
+  die to creatures it Strikes, or 1d4 additional spirit damage per weapon die on a
+  critical hit.
+
+  **Transcendence—[Arrow Splits Arrow](omen://action/arrow-splits-arrow)** [one-action]
+  \(transcendence\)
+
+  **Requirements** Your previous action was to Strike with the Unfailing Bow
+
+  **Effect** You repeat your motions exactly, your attack landing in the same location
+  as your previous shot. You make a Strike against the same target. The result of
+  your d20 roll is the same as the result of the required shot, though any penalties
+  \(such as your multiple attack penalty\) apply normally to this shot and you don''t
+  automatically adjust the degree of success if the initial roll was a natural 1 or
+  20.'
+facts: {ikon-kind: weapon}
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: 'Its extra damage is a note on Strike damage: the sheet doesn''t
+  know which weapon is your ikon, nor counts its damage dice.'
+foundryID: Jm8L7uSM01pJxSiW
+rules:
+- key: arrow-splits-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.arrow-splits-arrow'
+- key: spirit-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals 1 additional spirit damage for each weapon damage die,
+      or 1d4 for each on a critical hit.
+    when: with the Unfailing Bow while it holds your divine spark

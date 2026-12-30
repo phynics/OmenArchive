@@ -1,0 +1,52 @@
+---
+name: compliant gold
+level: 12
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a melee weapon ikon
+
+  You can command your weapon to shrink or grow, for convenience or power. Even when
+  your ikon is not empowered, you can shrink it to a miniature size \(with negligible
+  Bulk\) and keep it tucked behind an ear, in your hair, or in a similar discreet
+  location. You can shrink your weapon or regrow it to its normal size as part of
+  drawing it, putting it away, swapping it, or picking it up.
+
+  **Immanence** Your ikon gains the reach trait. If it already had the reach trait,
+  it instead increases your reach by an additional 10 feet, instead of the usual additional
+  5 feet.
+
+  **Transcendence—[Topple the Pillar of Heaven](omen://action/topple-the-pillar-of-heaven)**
+  [two-actions] \(transcendence\)
+
+  Your ikon extends to an impossible length, striking all in its way. You deal 6d8
+  damage to all creatures in a 60-foot line, with a basic Reflex save against your
+  class DC. The damage type matches that of your weapon. At 14th level and every two
+  levels thereafter, the damage increases by 1d8.'
+mechanicsScope: mixed
+foundryID: HMbpWNqksPhaxDHM
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.compliant-gold.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: topple-the-pillar-of-heaven-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.topple-the-pillar-of-heaven'
+- key: reach-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The weapon has the reach trait, or 10 feet more reach than without the trait
+      if it already has it.
+    when: with the imbued ikon while it holds your divine spark

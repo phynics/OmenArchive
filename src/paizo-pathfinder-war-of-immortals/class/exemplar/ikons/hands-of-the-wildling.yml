@@ -1,0 +1,41 @@
+---
+name: hands of the wildling
+level: 1
+traits:
+- ikon
+description: '**Usage** a melee free-hand weapon or a melee unarmed Strike
+
+  Tattooed fists, savage claws, or even powerful gauntlets—you swing each with the
+  fury of an animal from the woods.
+
+  **Immanence** Strikes with your hands of the wildling deal an additional 1 spirit
+  splash damage per weapon damage die. You are immune to this splash damage.
+
+  **Transcendence—[Feral Swing](omen://action/feral-swing)** [two-actions] \(spirit,
+  transcendence\)
+
+  You lash out with both arms, rending all before you. Each creature in a 15-foot
+  cone must succeed at a basic Reflex save against your class DC or take spirit damage
+  equal to your normal Strike damage with your Hands of the Wildling.
+
+  You can choose to swing with abandon, which imposes a –2 circumstance bonus to enemies''
+  saving throws, but causes you to become [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  until the start of your next turn.'
+facts: {ikon-kind: weapon}
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: 'Its extra damage is a note on Strike damage: the sheet doesn''t
+  know which weapon is your ikon, nor counts its damage dice.'
+foundryID: MhM6u4Stl0jV6CF2
+rules:
+- key: feral-swing-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.feral-swing'
+- key: splash-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals 1 additional spirit splash damage for each weapon damage
+      die. You are immune to it.
+    when: with the Hands of the Wildling while it holds your divine spark

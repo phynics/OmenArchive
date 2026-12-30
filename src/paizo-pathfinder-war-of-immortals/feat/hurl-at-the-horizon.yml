@@ -1,0 +1,36 @@
+---
+name: hurl at the horizon
+level: 2
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a thrown or melee weapon ikon
+
+  Your weapon flies from your hand as if propelled under its own power. The imbued
+  ikon gains the following ability.
+
+  **Immanence** Your weapon gains the thrown 15 feet trait, or increases its thrown
+  distance by 10 feet if it already has the thrown trait.'
+mechanicsScope: mixed
+foundryID: VTmRh5FJTxo4btKO
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.hurl-at-the-horizon.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: thrown-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The weapon has the thrown 15 feet trait, or 10 feet more of thrown distance
+      if it already has the trait.
+    when: with the imbued ikon while it holds your divine spark

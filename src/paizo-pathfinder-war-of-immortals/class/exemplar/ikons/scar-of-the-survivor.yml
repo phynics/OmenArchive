@@ -1,0 +1,41 @@
+---
+name: scar of the survivor
+level: 1
+traits:
+- ikon
+description: '**Usage** imbued in the skin
+
+  A scar on your body commemorates a time someone tried to end your story and failed—a
+  testament to your resilience and fortitude.
+
+  **Immanence** Divine energy spreads outward from your scar, reinforcing your flesh.
+  You gain the benefits of the Diehard feat and a +1 status bonus to Fortitude saving
+  throws.
+
+  **Transcendence—[No Scar but This](omen://action/no-scar-but-this)** [one-action]
+  \(concentrate, healing, transcendence, vitality\)
+
+  Your wounds knit shut with hardly a scratch. You regain 1d8 Hit Points. At 3rd level
+  and every 2 levels thereafter, the healing increases by 1d8.'
+facts: {ikon-kind: body}
+mechanicsScope: mixed
+foundryID: 9mYcuun58wYNL1Ci
+rules:
+- key: no-scar-but-this-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.no-scar-but-this'
+- key: fortitude-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: status
+    when: while the Scar of the Survivor holds your divine spark
+- key: diehard-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: 'You have the benefits of the Diehard feat: you die from the dying condition
+      at dying 5, not dying 4.'
+    when: while the Scar of the Survivor holds your divine spark

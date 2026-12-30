@@ -1,0 +1,30 @@
+---
+name: basic glory
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Exemplar Dedication
+  has: '@archetype.exemplar.feats.exemplar-dedication'
+description: You gain a 1st- or 2nd-level exemplar feat.
+mechanicsScope: builder
+foundryID: MzlfDSCx4fLJEVS2
+rules:
+- key: choice-feats-basic-glory-feat
+  choice:
+    name: $.feats.basic-glory.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: exemplar}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-glory.feat}

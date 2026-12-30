@@ -1,0 +1,37 @@
+---
+name: of verse unbroken
+level: 7
+traits:
+- exemplar
+description: 'Though you are a warrior, you respect the power of song, oratory, and
+  other arts, knowing it is these forces that make fights worth fighting. You gain
+  the [Energized Spark](omen://feat/energized-spark) feat for your choice of sonic
+  or vitality. When you critically succeed on a Strike, haunting melodies play around
+  the target, making them [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  unless they succeed on a Will save against your class DC.
+
+  When you Spark Transcendence, your divine spark releases a sublime song that harmonizes
+  with your allies. Until the start of your next turn, any of your allies that starts
+  their turn within 30 feet of you can hum to Sustain one of their effects that can
+  be sustained. This is a free action triggered by the ally''s turn beginning. Your
+  song then ends, and that ally can''t benefit from this ability again for 10 minutes.
+  This is an auditory and mental effect.'
+mechanicsScope: mixed
+foundryID: RieSRew9aMGvaGhz
+rules:
+- key: energized-spark-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.energized-spark'
+    with:
+      $.feats.energized-spark.damage-type:
+        from:
+        - {type: core/string, value: sonic}
+        - {type: core/string, value: vitality}
+- key: critical-hit-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The target is stupefied 1 unless it succeeds at a Will save against your
+      class DC.
+    when: when you critically succeed on a Strike

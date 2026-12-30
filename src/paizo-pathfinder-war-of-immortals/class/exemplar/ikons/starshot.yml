@@ -1,0 +1,40 @@
+---
+name: starshot
+level: 1
+traits:
+- ikon
+description: '**Usage** a ranged weapon
+
+  You might be the only one capable of stringing this bow or pulling this trigger;
+  either way, the ikon''s shots are packed with explosive power, striking like falling
+  stars.
+
+  **Immanence** Strikes with the starshot deal an additional 1 spirit splash damage
+  per weapon damage die.
+
+  **Transcendence—[Giant-Felling Comet](omen://action/giant-felling-comet)** [two-actions]
+  \(spirit, transcendence\)
+
+  You shoot the Starshot, causing a detonation in a 5-foot burst within 60 feet. Each
+  creature in the area must succeed at a basic Reflex save against your class DC or
+  take spirit damage equal to your normal Strike damage with the starshot. Creatures
+  larger than you take a –2 circumstance penalty to their saving throws. This shot
+  requires any ammunition that would normally be required for the weapon.'
+facts: {ikon-kind: weapon}
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: 'Its extra damage is a note on Strike damage: the sheet doesn''t
+  know which weapon is your ikon, nor counts its damage dice.'
+foundryID: LC8i3ZJjhhKEHSLI
+rules:
+- key: giant-felling-comet-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.giant-felling-comet'
+- key: splash-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals 1 additional spirit splash damage for each weapon damage
+      die.
+    when: with the Starshot while it holds your divine spark

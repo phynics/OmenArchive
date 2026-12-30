@@ -1,0 +1,36 @@
+---
+name: whose cry is thunder
+level: 7
+traits:
+- exemplar
+description: 'The sky overhead is yours to command as lightning strikes your soul.
+  You gain the [Energized Spark](omen://feat/energized-spark) feat for your choice
+  of electricity or sonic. When you critically succeed on a Strike, a thunderclap
+  booms\! The target must make a Fortitude saving throw against your class DC. On
+  a failure, they are knocked [Prone](omen://condition/prone?source=paizo-pathfinder-player-core)
+  and [Deafened](omen://condition/deafened?source=paizo-pathfinder-player-core) for
+  1 minute. This is a sonic effect.
+
+  When you Spark Transcendence, you can choose to become electrically charged until
+  the start of your next turn. Any creature that touches you or damages you with an
+  unarmed attack or non-reach melee weapon while you''re charged takes 1d6 electricity
+  damage as lightning courses back to them.'
+mechanicsScope: mixed
+foundryID: pgqhlWAJ18FXaHeO
+rules:
+- key: energized-spark-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.energized-spark'
+    with:
+      $.feats.energized-spark.damage-type:
+        from:
+        - {type: core/string, value: electricity}
+        - {type: core/string, value: sonic}
+- key: critical-hit-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The target is knocked prone and deafened for 1 minute unless it succeeds
+      at a Fortitude save against your class DC.
+    when: when you critically succeed on a Strike

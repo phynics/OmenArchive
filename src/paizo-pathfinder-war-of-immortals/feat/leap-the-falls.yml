@@ -1,0 +1,37 @@
+---
+name: leap the falls
+level: 2
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a body ikon
+
+  Reinforcing your legs with divine energy, you can leap the battlefield as powerfully
+  as a salmon clearing a waterfall. The imbued ikon gains the following ability.
+
+  **Immanence** You gain the [Powerful Leap](omen://feat/powerful-leap?source=paizo-pathfinder-player-core)
+  and [Quick Jump](omen://feat/quick-jump?source=paizo-pathfinder-player-core) skill
+  feats, allowing you to jump further and faster, even if you do not meet the prerequisites
+  for them.'
+mechanicsScope: mixed
+foundryID: U13oe5dQFLvgNkUG
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.leap-the-falls.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: body}
+      from: $.exemplar.ikons
+- key: jump-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: You have the Powerful Leap and Quick Jump feats.
+    when: while the imbued ikon holds your divine spark

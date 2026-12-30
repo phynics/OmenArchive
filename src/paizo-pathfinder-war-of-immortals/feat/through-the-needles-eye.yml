@@ -1,0 +1,37 @@
+---
+name: through the needle's eye
+level: 4
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a weapon ikon
+
+  Your weapon strikes with the perfection your will demands.
+
+  **Transcendence—[Blinding of the Needle](omen://action/blinding-of-the-needle)**
+  [two-actions] \(transcendence\)
+
+  You aim your weapon in a superficial cut above your opponent''s eye. Make a Strike
+  with the imbued ikon. If that Strike is successful, the target must succeed at a
+  Fortitude save against your class DC or become [Blinded](omen://condition/blinded?source=paizo-pathfinder-player-core)
+  for 1 round or until it uses an Interact action to clear the blood from its vision.'
+mechanicsScope: mixed
+foundryID: qrATFcnSEmEcD6bJ
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.through-the-needles-eye.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: blinding-of-the-needle-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.blinding-of-the-needle'

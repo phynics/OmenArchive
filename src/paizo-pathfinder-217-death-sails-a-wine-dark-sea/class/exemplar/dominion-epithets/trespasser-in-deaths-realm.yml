@@ -1,0 +1,35 @@
+---
+name: trespasser in death's realm
+level: 7
+traits:
+- exemplar
+description: 'You slide through death''s realm, not caring that death is jealous of
+  those who escape. You gain the [Energized Spark](omen://feat/energized-spark?source=paizo-pathfinder-war-of-immortals)
+  feat, with your choice of either vitality or void damage. When you critically succeed
+  at a Strike, you pull your target closer to death from your stolen connection. The
+  target must attempt a Will saving against your class DC. On a failure, they become
+  [Enfeebled 1](omen://condition/enfeebled?source=paizo-pathfinder-player-core) for
+  1 minute. This has the curse trait.
+
+  When you Spark Transcendence, your divine spark draws part of death closer to you.
+  Until the start of your next turn, any living enemy that starts it turns adjacent
+  to you or enters a space adjacent to you takes 1d6 void damage.'
+mechanicsScope: mixed
+foundryID: rNsdp5wDGQT5SZgf
+rules:
+- key: energized-spark-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.energized-spark?source=paizo-pathfinder-war-of-immortals'
+    with:
+      $.feats.energized-spark.damage-type:
+        from:
+        - {type: core/string, value: vitality}
+        - {type: core/string, value: void}
+- key: critical-hit-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The target is enfeebled 1 for 1 minute unless it succeeds at a Will save
+      against your class DC. This has the curse trait.
+    when: when you critically succeed on a Strike

@@ -1,0 +1,20 @@
+---
+name: humble strikes
+level: 1
+traits:
+- exemplar
+description: Even the most unassuming weapons can accomplish great deeds. When you
+  are wielding a simple weapon, increase the damage die size of that weapon by one
+  step.
+mechanicsScope: builder
+foundryID: tmTlnyVxo6zPqJvh
+rules:
+- key: simple-weapon-die-step
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dieStep: {type: core/int, value: 1}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: simple}}

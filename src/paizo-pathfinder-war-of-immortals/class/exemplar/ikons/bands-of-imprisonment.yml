@@ -1,0 +1,48 @@
+---
+name: bands of imprisonment
+level: 1
+traits:
+- ikon
+description: '**Usage** worn anklets, bracers, or circlet \(often a headband\)
+
+  These weighted bands don''t enhance your power—rather, they keep your strength in
+  check, honing your discipline.
+
+  **Immanence** The bands of imprisonment tighten, keeping your mind sharp. You gain
+  a +1 status bonus to Will saving throws and resistance to mental damage equal to
+  half your level.
+
+  **Transcendence—[Break Free](omen://action/break-free)** [two-actions] \(transcendence\)
+
+  You can attempt to [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  with a +2 status bonus on your check, then Stride up to twice your Speed in a straight
+  line, and finally make a melee Strike. If you don''t need to Escape or you can''t
+  move or choose not to, you still take the other actions listed.'
+facts: {ikon-kind: worn}
+mechanicsScope: mixed
+foundryID: N1hWQx0IuKWjZ2dn
+rules:
+- key: break-free-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.break-free'
+- key: will-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: status
+    when: while the Bands of Imprisonment holds your divine spark
+- key: mental-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (floor (divide $.level 2))
+    when: while the Bands of Imprisonment holds your divine spark
+- key: break-free-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: status
+    when: to Escape with Break Free

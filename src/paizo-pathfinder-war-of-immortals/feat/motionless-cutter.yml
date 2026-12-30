@@ -1,0 +1,40 @@
+---
+name: motionless cutter
+level: 6
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a melee weapon ikon that deals slashing damage
+
+  Your weapon is so sharp even an insect alighting upon its still blade would be severed.
+  Your weapon ikon gains the following ability.
+
+  **Transcendence—[Sever Four Dragonfly Wings](omen://action/sever-four-dragonfly-wings)**
+  [three-actions] \(transcendence\)
+
+  Make a Strike that deals slashing damage with your weapon ikon. If that Strike is
+  successful, you can immediately make an additional Strike against a different target
+  within your reach. You can continue making Strikes in this manner, each against
+  a different target, until you have made a total of four Strikes or you miss with
+  a Strike, whichever comes first. Each attack counts toward your multiple attack
+  penalty, but you do not increase your penalty until you have made all your attacks.'
+mechanicsScope: mixed
+foundryID: W2nSF326oSkAaDjw
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.motionless-cutter.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: sever-four-dragonfly-wings-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.sever-four-dragonfly-wings'

@@ -1,0 +1,51 @@
+---
+name: mirrored aegis
+level: 1
+traits:
+- ikon
+description: '**Usage** any shield
+
+  This shield is polished so brightly it can reflect even spiritual and ethereal attacks.
+
+  **Immanence** \(aura\) The mirrored aegis emits an aura in a 15-foot emanation that
+  protects you and all allies in the aura from harm, granting a +1 status bonus to
+  AC. If the mirrored aegis houses your divine spark for 10 uninterrupted minutes,
+  it is restored to full Hit Points.
+
+  **Transcendence—[Raise the Walls](omen://action/raise-the-walls)** [one-action]
+  \(force, transcendence\)
+
+  You Raise the mirrored aegis, which summons ethereal shields that surround you and
+  one ally of your choice within 15 feet in a tortoise shield formation. You and the
+  ally gain a +1 status bonus to AC, Reflex saves, and any save against a force, spirit,
+  vitality, or void effect for 1 minute.'
+facts: {ikon-kind: worn}
+mechanicsScope: mixed
+foundryID: lJAQPRT2t8IABR4v
+rules:
+- key: raise-the-walls-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.raise-the-walls'
+- key: aura-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: status
+    when: while the Mirrored Aegis holds your divine spark
+- key: walls-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, reflex]
+    amount: 1
+    type: status
+    when: while Raise the Walls lasts
+- key: walls-saves
+  effect: core/add-modifier@2
+  inputs:
+    target: [fortitude, will]
+    amount: 1
+    type: status
+    when: against a force, spirit, vitality, or void effect while Raise the Walls
+      lasts

@@ -1,0 +1,53 @@
+---
+name: destined victory
+level: 14
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a worn ikon
+
+  You demand a battle against your chosen enemy. The imbued ikon gains the following
+  abilities.
+
+  **Immanence** Whenever an enemy successfully Strikes you with a melee weapon, you
+  gain a +2 status bonus to your AC against the next attack from that enemy before
+  the start of your next turn.
+
+  **Transcendence—[Only You and I](omen://action/only-you-and-i)** [one-action] \(concentrate,
+  transcendence\)
+
+  You draw your foe into a fated conflict—one you know you''ll win. Choose an enemy
+  within your reach. Until the end of your next turn, that enemy gains a +2 circumstance
+  bonus to attack rolls it makes against you, but it must attempt a Will save against
+  your class DC whenever it tries to move away from you, Strike a target other than
+  you, or Cast a Spell that doesn''t include you as a target. On a failure, the action
+  or actions related to the failed attempt is disrupted. Whenever the enemy misses
+  you with a Strike while this effect is active, you heal 1d8 + 5 Hit Points.'
+mechanicsScope: mixed
+foundryID: Q0A9V0zoY7MMXEqE
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.destined-victory.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: worn}
+      from: $.exemplar.ikons
+- key: defense-after-a-hit
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: status
+    when: against the next attack from an enemy whose melee Strike hit you, while
+      the imbued ikon holds your divine spark
+- key: only-you-and-i-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.only-you-and-i'
