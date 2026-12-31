@@ -23,6 +23,10 @@
       "enum": ["general", "ancestry", "class", "skill", "archetype", "other"],
       "description": "Feat category/type, such as general, ancestry, class, or skill"
     },
+    "forAny": {
+      "enum": ["class", "ancestry"],
+      "description": "From format 8. A class feat that a character of any class can take, or an ancestry feat that a character of any ancestry can take. It is the same word as the type. The feat has no trait of a class or an ancestry, and gains the one of the character that takes it."
+    },
     "level": {
       "type": "integer",
       "minimum": 0,
@@ -163,6 +167,14 @@
   "allOf": [
     {
       "$ref": "utility-types/mechanics-support.schema.json"
+    },
+    {
+      "if": { "properties": { "forAny": { "const": "class" } }, "required": ["forAny"] },
+      "then": { "properties": { "type": { "const": "class" } } }
+    },
+    {
+      "if": { "properties": { "forAny": { "const": "ancestry" } }, "required": ["forAny"] },
+      "then": { "properties": { "type": { "const": "ancestry" } } }
     }
   ],
   "additionalProperties": false

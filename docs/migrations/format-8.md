@@ -82,6 +82,8 @@ source:
 | Heritage | `traits` |
 | Feature | `rarity`, left out when common |
 | Action | `specialText` |
+| Archetype | `progression.dedicationIgnoresLockOf`: the archetypes that don't hold back its dedication while they have fewer than three feats |
+| Feat | `forAny`: `class` or `ancestry`, for a feat that a character of any class or any ancestry can take |
 | Item | `spell`, on a consumable, equipment or weapon: the `rank` of the spell it holds, and the `record` it is sold with |
 | Item | `material` in `details.weapon`, `details.armor` and `details.shield`: what the item is made of |
 | Item | `material` in `details.equipment`: a material that is put on another item. The block has a `rune` or a `material` |
@@ -111,6 +113,9 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
+- **`$.feats.<feat>.given-by-another`** is a new read: 1 when another record gives the character that feat, else 0.
+- **`$.archetype.early-dedications`** is a new list the engine reads. An item is a dedication feat that a record gives even if
+  the character hasn't taken enough feats from an earlier archetype. The record gives the feat with `core/add-feat` too.
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
   `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `from`, alone or
   beside `attack`, names the record that gives the attack. `when` is

@@ -9,28 +9,7 @@ prerequisites:
 - text: blessed shield
   has: '@class.champion.blessings.blessed-shield'
 - text: champion's reaction
-  anyOf:
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.grandeur'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.justice'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.liberation'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.redemption'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.iniquity'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.desecration'}
-  - hasChoice:
-      name: $.champion.cause
-      equals: {type: core/feature-id, value: '@class.champion.causes.obedience'}
+  hasChoice: {name: $.champion.cause, isSet: true}
 - text: Shield Warden
   has: '@feat.shield-warden?source=paizo-pathfinder-player-core'
 action:

@@ -315,6 +315,16 @@ description: |
 
 Feats can include `prerequisites`, `relatedArchetype`, `specialText`, `repeatPolicy`, and `action`.
 
+A class feat has the trait of its class, and an ancestry feat the trait of its ancestry. From format 8, a feat that a character of any class or any ancestry can take says so with `forAny`, which is the same word as its `type`:
+
+<!-- docs-check: not a whole example — two fields on their own -->
+```yaml
+type: class
+forAny: class
+```
+
+Such a feat gains the trait of the class or ancestry of the character that takes it, so the record has no such trait. `forAny` doesn't stand for a forgotten trait, or for a feat that only another record gives.
+
 `repeatPolicy` marks a feat that can be taken more than once. `maxCount` is the number of copies, and `{}` is no limit.
 `instanceLevelGates` gives the level from which a further copy is open, as in Major Lesson:
 
@@ -379,11 +389,13 @@ Archetypes are bundles whose owned feats live in `feats/`. `entryFeat` names the
 progression:
   countsFeatsFrom: ['@archetype.marshal']            # this publication's Marshal
   dedicationLockExceptions: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
+  dedicationIgnoresLockOf: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
 ```
 
 - `countsFeatsFrom`: archetypes whose feats count as this one's, for that rule and for the archetype's feat count.
 - `dedicationLockExceptions`: archetypes whose dedication can be taken before this one has its feats.
 - `dedicationLockChoice`: a `$` choice the dedication asks, whose answer names one more such archetype (a pledge).
+- `dedicationIgnoresLockOf`: from format 8. Archetypes that don't hold back this one's dedication before they have their feats. It is the exception of `dedicationLockExceptions` from the other side, for a text such as "you can take this dedication even if you haven't gained three feats from the Snarecrafter archetype". The archetype whose text gives the exception states it, so a publication names only the ones it requires.
 
 Two publications can each have an archetype of one name. A reference means the one it names. `$.archetype.bard.feat-count` counts by name, over every publication's, except in a feat of an archetype of that name: there it counts that feat's own archetype.
 
