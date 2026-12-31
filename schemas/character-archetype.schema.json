@@ -25,6 +25,10 @@
         "dedicationLockChoice": {
           "type": "string", "pattern": "^\\$\\.",
           "description": "A choice the dedication asks, whose answer names one more archetype whose dedication can be taken early (a pledge)."
+        },
+        "dedicationIgnoresLockOf": {
+          "type": "array", "items": { "$ref": "utility-types/rules.schema.json#/$defs/archetypeReference" },
+          "description": "Archetypes that don't hold back this archetype's dedication while they have fewer than three feats. The archetype whose text gives the exception states it, so an earlier publication never names a later one."
         }
       },
       "additionalProperties": false

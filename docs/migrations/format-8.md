@@ -82,6 +82,7 @@ source:
 | Heritage | `traits` |
 | Feature | `rarity`, left out when common |
 | Action | `specialText` |
+| Archetype | `progression.dedicationIgnoresLockOf`: the archetypes that don't hold back its dedication while they have fewer than three feats |
 | Item | `spell`, on a consumable, equipment or weapon: the `rank` of the spell it holds, and the `record` it is sold with |
 | Item | `material` in `details.weapon`, `details.armor` and `details.shield`: what the item is made of |
 | Item | `material` in `details.equipment`: a material that is put on another item. The block has a `rune` or a `material` |

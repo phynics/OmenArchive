@@ -379,11 +379,13 @@ Archetypes are bundles whose owned feats live in `feats/`. `entryFeat` names the
 progression:
   countsFeatsFrom: ['@archetype.marshal']            # this publication's Marshal
   dedicationLockExceptions: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
+  dedicationIgnoresLockOf: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
 ```
 
 - `countsFeatsFrom`: archetypes whose feats count as this one's, for that rule and for the archetype's feat count.
 - `dedicationLockExceptions`: archetypes whose dedication can be taken before this one has its feats.
 - `dedicationLockChoice`: a `$` choice the dedication asks, whose answer names one more such archetype (a pledge).
+- `dedicationIgnoresLockOf`: from format 8. Archetypes that don't hold back this one's dedication before they have their feats. It is the exception of `dedicationLockExceptions` from the other side, for a text such as "you can take this dedication even if you haven't gained three feats from the Snarecrafter archetype". The archetype whose text gives the exception states it, so a publication names only the ones it requires.
 
 Two publications can each have an archetype of one name. A reference means the one it names. `$.archetype.bard.feat-count` counts by name, over every publication's, except in a feat of an archetype of that name: there it counts that feat's own archetype.
 

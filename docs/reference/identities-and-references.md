@@ -58,7 +58,7 @@ These record fields take a reference too, and refuse a name, an `omen://` URL, a
 | a background's `skillFeat` | a feat |
 | a feature's `grantedSpells[].spell` and `curriculum[].spells[]` | a spell |
 | an archetype's `entryFeat` | one of its own feats, `'@archetype.bard.feats.bard-dedication'`, never with a `?source=` |
-| an archetype's `progression.countsFeatsFrom[]` and `progression.dedicationLockExceptions[]` | an archetype |
+| an archetype's `progression.countsFeatsFrom[]`, `progression.dedicationLockExceptions[]` and `progression.dedicationIgnoresLockOf[]` | an archetype |
 
 The decoded wire form holds each as a qualified `omen://` URL.
 
