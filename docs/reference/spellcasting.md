@@ -29,6 +29,8 @@ The `spellbook:` counts are the spells the player adds to the repertoire or spel
 | `any-rank: 2` | `{upTo: N}` | spells of any rank up to `N`, the highest rank of slot the source has at that level |
 | `new-slots: true` | `{rank: R}` for each rank that opens | one spell per new slot of that rank (the 10th-rank slot has its own count, `{rank-10: 2}`) |
 
+A key of `spellbook:` is one level (`10`) or a range of two levels (`2-20`), each from 1 to 20. Only one line can give the picks of a level. To give one level inside a range other picks, split the range: `2-9`, `10` and `11-20`. The check refuses any other key, and a level that two lines give.
+
 The rule's `filter` holds what the spells must be: common spells of the source's tradition, or of the tradition of its patron (the witch). A school's curriculum picks come from exactly the spells it lists, uncommon ones included, so its filter is the list. A `choose:` list is one pick from exactly the listed spells, of any rank. The same rule outside a block is written like any other rule:
 
 ```yaml
@@ -117,6 +119,8 @@ spellcasting:
   spellbook:
     from: curriculum
 ```
+
+The slots and picks then come from the record's own `curriculum:`, which lists the spells of each rank. The check refuses `from: curriculum` in a record without one. It also refuses a `slots:` table beside it: write any other slot of the record as a `grant-slot` rule.
 
 The block's `source` is one of three things: a map (`{kind, tradition, attribute}`) that defines the source, `patron` (another record completes the source with `spellcasting/configure-source`; the word isn't tied to the witch, and the sorcerer, whose bloodline completes it, uses it too), or the key of a source defined elsewhere.
 
