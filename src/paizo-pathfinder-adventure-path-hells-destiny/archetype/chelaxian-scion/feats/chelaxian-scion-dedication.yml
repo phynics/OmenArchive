@@ -16,9 +16,10 @@ description: '**Access** You''re an aristocrat or honored retainer from a Chelax
   checks, Diplomacy checks, Intimidation checks, and your Will DC against Chelaxian
   citizens and devils.'
 mechanicsScope: mixed
-unsupportedCategory: text
+unsupportedCategory: numbers
 unsupportedReason: Additional Lore is not limited to Cheliax Lore, Devil Lore, Hell
-  Lore or a Lore of your house.
+  Lore or a Lore of your house. The +1 circumstance bonus to your Will DC is a note
+  on Will saves; the DC doesn't include it.
 foundryID: U6rhukKZTA3TLWvf
 rules:
 - key: chelaxian-scion-additional-lore-feat
@@ -46,10 +47,9 @@ rules:
     amount: 1
     type: circumstance
     when: against Chelaxian citizens and devils
-- key: chelaxian-scion-will
-  effect: core/add-modifier@2
+- key: will-dc-note
+  effect: core/add-note
   inputs:
     target: will
-    amount: 1
-    type: circumstance
-    when: to your Will DC against Chelaxian citizens and devils
+    text: You have a +1 circumstance bonus to your Will DC against Chelaxian citizens
+      and devils.

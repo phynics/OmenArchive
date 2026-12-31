@@ -18,10 +18,23 @@ description: You transcend the limitations of form. Once per day you can cast [N
   transform into a kaiju. If you have [Plant Shape](omen://feat/plant-shape), you
   can choose to transform into a green man instead. You also gain the [True Shapeshift](omen://action/true-shapeshift)
   activity.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The free daily cast only lets you become a kaiju, or a green man
+  if you have Plant Shape. The sheet doesn't show that limit.
 foundryID: mGzPR7M9H733j2wN
 rules:
 - key: true-shapeshift-action
   effect: core/add-action@2
   inputs:
     action: '@action.true-shapeshift'
+- key: nature-incarnate-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: true-shapeshifter
+    sourceName: True Shapeshifter
+    spell: '@spell.nature-incarnate'
+    tradition: primal
+    attribute: wisdom
+    rankPolicy: {fixed: 10}
+    castFrequency: {perDay: 1}

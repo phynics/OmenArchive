@@ -11,15 +11,17 @@ description: 'Your ancestors lived and worked among the ancient stones of the mo
 
   In addition, if any effect would force you to move 10 feet or more, you are moved
   only half the distance.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Fortitude and Reflex DCs is a
+  note on those saves; the DCs don't include it.
 rules:
-- key: fortitude-and-reflex-circumstance-bonus-against
-  effect: core/add-modifier@2
+- key: fortitude-and-reflex-dc-note
+  effect: core/add-note
   inputs:
     target: [fortitude, reflex]
-    amount: 2
-    type: circumstance
-    when: against Shove, Trip or Reposition
+    text: You have a +2 circumstance bonus to your Fortitude and Reflex DCs against
+      attempts to Reposition, Shove or Trip you.
 - key: saving-throws-circumstance-bonus-against-would-move
   effect: core/add-modifier@2
   inputs:

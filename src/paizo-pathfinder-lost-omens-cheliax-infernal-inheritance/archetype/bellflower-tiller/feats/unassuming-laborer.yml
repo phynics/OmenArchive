@@ -19,9 +19,10 @@ description: Nobody pays attention to the gardener keeping the hedges, the maid 
   and you don't need a disguise kit to do so. You can't use this feat's benefits to
   Impersonate a specific individual.
 mechanicsScope: mixed
-unsupportedCategory: benefit
+unsupportedCategory: numbers
 unsupportedReason: Assembling the disguise in 1 minute without a disguise kit is not
-  applied.
+  applied. The +2 circumstance bonus to your Deception DC is a note on Deception checks;
+  the DC doesn't include it.
 foundryID: tHORuuSEUZEE5S1N
 rules:
 - key: deception-circumstance-bonus-unassuming-laborer
@@ -32,3 +33,9 @@ rules:
     type: circumstance
     when: when you Impersonate a laborer, not a specific individual, to avoid others
       detecting your deception
+- key: deception-dc-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: When you Impersonate a laborer, not a specific individual, you have a +2
+      circumstance bonus to your Deception DC against attempts to detect your deception.

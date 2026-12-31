@@ -22,6 +22,9 @@ description: Your body moves like a petal twisting on the wind, confounding your
   and a +2 circumstance bonus to your Perception DC to resist an opponent's Feint
   attempt.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Fortitude and Perception DCs
+  is a note on Fortitude saves and Perception; the DCs don't include it.
 foundryID: VN6Cws7BBta81AQ9
 rules:
 - key: unarmed-attack-gale-blossom
@@ -44,13 +47,12 @@ rules:
     amount: 1
     type: circumstance
     when: to Shove while in Twisting Petal Stance
-- key: fortitude-circumstance-bonus
-  effect: core/add-modifier@2
+- key: fortitude-dc-note
+  effect: core/add-note
   inputs:
     target: fortitude
-    amount: 2
-    type: circumstance
-    when: against being Shoved while in Twisting Petal Stance
+    text: While in Twisting Petal Stance, you have a +2 circumstance bonus to your
+      Fortitude DC against attempts to Shove you.
 - key: deception-circumstance-bonus-to-feint
   effect: core/add-modifier@2
   inputs:
@@ -58,10 +60,9 @@ rules:
     amount: 1
     type: circumstance
     when: to Feint while in Twisting Petal Stance
-- key: perception-circumstance-bonus
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 2
-    type: circumstance
-    when: against a Feint while in Twisting Petal Stance
+    text: While in Twisting Petal Stance, you have a +2 circumstance bonus to your
+      Perception DC against attempts to Feint you.

@@ -13,10 +13,21 @@ description: 'You''ve been taught how to craft healing remedies with a variety o
   [Elixir of Life \(Minor\)](omen://item/elixir-of-life-minor?source=paizo-pathfinder-gm-core),
   as well as a fourth 1st-level common alchemical formula of your choice. You can
   use Nature to Craft an alchemical item that has the healing trait, rather than Crafting.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Alchemical Crafting offers any common 1st-level formula for all
+  four picks. Choose the lesser antidote, lesser antiplague and minor elixir of life
+  as three of them, and only the fourth is your own choice.
 foundryID: zR2jp5tcb8GjnR3v
 rules:
 - key: alchemical-crafting-feat
   effect: core/add-feat@3
   inputs:
     feat: '@feat.alchemical-crafting?source=paizo-pathfinder-player-core'
+- key: crafting-healing-nature-note
+  effect: core/add-note
+  inputs:
+    target: crafting
+    text: You can use Nature instead of Crafting to Craft an alchemical item that
+      has the healing trait.
+    when: to Craft an alchemical healing item

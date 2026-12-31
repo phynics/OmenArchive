@@ -17,7 +17,10 @@ description: 'You enter a tightly coiled stance, with your hands poised as venom
 
   While in Cobra Stance, you gain a +1 circumstance bonus to Fortitude saves and your
   Fortitude DC, and you gain poison resistance equal to half your level.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Fortitude DC is a note on Fortitude
+  saves; the DC doesn't include it.
 foundryID: AkV4Jyllo6nlK2Sl
 rules:
 - key: unarmed-attack-cobra-fang
@@ -40,6 +43,12 @@ rules:
     amount: 1
     type: circumstance
     when: while in Cobra Stance
+- key: fortitude-dc-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: While in Cobra Stance, you have a +1 circumstance bonus to your Fortitude
+      DC.
 - key: resistance-poison-cobra-stance
   effect: core/add-resistance@4
   inputs:

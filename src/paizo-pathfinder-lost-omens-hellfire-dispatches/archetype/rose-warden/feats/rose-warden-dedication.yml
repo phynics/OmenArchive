@@ -27,7 +27,10 @@ description: 'As a follower of the Everbloom, you stand up against tyranny and o
   or committing acts that violate the anathema result in you losing access to any
   abilities granted by this archetype, as determined by your GM. You can regain these
   lost abilities through the atone ritual as normal.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Fortitude DC is a note on Fortitude
+  saves; the DC doesn't include it.
 foundryID: LlV0KHIebzdczgyD
 rules:
 - key: deception-trained
@@ -52,12 +55,20 @@ rules:
 - key: saving-throws-circumstance-bonus
   effect: core/add-modifier@2
   inputs:
-    amount: 1
     target: saving-throws
+    amount: 1
     type: circumstance
     when: for 24 hours after you critically succeed at a check to Lie to a figure
-      of authority, to your saving throws and Fortitude DC against being confused,
-      controlled, grabbed, immobilized, or restrained by that figure of authority
+      of authority, against being confused, controlled, grabbed, immobilized or restrained
+      by that figure of authority
+- key: fortitude-dc-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: For 24 hours after you critically succeed at a check to Lie to a figure
+      of authority, you have a +1 circumstance bonus to your Fortitude DC against
+      being confused, controlled, grabbed, immobilized or restrained by that figure
+      of authority.
 - key: expert-skill
   effect: core/add-skill-increase@3
   inputs:

@@ -17,17 +17,18 @@ description: Your bond to the terra firma under your feet increases as your conn
   also applies to saving throws against spells or effects that attempt to force you
   to move.
 mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its ability to ignore difficult terrain is in its text.
+unsupportedCategory: numbers
+unsupportedReason: Its ability to ignore difficult terrain is in its text. The +2
+  circumstance bonus to your Fortitude and Reflex DCs is a note on those saves; the
+  DCs don't include it.
 foundryID: ED4CiawXGklyubnk
 rules:
-- key: fortitude-and-reflex-circumstance-bonus-against
-  effect: core/add-modifier@2
+- key: fortitude-and-reflex-dc-note
+  effect: core/add-note
   inputs:
     target: [fortitude, reflex]
-    amount: 2
-    type: circumstance
-    when: against Reposition or Shove
+    text: You have a +2 circumstance bonus to your Fortitude and Reflex DCs against
+      attempts to Reposition or Shove you.
 - key: saving-throws-circumstance-bonus-against-would-move
   effect: core/add-modifier@2
   inputs:

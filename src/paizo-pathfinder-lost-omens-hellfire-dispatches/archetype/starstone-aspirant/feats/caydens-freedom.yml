@@ -16,16 +16,18 @@ description: Even if you've never downed a tankard of ale nor indulged in a nigh
   attempts to [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core)
   you or Swallow you Whole. In addition, you gain the [Liberate Self](omen://action/liberate-self)
   action.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Fortitude DC is a note on Fortitude
+  saves; the DC doesn't include it.
 foundryID: NCoSf77e6etkfqtx
 rules:
-- key: fortitude-dc-circumstance-bonus-caydens-freedom
-  effect: core/add-modifier@2
+- key: fortitude-dc-note
+  effect: core/add-note
   inputs:
     target: fortitude
-    amount: 2
-    type: circumstance
-    when: when resisting an opponent's attempts to Grapple you or Swallow you Whole
+    text: You have a +2 circumstance bonus to your Fortitude DC against attempts to
+      Grapple you or Swallow you Whole.
 - key: liberate-self-action
   effect: core/add-action@2
   inputs:

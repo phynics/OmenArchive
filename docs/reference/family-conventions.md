@@ -315,6 +315,16 @@ description: |
 
 Feats can include `prerequisites`, `relatedArchetype`, `specialText`, `repeatPolicy`, and `action`.
 
+A class feat has the trait of its class, and an ancestry feat the trait of its ancestry. From format 8, a feat that a character of any class or any ancestry can take says so with `forAny`, which is the same word as its `type`:
+
+<!-- docs-check: not a whole example — two fields on their own -->
+```yaml
+type: class
+forAny: class
+```
+
+Such a feat gains the trait of the class or ancestry of the character that takes it, so the record has no such trait. `forAny` doesn't stand for a forgotten trait, or for a feat that only another record gives.
+
 `repeatPolicy` marks a feat that can be taken more than once. `maxCount` is the number of copies, and `{}` is no limit.
 `instanceLevelGates` gives the level from which a further copy is open, as in Major Lesson:
 
@@ -379,11 +389,13 @@ Archetypes are bundles whose owned feats live in `feats/`. `entryFeat` names the
 progression:
   countsFeatsFrom: ['@archetype.marshal']            # this publication's Marshal
   dedicationLockExceptions: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
+  dedicationIgnoresLockOf: ['@archetype.duelist?source=paizo-pathfinder-player-core-2']
 ```
 
 - `countsFeatsFrom`: archetypes whose feats count as this one's, for that rule and for the archetype's feat count.
 - `dedicationLockExceptions`: archetypes whose dedication can be taken before this one has its feats.
 - `dedicationLockChoice`: a `$` choice the dedication asks, whose answer names one more such archetype (a pledge).
+- `dedicationIgnoresLockOf`: from format 8. Archetypes that don't hold back this one's dedication before they have their feats. It is the exception of `dedicationLockExceptions` from the other side, for a text such as "you can take this dedication even if you haven't gained three feats from the Snarecrafter archetype". The archetype whose text gives the exception states it, so a publication names only the ones it requires.
 
 Two publications can each have an archetype of one name. A reference means the one it names. `$.archetype.bard.feat-count` counts by name, over every publication's, except in a feat of an archetype of that name: there it counts that feat's own archetype.
 
@@ -419,13 +431,13 @@ Equipment uses a single canonical `item/` family. `type` designates `equipment`,
 - **`details`** has one block, the one named by the item's `type`. An `equipment` item has one only when it is a rune or a precious material. A `treasure` or `kit` item leaves `details` out when the block would be empty.
 - **`physical.quantity`** is how many the price buys, when that isn't 1. **`physical.size`** is `tiny`, `small`, `large`, `huge` or `gargantuan`, when the item isn't `medium`.
 - **`physical.hardness`** and **`physical.hitPoints`** are for an item that isn't a shield. Leave them out when the book gives none; a zero is refused. A shield states them in `details.shield`.
-- **`physical.usage`** is a term of the core module's `item-usage` vocabulary: `held-in-two-hands`, `worn-cloak`, `etched-onto-weapon`. Its terms leave out articles. A book adds one in its `publication.yml`: `vocabularies: {item-usage: {extends: core/item-usage, terms: [worn-epaulets]}}`. A usage that is `worn` or starts with `worn-` is worn, and one that starts with `held-` is held: an app offers to equip an item by that start, so a new term keeps it.
+- **`physical.usage`** is a term of the core module's `item-usage` vocabulary: `held-in-two-hands`, `worn-cloak`, `etched-onto-weapon`. Its terms leave out articles. A book adds one in its `publication.yml`: `vocabularies: {item-usage: {extends: core/item-usage, terms: [worn-epaulets]}}`. A usage that is `worn` or starts with `worn-` is worn, and one that starts with `held-` is held: an app offers to equip an item by that start, so a new term keeps it. An item with `rules` and another usage, `other` for a toolkit or a contract, is also equipped to use it.
 - **`details.weapon`**: `category` is `unarmed`, `simple`, `martial` or `advanced`; `group` is a term of `weapon-group`; `damage` is an amount and a term of `damage-type` (`1d8 slashing`); `reload` is a number as text, left out for a weapon that doesn't reload.
 - **`details.armor.category`** is `unarmored`, `light`, `medium`, `heavy`, `light-barding` or `heavy-barding`; `group` is a term of `armor-group` (`plate`).
 - **`details.consumable`**: `uses` is how many uses one item has: 1 for a potion, 7 for a week of rations. Ammunition is a consumable of the category `ammunition`: `uses` is 1 for an arrow, and the number of shots for a magazine.
 - **`base`**, on a weapon, armor or shield, is the name of the item it is built on, as that record's `name` spells it: `base: longsword`. It is a name and not a reference, so a book can name an item of a book it doesn't require. Leave it out on an item that is itself a base. The base is an item of the same `type` that has no `base`, and a weapon's base states the fact `base-weapon: true`. The archive check refuses any other name; when it checks a book alone, a name it can't find is a warning.
 - **`specific: true`** marks a specific weapon, armor or shield. It keeps the property runes the book gives it, and takes no others.
-- **`runes`** are the runes built into the item. A weapon has `potency` and `striking` (1 to 4), armor `potency` and `resilient` (1 to 4), and a shield `reinforcing` (1 to 6). `property` lists the property runes of a weapon or armor by reference: `property: ['@item.ghost-touch?source=paizo-pathfinder-gm-core']`. Leave out a rune the item doesn't have.
+- **`runes`** are the runes built into the item. A weapon has `potency` and `striking` (1 to 4), armor `potency` and `resilient` (1 to 4), and a shield `reinforcing` (1 to 6). `property` lists the property runes of a weapon or armor by reference: `property: ['@item.ghost-touch?source=paizo-pathfinder-gm-core']`. Leave out a rune the item doesn't have. The `hardness` and `hitPoints` of a shield with `reinforcing` are the ones it has without the rune, and the rune adds its own: a steel shield with a lesser rune states 5 and 20, and has 8 and 72. A stronger rune etched later then starts from the right numbers.
 - **`bonus`**, **`splash`** and **`persistent`** (weapons) are the item bonus to attack rolls, the splash damage, and the persistent damage in the form of `damage` (`3d6 acid`, `1 bleed`).
 - **`details.equipment.rune`** says what a loose rune is, and every item whose usage starts with `etched-onto-` has one. `onto` is `weapon`, `armor` or `shield`. A fundamental rune adds its one rank: `rune: {onto: weapon, striking: 1}`. A reinforcing rune also says what it adds and the most the shield can then have: `hardness: {add: 3, most: 8}` and `hitPoints: {add: 44, most: 64}`. A property rune has only `onto`. A stronger version of a property rune names the plain one beside its rune, `details: {equipment: {base: flaming, rune: {onto: weapon}}}`: only the version with the highest `level` applies, and etching it replaces a weaker one. The base has no `base`, a lower `level` and the same `onto`. Leave `base` out when the book lets an item have both, as for the energy-resistant runes. What a rune does is in its `rules`: a weapon rune's reach only the Strikes of the weapon it is on, and an armor or shield rune's reach the whole character, while the item is equipped and, if it must be, invested.
 - **`spell`**, at the top of a `consumable`, `equipment` or `weapon` record, is the spell the item holds, from format 8. `rank` (1 to 10) is the rank it is cast at, and `record` the spell the item is sold with: `spell: {rank: 5, record: '@spell.fireball'}`. Without a `record`, the player puts a spell of that rank in it. The spell has that rank or a lower one, and is no cantrip, focus spell or ritual.

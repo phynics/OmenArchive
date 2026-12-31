@@ -19,6 +19,9 @@ description: You adopt a fencing stance that improves your control over your wea
   when defending against checks to Disarm you. In addition, you can attempt to Disarm
   creatures up to two sizes larger than you.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Reflex DC is a note on Reflex
+  saves; the DC doesn't include it.
 foundryID: 1p5ErCp33nGOzEsk
 rules:
 - key: athletics-circumstance-bonus-to-disarm
@@ -28,10 +31,9 @@ rules:
     amount: 1
     type: circumstance
     when: to Disarm while in Disarming Stance
-- key: reflex-circumstance-bonus-against-disarm
-  effect: core/add-modifier@2
+- key: reflex-dc-note
+  effect: core/add-note
   inputs:
     target: reflex
-    amount: 2
-    type: circumstance
-    when: against Disarm while in Disarming Stance
+    text: While in Disarming Stance, you have a +2 circumstance bonus to your Reflex
+      DC against attempts to Disarm you.

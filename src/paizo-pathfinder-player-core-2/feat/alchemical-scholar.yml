@@ -18,12 +18,9 @@ foundryID: nyNsIePvpovlDAws
 rules:
 - key: choice-feats-alchemical-scholar-feat
   prerequisites:
-  - anyOf:
-    - hasClassWithName: alchemist
-    - has: '@class.investigator.methodologies.alchemical-sciences-methodology'
-    - has: '@archetype.alchemist.feats.alchemist-dedication'
-    - has: '@archetype.herbalist.feats.herbalist-dedication'
-    - has: '@archetype.poisoner.feats.poisoner-dedication'
+  - hasChoice:
+      name: $.feats.alchemical-crafting.given-by-another
+      equals: {type: core/int, value: 1}
   choice:
     name: $.feats.alchemical-scholar.feat
     label: Skill Feat

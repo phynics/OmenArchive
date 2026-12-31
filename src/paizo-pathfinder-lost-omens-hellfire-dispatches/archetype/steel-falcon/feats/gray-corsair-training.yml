@@ -25,3 +25,8 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: '@archetype.pirate.feats.pirate-dedication?source=paizo-pathfinder-player-core-2'
+- key: pirate-dedication-comes-early
+  effect: core/add-to-list
+  inputs:
+    list: $.archetype.early-dedications
+    value: {type: core/feat-id, literal: '@archetype.pirate.feats.pirate-dedication?source=paizo-pathfinder-player-core-2'}

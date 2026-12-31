@@ -13,6 +13,9 @@ description: You have spent years following the political maneuvering and secret
   [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core) against
   other elves and to your Perception DC against Lies spoken by agents of Tanglebriar.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: h3h6QWv1m3MOpx66
 rules:
 - key: perception-circumstance-bonus-sense-motive-elves
@@ -22,10 +25,9 @@ rules:
     amount: 2
     type: circumstance
     when: to Sense Motive against other elves
-- key: perception-circumstance-bonus-dc-lies
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 2
-    type: circumstance
-    when: to your Perception DC against Lies spoken by agents of Tanglebriar
+    text: You have a +2 circumstance bonus to your Perception DC against Lies spoken
+      by agents of Tanglebriar.

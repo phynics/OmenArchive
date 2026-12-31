@@ -25,6 +25,9 @@ description: 'You''re adept at noticing the tells of a liar—sweat, flushing, a
   If you would gain your Pursue a Lead investigation bonus to any of the above checks,
   that bonus increases by 1 instead of you gaining the +1 bonus listed.'
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: I10dkdvL6kAnqZWA
 rules:
 - key: perception-circumstance-bonus-sense-motive
@@ -34,6 +37,12 @@ rules:
     amount: 1
     type: circumstance
     when: to Sense Motive
+- key: perception-dc-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You have a +1 circumstance bonus to your Perception DC against attempts
+      to Lie to you.
 - key: deception-and-diplomacy-more-circumstance-bonus
   effect: core/add-modifier@2
   inputs:

@@ -26,7 +26,8 @@ mechanicsScope: mixed
 unsupportedCategory: numbers
 unsupportedReason: Its 5-foot reduction is applied to the land Speed only, and the
   bonus from mystic armor or bands of force is not added to its item bonus to Armor
-  Class.
+  Class. The +2 circumstance bonus to your Fortitude and Reflex DCs is a note on those
+  saves; the DCs don't include it.
 foundryID: ZL5UU9quCTvcWzfY
 rules:
 - key: unarmed-attack-falling-stone
@@ -62,8 +63,13 @@ rules:
     target: saving-throws
     amount: 2
     type: circumstance
-    when: against Reposition, Shove, Trip and other forced movement while in Mountain
-      Stance
+    when: against forced movement while in Mountain Stance
+- key: fortitude-and-reflex-dc-note
+  effect: core/add-note
+  inputs:
+    target: [fortitude, reflex]
+    text: While in Mountain Stance, you have a +2 circumstance bonus to your Fortitude
+      and Reflex DCs against attempts to Reposition, Shove or Trip you.
 - key: speed-penalty
   effect: core/add-modifier@2
   inputs:

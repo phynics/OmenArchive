@@ -9,7 +9,10 @@ description: You're a sharp-featured, big-eared kholo about 3 feet tall. Many ar
   innocence, to Deception DCs against [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
   checks to uncover such lies, and to initiative checks when you roll Deception for
   initiative.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Deception DC is a note on Deception
+  checks; the DC doesn't include it.
 rules:
 - key: initiative-circumstance-bonus-roll-deception-for
   effect: core/add-modifier@2
@@ -25,6 +28,12 @@ rules:
     amount: 1
     type: circumstance
     when: to Lie
+- key: deception-dc-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: You have a +1 circumstance bonus to your Deception DC against attempts to
+      Sense Motive that would uncover your lies when you claim innocence.
 - key: deception-trained
   effect: core/add-skill-increase@3
   inputs:

@@ -14,9 +14,10 @@ description: You can see things as they truly are. You are constantly under the 
   Additionally, you gain a +4 status bonus to your [Sense Motive](omen://action/sense-motive?source=paizo-pathfinder-player-core)
   checks and to your Perception DC against Lies.
 mechanicsScope: mixed
-unsupportedCategory: text
+unsupportedCategory: numbers
 unsupportedReason: Apart from the bonus to disbelieve illusions, the constant 8th-rank
-  see the unseen and truesight spells are only a note on Perception.
+  see the unseen and truesight spells are only a note on Perception. The +4 status
+  bonus to your Perception DC is a note on Perception; the DC doesn't include it.
 foundryID: EfIh3sGokwzAwYpQ
 rules:
 - key: perception-note-see-unseen-truesight
@@ -31,7 +32,12 @@ rules:
     target: perception
     amount: 4
     type: status
-    when: to Sense Motive checks and to your Perception DC against Lies
+    when: to Sense Motive
+- key: perception-dc-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You have a +4 status bonus to your Perception DC against Lies.
 - key: disbelieve-illusions-status-bonus
   effect: core/add-modifier@2
   inputs:

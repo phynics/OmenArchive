@@ -22,6 +22,9 @@ description: 'You break down a specific individual''s idiolect, memorizing their
   to the intense character study required, if you Analyze Idiolect again, it replaces
   any previous idiolect you memorized.'
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +4 circumstance bonus to your Deception DC is a note on Deception
+  checks; the DC doesn't include it.
 foundryID: TZASOwBqVveGjw77
 rules:
 - key: deception-circumstance-bonus-analyze-idiolect
@@ -31,3 +34,9 @@ rules:
     amount: 4
     type: circumstance
     when: Analyze Idiolect
+- key: deception-dc-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: When you Impersonate the individual whose idiolect you memorized, you have
+      a +4 circumstance bonus to your Deception DC.

@@ -25,7 +25,10 @@ description: 'Having devoted your life to crafting propaganda, you know that win
 
   You become trained in Society. If you were already trained, you become an expert
   instead.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Perception and Deception DCs
+  is a note on those checks; the DCs don't include it.
 foundryID: UFghSYXiBJIDV0jI
 rules:
 - key: society-trained
@@ -48,19 +51,16 @@ rules:
   effect: core/add-action@2
   inputs:
     action: '@action.spread-propaganda'
-- key: perception-dc-circumstance-bonus-against-lie
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
-    amount: 2
     target: perception
-    type: circumstance
-    when: to your Perception DC against attempts made by others to Lie to you
-- key: deception-dc-circumstance-bonus-lie-to-me
-  effect: core/add-modifier@2
+    text: You have a +2 circumstance bonus to your Perception DC against attempts
+      by others to Lie to you.
+- key: deception-dc-note
+  effect: core/add-note
   prerequisites:
   - has: '@feat.lie-to-me?source=paizo-pathfinder-player-core'
   inputs:
-    amount: 2
     target: deception
-    type: circumstance
-    when: to your Deception DC
+    text: You have a +2 circumstance bonus to your Deception DC.

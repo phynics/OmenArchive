@@ -13,6 +13,9 @@ description: You are familiar with all the members of your community and their t
   or to detect a creature trying to [Impersonate](omen://action/impersonate?source=paizo-pathfinder-player-core)
   someone they are not.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: a4iFLiSDBO4fzCvu
 rules:
 - key: perception-circumstance-bonus-lie-sense-motive
@@ -21,4 +24,10 @@ rules:
     target: perception
     amount: 1
     type: circumstance
-    when: to Lie, Sense Motive or Impersonate
+    when: to Sense Motive or to see through an Impersonate attempt
+- key: perception-dc-note
+  effect: core/add-note
+  inputs:
+    target: perception
+    text: You have a +1 circumstance bonus to your Perception DC against attempts
+      to Lie to you.
