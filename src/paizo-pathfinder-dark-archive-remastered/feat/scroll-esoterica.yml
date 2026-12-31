@@ -18,5 +18,58 @@ description: 'Your esoterica includes scraps of scriptures, magic tomes, druidic
   to Learn the Spell.
 
   At 8th level, add a second temporary scroll containing a 2nd-rank spell.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The sheet shows the scroll's spell as an innate arcane spell with
+  your spell DC. Use the tradition you choose and your thaumaturge class DC. Only
+  common spells are offered.
 foundryID: OqObuRB8oVSAEKFR
+rules:
+- key: choice-rank-1
+  choice:
+    name: $.feats.scroll-esoterica.rank-1
+    until: daily-preparations
+    label: Rank 1 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 1}
+- key: rank-1-scroll
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: scroll-esoterica
+    sourceName: Scroll Esoterica
+    spell: {choice: $.feats.scroll-esoterica.rank-1}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: choice-rank-2
+  level: 8
+  choice:
+    name: $.feats.scroll-esoterica.rank-2
+    until: daily-preparations
+    label: Rank 2 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 2}
+- key: rank-2-scroll
+  effect: spellcasting/grant-innate-spell@2
+  level: 8
+  inputs:
+    source: scroll-esoterica
+    sourceName: Scroll Esoterica
+    spell: {choice: $.feats.scroll-esoterica.rank-2}
+    tradition: arcane
+    attribute: charisma
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}

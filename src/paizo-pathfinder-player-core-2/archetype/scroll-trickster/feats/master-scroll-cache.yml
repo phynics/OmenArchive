@@ -14,5 +14,59 @@ description: 'Your scroll collection is incredible, brimming with eldritch power
   In addition to your daily scrolls from the Basic and Expert Scroll Caches, add a
   single scroll with a 6th-rank spell. At 20th level, add a scroll with a 7th-rank
   spell.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The sheet shows the scroll's spell as an innate arcane spell with
+  your own spell DC. Use the spell's tradition, and the DC you activate scrolls with.
+  Only common spells are offered, and nothing checks that you are trained in a skill
+  of the spell's tradition.
 foundryID: lIg5Gzz7W70jfbk1
+rules:
+- key: choice-rank-6
+  choice:
+    name: $.feats.master-scroll-cache.rank-6
+    until: daily-preparations
+    label: Rank 6 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 6}
+- key: rank-6-scroll
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: master-scroll-cache
+    sourceName: Master Scroll Cache
+    spell: {choice: $.feats.master-scroll-cache.rank-6}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 6}
+    castFrequency: {perDay: 1}
+- key: choice-rank-7
+  level: 20
+  choice:
+    name: $.feats.master-scroll-cache.rank-7
+    until: daily-preparations
+    label: Rank 7 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 7}
+- key: rank-7-scroll
+  effect: spellcasting/grant-innate-spell@2
+  level: 20
+  inputs:
+    source: master-scroll-cache
+    sourceName: Master Scroll Cache
+    spell: {choice: $.feats.master-scroll-cache.rank-7}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 7}
+    castFrequency: {perDay: 1}

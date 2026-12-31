@@ -23,5 +23,59 @@ description: 'You have a vast and overflowing collection of scroll scraps, riddl
   be used to Learn the Spell.
 
   At 8th level, add a second temporary scroll containing a 2nd-rank spell.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The sheet shows the scroll's spell as an innate arcane spell with
+  your own spell DC. Use the spell's tradition, and the DC you activate scrolls with.
+  Only common spells are offered, and nothing checks that you are trained in a skill
+  of the spell's tradition.
 foundryID: ROAUR1GhC19Pjk9C
+rules:
+- key: choice-rank-1
+  choice:
+    name: $.feats.basic-scroll-cache.rank-1
+    until: daily-preparations
+    label: Rank 1 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 1}
+- key: rank-1-scroll
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: basic-scroll-cache
+    sourceName: Basic Scroll Cache
+    spell: {choice: $.feats.basic-scroll-cache.rank-1}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 1}
+    castFrequency: {perDay: 1}
+- key: choice-rank-2
+  level: 8
+  choice:
+    name: $.feats.basic-scroll-cache.rank-2
+    until: daily-preparations
+    label: Rank 2 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 2}
+- key: rank-2-scroll
+  effect: spellcasting/grant-innate-spell@2
+  level: 8
+  inputs:
+    source: basic-scroll-cache
+    sourceName: Basic Scroll Cache
+    spell: {choice: $.feats.basic-scroll-cache.rank-2}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 2}
+    castFrequency: {perDay: 1}
