@@ -24,10 +24,8 @@ rules:
   inputs:
     feat: '@feat.energized-spark'
     with:
-      $.feats.energized-spark.damage-type:
-        from:
-        - {type: core/string, value: sonic}
-        - {type: core/string, value: vitality}
+      $.feats.energized-spark.damage-type: {from: [{type: core/string, value: sonic},
+          {type: core/string, value: vitality}]}
 - key: critical-hit-note
   effect: core/add-note
   inputs:

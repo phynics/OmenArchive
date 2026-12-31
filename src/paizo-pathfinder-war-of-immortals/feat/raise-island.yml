@@ -9,8 +9,13 @@ traits:
 - exemplar
 prerequisites:
 - text: born of the bones of the earth or restless as the tide
-  anyOf: [{has: '@class.exemplar.dominion-epithets.born-of-the-bones-of-the-earth'},
-    {has: '@class.exemplar.dominion-epithets.restless-as-the-tide'}]
+  anyOf:
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.born-of-the-bones-of-the-earth'}
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.restless-as-the-tide'}
 action:
   count: three_actions
   frequency: once per hour

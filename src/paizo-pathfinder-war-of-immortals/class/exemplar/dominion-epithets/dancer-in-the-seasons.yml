@@ -20,12 +20,9 @@ rules:
   inputs:
     feat: '@feat.energized-spark'
     with:
-      $.feats.energized-spark.damage-type:
-        from:
-        - {type: core/string, value: cold}
-        - {type: core/string, value: fire}
-        - {type: core/string, value: void}
-        - {type: core/string, value: wood}
+      $.feats.energized-spark.damage-type: {from: [{type: core/string, value: cold},
+          {type: core/string, value: fire}, {type: core/string, value: void}, {type: core/string,
+            value: wood}]}
 - key: critical-hit-note
   effect: core/add-note
   inputs:

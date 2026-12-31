@@ -23,10 +23,8 @@ rules:
   inputs:
     feat: '@feat.energized-spark'
     with:
-      $.feats.energized-spark.damage-type:
-        from:
-        - {type: core/string, value: water}
-        - {type: core/string, value: cold}
+      $.feats.energized-spark.damage-type: {from: [{type: core/string, value: water},
+          {type: core/string, value: cold}]}
 - key: critical-hit-note
   effect: core/add-note
   inputs:

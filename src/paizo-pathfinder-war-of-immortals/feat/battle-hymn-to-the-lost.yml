@@ -9,7 +9,13 @@ traits:
 - exemplar
 prerequisites:
 - text: of verse unbroken or peerless under heaven
-  anyOf: [{has: '@class.exemplar.dominion-epithets.of-verse-unbroken'}, {has: '@class.exemplar.dominion-epithets.peerless-under-heaven'}]
+  anyOf:
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.of-verse-unbroken'}
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.peerless-under-heaven'}
 action:
   count: two_actions
   frequency: once per hour

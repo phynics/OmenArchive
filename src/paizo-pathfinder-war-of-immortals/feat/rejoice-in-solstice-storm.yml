@@ -10,7 +10,13 @@ traits:
 - manipulate
 prerequisites:
 - text: whose cry is thunder or dancer in the seasons
-  anyOf: [{has: '@class.exemplar.dominion-epithets.whose-cry-is-thunder'}, {has: '@class.exemplar.dominion-epithets.dancer-in-the-seasons'}]
+  anyOf:
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.whose-cry-is-thunder'}
+  - hasChoice:
+      name: $.exemplar.dominion-epithet
+      equals: {type: core/feature-id, value: '@class.exemplar.dominion-epithets.dancer-in-the-seasons'}
 action:
   count: two_actions
   frequency: once per hour

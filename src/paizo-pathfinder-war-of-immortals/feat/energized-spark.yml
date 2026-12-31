@@ -34,8 +34,8 @@ rules:
   choice:
     name: $.feats.energized-spark.damage-type
     label: Energized Spark
+    distinct: $.feats.energized-spark.equivalent-types
     addTo: $.feats.energized-spark.damage-types
-    distinct: {list: $.feats.energized-spark.equivalent-types}
     type: core/string
     cases:
     - key: air
@@ -46,7 +46,7 @@ rules:
         inputs:
           list: $.feats.energized-spark.equivalent-types
           value: {type: core/string, literal: metal}
-    - cold
+    - {value: cold}
     - key: earth
       value: earth
       effects:
@@ -55,8 +55,8 @@ rules:
         inputs:
           list: $.feats.energized-spark.equivalent-types
           value: {type: core/string, literal: water}
-    - electricity
-    - fire
+    - {value: electricity}
+    - {value: fire}
     - key: metal
       value: metal
       effects:
@@ -65,10 +65,10 @@ rules:
         inputs:
           list: $.feats.energized-spark.equivalent-types
           value: {type: core/string, literal: air}
-    - poison
-    - sonic
-    - vitality
-    - void
+    - {value: poison}
+    - {value: sonic}
+    - {value: vitality}
+    - {value: void}
     - key: water
       value: water
       effects:
@@ -77,7 +77,7 @@ rules:
         inputs:
           list: $.feats.energized-spark.equivalent-types
           value: {type: core/string, literal: earth}
-    - wood
+    - {value: wood}
 - key: spark-damage-note
   effect: core/add-note
   inputs:

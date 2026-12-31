@@ -23,10 +23,8 @@ rules:
   inputs:
     feat: '@feat.energized-spark?source=paizo-pathfinder-war-of-immortals'
     with:
-      $.feats.energized-spark.damage-type:
-        from:
-        - {type: core/string, value: poison}
-        - {type: core/string, value: sonic}
+      $.feats.energized-spark.damage-type: {from: [{type: core/string, value: poison},
+          {type: core/string, value: sonic}]}
 - key: critical-hit-note
   effect: core/add-note
   inputs:
