@@ -22,6 +22,8 @@ unsupportedReason: Overcharging the knife isn't tracked. The spell is always of 
 foundryID: 78pkCdFaY8hI07Lj
 rules:
 - key: choice-spell
+  prerequisites:
+  - hasClassWithName: witch
   choice:
     name: $.feats.ceremonial-knife.spell
     until: daily-preparations
@@ -32,9 +34,7 @@ rules:
         all:
         - {type: spell}
         - {spell.category: spell}
-        - any:
-          - {knownBySource: witch-spellcasting}
-          - {knownBySource: witch-archetype-spells}
+        - {knownBySource: witch-spellcasting}
         - {maxLevel: (subtract (floor (divide $.level 2)) 2)}
 - key: knife-spell
   effect: spellcasting/grant-spell@2
@@ -45,12 +45,27 @@ rules:
     spell: {choice: $.feats.ceremonial-knife.spell}
     rankPolicy: (subtract (floor (divide $.level 2)) 2)
     castFrequency: {perDay: 1}
+- key: choice-archetype-spell
+  prerequisites:
+  - has: '@archetype.witch.feats.witch-dedication'
+  choice:
+    name: $.feats.ceremonial-knife.archetype-spell
+    until: daily-preparations
+    label: Knife Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: witch-archetype-spells}
+        - {maxLevel: (subtract (floor (divide $.level 2)) 2)}
 - key: archetype-knife-spell
   effect: spellcasting/grant-spell@2
   prerequisites:
   - has: '@archetype.witch.feats.witch-dedication'
   inputs:
     source: witch-archetype-spells
-    spell: {choice: $.feats.ceremonial-knife.spell}
+    spell: {choice: $.feats.ceremonial-knife.archetype-spell}
     rankPolicy: (subtract (floor (divide $.level 2)) 2)
     castFrequency: {perDay: 1}

@@ -55,6 +55,7 @@ rules:
   - hasChoice:
       name: $.feats.esoteric-polymath.use
       equals: {type: core/string, value: signature}
+  - hasClassWithName: bard
   choice:
     name: $.feats.esoteric-polymath.signature
     until: daily-preparations
@@ -65,9 +66,24 @@ rules:
         all:
         - {type: spell}
         - {spell.category: spell}
-        - any:
-          - {knownBySource: bard-spellcasting}
-          - {knownBySource: bard-archetype-spells}
+        - {knownBySource: bard-spellcasting}
+- key: choice-archetype-signature
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: signature}
+  - has: '@archetype.bard.feats.bard-dedication'
+  choice:
+    name: $.feats.esoteric-polymath.archetype-signature
+    until: daily-preparations
+    label: Signature Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: bard-archetype-spells}
 - key: added-spell
   effect: spellcasting/add-known-spell
   prerequisites:
@@ -107,4 +123,4 @@ rules:
   - has: '@archetype.bard.feats.bard-dedication'
   inputs:
     source: bard-archetype-spells
-    spell: {choice: $.feats.esoteric-polymath.signature}
+    spell: {choice: $.feats.esoteric-polymath.archetype-signature}
