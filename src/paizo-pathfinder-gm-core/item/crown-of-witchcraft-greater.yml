@@ -30,7 +30,11 @@ description: 'An elegant accoutrement for a witch who has come into the higher e
   If you don''t spend this point by the end of this turn, it is lost.
 
   **Craft Requirements** You are a witch.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The sheet doesn't check that you're a witch, so switch the patron
+  skill bonus on only if you are one. The tough pet ability your familiar can gain
+  is not added.
 foundryID: 4v850xbHgUdlvamn
 rules:
 - key: intimidation-item-bonus
@@ -39,3 +43,10 @@ rules:
     target: intimidation
     amount: 2
     type: item
+- key: skills-item-bonus-patron-skill
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 3
+    type: item
+    when: with your patron skill, if you're a witch
