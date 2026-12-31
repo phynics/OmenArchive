@@ -1,0 +1,33 @@
+---
+name: ambusher
+description: In your companion's natural environment, it can use a [Sneak](omen://action/sneak)
+  action even if it's currently [observed](omen://condition/observed). Its proficiency
+  rank in Stealth increases to expert \(or master if it was already an expert from
+  its type\), and its Dexterity modifier increases by 1. Its proficiency rank for
+  unarmored defense increases to expert.
+mechanicsScope: builder
+rules:
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: master
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: dexterity}
+- key: unarmored-defense
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: unarmored}
+    rank: expert
+- key: sneak-while-observed
+  effect: core/add-note
+  inputs:
+    target: stealth
+    text: It can Sneak even if it's currently observed.
+    when: in its natural environment

@@ -1,0 +1,76 @@
+---
+name: nimble
+description: 'To advance a mature animal companion to a nimble animal companion:
+
+
+  - Increase its Dexterity modifier by 2 and its Strength, Constitution, and Wisdom
+  modifiers by 1.
+
+  - Increase its proficiency ranks in Acrobatics to expert.
+
+  - It deals 2 additional damage with its unarmed attacks. Its attacks become magical
+  for the purpose of ignoring resistances.
+
+  - It learns the advanced maneuver for its type.'
+mechanicsScope: builder
+rules:
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: acrobatics
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: expert
+- key: additional-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: 2
+    type: untyped
+- key: additional-damage-specialized
+  effect: core/add-modifier@2
+  prerequisites:
+  - has: '@companion.specialized'
+  inputs:
+    target: strike-damage
+    amount: 2
+    type: untyped
+- key: magical-attacks
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [magical]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}

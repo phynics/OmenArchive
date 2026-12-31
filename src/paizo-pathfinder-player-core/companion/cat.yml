@@ -1,0 +1,156 @@
+---
+name: cat
+traits:
+- animal
+- minion
+- animal-companion
+description: 'Your companion is a big cat, such as a leopard or tiger.
+
+
+  **Size** Small
+
+
+  **Melee** jaws \(finesse\), **Damage** 1d6 piercing
+
+
+  **Melee** claw \(agile, finesse\), **Damage** 1d4 slashing
+
+
+  **Str** +2, **Dex** +3, **Con** +1, **Int** –4, **Wis** +2, **Cha** +0
+
+
+  **Hit Points** 4
+
+
+  **Skill** Stealth
+
+
+  **Senses** low-light vision, scent \(imprecise, 30 feet\)
+
+
+  **Speed** 35 feet
+
+
+  **Special** Your cat deals 1d4 extra precision damage against [off-guard](omen://condition/off-guard)
+  targets.
+
+
+  **Support Benefit** Your cat throws your enemies off-balance when you create an
+  opening. Until the start of your next turn, your Strikes that deal damage to a creature
+  within your cat''s reach make the target [off-guard](omen://condition/off-guard)
+  until the end of your next turn.
+
+
+  **Advanced Maneuver** [Cat Pounce](omen://action/cat-pounce)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 4
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [finesse, unarmed]}
+- key: attack-claw
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: claw}
+        traits: {type: core/trait-list, value: [agile, finesse, unarmed]}
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 35
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: extra-damage
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: 1d4 extra precision damage.
+    when: against an off-guard target
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.cat-pounce'

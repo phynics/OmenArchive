@@ -155,9 +155,31 @@ can name itself. For the attacks of two records, write two entries.
         dieStep: {type: core/int, value: 1}
 ```
 
-The change is one or more of `damageDice` (the new die), `dieStep: 1`, `addTraits`, `removeTraits` and `range` (in feet).
+The change is one or more of `damageDice` (the new die), `dieStep: 1`, `dice` (the number of damage dice, when the Strike has fewer), `addTraits`, `removeTraits` and `range` (in feet).
 With `when`, the sheet shows one more Strike that has the change, with the situation beside it. The archive check refuses an
 attack that no record gives, a `from` whose record gives no attack, and an attack that the record in `from` doesn't give.
+
+### Changing an attribute modifier
+
+An entry of the engine list `$.attributes.changes` adds `amount`, -10 to 10 and not 0, to one attribute modifier. Every rule that
+adds an entry counts, also when two add the same one. It is for a companion, which has no boosts; a character's boosts and flaws are
+fields of its records.
+
+<!-- docs-check: not a whole example — a rule on its own -->
+```yaml
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        attribute: {type: core/attribute, value: strength}
+        amount: {type: core/int, value: 1}
+```
+
+### A companion's name
+
+The engine list `$.companion.names` has the name that the player gives a companion. The sheet shows it in place of the creature's.
 
 ### Focus Points without a focus spell
 

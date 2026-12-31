@@ -39,7 +39,7 @@ rules:
 
 A rule in a character's record is the character's. With `companion` it is a companion's:
 
-<!-- docs-check: not a whole example — two rules on their own, with records that the archive doesn't have -->
+<!-- docs-check: not a whole example — two rules on their own -->
 ```yaml
 - key: wolf
   companion: animal-companion            # the companion in one slot
@@ -58,13 +58,14 @@ A rule in a character's record is the character's. With `companion` it is a comp
 - **Everything in the rule means the companion**: its level, ranks, lists, answers, `prerequisites` and expressions. The
   master's values are read under `$.master`, followed by the path the master itself reads: `$.master.level`,
   `{choice: $.master.summoner.tradition-skill}`. `has` asks only the companion. A companion never changes its master.
+  The answer to a question of the character's own record is the master's too: `{choice: $.master.animal-companion.type}`.
 - **In a `companion` record** every rule is that companion's, without the key.
 - **On a question**, the answer is the companion's, and so is what its cases give. In a character's question, the effect of
   a case can name its own `companion`.
 - **Refused:** a slot that no rule of the book, or of a book it requires, puts a creature in; a trait that no creature has;
   a companion record given without `companion`; a creature, or a chosen companion, given to `{trait: …}`; `companion` in a companion record, and in
-  a case of a question that has it; `$.master` in the character's rule; a question named, or a list written, under
-  `$.master`.
+  a case of a question that has it; `$.master` in the character's rule; a companion's rule that
+  reads a question only the character asks, without `$.master`; a question named, or a list written, under `$.master`.
 
 ## Conditions Judged Once
 
@@ -148,7 +149,8 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   as numbers.
 - **One effect per concept.** `add-feature {feature}` grants a feature or a heritage by reference (or
   by a choice); `add-trait {trait, as?: ancestry}` grants a trait; `add-speed@2 {movement, speed | bonus, when?}` sets a
-  movement type (`land`, `climb`, `swim`, `fly`, `burrow`) or adds a bonus to land Speed, and its `speed` is a sheet
+  movement type (`land`, `climb`, `swim`, `fly`, `burrow`) or adds a `bonus` to one
+  the character has (a bonus to a Speed it lacks does nothing), and its `speed` is a sheet
   value, so a Speed equal to your land Speed is `speed: $.speed.land`; `add-sense@3 {sense, acuity?, range?, when?}`
   grants a sense; `add-resistance@4 {type, value, exceptions?, when?, requires?}` grants a resistance (`type` is a
   `damage-type` term, `all-damage` and `critical-hits` included; `requires` is a condition the sheet reads, such as the
@@ -219,7 +221,8 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   record: a feat, a class feature, a heritage, an action or an identity record. It is also met by a spell any of the
   character's spellcasting sources holds, however the spell got there (a chosen focus spell, a repertoire or spellbook
   pick, a granted spell): `has: '@spell.lay-on-hands'`. A name never stands for a record (`hasFeatWithName` and its kin
-  are gone). A `has` on an item, a condition or any other record a character never has is an error. A sense is not a
+  are gone). A `has` on an item, a condition or any other record a character never has is an error; a companion's own
+  rules may ask for a companion record, the stages it has reached (`has: '@companion.nimble'`). A sense is not a
   record: `hasSense: darkvision` is met by a character with that sense from any source.
 - **A feat's prerequisite can say `not`.** `not: {hasClassWithName: rogue}` is met by a character of any other class,
   whichever book the class is in. `not` holds one condition, which can be an `allOf` or an `anyOf`, and it can stand

@@ -1,0 +1,155 @@
+---
+name: horse
+traits:
+- animal
+- minion
+- animal-companion
+description: 'Your companion is a horse, pony, or similar equine.
+
+
+  **Size** Medium or Large
+
+
+  **Melee** hoof \(agile\), **Damage** 1d6 bludgeoning
+
+
+  **Str** +3, **Dex** +2, **Con** +2, **Int** –4, **Wis** +1, **Cha** +0
+
+
+  **Hit Points** 8
+
+
+  **Skill** Survival
+
+
+  **Senses** low-light vision, scent \(imprecise, 30 feet\)
+
+
+  **Speed** 40 feet
+
+
+  **Special** mount
+
+
+  **Support Benefit** Until the start of your next turn, if you''re mounted on your
+  horse and moved 10 feet or more on the action before a melee Strike, add a circumstance
+  bonus to damage for that Strike equal to twice the number of weapon damage dice.
+  If your weapon already has the jousting weapon trait, increase the trait''s damage
+  bonus by 2 per die instead.
+
+
+  **Advanced Maneuver** [Gallop](omen://action/gallop)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 8
+- key: size
+  choice:
+    name: $.companion.size
+    label: Size
+    type: core/size
+    cases:
+    - key: medium
+      value: medium
+      effects:
+      - key: medium
+        effect: core/add-to-list
+        inputs:
+          list: $.size.changes
+          value:
+            entry:
+              size: {type: core/size, value: medium}
+    - key: large
+      value: large
+      effects:
+      - key: large
+        effect: core/add-to-list
+        inputs:
+          list: $.size.changes
+          value:
+            entry:
+              size: {type: core/size, value: large}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-hoof
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: hoof}
+        traits: {type: core/trait-list, value: [agile, unarmed]}
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 40
+- key: survival
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: trained
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.gallop'

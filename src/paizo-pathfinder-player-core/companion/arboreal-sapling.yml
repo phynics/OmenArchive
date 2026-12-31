@@ -1,0 +1,133 @@
+---
+name: arboreal sapling
+rarity: uncommon
+traits:
+- plant
+- minion
+- animal-companion
+description: '**Access** You are a member of the leaf order.
+
+
+  Your companion is a walking tree, a cousin of the great arboreal wardens and regents.
+  An arboreal sapling has the plant trait instead of the animal trait, but it otherwise
+  functions normally as an animal companion. They are typically only selected by animal
+  order druids who are also members of the leaf order.
+
+
+  **Size** Small
+
+
+  **Melee** branch, **Damage** 1d8 bludgeoning
+
+
+  **Str** +3, **Dex** +1, **Con** +2, **Int** –4, **Wis** +2, **Cha** +0
+
+
+  **Hit Points** 8
+
+
+  **Skill** Stealth
+
+
+  **Senses** low-light vision
+
+
+  **Speed** 25 feet
+
+
+  **Support Benefit** Your arboreal sapling plants roots around your foe, impeding
+  its movement. Until the start of your next turn, if you hit and deal damage to a
+  creature in your arboreal sapling''s reach, the first square the creature moves
+  into after taking that damage is difficult terrain.
+
+
+  **Advanced Maneuver** [Throw Rock](omen://action/throw-rock)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 8
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-branch
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: branch}
+        traits: {type: core/trait-list, value: [unarmed]}
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 25
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.throw-rock'

@@ -1,0 +1,141 @@
+---
+name: shark
+traits:
+- animal
+- aquatic
+- minion
+- animal-companion
+description: 'Your companion is a shark of any kind, such as a hammerhead, great white,
+  or jigsaw shark.
+
+
+  **Size** Small
+
+
+  **Melee** jaws, **Damage** 1d8 piercing
+
+
+  **Str** +3, **Dex** +2, **Con** +2, **Int** –4, **Wis** +1, **Cha** +0
+
+
+  **Hit Points** 6
+
+
+  **Skill** Stealth
+
+
+  **Senses** blood scent, scent \(imprecise, 60 feet\)
+
+
+  **Speed** swim 40 feet
+
+
+  **Special** The shark has the aquatic trait. Its blood scent enables it to smell
+  blood in the water from up to 1 mile away.
+
+
+  **Support Benefit** When your shark senses blood, it tears into your enemies. Until
+  the start of your next turn, each time you hit a creature in the shark''s reach
+  with a Strike and deal slashing or piercing damage, the creature takes 1d8 slashing
+  damage from the shark. If your shark is nimble or savage, the slashing damage increases
+  to 2d8.
+
+
+  **Advanced Maneuver** [Shred](omen://action/shred)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 6
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}
+- key: blood-scent
+  effect: core/add-sense@3
+  inputs:
+    sense: blood-scent
+    acuity: imprecise
+    range: 5280
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 60
+- key: speed-swim
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 40
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.shred'

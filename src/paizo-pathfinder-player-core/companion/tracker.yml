@@ -1,0 +1,27 @@
+---
+name: tracker
+description: Your companion is an incredible tracker. It can move at full Speed while
+  following tracks. Its proficiency rank in Survival increases to expert \(or master
+  if it was already an expert from its type\), and its Wisdom modifier increases by
+  1.
+mechanicsScope: builder
+rules:
+- key: survival
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: master
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: full-speed
+  effect: core/add-note
+  inputs:
+    target: survival
+    text: It can move at full Speed.
+    when: while following tracks

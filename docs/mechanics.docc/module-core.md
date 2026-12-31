@@ -20,7 +20,9 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.languages.granted` | `language` | Granted languages |
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `range` (`int`, optional), `traits` (`trait-list`), `when` (`string`, optional) | Unarmed attacks |
 | `$.size.changes` | entries of `max` (`size`, optional), `size` (`size`, optional), `step` (`int`, optional) | Size changes |
-| `$.strikes.changes` | entries of `addTraits` (`trait-list`, optional), `attack` (`string`, optional), `damageDice` (`string`, optional), `dieStep` (`int`, optional), `from` (any record, optional), `range` (`int`, optional), `removeTraits` (`trait-list`, optional), `weapon` (`weapon-reference`, optional), `weapons` (`weapon-designation`, optional), `when` (`string`, optional) | Strike changes |
+| `$.strikes.changes` | entries of `addTraits` (`trait-list`, optional), `attack` (`string`, optional), `damageDice` (`string`, optional), `dice` (`int`, optional), `dieStep` (`int`, optional), `from` (any record, optional), `range` (`int`, optional), `removeTraits` (`trait-list`, optional), `weapon` (`weapon-reference`, optional), `weapons` (`weapon-designation`, optional), `when` (`string`, optional) | Strike changes |
+| `$.attributes.changes` | entries of `amount` (`int`), `attribute` (`attribute`) | Attribute changes |
+| `$.companion.names` | `string` | Companion name |
 | `$.class.withheld-features` | any record under `omen://class` | Withheld class features |
 | `$.class.withheld-skills` | `skill` | Withheld class skills |
 | `$.class.withheld-armor` | `armor-designation` | Withheld class armor |

@@ -1,0 +1,141 @@
+---
+name: snake
+traits:
+- animal
+- minion
+- animal-companion
+description: 'Your companion is a constrictor snake, such as a boa or python.
+
+
+  **Size** Small
+
+
+  **Melee** jaws \(finesse\), **Damage** 1d8 piercing
+
+
+  **Str** +3, **Dex** +3, **Con** +1, **Int** –4, **Wis** +1, **Cha** +0
+
+
+  **Hit Points** 6
+
+
+  **Skill** Stealth
+
+
+  **Senses** low-light vision, scent \(imprecise, 30 feet\)
+
+
+  **Speed** 20 feet, climb 20 feet, swim 20 feet
+
+
+  **Support Benefit** Your snake holds your enemies with its coils, interfering with
+  reactions. Until the start of your next turn, any creature your snake threatens
+  can''t use reactions triggered by your actions unless its level is higher than yours.
+
+
+  **Advanced Maneuver** [Constrict](omen://action/constrict)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 6
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [finesse, unarmed]}
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+- key: scent
+  effect: core/add-sense@3
+  inputs:
+    sense: scent
+    acuity: imprecise
+    range: 30
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 20
+- key: speed-climb
+  effect: core/add-speed@2
+  inputs:
+    movement: climb
+    speed: 20
+- key: speed-swim
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 20
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.constrict'
