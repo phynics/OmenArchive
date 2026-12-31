@@ -15,6 +15,7 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.background.attribute-options` | `attribute` | Background attribute options |
 | `$.skills.substitutions` | entries of `skill` (`skill`), `substitute` (`skill`) | Skill substitutions |
 | `$.crafting.formulas` | any record under `omen://item` | Formulas |
+| `$.archetype.early-dedications` | `feat-id` | Early dedications |
 | `$.languages.picks` | `int` | Language picks |
 | `$.languages.granted` | `language` | Granted languages |
 | `$.strikes.unarmed` | entries of `damageDice` (`string`), `damageType` (`damage-type`), `group` (`weapon-group`), `name` (`string`), `range` (`int`, optional), `traits` (`trait-list`), `when` (`string`, optional) | Unarmed attacks |

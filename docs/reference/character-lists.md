@@ -35,6 +35,21 @@ A labeled list can appear under Reference in Play. Set `display` to `items` to s
 
 **Engine lists.** A mechanics module declares lists for the engine in its descriptor (`lists`), such as `$.ancestry.feat-ancestries`. Rules add to and read them like any other; no record declares them.
 
+A record that gives a dedication feat "even if you haven't taken enough feats from the earlier archetype" puts the feat on `$.archetype.early-dedications`, beside the rule that gives it. Without the item, the character is told that the earlier archetype needs more feats. The item applies to that feat only: the character still can't pick another dedication early.
+
+<!-- docs-check: not a whole example — two rules on their own -->
+```yaml
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.social-purview.feat}
+- key: chosen-feat-comes-early
+  effect: core/add-to-list
+  inputs:
+    list: $.archetype.early-dedications
+    value: {choice: $.feats.social-purview.feat}
+```
+
 A list with the access `class-option-write` changes the class before it gives anything. Only an option of a class at 1st level (`class/{class}/{list}/{slug}.yml`) adds to it, with a rule that has no `level`, `prerequisites` or `forEach`; a check refuses any other. A class archetype uses these lists to take away what its class gives:
 
 | List | An item is |

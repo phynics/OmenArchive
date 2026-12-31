@@ -111,6 +111,8 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
+- **`$.archetype.early-dedications`** is a new list the engine reads. An item is a dedication feat that a record gives even if
+  the character hasn't taken enough feats from an earlier archetype. The record gives the feat with `core/add-feat` too.
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
   `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `from`, alone or
   beside `attack`, names the record that gives the attack. `when` is
