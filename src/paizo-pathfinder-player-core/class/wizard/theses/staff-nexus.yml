@@ -25,5 +25,190 @@ description: 'Your thesis maintains that early and intense adoption of staves fr
   adding additional charges equal to the combined ranks of the expended spells. At
   16th level, you can expend up to a total of three spells to add charges to the staff,
   adding additional charges equal to the combined ranks of all three spells.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The makeshift staff isn't an item on the sheet, and neither are
+  its cantrip and 1st-rank spell. The charges shown are those from expended spells.
+  Add the charges another staff gets from preparing it.
 foundryID: Klb35AwlkNrq1gpB
+rules:
+- key: options-ranks
+  effect: core/declare-list@2
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    valueType: core/int
+- key: allow-rank-1
+  effect: core/add-to-list
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 1}
+- key: allow-rank-2
+  effect: core/add-to-list
+  level: 3
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 2}
+- key: allow-rank-3
+  effect: core/add-to-list
+  level: 5
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 3}
+- key: allow-rank-4
+  effect: core/add-to-list
+  level: 7
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 4}
+- key: allow-rank-5
+  effect: core/add-to-list
+  level: 9
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 5}
+- key: allow-rank-6
+  effect: core/add-to-list
+  level: 11
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 6}
+- key: allow-rank-7
+  effect: core/add-to-list
+  level: 13
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 7}
+- key: allow-rank-8
+  effect: core/add-to-list
+  level: 15
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 8}
+- key: allow-rank-9
+  effect: core/add-to-list
+  level: 17
+  inputs:
+    list: $.wizard.staff-nexus.ranks
+    value: {type: core/int, literal: 9}
+- key: choice-first
+  choice:
+    name: $.wizard.staff-nexus.first
+    until: daily-preparations
+    label: First Spell for the Staff
+    optional: true
+    optionsFrom: $.wizard.staff-nexus.ranks
+    type: core/int
+    cases:
+    - {key: rank-1, label: Expend a rank 1 spell, value: 1}
+    - {key: rank-2, label: Expend a rank 2 spell, value: 2}
+    - {key: rank-3, label: Expend a rank 3 spell, value: 3}
+    - {key: rank-4, label: Expend a rank 4 spell, value: 4}
+    - {key: rank-5, label: Expend a rank 5 spell, value: 5}
+    - {key: rank-6, label: Expend a rank 6 spell, value: 6}
+    - {key: rank-7, label: Expend a rank 7 spell, value: 7}
+    - {key: rank-8, label: Expend a rank 8 spell, value: 8}
+    - {key: rank-9, label: Expend a rank 9 spell, value: 9}
+- key: expended-first
+  effect: spellcasting/grant-slot
+  inputs:
+    source: wizard-spellcasting
+    spellRank: {choice: $.wizard.staff-nexus.first}
+    count: 0
+    tradedRank: {choice: $.wizard.staff-nexus.first}
+    tradedCount: 1
+- key: choice-second
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.wizard.staff-nexus.first
+      isSet: true
+  choice:
+    name: $.wizard.staff-nexus.second
+    until: daily-preparations
+    label: Second Spell for the Staff
+    optional: true
+    optionsFrom: $.wizard.staff-nexus.ranks
+    type: core/int
+    cases:
+    - {key: rank-1, label: Expend a rank 1 spell, value: 1}
+    - {key: rank-2, label: Expend a rank 2 spell, value: 2}
+    - {key: rank-3, label: Expend a rank 3 spell, value: 3}
+    - {key: rank-4, label: Expend a rank 4 spell, value: 4}
+    - {key: rank-5, label: Expend a rank 5 spell, value: 5}
+    - {key: rank-6, label: Expend a rank 6 spell, value: 6}
+    - {key: rank-7, label: Expend a rank 7 spell, value: 7}
+    - {key: rank-8, label: Expend a rank 8 spell, value: 8}
+    - {key: rank-9, label: Expend a rank 9 spell, value: 9}
+- key: expended-second
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: wizard-spellcasting
+    spellRank: {choice: $.wizard.staff-nexus.second}
+    count: 0
+    tradedRank: {choice: $.wizard.staff-nexus.second}
+    tradedCount: 1
+- key: choice-third
+  level: 16
+  prerequisites:
+  - hasChoice:
+      name: $.wizard.staff-nexus.second
+      isSet: true
+  choice:
+    name: $.wizard.staff-nexus.third
+    until: daily-preparations
+    label: Third Spell for the Staff
+    optional: true
+    optionsFrom: $.wizard.staff-nexus.ranks
+    type: core/int
+    cases:
+    - {key: rank-1, label: Expend a rank 1 spell, value: 1}
+    - {key: rank-2, label: Expend a rank 2 spell, value: 2}
+    - {key: rank-3, label: Expend a rank 3 spell, value: 3}
+    - {key: rank-4, label: Expend a rank 4 spell, value: 4}
+    - {key: rank-5, label: Expend a rank 5 spell, value: 5}
+    - {key: rank-6, label: Expend a rank 6 spell, value: 6}
+    - {key: rank-7, label: Expend a rank 7 spell, value: 7}
+    - {key: rank-8, label: Expend a rank 8 spell, value: 8}
+    - {key: rank-9, label: Expend a rank 9 spell, value: 9}
+- key: expended-third
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: wizard-spellcasting
+    spellRank: {choice: $.wizard.staff-nexus.third}
+    count: 0
+    tradedRank: {choice: $.wizard.staff-nexus.third}
+    tradedCount: 1
+- key: charges-first
+  effect: core/add-resource-pool
+  prerequisites:
+  - hasChoice:
+      name: $.wizard.staff-nexus.first
+      isSet: true
+  inputs:
+    name: staff-charges
+    maximum: $.wizard.staff-nexus.first
+    refresh: daily
+- key: charges-second
+  effect: core/add-resource-pool
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.wizard.staff-nexus.second
+      isSet: true
+  inputs:
+    name: staff-charges
+    maximum: (add $.wizard.staff-nexus.first $.wizard.staff-nexus.second)
+    refresh: daily
+- key: charges-third
+  effect: core/add-resource-pool
+  level: 16
+  prerequisites:
+  - hasChoice:
+      name: $.wizard.staff-nexus.third
+      isSet: true
+  inputs:
+    name: staff-charges
+    maximum: (add $.wizard.staff-nexus.first $.wizard.staff-nexus.second $.wizard.staff-nexus.third)
+    refresh: daily

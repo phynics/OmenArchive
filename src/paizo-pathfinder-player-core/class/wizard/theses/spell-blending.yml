@@ -14,5 +14,249 @@ description: 'You theorize that spell slots are a shorthand for an underlying en
   of a different spell rank. You can also trade any spell slot for two additional
   cantrips, though you can''t trade more than one spell slot at a time for additional
   cantrips in this way.'
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: OAcxS625AXSGrQIC
+rules:
+- key: options-ranks
+  effect: core/declare-list@2
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    valueType: core/int
+- key: allow-rank-1
+  effect: core/add-to-list
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 1}
+- key: allow-rank-2
+  effect: core/add-to-list
+  level: 3
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 2}
+- key: allow-rank-3
+  effect: core/add-to-list
+  level: 5
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 3}
+- key: allow-rank-4
+  effect: core/add-to-list
+  level: 7
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 4}
+- key: allow-rank-5
+  effect: core/add-to-list
+  level: 9
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 5}
+- key: allow-rank-6
+  effect: core/add-to-list
+  level: 11
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 6}
+- key: allow-rank-7
+  effect: core/add-to-list
+  level: 13
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 7}
+- key: allow-rank-8
+  effect: core/add-to-list
+  level: 15
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 8}
+- key: allow-rank-9
+  effect: core/add-to-list
+  level: 17
+  inputs:
+    list: $.wizard.spell-blending.ranks
+    value: {type: core/int, literal: 9}
+- key: choice-cantrips
+  choice:
+    name: $.wizard.spell-blending.cantrips
+    until: daily-preparations
+    label: Two More Cantrips
+    optional: true
+    optionsFrom: $.wizard.spell-blending.ranks
+    type: core/int
+    cases:
+    - {key: rank-1, label: Trade a rank 1 slot, value: 1}
+    - {key: rank-2, label: Trade a rank 2 slot, value: 2}
+    - {key: rank-3, label: Trade a rank 3 slot, value: 3}
+    - {key: rank-4, label: Trade a rank 4 slot, value: 4}
+    - {key: rank-5, label: Trade a rank 5 slot, value: 5}
+    - {key: rank-6, label: Trade a rank 6 slot, value: 6}
+    - {key: rank-7, label: Trade a rank 7 slot, value: 7}
+    - {key: rank-8, label: Trade a rank 8 slot, value: 8}
+    - {key: rank-9, label: Trade a rank 9 slot, value: 9}
+- key: bonus-cantrips
+  effect: spellcasting/grant-slot
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 0
+    count: 2
+    tradedRank: {choice: $.wizard.spell-blending.cantrips}
+    tradedCount: 1
+- key: choice-rank-2
+  level: 3
+  choice:
+    name: $.wizard.spell-blending.rank-2
+    until: daily-preparations
+    label: Bonus Rank 2 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-1, label: Trade two rank 1 slots, value: 1}
+- key: bonus-rank-2
+  effect: spellcasting/grant-slot
+  level: 3
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 2
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-2}
+    tradedCount: 2
+- key: choice-rank-3
+  level: 5
+  choice:
+    name: $.wizard.spell-blending.rank-3
+    until: daily-preparations
+    label: Bonus Rank 3 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-2, label: Trade two rank 2 slots, value: 2}
+    - {key: rank-1, label: Trade two rank 1 slots, value: 1}
+- key: bonus-rank-3
+  effect: spellcasting/grant-slot
+  level: 5
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 3
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-3}
+    tradedCount: 2
+- key: choice-rank-4
+  level: 7
+  choice:
+    name: $.wizard.spell-blending.rank-4
+    until: daily-preparations
+    label: Bonus Rank 4 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-3, label: Trade two rank 3 slots, value: 3}
+    - {key: rank-2, label: Trade two rank 2 slots, value: 2}
+- key: bonus-rank-4
+  effect: spellcasting/grant-slot
+  level: 7
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 4
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-4}
+    tradedCount: 2
+- key: choice-rank-5
+  level: 9
+  choice:
+    name: $.wizard.spell-blending.rank-5
+    until: daily-preparations
+    label: Bonus Rank 5 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-4, label: Trade two rank 4 slots, value: 4}
+    - {key: rank-3, label: Trade two rank 3 slots, value: 3}
+- key: bonus-rank-5
+  effect: spellcasting/grant-slot
+  level: 9
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 5
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-5}
+    tradedCount: 2
+- key: choice-rank-6
+  level: 11
+  choice:
+    name: $.wizard.spell-blending.rank-6
+    until: daily-preparations
+    label: Bonus Rank 6 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-5, label: Trade two rank 5 slots, value: 5}
+    - {key: rank-4, label: Trade two rank 4 slots, value: 4}
+- key: bonus-rank-6
+  effect: spellcasting/grant-slot
+  level: 11
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 6
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-6}
+    tradedCount: 2
+- key: choice-rank-7
+  level: 13
+  choice:
+    name: $.wizard.spell-blending.rank-7
+    until: daily-preparations
+    label: Bonus Rank 7 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-6, label: Trade two rank 6 slots, value: 6}
+    - {key: rank-5, label: Trade two rank 5 slots, value: 5}
+- key: bonus-rank-7
+  effect: spellcasting/grant-slot
+  level: 13
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 7
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-7}
+    tradedCount: 2
+- key: choice-rank-8
+  level: 15
+  choice:
+    name: $.wizard.spell-blending.rank-8
+    until: daily-preparations
+    label: Bonus Rank 8 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-7, label: Trade two rank 7 slots, value: 7}
+    - {key: rank-6, label: Trade two rank 6 slots, value: 6}
+- key: bonus-rank-8
+  effect: spellcasting/grant-slot
+  level: 15
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 8
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-8}
+    tradedCount: 2
+- key: choice-rank-9
+  level: 17
+  choice:
+    name: $.wizard.spell-blending.rank-9
+    until: daily-preparations
+    label: Bonus Rank 9 Slot
+    optional: true
+    type: core/int
+    cases:
+    - {key: rank-8, label: Trade two rank 8 slots, value: 8}
+    - {key: rank-7, label: Trade two rank 7 slots, value: 7}
+- key: bonus-rank-9
+  effect: spellcasting/grant-slot
+  level: 17
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 9
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-9}
+    tradedCount: 2

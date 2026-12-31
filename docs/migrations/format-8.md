@@ -115,6 +115,18 @@ spellcasting:
 
 [Slots That Take Only Some Spells](../reference/spellcasting.md#slots-that-take-only-some-spells) has the details.
 
+## Spell Slots Traded for Others
+
+A `spellcasting/grant-slot` rule has two more optional inputs, which stand together. The source gives up `tradedCount` slots of
+the rank `tradedRank` for the slots the rule grants, or changes nothing when it has too few. With a trade, `count` can be 0.
+
+```yaml
+inputs: {source: wizard-spellcasting, spellRank: 3, count: 1, tradedRank: {choice: $.wizard.spell-blending.rank-3}, tradedCount: 2}
+```
+
+A reader that ignores the two inputs grants the slots and keeps the ones traded for them. Spell Blending and Staff Nexus use them.
+[Slots Traded for Others](../reference/spellcasting.md#slots-traded-for-others) has the details.
+
 ## Publications
 
 - **`kind`** is optional and says what sort of book it is: `rulebook`, `setting`, `adventure` or
