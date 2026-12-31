@@ -8,13 +8,51 @@ traits:
 - skill
 prerequisites:
 - text: expert in a skill with the recall knowledge action
-  unsupported: Unsupported prerequisite for source H3I2X0f7v4EzwxuN "expert in a skill
-    with the recall knowledge action".
-  diagnostic: true
+  anyOf:
+  - hasSkillProficiency: {skill: arcana, rank: expert}
+  - hasSkillProficiency: {skill: crafting, rank: expert}
+  - hasSkillProficiency: {skill: medicine, rank: expert}
+  - hasSkillProficiency: {skill: nature, rank: expert}
+  - hasSkillProficiency: {skill: occultism, rank: expert}
+  - hasSkillProficiency: {skill: religion, rank: expert}
+  - hasSkillProficiency: {skill: society, rank: expert}
 - text: Assurance in that skill
-  unsupported: Unsupported prerequisite for source H3I2X0f7v4EzwxuN "Assurance in
-    that skill".
-  diagnostic: true
+  anyOf:
+  - allOf:
+    - hasSkillProficiency: {skill: arcana, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: arcana
+  - allOf:
+    - hasSkillProficiency: {skill: crafting, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: crafting
+  - allOf:
+    - hasSkillProficiency: {skill: medicine, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: medicine
+  - allOf:
+    - hasSkillProficiency: {skill: nature, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: nature
+  - allOf:
+    - hasSkillProficiency: {skill: occultism, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: occultism
+  - allOf:
+    - hasSkillProficiency: {skill: religion, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: religion
+  - allOf:
+    - hasSkillProficiency: {skill: society, rank: expert}
+    - hasChoice:
+        name: $.feats.assurance.skills
+        contains: society
 repeatPolicy: {}
 description: You know basic facts off the top of your head. Choose a skill you're
   an expert in that has the Recall Knowledge action and for which you have the Assurance
@@ -26,14 +64,98 @@ specialText: You can select this feat multiple times, choosing a different skill
 mechanicsScope: mixed
 unsupportedCategory: text
 unsupportedReason: Using Recall Knowledge with the chosen skill as a free action once
-  per round with Assurance is not applied, and the choice isn't limited to skills
-  you're an expert in with Assurance.
+  per round with Assurance is not applied, and a Lore skill isn't offered.
 foundryID: H3I2X0f7v4EzwxuN
 rules:
+- key: options-skill
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    valueType: core/skill
+- key: allow-skill-arcana
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: arcana, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: arcana
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: arcana}
+- key: allow-skill-crafting
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: crafting
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: crafting}
+- key: allow-skill-medicine
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: medicine, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: medicine
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: medicine}
+- key: allow-skill-nature
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: nature
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: nature}
+- key: allow-skill-occultism
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: occultism, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: occultism
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: occultism}
+- key: allow-skill-religion
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: religion, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: religion
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: religion}
+- key: allow-skill-society
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: expert}
+  - hasChoice:
+      name: $.feats.assurance.skills
+      contains: society
+  inputs:
+    list: $.feats.automatic-knowledge.skill-options
+    value: {type: core/skill, literal: society}
 - key: choice-automatic-knowledge-skill
   choice:
     name: $.feats.automatic-knowledge.skill
     label: Skill
+    allowedFrom: $.feats.automatic-knowledge.skill-options
+    lockedReason: You aren't an expert in this skill, or you don't have Assurance
+      in it.
     type: core/skill
     cases:
     - {key: arcana, value: arcana}
