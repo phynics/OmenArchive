@@ -1,0 +1,24 @@
+---
+name: initiate benefit (amulet)
+level: 1
+traits:
+- thaumaturge
+description: The protective aspects of your amulet can shield you and your allies
+  from harm. You gain the [Amulet's Abeyance](omen://action/amulets-abeyance) reaction.
+mechanicsScope: builder
+foundryID: ALcWRnRjvuPKu4nV
+rules:
+- key: amulets-abeyance-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.amulets-abeyance'
+- key: reaction-implements-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    valueType: core/string
+- key: reaction-implement
+  effect: core/add-to-list
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    value: {type: core/string, literal: amulet}

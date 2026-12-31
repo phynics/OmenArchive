@@ -1,0 +1,56 @@
+---
+name: pelt of the beast
+level: 1
+traits:
+- ikon
+description: '**Usage** worn cloak or belt
+
+  This animal hide, whether worn about the shoulders or waist, is all you need to
+  survive even the harshest elements. When you make your daily preparations, choose
+  cold, electricity, fire, poison, or sonic damage. The pelt attunes to that damage
+  type.
+
+  **Immanence** You gain resistance equal to half your level to the damage type the
+  pelt is attuned to. You also treat environmental cold and heat effects as one step
+  less severe.
+
+  **Transcendence—[Survive the Wilds](omen://action/survive-the-wilds)** [one-action]
+  \(aura, manipulate, transcendence\)
+
+  You wrap the pelt around yourself. You can choose to change the damage type the
+  pelt is attuned to. The pelt shines gold, drawing the offending energies into itself.
+
+  Until the start of your next turn, this shine creates an aura in a 15-foot emanation.
+  You and all allies in the emanation gain a +2 circumstance bonus to AC and saving
+  throws against effects with that trait.'
+facts: {ikon-kind: worn}
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The sheet saves one damage type. Change it when you attune the
+  ikon to a different type.
+foundryID: Wy6vSjm588txUFFv
+rules:
+- key: survive-the-wilds-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.survive-the-wilds'
+- key: choice-pelt-damage-type
+  choice:
+    name: $.exemplar.pelt-damage-type
+    label: Pelt Damage Type
+    type: core/string
+    cases: [cold, electricity, fire, poison, sonic]
+- key: attuned-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: {choice: $.exemplar.pelt-damage-type}
+    value: (floor (divide $.level 2))
+    when: while the Pelt of the Beast holds your divine spark
+- key: wilds-defenses
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 2
+    type: circumstance
+    when: against effects with the trait of the pelt's damage type while Survive the
+      Wilds lasts

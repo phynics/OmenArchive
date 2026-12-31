@@ -1,0 +1,55 @@
+---
+name: branched tree of pain
+level: 18
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a weapon ikon that deals piercing or slashing
+  damage
+
+  The blade of your ikon takes one or more notches, capable of dealing mortal pain
+  to your foes.
+
+  **Immanence** When you Strike with the ikon, you critically succeed if you roll
+  a 19 on the die as long as that result would be a success. This has no effect on
+  a 19 if the result would be a failure.
+
+  **Transcendence—[Plant Thirty Barbs](omen://action/plant-thirty-barbs)** [one-action]
+  \(death, transcendence\)
+
+  You snap off a fragment of your ikon within your opponent''s body, which threatens
+  to burst into numerous barbs. Make a Strike with your ikon. If successful, barbs
+  fill the target, dealing two die of weapon damage the first time the creature uses
+  a move action on each of its turns; the barbs are made out of the same material
+  as your weapon ikon and bypass resistances and such accordingly \(for instance,
+  a cold iron spear would create cold iron barbs\). The barbs last for 1d4 rounds.
+  If the target dies while the barbs are still in their body, the barbs burst forth
+  in a forest of thorns covering the creature''s space, which are greater difficult
+  terrain and deal piercing damage equal to half your level for each square that is
+  moved into.'
+mechanicsScope: mixed
+foundryID: dfQdJIqngKIX24UV
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.branched-tree-of-pain.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: plant-thirty-barbs-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.plant-thirty-barbs'
+- key: critical-on-19-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: You critically succeed if you roll a 19 on the die and the result is a success.
+    when: with the imbued ikon while it holds your divine spark

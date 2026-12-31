@@ -1,0 +1,37 @@
+---
+name: sanctified soul
+level: 1
+rarity: common
+type: class
+traits:
+- exemplar
+prerequisites:
+- text: You can't become sanctified while you have Vow of Mortal Defiance.
+  not: {has: '@feat.vow-of-mortal-defiance'}
+description: You've drawn a line in the sand in the cosmic struggle between good and
+  evil and chosen a side. You gain either the holy trait or the unholy trait. All
+  your exemplar abilities that deal spirit damage gain the sanctified trait, allowing
+  you to apply your holy or unholy trait to them to better affect your chosen enemies.
+mechanicsScope: mixed
+foundryID: qV9sAyHN90uYu4OO
+rules:
+- key: choice-sanctification
+  choice:
+    name: $.feats.sanctified-soul.sanctification
+    label: Sanctification
+    type: core/string
+    cases:
+    - key: holy
+      value: holy
+      effects:
+      - key: add-holy-trait
+        effect: core/add-trait
+        inputs:
+          trait: holy
+    - key: unholy
+      value: unholy
+      effects:
+      - key: add-unholy-trait
+        effect: core/add-trait
+        inputs:
+          trait: unholy

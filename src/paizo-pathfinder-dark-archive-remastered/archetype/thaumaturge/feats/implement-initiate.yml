@@ -1,0 +1,21 @@
+---
+name: implement initiate
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Thaumaturge Dedication
+  has: '@archetype.thaumaturge.feats.thaumaturge-dedication'
+description: Mastery of an implement is the sign of a studied thaumaturge. You gain
+  your implement's initiate benefit. If the benefit affects the target of [Exploit
+  Vulnerability](omen://action/exploit-vulnerability), for you it affects the target
+  of [Glimpse Vulnerability](omen://action/glimpse-vulnerability) instead.
+mechanicsScope: builder
+foundryID: mrM07U3MyElcLEx4
+rules:
+- key: chosen-implement-benefit
+  effect: core/add-feature@2
+  inputs:
+    feature: $.feats.thaumaturge-dedication.implement.initiate-benefit

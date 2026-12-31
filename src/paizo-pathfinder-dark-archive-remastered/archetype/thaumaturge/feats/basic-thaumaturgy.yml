@@ -1,0 +1,30 @@
+---
+name: basic thaumaturgy
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Thaumaturge Dedication
+  has: '@archetype.thaumaturge.feats.thaumaturge-dedication'
+description: You gain a 1st- or 2nd-level thaumaturge feat of your choice.
+mechanicsScope: builder
+foundryID: YehcIyxY5KnhPlx5
+rules:
+- key: choice-feats-basic-thaumaturgy-feat
+  choice:
+    name: $.feats.basic-thaumaturgy.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: thaumaturge}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-thaumaturgy.feat}

@@ -1,0 +1,86 @@
+---
+name: energized spark
+level: 1
+rarity: common
+type: class
+traits:
+- exemplar
+repeatPolicy: {}
+description: 'The energy of your spirit manifests as crackling lightning, the chill
+  of winter, or the power of an element. Choose one of the following traits: air \(slashing\),
+  cold, earth \(bludgeoning\), electricity, fire, metal \(slashing\), poison, sonic,
+  vitality, void, water \(bludgeoning\), or wood \(piercing\). You can choose for
+  any spirit damage dealt by your exemplar abilities to instead gain the trait and
+  deal the corresponding damage type.'
+specialText: You can select this feat multiple times, choosing a different damage
+  type each time.
+mechanicsScope: mixed
+foundryID: 9rHQn9Hn8JhY2e4V
+rules:
+- key: spark-damage-types
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.energized-spark.damage-types
+    valueType: core/string
+    label: Energized Spark
+- key: spark-equivalent-types
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.energized-spark.equivalent-types
+    valueType: core/string
+    label: Energized Spark equivalent damage types
+    display: hidden
+- key: choice-damage-type
+  choice:
+    name: $.feats.energized-spark.damage-type
+    label: Energized Spark
+    distinct: $.feats.energized-spark.equivalent-types
+    addTo: $.feats.energized-spark.damage-types
+    type: core/string
+    cases:
+    - key: air
+      value: air
+      effects:
+      - key: air-excludes-metal
+        effect: core/add-to-list
+        inputs:
+          list: $.feats.energized-spark.equivalent-types
+          value: {type: core/string, literal: metal}
+    - {value: cold}
+    - key: earth
+      value: earth
+      effects:
+      - key: earth-excludes-water
+        effect: core/add-to-list
+        inputs:
+          list: $.feats.energized-spark.equivalent-types
+          value: {type: core/string, literal: water}
+    - {value: electricity}
+    - {value: fire}
+    - key: metal
+      value: metal
+      effects:
+      - key: metal-excludes-air
+        effect: core/add-to-list
+        inputs:
+          list: $.feats.energized-spark.equivalent-types
+          value: {type: core/string, literal: air}
+    - {value: poison}
+    - {value: sonic}
+    - {value: vitality}
+    - {value: void}
+    - key: water
+      value: water
+      effects:
+      - key: water-excludes-earth
+        effect: core/add-to-list
+        inputs:
+          list: $.feats.energized-spark.equivalent-types
+          value: {type: core/string, literal: earth}
+    - {value: wood}
+- key: spark-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: You can give the spirit damage of your exemplar abilities one of the traits
+      you chose for Energized Spark and the damage type that goes with it.

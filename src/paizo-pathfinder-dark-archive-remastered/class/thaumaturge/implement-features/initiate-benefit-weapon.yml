@@ -1,0 +1,31 @@
+---
+name: initiate benefit (weapon)
+level: 1
+traits:
+- thaumaturge
+description: 'Your weapon trembles slightly in your hand, seeking out your foe''s
+  weakness to it and interrupting their actions. You gain the [Implement''s Interruption](omen://action/implements-interruption)
+  reaction.
+
+  At 5th level, when you gain thaumaturgic weapon expertise, your instinctive knowledge
+  of your weapon implement also grants you the weapon''s critical specialization effect.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: 'Its critical specialization effect is not applied: you apply it
+  on a critical hit with your weapon implement from 5th level.'
+foundryID: MZajaYrn6c1A1XcO
+rules:
+- key: implements-interruption-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.implements-interruption'
+- key: reaction-implements-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    valueType: core/string
+- key: reaction-implement
+  effect: core/add-to-list
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    value: {type: core/string, literal: weapon}

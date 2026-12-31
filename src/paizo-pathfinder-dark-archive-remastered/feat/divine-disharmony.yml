@@ -1,0 +1,35 @@
+---
+name: divine disharmony
+level: 1
+rarity: common
+type: class
+traits:
+- divine
+- esoterica
+- manipulate
+- thaumaturge
+action:
+  count: one_action
+  criticalSuccess: The creature is [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+    to your attacks until the end of your next turn.
+  success: The creature is off-guard to your attacks until the end of your current
+    turn.
+description: From your collection of religious trinkets, you pull out opposing divine
+  objects-such as the religious symbols of two deities that are hated enemies-and
+  combine them in a display that causes discordant clashes of divine energy that are
+  especially distracting to the faithful. Roll your choice of a Deception check or
+  Intimidation check against the Will DC of a creature you can see within 60 feet,
+  with the following results. If the creature is particularly devoted to a deity,
+  such as a cleric, celestial, monitor, fiend, or other creature with divine spells,
+  you gain a +2 circumstance bonus to your skill check. The GM might determine that
+  a creature that despises all deities, such as an alghollthu, is unaffected.
+mechanicsScope: mixed
+foundryID: fUR72e3t7p2IcqqG
+rules:
+- key: devoted-target
+  effect: core/add-modifier@2
+  inputs:
+    target: [deception, intimidation]
+    amount: 2
+    type: circumstance
+    when: to use Divine Disharmony against a creature devoted to a deity

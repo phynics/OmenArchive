@@ -1,0 +1,68 @@
+---
+name: amulet
+level: 1
+traits:
+- thaumaturge
+description: 'Amulets are items carried for good luck and protection. Your amulet
+  might be a magical diagram, a religious symbol, a preserved body part such as a
+  rabbit''s foot, or a lucky coin. Amulet implements are associated with the harrow
+  suit of shields and the astrological signs of the bridge and the ogre.
+
+  Initiate Benefit
+
+  The protective aspects of your amulet can shield you and your allies from harm.
+  You gain the [Amulet''s Abeyance](omen://action/amulets-abeyance) reaction.
+
+  Adept Benefit
+
+  Your amulet offers continued protection. When you use [Amulet''s Abeyance](omen://action/amulets-abeyance),
+  you or your ally chooses one type of damage dealt by the triggering attack and gains
+  resistance 5 against that damage type until the start of your next turn. At 15th
+  level, this lingering resistance increases from 5 to 10.
+
+  Intensify Vulnerability
+
+  Your amulet repels the creature''s attempts to harm you. You gain a +2 status bonus
+  to AC and saves against the target of your Exploit Vulnerability.
+
+  Paragon Benefit
+
+  Your amulet offers continued protection. When you use [Amulet''s Abeyance](omen://action/amulets-abeyance),
+  you or your ally chooses one type of damage dealt by the triggering attack and gains
+  resistance 5 against that damage type until the start of your next turn. At 15th
+  level, this lingering resistance increases from 5 to 10.'
+facts: {initiate-benefit: '@class.thaumaturge.implement-features.initiate-benefit-amulet'}
+mechanicsScope: mixed
+foundryID: PoclGJ7BCEyIuqJe
+rules:
+- key: initiate-benefit
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.thaumaturge.implement-features.initiate-benefit-amulet'
+- key: adept-benefit
+  effect: core/add-feature@2
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.adept-implements
+      contains: '@class.thaumaturge.implements.amulet'
+  inputs:
+    feature: '@class.thaumaturge.implement-features.adept-benefit-amulet'
+- key: paragon-benefit
+  effect: core/add-feature@2
+  level: 17
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.paragon-implement
+      equals: {type: core/feature-id, value: '@class.thaumaturge.implements.amulet'}
+  inputs:
+    feature: '@class.thaumaturge.implement-features.paragon-benefit-amulet'
+- key: intensified-defenses
+  effect: core/add-modifier@2
+  level: 9
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 2
+    type: status
+    when: against the target of your Exploit Vulnerability while Intensify Vulnerability
+      lasts

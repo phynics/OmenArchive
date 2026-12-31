@@ -1,0 +1,21 @@
+---
+name: implement's flight
+level: 16
+rarity: common
+type: class
+traits:
+- primal
+- thaumaturge
+description: By weakening your relation to the ground and strengthening your relation
+  to the sky, you've learned to soar through the air, your implement carrying you
+  as surely as any broomstick or pestle. As long as you're holding a thaumaturge implement,
+  you gain a fly Speed equal to your land Speed.
+mechanicsScope: builder
+foundryID: AObopXQkCIsaBAID
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+    when: while holding an implement

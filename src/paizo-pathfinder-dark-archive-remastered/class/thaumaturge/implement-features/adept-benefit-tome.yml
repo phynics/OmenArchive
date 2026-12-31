@@ -1,0 +1,30 @@
+---
+name: adept benefit (tome)
+level: 7
+traits:
+- thaumaturge
+description: 'In addition to the initiate benefits, your tome inscribes insights into
+  creatures that you can use to strike them down. While holding your tome, at the
+  start of your turn each round, attempt a check to Recall Knowledge about a creature
+  of your choice that you''re observing. If this check succeeds, you gain a +1 circumstance
+  bonus to your next attack roll against that creature before the start of your next
+  turn.
+
+  When you gain temporary skill proficiencies during your daily preparations, one
+  is at expert proficiency and the other at master proficiency. At 9th level, you
+  have master proficiency in both.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The higher ranks of the two skills you choose each day are not
+  applied yet.
+foundryID: gR8ODlO6au0laXo4
+rules:
+- key: tome-attack
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: for your next attack against the creature before the start of your next
+      turn after successfully Recalling Knowledge about it with your tome
+    requires: (not (contains $.thaumaturge.paragon-implements tome))

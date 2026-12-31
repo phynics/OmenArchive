@@ -1,0 +1,51 @@
+---
+name: first implement and esoterica
+level: 1
+traits:
+- thaumaturge
+description: "Your implement is a special object of symbolic importance: your badge
+  as you treat with the supernatural and a powerful tool if things turn violent. Choose
+  an implement from the options presented below:\n\t•\t[Amulet](omen://class/thaumaturge/implements/amulet)\n\t•\t[Bell](omen://class/thaumaturge/implements/bell)\n\t•\tCenser\n\t•\t[Chalice](omen://class/thaumaturge/implements/chalice)\n\t•\t[Lantern](omen://class/thaumaturge/implements/lantern)\n\t•\t[Mirror](omen://class/thaumaturge/implements/mirror)\n\t•\t[Regalia](omen://class/thaumaturge/implements/regalia)\n\t•\tShield\n\t•\t[Tome](omen://class/thaumaturge/implements/tome)\n\t•\t[Wand](omen://class/thaumaturge/implements/wand)\n\t•\t[Weapon](omen://class/thaumaturge/implements/weapon)\nYou
+  begin play with a mundane item of that type, and you gain the initiate benefit for
+  that implement. While an implement is useful to you, it typically has no value if
+  sold. If you acquire a new object of the same general implement type, you can switch
+  your implement to the new object by spending 1 day of downtime with the new item.
+  As you advance as a thaumaturge, you will collect up to three implements and unlock
+  the hidden potential stored within each, so you can mix and match their benefits
+  to suit your situation.\nWhile your implements are your primary tools in your dealings
+  with the supernatural, you know the value of always being prepared. You constantly
+  collect and carry various smaller mystic objects, bits of materials with paranormal
+  affinities, and items used in folk practices: your esoterica. These might include
+  cold-iron nails, scraps of scrolls and scriptures, fragments of bones purportedly
+  from a saint, and other similar objects. You keep your esoterica in easy-to-access
+  places on your person and are well practiced in brandishing your implement and esoterica
+  together, so you can draw and use esoterica with the same hand you're using to wield
+  an implement."
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The implement itself, a mundane item, isn't added to your inventory.
+foundryID: VSQJtzQE6ikKdsnP
+rules:
+- key: implements-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.thaumaturge.implements
+    valueType: {records: '@class.thaumaturge.implements'}
+    label: Implements
+- key: adept-implements-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.thaumaturge.adept-implements
+    valueType: {records: '@class.thaumaturge.implements'}
+    label: Adept implements
+- key: choice-first-implement
+  choice:
+    name: $.thaumaturge.first-implement
+    label: First Implement
+    addTo: $.thaumaturge.implements
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}}
+- key: chosen-first-implement-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.thaumaturge.first-implement}

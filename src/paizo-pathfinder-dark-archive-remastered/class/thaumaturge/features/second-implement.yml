@@ -1,0 +1,32 @@
+---
+name: second implement
+level: 5
+traits:
+- thaumaturge
+description: 'You''ve added another implement of power to your toolkit. You choose
+  a second implement, which must be a different type of implement than your first.
+  You gain the initiate benefit of your new implement.
+
+
+  While you''re holding an implement in one hand, you can quickly switch it with another
+  implement you''re wearing to use an action from the implement you''re switching
+  to. To do so, you can Interact as a free action immediately before executing the
+  implement''s action. This allows you to meet requirements of having an implement
+  in hand to use its action.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The implement itself, a mundane item, isn't added to your inventory.
+foundryID: Z8WpDAdAXyefLB7Q
+rules:
+- key: choice-second-implement
+  choice:
+    name: $.thaumaturge.second-implement
+    label: Second Implement
+    distinct: $.thaumaturge.first-implement
+    addTo: $.thaumaturge.implements
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}}
+- key: chosen-second-implement-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.thaumaturge.second-implement}

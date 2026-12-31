@@ -1,0 +1,79 @@
+---
+name: mirror
+level: 1
+traits:
+- thaumaturge
+description: 'Mirror implements represent misdirection, illusion, and sleight of hand,
+  bending and shifting a perspective and the way you look at things. While larger
+  mirrors hold the same mystic connotations, thaumaturges always choose small, portable,
+  handheld mirrors as implements so they can use them easily while adventuring. Mirror
+  implements are associated with the harrow suit of keys, and the astrological signs
+  of the stranger and the swallow.
+
+  Initiate Benefit
+
+  You learn how to use your mirror to project another version of yourself whose realness
+  is a matter of perspective. You gain the [Mirror''s Reflection](omen://action/mirrors-reflection)
+  action.
+
+  Adept Benefit
+
+  Your mirror self shatters into punishing shards when damaged. When an enemy adjacent
+  to one of your spaces damages you while your [Mirror''s Reflection](omen://action/mirrors-reflection)
+  is in effect, you can, as a free action, cause that version of you to explode into
+  mirror shards. This ends Mirror''s Reflection \(establishing the remaining version
+  of you as the real one\) and deals slashing damage to all creatures in a 5-foot
+  emanation around where your mirror self was. The damage is equal to 2 + half your
+  level or the damage of the triggering attack, whichever is lower. You''re immune
+  to this damage.
+
+  Intensify Vulnerability
+
+  Reinforcing your mirror lets it play tricks on your enemy''s senses as it bends
+  light this way or that. You become [Concealed](omen://condition/concealed?source=paizo-pathfinder-player-core)
+  to the target of your Exploit Vulnerability as your mirror warps its perceptions.
+  As normal for concealment where your overall location is still obvious, you can''t
+  use this concealment to [Hide](omen://action/hide?source=paizo-pathfinder-player-core)
+  or [Sneak](omen://action/sneak?source=paizo-pathfinder-player-core).
+
+  Paragon Benefit
+
+  You''ve become so skilled at reflecting yourself that you can combine making a reflection
+  with your other movements to act right away. When you use [Mirror''s Reflection](omen://action/mirrors-reflection),
+  you can have one of your selves immediately [Interact](omen://action/interact?source=paizo-pathfinder-player-core),
+  [Seek](omen://action/seek?source=paizo-pathfinder-player-core), or [Strike](omen://action/strike?source=paizo-pathfinder-player-core).'
+facts: {initiate-benefit: '@class.thaumaturge.implement-features.initiate-benefit-mirror'}
+mechanicsScope: mixed
+foundryID: N6KvTbaRsphc0Ymb
+rules:
+- key: initiate-benefit
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.thaumaturge.implement-features.initiate-benefit-mirror'
+- key: adept-benefit
+  effect: core/add-feature@2
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.adept-implements
+      contains: '@class.thaumaturge.implements.mirror'
+  inputs:
+    feature: '@class.thaumaturge.implement-features.adept-benefit-mirror'
+- key: paragon-benefit
+  effect: core/add-feature@2
+  level: 17
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.paragon-implement
+      equals: {type: core/feature-id, value: '@class.thaumaturge.implements.mirror'}
+  inputs:
+    feature: '@class.thaumaturge.implement-features.paragon-benefit-mirror'
+- key: intensified-mirror-note
+  effect: core/add-note
+  level: 9
+  inputs:
+    target: armor-class
+    text: You are concealed from the target. This concealment doesn't let you Hide
+      or Sneak.
+    when: against the target of your Exploit Vulnerability while Intensify Vulnerability
+      lasts

@@ -1,0 +1,41 @@
+---
+name: noble branch
+level: 1
+traits:
+- ikon
+description: '**Usage** a staff, bo staff, fighting stick, khakkara, or any weapon
+  in the spear or polearm weapon group
+
+  This humble stick-like weapon has an elegant simplicity to it, affording you reliable
+  strikes over flashy maneuvers.
+
+  **Immanence** The noble branch deals 2 additional spirit damage per weapon damage
+  die to creatures it Strikes.
+
+  **Transcendence—[Strike, Breathe, Rend](omen://action/strike-breathe-rend)** [one-action]
+  \(spirit, transcendence\)
+
+  **Requirements** Your last action this turn was a successful Strike with the Noble
+  Branch
+
+  **Effect** You channel a rending pulse of energy down your weapon in the moment
+  of contact. The target of the Strike takes spirit damage equal to the noble branch''s
+  weapon damage dice. This includes any extra dice from striking runes, but not from
+  special abilities, property runes, or the like.'
+facts: {ikon-kind: weapon}
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: 'Its extra damage is a note on Strike damage: the sheet doesn''t
+  know which weapon is your ikon, nor counts its damage dice.'
+foundryID: ndSCXO9Dg57fmZIY
+rules:
+- key: strike-breathe-rend-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.strike-breathe-rend'
+- key: spirit-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals 2 additional spirit damage for each weapon damage die.
+    when: with the Noble Branch while it holds your divine spark

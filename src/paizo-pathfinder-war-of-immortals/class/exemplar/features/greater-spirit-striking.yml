@@ -1,0 +1,19 @@
+---
+name: greater spirit striking
+level: 15
+traits:
+- exemplar
+description: Your additional damage from spirit striking increases to 4 with weapons
+  and unarmed attacks in which you're an expert, 6 if you're a master, and 8 if you're
+  legendary.
+mechanicsScope: builder
+foundryID: AVI5SJET99zRqfpZ
+rules:
+- key: strike-damage-untyped-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: (max 2 (multiply 3 (eq $.strike.rank master)) (multiply 4 (eq $.strike.rank
+      legendary)))
+    type: untyped
+    requires: (gte $.strike.rank expert)

@@ -1,0 +1,40 @@
+---
+name: binding serpents celestial arrow
+level: 6
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a ranged weapon ikon, or a melee weapon ikon with
+  the thrown trait
+
+  As you prepare to shoot your weapon, you invoke divine serpents that bind your enemies.
+  The imbued ikon gains the following ability.
+
+  **Transcendence—[Coiling Serpents](omen://action/coiling-serpents)** [two-actions]
+  \(transcendence\)
+
+  Make a ranged Strike with your ikon. If the Strike hits, the target must succeed
+  at a Reflex save against your class DC or the arrow transforms into a multitude
+  of ethereal snakes that coil around the target, [Immobilizing](omen://condition/immobilized?source=paizo-pathfinder-player-core)
+  it until it succeeds at an [Escape](omen://action/escape?source=paizo-pathfinder-player-core)
+  attempt against your class DC.'
+mechanicsScope: mixed
+foundryID: lJ9j4mtNEjXoKvei
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.binding-serpents-celestial-arrow.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: weapon}
+      from: $.exemplar.ikons
+- key: coiling-serpents-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.coiling-serpents'

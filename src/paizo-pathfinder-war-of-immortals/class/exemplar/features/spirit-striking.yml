@@ -1,0 +1,20 @@
+---
+name: spirit striking
+level: 7
+traits:
+- exemplar
+description: Your divine power can't be contained, escaping in flits and embers as
+  you wreak violence. You deal 2 additional spirit damage with weapons and unarmed
+  attacks in which you are an expert. This damage increases to 3 if you're a master,
+  and 4 if you're legendary.
+mechanicsScope: builder
+foundryID: cAuV9xgPTwZ26Nj0
+rules:
+- key: strike-damage-untyped-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: (max 2 (multiply 3 (eq $.strike.rank master)) (multiply 4 (eq $.strike.rank
+      legendary)))
+    type: untyped
+    requires: (gte $.strike.rank expert)

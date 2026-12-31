@@ -1,0 +1,33 @@
+---
+name: thaumaturgic expertise
+level: 9
+traits:
+- thaumaturge
+description: 'You''ve learned deeper secrets of the supernatural, and your abilities
+  are harder to resist. Your proficiency rank for your thaumaturge class DC increases
+  to expert.
+
+  You also gain an additional skill increase, which you can apply only to Arcana,
+  Nature, Occultism, or Religion.'
+mechanicsScope: builder
+foundryID: yvdSUIRU5uLr5eF2
+rules:
+- key: class-dc-expert
+  effect: core/add-class-dc@2
+  inputs:
+    rank: expert
+- key: choice-expertise-skill
+  choice:
+    name: $.thaumaturge.expertise-skill
+    label: Skill Increase
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: chosen-expertise-skill-increase
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.expertise-skill}
+    rank: master

@@ -1,0 +1,28 @@
+---
+name: initiate benefit (tome)
+level: 1
+traits:
+- thaumaturge
+description: 'While you hold your tome, lines of text appear on the open pages, revealing
+  useful information. While you hold your tome, you gain a +1 circumstance bonus to
+  all skill checks to Recall Knowledge.
+
+  During your daily preparations, you can gain the trained proficiency rank in two
+  skills of your choice until you prepare again. You retain the benefit as long as
+  the tome is on your person, even if you aren''t holding it. At 3rd level, you''re
+  an expert in one of the skills and trained in the other, and at 5th level, you''re
+  an expert in both skills. Since these proficiencies are temporary, you can''t use
+  them as a prerequisite for a skill increase or a permanent character option like
+  a feat.'
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The two skills you choose each day are not applied yet.
+foundryID: oADE2kM43wpF7MT5
+rules:
+- key: tome-knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: (add 1 (contains $.thaumaturge.paragon-implements tome))
+    type: circumstance
+    when: to Recall Knowledge while holding your tome

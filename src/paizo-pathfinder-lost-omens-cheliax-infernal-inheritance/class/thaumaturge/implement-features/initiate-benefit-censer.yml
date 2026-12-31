@@ -1,0 +1,35 @@
+---
+name: initiate benefit (censer)
+level: 1
+traits:
+- thaumaturge
+description: 'While you hold your censer, it billows smoke that obscures creatures
+  within the
+
+  area. You can light or extinguish your censer with a thought once each turn as a
+
+  free action, which has the concentrate trait. The smoke fills a 10-foot emanation,
+
+  and all creatures take a –1 circumstance penalty to Perception checks and ranged
+
+  attack rolls against creatures within the smoke. In addition, you gain the [Swing
+
+  the Censer](omen://action/swing-the-censer) action.'
+mechanicsScope: mixed
+unsupportedCategory: scope
+unsupportedReason: The smoke's emanation and its penalties on creatures other than
+  you are rules for the table.
+foundryID: 5cpC7dZjEDuSAZef
+rules:
+- key: swing-the-censer-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.swing-the-censer'
+- key: smoke-penalty
+  effect: core/add-modifier@2
+  inputs:
+    target: [perception, attack-rolls]
+    amount: -1
+    type: circumstance
+    when: for Perception checks and ranged attacks against creatures in the smoke
+      of your lit censer

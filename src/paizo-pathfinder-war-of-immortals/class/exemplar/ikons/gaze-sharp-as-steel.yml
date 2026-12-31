@@ -1,0 +1,50 @@
+---
+name: gaze sharp as steel
+level: 1
+traits:
+- ikon
+description: '**Usage** imbued in the eyes
+
+  Your eyes glint with an almost-tangible sharpness, letting you spot the tiniest
+  swallow on the horizon or the swiftest arrow in flight.
+
+  **Immanence** Your vision sharpens and allows you to sense an enemy''s attack almost
+  as soon as it begins, granting you a +1 status bonus to Perception checks and a
+  +2 status bonus to your AC against ranged attacks.
+
+  **Transcendence—[A Moment Unending](omen://action/a-moment-unending)** [one-action]
+  \(concentrate, prediction, transcendence\)
+
+  You take in every movement around you, affording you unparalleled accuracy. Your
+  next successful Strike against an enemy before the end of your next turn deals an
+  additional 1d6 precision damage. This damage increases to 2d6 at 10th level and
+  3d6 at 18th level.'
+facts: {ikon-kind: body}
+mechanicsScope: mixed
+foundryID: hfn5w8ZuI22vfimn
+rules:
+- key: a-moment-unending-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.a-moment-unending'
+- key: perception-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: status
+    when: while the Gaze Sharp as Steel holds your divine spark
+- key: ranged-defense-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: status
+    when: against ranged attacks while the Gaze Sharp as Steel holds your divine spark
+- key: precision-damage-note
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: The Strike deals 1d6 additional precision damage, 2d6 from 10th level, or
+      3d6 from 18th level.
+    when: with your next successful Strike after A Moment Unending

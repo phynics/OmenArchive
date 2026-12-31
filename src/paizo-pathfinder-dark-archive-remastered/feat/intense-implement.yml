@@ -1,0 +1,22 @@
+---
+name: intense implement
+level: 18
+rarity: common
+type: class
+traits:
+- thaumaturge
+description: You have an exceptional link to your third implement. You gain the adept
+  benefit for your third implement.
+mechanicsScope: builder
+foundryID: yRRM1dsY6jakEMaC
+rules:
+- key: choice-third-adept
+  choice:
+    name: $.thaumaturge.third-adept
+    label: Third Adept Implement
+    distinct:
+    - $.thaumaturge.first-adept
+    - $.thaumaturge.second-adept
+    addTo: $.thaumaturge.adept-implements
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}, from: $.thaumaturge.implements}

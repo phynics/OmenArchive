@@ -1,0 +1,25 @@
+---
+name: initiate benefit (bell)
+level: 1
+traits:
+- thaumaturge
+description: You can use your bell implement to create three different kinds of music,
+  each of which weakens a foe in a different way. You gain the [Ring Bell](omen://action/ring-bell)
+  activity.
+mechanicsScope: builder
+foundryID: M0UnQTqofeg1npcl
+rules:
+- key: ring-bell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.ring-bell'
+- key: reaction-implements-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    valueType: core/string
+- key: reaction-implement
+  effect: core/add-to-list
+  inputs:
+    list: $.thaumaturge.reaction-implements
+    value: {type: core/string, literal: bell}

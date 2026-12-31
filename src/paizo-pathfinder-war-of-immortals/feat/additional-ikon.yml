@@ -1,0 +1,27 @@
+---
+name: additional ikon
+level: 8
+rarity: common
+type: class
+traits:
+- exemplar
+description: Your story has grown rich enough that three ikons can't contain its full
+  complexity. You gain a fourth ikon, which can be of any type.
+mechanicsScope: builder
+foundryID: z8ZtBvlXQ4VGCpJr
+rules:
+- key: choice-ikon
+  choice:
+    name: $.feats.additional-ikon.ikon
+    label: Ikon
+    distinct:
+    - $.exemplar.first-ikon
+    - $.exemplar.second-ikon
+    - $.exemplar.third-ikon
+    addTo: $.exemplar.ikons
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.exemplar.ikons'}}
+- key: chosen-ikon-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.additional-ikon.ikon}

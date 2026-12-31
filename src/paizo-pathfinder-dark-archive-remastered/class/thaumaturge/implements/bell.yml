@@ -1,0 +1,72 @@
+---
+name: bell
+level: 1
+traits:
+- thaumaturge
+description: 'Bells symbolize the power that sounds and emotions hold over others,
+  soothing with one tone and startling with another. Bells, drums, finger cymbals,
+  and other percussion instruments are most typical, but these implements can be any
+  type of portable musical instrument that is played with one hand. Bell implements
+  are associated with the astrological signs of the daughter and the blossom.
+
+  Initiate Benefit
+
+  You can use your bell implement to create three different kinds of music, each of
+  which weakens a foe in a different way. You gain the [Ring Bell](omen://action/ring-bell)
+  activity.
+
+  Adept Benefit
+
+  Your bell resonates powerfully, causing the effect to last longer. The conditions
+  from [Ring Bell](omen://action/ring-bell) last 3 rounds instead of 1 round.
+
+  Intensify Vulnerability
+
+  Your reinforced bell can reach into the most basal part of the target''s mind, priming
+  it to be vulnerable to the bell''s effects. When you successfully Strike the target
+  of your Exploit Vulnerability, your bell implement plays a haunting tone and the
+  creature takes a -2 status penalty on saves against your Ring Bell for 1 round,
+  or a -3 status penalty on a critical hit. This effect has the auditory trait.
+
+  Paragon Benefit
+
+  With your mastery of your bell, you can affect many foes with ease. All the condition
+  values from [Ring Bell](omen://action/ring-bell) increase to 2 \(or 3 on a critical
+  failure\). Ring Bell can trigger off the Strike or spell of any enemy, not just
+  the target of your [Exploit Vulnerability](omen://action/exploit-vulnerability);
+  however, in that case, the condition lasts only until the start of your next turn.'
+facts: {initiate-benefit: '@class.thaumaturge.implement-features.initiate-benefit-bell'}
+mechanicsScope: mixed
+foundryID: DK1LCE5pd0YCY11c
+rules:
+- key: initiate-benefit
+  effect: core/add-feature@2
+  inputs:
+    feature: '@class.thaumaturge.implement-features.initiate-benefit-bell'
+- key: adept-benefit
+  effect: core/add-feature@2
+  level: 7
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.adept-implements
+      contains: '@class.thaumaturge.implements.bell'
+  inputs:
+    feature: '@class.thaumaturge.implement-features.adept-benefit-bell'
+- key: paragon-benefit
+  effect: core/add-feature@2
+  level: 17
+  prerequisites:
+  - hasChoice:
+      name: $.thaumaturge.paragon-implement
+      equals: {type: core/feature-id, value: '@class.thaumaturge.implements.bell'}
+  inputs:
+    feature: '@class.thaumaturge.implement-features.paragon-benefit-bell'
+- key: intensified-bell-note
+  effect: core/add-note
+  level: 9
+  inputs:
+    target: strike-damage
+    text: The creature takes a -2 status penalty to saves against your Ring Bell for
+      1 round, or -3 on a critical hit.
+    when: against the target of your Exploit Vulnerability while Intensify Vulnerability
+      lasts

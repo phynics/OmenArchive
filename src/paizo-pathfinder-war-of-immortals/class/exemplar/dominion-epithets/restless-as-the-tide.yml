@@ -1,0 +1,34 @@
+---
+name: restless as the tide
+level: 7
+traits:
+- exemplar
+description: 'Your dominion is over the ocean, the great source and ultimate taker
+  of lives. You gain the [Energized Spark](omen://feat/energized-spark) feat for your
+  choice of water or cold. When you critically succeed on a Strike, water blasts the
+  target and those nearby. This deals bludgeoning splash damage equal to the number
+  of weapon damage dice to the target and all creatures within 10 feet of it. This
+  effect has the water trait.
+
+  When you Spark Transcendence, you can Step, your body carried along by a surging
+  tide. If your transcendence affected an enemy, you can instead move that enemy 5
+  feet in a direction of your choice unless it succeeds at a Fortitude save against
+  your class DC. If you move an enemy who started out adjacent to you, you can Step
+  into the space it vacated.'
+mechanicsScope: mixed
+foundryID: ViXWZMvWWYkVj0cQ
+rules:
+- key: energized-spark-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.energized-spark'
+    with:
+      $.feats.energized-spark.damage-type: {from: [{type: core/string, value: water},
+          {type: core/string, value: cold}]}
+- key: critical-hit-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The target and all creatures within 10 feet of it take bludgeoning splash
+      damage equal to the number of weapon damage dice.
+    when: when you critically succeed on a Strike

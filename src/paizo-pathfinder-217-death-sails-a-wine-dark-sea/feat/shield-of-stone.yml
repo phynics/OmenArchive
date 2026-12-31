@@ -1,0 +1,34 @@
+---
+name: shield of stone
+level: 6
+rarity: uncommon
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into the [Mirror Aegis](omen://class/exemplar/ikons/mirrored-aegis?source=paizo-pathfinder-war-of-immortals)
+
+  You stole a gorgon''s gaze and trapped it in your ikon. You''ve learned how to brandish
+  it for your advantage, subduing the rage of the trapped gaze by turning it on your
+  enemies.
+
+  **Transcendence—[Brandish the Gorgon''s Gaze](omen://action/brandish-the-gorgons-gaze)**
+  [one-action] \(earth, transcendence, visual\)
+
+  You Raise your [Mirrored Aegis](omen://class/exemplar/ikons/mirrored-aegis?source=paizo-pathfinder-war-of-immortals),
+  though it seems to lose some of its usual luster in favor of the dull sheen of stone.
+  If you [Shield Block](omen://feat/shield-block?source=paizo-pathfinder-player-core)
+  a melee attack with the mirrored aegis before the beginning of your next turn, the
+  gorgon''s eyes upon it flash at the triggering creature, who must attempt a Fortitude
+  save against your class DC. On a failure, they are [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core)
+  for 1 minute as their body partially petrifies. Regardless of the outcome, that
+  creature is temporarily immune to this effect for 24 hours.'
+mechanicsScope: mixed
+foundryID: 6piAFd27zoIXvM9Q
+rules:
+- key: brandish-the-gorgons-gaze-action
+  effect: core/add-action@2
+  prerequisites:
+  - has: '@class.exemplar.ikons.mirrored-aegis?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    action: '@action.brandish-the-gorgons-gaze'

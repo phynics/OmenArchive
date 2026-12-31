@@ -1,0 +1,27 @@
+---
+name: second ikon
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Exemplar Dedication
+  has: '@archetype.exemplar.feats.exemplar-dedication'
+description: You gain an additional ikon. When you Spark Transcendence, your spark
+  moves automatically from the ikon you just used to the other ikon.
+mechanicsScope: mixed
+foundryID: mE1MF5CvZUS1b0lq
+rules:
+- key: choice-second-ikon
+  choice:
+    name: $.feats.second-ikon.ikon
+    label: Ikon
+    distinct: $.feats.exemplar-dedication.ikon
+    addTo: $.exemplar.ikons
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.exemplar.ikons'}}
+- key: chosen-second-ikon-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.second-ikon.ikon}

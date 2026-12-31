@@ -1,0 +1,22 @@
+---
+name: sovereignty epithet
+level: 15
+traits:
+- exemplar
+description: The litany of heroic deeds left in your wake has caused your divine spark
+  to blaze bright enough that it now illuminates your legacy. Choose one of the following
+  epithets, which grants you an ability you can use when you Spark Transcendence.
+  You can benefit from no more than one epithet ability each time you Spark Transcendence.
+mechanicsScope: builder
+foundryID: 8AdMvVrcx40iaMwT
+rules:
+- key: choice-sovereignty-epithet
+  choice:
+    name: $.exemplar.sovereignty-epithet
+    label: Sovereignty Epithet
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.exemplar.sovereignty-epithets'}}
+- key: chosen-sovereignty-epithet-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.exemplar.sovereignty-epithet}

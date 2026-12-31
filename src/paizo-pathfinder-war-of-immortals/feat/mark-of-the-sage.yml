@@ -1,0 +1,43 @@
+---
+name: mark of the sage
+level: 16
+rarity: common
+type: class
+traits:
+- exemplar
+- ikon
+description: '**Usage** imbued into a worn ikon
+
+  Your ikon gains a pin, stripe, or similar marking showing you as a master of your
+  craft. The imbued ikon gains the following ability.
+
+  **Transcendence—[A Challenge for Heroes](omen://action/a-challenge-for-heroes)**
+  [two-actions] \(concentrate, mental, spirit, transcendence\)
+
+  You declare an enemy within 60 feet to be a heroic test. For 1 minute, that enemy
+  deals an additional 10 spirit damage to you with each successful Strike or spell
+  it targets you with.
+
+  Whenever that enemy deals spirit damage to you, each ally who has the enemy in melee
+  reach can attempt a [Reactive Strike](omen://action/reactive-strike?source=paizo-pathfinder-player-core)
+  against it, even if the ally doesn''t normally have that reaction. If an ally successfully
+  slays the enemy with a Reactive Strike due to this effect, that ally immediately
+  gains temporary Hit Points equal to your level, which persist for 1 minute.'
+mechanicsScope: mixed
+foundryID: 8VSMh11XydSm8DbP
+rules:
+- key: choice-imbued-ikon
+  choice:
+    name: $.feats.mark-of-the-sage.ikon
+    label: Imbued Ikon
+    type: core/feature-id
+    records:
+      filter:
+        all:
+        - {pathPrefix: '@class.exemplar.ikons'}
+        - {fact.ikon-kind: worn}
+      from: $.exemplar.ikons
+- key: a-challenge-for-heroes-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.a-challenge-for-heroes'

@@ -1,0 +1,22 @@
+---
+name: exemplar resiliency
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Exemplar Dedication
+  has: '@archetype.exemplar.feats.exemplar-dedication'
+- text: class granting no more Hit Points per level than 8 + your Constitution modifier
+  when: (lte $.class.hit-points 8)
+description: You gain 3 additional Hit Points for each exemplar archetype class feat
+  you have. As you continue selecting exemplar archetype class feats, you continue
+  to gain additional Hit Points in this way.
+mechanicsScope: builder
+foundryID: s19qwrEmJRgEsZxn
+rules:
+- key: hit-points-per-feat
+  effect: core/add-hit-points@2
+  inputs:
+    amount: (multiply 3 $.archetype.exemplar.feat-count)
