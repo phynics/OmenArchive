@@ -1,0 +1,28 @@
+---
+name: ectoplasmic aura
+level: 18
+rarity: common
+type: class
+traits:
+- aura
+- concentrate
+- necromancer
+- occult
+- spirit
+action:
+  count: one_action
+description: For the next 10 minutes, you and all allies in a 30-foot emanation from
+  you gain a +1 circumstance bonus to AC as the air between you and your enemies thickens
+  with ectoplasm. Additionally, any enemy that ends its turn in this aura must attempt
+  a Fortitude saving throw against your spell DC. On a failure, it can't use reactions
+  until the start of its next turn. You can Dismiss this aura.
+mechanicsScope: mixed
+foundryID: uBBQtYDIsVxnUJsZ
+rules:
+- key: aura-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: while your ectoplasmic aura lasts

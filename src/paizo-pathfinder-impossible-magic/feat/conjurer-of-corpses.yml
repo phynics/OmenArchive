@@ -1,0 +1,31 @@
+---
+name: conjurer of corpses
+level: 6
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: puppeteer fatal method
+  has: '@class.necromancer.fatal-methods.puppeteer'
+description: You can call forth many kinds of undead to do your bidding. You learn
+  the [Summon Undead](omen://spell/summon-undead?source=paizo-pathfinder-player-core)
+  spell. Undead creatures you summon with this spell can be destroyed and targeted
+  by your spells or abilities as if they were thralls. You gain an additional spell
+  slot each day at your highest rank of necromancer spell slots. You can prepare only
+  the summon undead spell in this slot.
+mechanicsScope: mixed
+foundryID: lBo4ddvo98PEUiIJ
+rules:
+- key: summon-undead-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.summon-undead?source=paizo-pathfinder-player-core']
+- key: summon-undead-daily
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: necromancer-spellcasting
+    spell: '@spell.summon-undead?source=paizo-pathfinder-player-core'
+    rankPolicy: (min 9 (ceil (divide $.level 2)))
+    castFrequency: {perDay: 1}

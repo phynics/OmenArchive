@@ -1,0 +1,37 @@
+---
+name: enhanced undead familiar
+level: 2
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: Undead Familiar
+  has: '@feat.undead-familiar'
+description: You infuse your undead familiar with void energy. You can select three
+  familiar or master abilities each day, instead of one.
+mechanicsScope: builder
+foundryID: 4aPFOrmMivmwyLUj
+rules:
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}
+- key: familiar-ability-base-2
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-2}
+- key: familiar-ability-base-3
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-3}

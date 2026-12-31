@@ -1,0 +1,39 @@
+---
+name: expanded necromancy
+level: 10
+rarity: common
+type: class
+traits:
+- necromancer
+description: "You delve into other magical traditions. Add the [Grisly Growths](omen://spell/grisly-growths?source=paizo-pathfinder-player-core-2)
+  spell to your dirge. Add the following spells to your dirge as soon as you gain
+  the ability to cast necromancer spells of that rank:\n\t•\t**7th:** [Execute](omen://spell/execute?source=paizo-pathfinder-player-core)\n\t•\t**8th:**
+  [Desiccate](omen://spell/desiccate?source=paizo-pathfinder-player-core)\n\t•\t**9th:**
+  [Massacre](omen://spell/massacre?source=paizo-pathfinder-player-core)\nYou can prepare
+  and cast these spells as occult spells."
+mechanicsScope: builder
+foundryID: tupQ5oAnSEP7tELW
+rules:
+- key: grisly-growths-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.grisly-growths?source=paizo-pathfinder-player-core-2']
+- key: execute-known-spell
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.execute?source=paizo-pathfinder-player-core']
+- key: desiccate-known-spell
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.desiccate?source=paizo-pathfinder-player-core']
+- key: massacre-known-spell
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.massacre?source=paizo-pathfinder-player-core']

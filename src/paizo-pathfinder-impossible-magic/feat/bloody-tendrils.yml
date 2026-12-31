@@ -1,0 +1,25 @@
+---
+name: bloody tendrils
+level: 6
+rarity: common
+type: class
+traits:
+- necromancer
+description: You create three immobile tendrils made of blood that lash out at your
+  enemies. You learn the [Bloody Tendrils](omen://spell/bloody-tendrils) grave spell.
+mechanicsScope: builder
+foundryID: kQbv3yCW1yhaKSJU
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: bloody-tendrils-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.bloody-tendrils'

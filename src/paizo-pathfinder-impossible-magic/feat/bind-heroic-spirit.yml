@@ -1,0 +1,28 @@
+---
+name: bind heroic spirit
+level: 6
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: reaper fatal method
+  has: '@class.necromancer.fatal-methods.reaper'
+description: You bind the spirit of a dead hero into you, gaining some of their talent.
+  You learn the [Bind Heroic Spirit](omen://spell/bind-heroic-spirit) grave spell.
+mechanicsScope: builder
+foundryID: bZpXETFW4TRKR7ac
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: bind-heroic-spirit-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.bind-heroic-spirit'

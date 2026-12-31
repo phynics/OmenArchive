@@ -1,0 +1,34 @@
+---
+name: advanced death dealing
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Death Dealing
+  has: '@archetype.necromancer.feats.basic-death-dealing'
+repeatPolicy: {}
+description: You gain one necromancer feat. For the purpose of meeting its prerequisites,
+  your necromancer level is equal to half your character level.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another necromancer feat.
+mechanicsScope: builder
+foundryID: IDXCr8LjtIKs2ETJ
+rules:
+- key: choice-feats-advanced-death-dealing-feat
+  choice:
+    name: $.feats.advanced-death-dealing.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: necromancer}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-death-dealing.feat}

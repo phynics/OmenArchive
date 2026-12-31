@@ -1,0 +1,50 @@
+---
+name: final union
+level: 20
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: Bind Heroic Spirit
+  has: '@feat.bind-heroic-spirit'
+description: 'You and the heroic spirit have formed an eternal pact and now share
+  your body. You are constantly under the effect of a 10th-rank [Bind Heroic Spirit](omen://spell/bind-heroic-spirit).
+  You choose whether the heroic spirit remains as a separate entity bound to you or
+  whether you become a fused spirit that lives in unison, possibly identifying as
+  an entirely new person.
+
+  You gain the [Additional Lore](omen://feat/additional-lore?source=paizo-pathfinder-player-core)
+  feat for a topic the spirit knew in life, usually Warfare Lore.
+
+  If you would fall [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core),
+  you don''t fall [Prone](omen://condition/prone?source=paizo-pathfinder-player-core)
+  or drop any items. Instead, your heroic spirit takes control of your body, allowing
+  you to perform actions as if you were still conscious. If you would die, your heroic
+  spirit puppets your corpse for up to 1 minute after your death or until your body
+  is destroyed. While dead, you are an undead object, granting you immunities to bleed,
+  death effects, disease, healing, nonlethal attacks, poison, and void, as well as
+  the [Doomed](omen://condition/doomed?source=paizo-pathfinder-player-core), [Drained](omen://condition/drained?source=paizo-pathfinder-player-core),
+  [Fatigued](omen://condition/fatigued?source=paizo-pathfinder-player-core), [Sickened](omen://condition/sickened?source=paizo-pathfinder-player-core),
+  and [Unconscious](omen://condition/unconscious?source=paizo-pathfinder-player-core)
+  conditions. As an object, you have 200 Hit Points and a Broken Threshold of 100
+  Hit Points. While [Broken](omen://condition/broken?source=paizo-pathfinder-player-core),
+  you are [Slowed 1](omen://condition/slowed?source=paizo-pathfinder-player-core).
+  If you are destroyed, your body must be mended before you can be brought back to
+  life. A creature can spend 8 hours to attempt a DC 45 Crafting check, mending your
+  body on a success. Alternatively, powerful magic such as the [Remake](omen://spell/remake?source=paizo-pathfinder-player-core)
+  spell or the [Wish](omen://spell/wish?source=paizo-pathfinder-player-core) ritual
+  can also be used to mend your body.'
+mechanicsScope: mixed
+foundryID: e2tvXcAf6cOXkw3A
+rules:
+- key: heroic-spirit
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, saving-throws]
+    amount: 2
+    type: status
+- key: additional-lore-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.additional-lore?source=paizo-pathfinder-player-core'

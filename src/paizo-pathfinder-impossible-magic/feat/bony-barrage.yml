@@ -1,0 +1,25 @@
+---
+name: bony barrage
+level: 4
+rarity: common
+type: class
+traits:
+- necromancer
+description: You launch a massive barrage of tiny bones. You learn the [Bony Barrage](omen://spell/bony-barrage)
+  grave spell.
+mechanicsScope: builder
+foundryID: vVk7neSp6wrwyKDd
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: bony-barrage-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.bony-barrage'

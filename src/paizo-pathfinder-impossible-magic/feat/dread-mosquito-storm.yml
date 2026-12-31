@@ -1,0 +1,25 @@
+---
+name: dread mosquito storm
+level: 18
+rarity: common
+type: class
+traits:
+- necromancer
+description: You release a massive swarm of deadly bloodsuckers. You learn the [Dread
+  Mosquito Storm](omen://spell/dread-mosquito-storm) grave spell.
+mechanicsScope: builder
+foundryID: SeY3bzy47DQAMEDl
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: dread-mosquito-storm-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.dread-mosquito-storm'

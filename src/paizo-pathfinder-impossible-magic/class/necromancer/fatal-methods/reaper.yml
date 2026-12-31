@@ -1,0 +1,40 @@
+---
+name: reaper
+level: 1
+traits:
+- necromancer
+description: 'You study flesh up close by clashing blade against bone. You gain the
+  reaper''s edge and thrall teamwork abilities.
+
+  **Reaper''s Edge** You become trained in martial weapons and medium armor. At 11th
+  level, you become an expert in martial weapons, and at 13th you become an expert
+  in medium armor.
+
+  **Thrall Teamwork** Once per round after you cast Create Thrall, you can make a
+  melee Strike as a free action against a creature within your melee reach that is
+  adjacent to at least one of your thralls.'
+mechanicsScope: mixed
+foundryID: u9U4ySRgjX77gwsq
+rules:
+- key: martial-weapons-trained
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: martial}
+    rank: trained
+- key: medium-armor-trained
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: medium}
+    rank: trained
+- key: martial-weapons-expert
+  effect: core/add-weapon-proficiency@4
+  level: 11
+  inputs:
+    weapons: {category: martial}
+    rank: expert
+- key: medium-armor-expert
+  effect: core/add-armor-proficiency@3
+  level: 13
+  inputs:
+    armor: {category: medium}
+    rank: expert

@@ -1,0 +1,29 @@
+---
+name: undying resilience
+level: 17
+traits:
+- necromancer
+description: Your body has been necromantically enhanced. Your proficiency rank for
+  Fortitude saves increases to legendary. When you roll a critical failure on a Fortitude
+  save, you get a failure instead. When you fail a Fortitude save against a damaging
+  effect, you take half damage.
+mechanicsScope: mixed
+foundryID: OLeNZP6oq13wQXXd
+rules:
+- key: fortitude-legendary
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: legendary
+- key: fortitude-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: When you roll a critical failure on a Fortitude save, you get a failure
+      instead.
+- key: fortitude-failure-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: When you roll a failure on a Fortitude save, you take half damage.
+    when: against a damaging effect

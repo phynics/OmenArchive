@@ -1,0 +1,25 @@
+---
+name: bridge of graves
+level: 12
+rarity: common
+type: class
+traits:
+- necromancer
+description: You create a massive line of grave dirt that thralls can easily traverse.
+  You learn the [Bridge of Graves](omen://spell/bridge-of-graves) grave spell.
+mechanicsScope: builder
+foundryID: 9f46En6U90ieEXsH
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: bridge-of-graves-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.bridge-of-graves'

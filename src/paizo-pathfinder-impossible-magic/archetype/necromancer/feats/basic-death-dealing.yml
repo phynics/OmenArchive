@@ -1,0 +1,30 @@
+---
+name: basic death dealing
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Necromancer Dedication
+  has: '@archetype.necromancer.feats.necromancer-dedication'
+description: You gain a 1st- or 2nd-level necromancer feat of your choice.
+mechanicsScope: builder
+foundryID: xX9qEsxYh01N3rdX
+rules:
+- key: choice-feats-basic-death-dealing-feat
+  choice:
+    name: $.feats.basic-death-dealing.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: necromancer}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-death-dealing.feat}

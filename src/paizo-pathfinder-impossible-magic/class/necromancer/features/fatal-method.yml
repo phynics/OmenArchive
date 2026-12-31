@@ -1,0 +1,21 @@
+---
+name: fatal method
+level: 1
+traits:
+- necromancer
+description: "As a necromancer, you select one fatal method at 1st level. This choice
+  determines your combat style: a puppeteer who creates more thralls to fuel spells,
+  or a reaper who becomes more combat-focused with weapons and armor.\n\t•\t[Puppeteer](omen://class/necromancer/fatal-methods/puppeteer)\n\t•\t[Reaper](omen://class/necromancer/fatal-methods/reaper)"
+mechanicsScope: builder
+foundryID: lM2qUPIKrxDGp5HQ
+rules:
+- key: choice-necromancer-fatal-method
+  choice:
+    name: $.necromancer.fatal-method
+    label: Fatal Method
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.necromancer.fatal-methods'}}
+- key: chosen-fatal-method-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.necromancer.fatal-method}

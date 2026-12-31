@@ -1,0 +1,77 @@
+---
+name: widespread fascination
+level: 1
+rarity: common
+type: class
+traits:
+- necromancer
+repeatPolicy: {}
+description: You are not content to restrict yourself to one field. Instead, you've
+  studied a wider range of necromantic magic to better expand your horizons and explore
+  your unscrupulous fascinations. You learn the grave spell for a [Grim Fascination](omen://class/necromancer/features/grim-fascination)
+  other than yours. You must have access to that fascination. Access can be gained
+  from independent study or sought-out tutelage.
+specialText: You can select this feat more than once, choosing a different grave spell
+  each time.
+mechanicsScope: builder
+foundryID: SXFz4JqJdg60uo9u
+rules:
+- key: additional-fascinations
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.widespread-fascination.fascinations
+    valueType: core/feature-id
+    label: Additional Grim Fascinations
+    display: hidden
+- key: choice-widespread-fascination
+  choice:
+    name: $.feats.widespread-fascination.fascination
+    label: Grim Fascination
+    distinct: $.necromancer.grim-fascination
+    addTo: $.feats.widespread-fascination.fascinations
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.necromancer.grim-fascinations'}}
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: blood-infusion-spell
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.widespread-fascination.fascination
+      equals: {type: core/feature-id, value: '@class.necromancer.grim-fascinations.blood'}
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.blood-infusion'
+- key: bone-spear-spell
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.widespread-fascination.fascination
+      equals: {type: core/feature-id, value: '@class.necromancer.grim-fascinations.bone'}
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.bone-spear'
+- key: dead-weight-spell
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.widespread-fascination.fascination
+      equals: {type: core/feature-id, value: '@class.necromancer.grim-fascinations.flesh'}
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.dead-weight'
+- key: life-tap-spell
+  effect: spellcasting/grant-focus-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.widespread-fascination.fascination
+      equals: {type: core/feature-id, value: '@class.necromancer.grim-fascinations.spirit'}
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.life-tap'

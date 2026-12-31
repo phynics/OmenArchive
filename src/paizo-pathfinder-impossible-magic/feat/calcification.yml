@@ -1,0 +1,25 @@
+---
+name: calcification
+level: 18
+rarity: common
+type: class
+traits:
+- necromancer
+description: You attempt to turn a creature into pure bone. You learn the [Calcification](omen://spell/calcification)
+  grave spell.
+mechanicsScope: builder
+foundryID: RgqD6qQa7ibt4meJ
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: calcification-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.calcification'

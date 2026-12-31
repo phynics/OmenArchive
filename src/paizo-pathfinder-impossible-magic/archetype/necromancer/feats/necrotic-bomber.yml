@@ -1,0 +1,29 @@
+---
+name: necrotic bomber
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Necromancer Dedication
+  has: '@archetype.necromancer.feats.necromancer-dedication'
+description: You gain the [Necrotic Bomb](omen://spell/necrotic-bomb) grave spell.
+  If you don't already have one, you gain a focus pool of 1 Focus Point. You can Refocus
+  by spending 10 minutes doing the necromancer's Refocus options.
+mechanicsScope: builder
+foundryID: 61O9rBu1K0sfBfLT
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: necrotic-bomb-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.necrotic-bomb'

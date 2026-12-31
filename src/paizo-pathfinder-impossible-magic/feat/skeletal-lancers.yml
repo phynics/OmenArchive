@@ -1,0 +1,25 @@
+---
+name: skeletal lancers
+level: 14
+rarity: common
+type: class
+traits:
+- necromancer
+description: You create a myriad of swift skeletal warriors. You learn the [Skeletal
+  Lancers](omen://spell/skeletal-lancers) grave spell.
+mechanicsScope: builder
+foundryID: YpTbTWdsciIRYRzN
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: skeletal-lancers-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.skeletal-lancers'

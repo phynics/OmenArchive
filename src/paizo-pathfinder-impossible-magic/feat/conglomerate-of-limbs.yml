@@ -1,0 +1,25 @@
+---
+name: conglomerate of limbs
+level: 8
+rarity: common
+type: class
+traits:
+- necromancer
+description: You call forth a lumbering mass of fleshy limbs. You learn the [Conglomerate
+  of Limbs](omen://spell/conglomerate-of-limbs) grave spell.
+mechanicsScope: builder
+foundryID: 5CMXD8D08D7jDpom
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: conglomerate-of-limbs-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.conglomerate-of-limbs'

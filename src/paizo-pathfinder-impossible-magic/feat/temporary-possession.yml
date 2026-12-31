@@ -1,0 +1,25 @@
+---
+name: temporary possession
+level: 16
+rarity: common
+type: class
+traits:
+- necromancer
+description: You temporarily possess of a creature's body. You learn the [Temporary
+  Possession](omen://spell/temporary-possession) grave spell.
+mechanicsScope: builder
+foundryID: ZPg2U5FEXMvH2dal
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: temporary-possession-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.temporary-possession'

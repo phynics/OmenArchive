@@ -1,0 +1,72 @@
+---
+name: necromancer dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+- manipulate
+- multiclass
+prerequisites:
+- text: Intelligence +2
+  hasAttributeModifier: {attribute: intelligence, modifier: 2}
+- text: not a member of the necromancer class
+  not: {hasClassWithName: necromancer}
+description: 'You can cast spells like a necromancer, gaining a dirge with four common
+  occult cantrips of your choice. You gain the Cast a Spell activity. You can prepare
+  two cantrips each day from your dirge. You''re trained in the spell attack modifier
+  and spell DC statistics. Your key spellcasting attribute for necromancer archetype
+  spells is Intelligence, and they are occult necromancer spells. You become trained
+  in Occultism; if you were already trained in Occultism, you instead become trained
+  in a skill of your choice.
+
+  Once per turn you can use a single action to create a single thrall within 30 feet.
+  This action has the concentrate, manipulate, necromancer, occult, and thrall traits.
+  You can use the [Command a Thrall](omen://action/command-a-thrall) action as described
+  in the thrall trait.'
+mechanicsScope: mixed
+foundryID: Tt6WVxyR4YjmvZLO
+rules:
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-archetype-spells
+    sourceName: Necromancer Archetype Spells
+    castingKind: prepared
+    tradition: occult
+    attribute: intelligence
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: necromancer-archetype-spells
+    spellRank: 0
+    count: 2
+- key: archetype-cantrips
+  effect: spellcasting/allow-known-spells
+  inputs:
+    source: necromancer-archetype-spells
+    count: 4
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: command-a-thrall-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.command-a-thrall'
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
