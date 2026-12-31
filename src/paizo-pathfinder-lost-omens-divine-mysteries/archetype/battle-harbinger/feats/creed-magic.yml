@@ -19,7 +19,49 @@ description: You've expanded your divine capabilities, granting you magic that b
   to the spells you can prepare in your creed spell slots. At 14th level, the extra
   slots increase to 4th rank and you add [Fly](omen://spell/fly?source=paizo-pathfinder-player-core)
   and [Unfettered Movement](omen://spell/unfettered-movement?source=paizo-pathfinder-player-core).
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Your two creed spell slots are not applied.
+mechanicsScope: builder
 foundryID: hqasqwjrTzOFkDY3
+rules:
+- key: creed-slots-8-2
+  effect: spellcasting/grant-slot
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 2
+    count: 2
+    group: creed
+    only: ['@spell.resist-energy?source=paizo-pathfinder-player-core', '@spell.see-the-unseen?source=paizo-pathfinder-player-core',
+      '@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.water-breathing?source=paizo-pathfinder-player-core']
+- key: creed-slots-10-2
+  effect: spellcasting/grant-slot
+  level: 10
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 2
+    count: -2
+    group: creed
+- key: creed-slots-10-3
+  effect: spellcasting/grant-slot
+  level: 10
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 3
+    count: 2
+    group: creed
+    only: ['@spell.haste?source=paizo-pathfinder-player-core', '@spell.heroism?source=paizo-pathfinder-player-core']
+- key: creed-slots-14-3
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 3
+    count: -2
+    group: creed
+- key: creed-slots-14-4
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 4
+    count: 2
+    group: creed
+    only: ['@spell.fly?source=paizo-pathfinder-player-core', '@spell.unfettered-movement?source=paizo-pathfinder-player-core']

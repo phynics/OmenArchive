@@ -75,6 +75,7 @@ A declaration, an `add-to-list` target and a saved answer's address take the pla
 
 | List | Holds | Module |
 |---|---|---|
+| `$.focus.points` | `int` | `spellcasting` |
 | `$.ancestry.feat-ancestries` | `string` | `core` |
 | `$.class.key-attribute-options` | `attribute` | `core` |
 | `$.background.attribute-options` | `attribute` | `core` |

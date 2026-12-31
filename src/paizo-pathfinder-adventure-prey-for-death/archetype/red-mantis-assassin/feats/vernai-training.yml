@@ -19,9 +19,6 @@ description: 'To resurrect a creature you''ve slain, a spellcaster must countera
   spell rank other than your two highest Red Mantis spell slots. You can prepare only
   spells from the Red Mantis magic school curriculum in these extra slots.'
 mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: That only Red Mantis magic school curriculum spells can be prepared
-  in the extra slots is not applied.
 foundryID: cppQZwnuoXqX8mgF
 rules:
 - key: breadth-slot-12-1
@@ -30,6 +27,9 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 1
     count: 1
+    group: curriculum
+    only: ['@spell.fleet-step?source=paizo-pathfinder-player-core', '@spell.illusory-disguise?source=paizo-pathfinder-player-core',
+      '@spell.sure-strike?source=paizo-pathfinder-player-core']
 - key: breadth-slot-12-2
   effect: spellcasting/grant-slot
   prerequisites:
@@ -38,6 +38,8 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 2
     count: 1
+    group: curriculum
+    only: ['@spell.invisibility?source=paizo-pathfinder-player-core', '@spell.mist?source=paizo-pathfinder-player-core']
 - key: breadth-slot-14-3
   effect: spellcasting/grant-slot
   level: 14
@@ -47,6 +49,8 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 3
     count: 1
+    group: curriculum
+    only: ['@spell.clairaudience?source=paizo-pathfinder-player-core', '@spell.paralyze?source=paizo-pathfinder-player-core']
 - key: breadth-slot-16-4
   effect: spellcasting/grant-slot
   level: 16
@@ -56,6 +60,8 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 4
     count: 1
+    group: curriculum
+    only: ['@spell.clairvoyance?source=paizo-pathfinder-player-core', '@spell.translocate?source=paizo-pathfinder-player-core']
 - key: breadth-slot-18-5
   effect: spellcasting/grant-slot
   level: 18
@@ -65,6 +71,8 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 5
     count: 1
+    group: curriculum
+    only: ['@spell.hallucination?source=paizo-pathfinder-player-core', '@spell.illusory-scene?source=paizo-pathfinder-player-core']
 - key: breadth-slot-20-6
   effect: spellcasting/grant-slot
   level: 20
@@ -74,3 +82,5 @@ rules:
     source: red-mantis-archetype-spells
     spellRank: 6
     count: 1
+    group: curriculum
+    only: ['@spell.mislead?source=paizo-pathfinder-player-core', '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core']
