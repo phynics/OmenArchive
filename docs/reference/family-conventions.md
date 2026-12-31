@@ -470,16 +470,30 @@ From format 6 a domain's two spells are facts of the record, written under `fact
 - **Path**: `src/{pub}/companion/{slug}.yml`
 - **Schema**: [`schemas/character-companion.schema.json`](../../schemas/character-companion.schema.json)
 
-Describes animal companion and familiar templates, basic statistics, attacks, and support benefits. The archive holds no companion records yet.
+Describes a companion that has its own statistics: the creatures a character can choose, and the stages they grow through. Shortened:
 
 ```yaml
 name: cat
 traits:
+- animal
+- minion
 - animal-companion
 description: |
   Your companion is a big cat, such as a leopard or tiger.
 mechanicsScope: builder
 rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 4
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        attribute: {type: core/attribute, value: dexterity}
+        amount: {type: core/int, value: 3}
 - key: speed
   effect: core/add-speed@2
   inputs:
@@ -490,6 +504,18 @@ rules:
 From format 8 a companion can state `foundryID`, `rarity`, `traits`, `rules`, `mechanicsScope`, `unsupportedReason` and `unsupportedCategory`, as other records do. `foundryID` is left out for a record written by hand.
 
 `traits` tells two kinds of companion record apart. One with `traits` is a creature. One without is a stage, such as Mature, that changes a creature. The record's rules are the companion's, and a character's record gives it with `companion`: see [A Companion's Rules](rules-and-inputs.md#a-companions-rules).
+
+A creature starts with nothing, so its records state everything it has:
+
+- **Attribute modifiers** go on `$.attributes.changes`, one entry for each that isn't 0. A stage adds its increases there.
+- **Size** goes on `$.size.changes`: `size` in a creature, `{step, max}` in a stage that makes it grow. A creature with a choice of
+  sizes asks for it.
+- **Attacks** go on `$.strikes.unarmed`. A stage changes them on `$.strikes.changes`: `dice: 2` is "from one die to two dice".
+- **Hit Points, Speeds, senses, ranks and actions** have the same effects as a character's.
+- **What all of them share** is a stage of its own (Young), given beside the creature.
+
+Player Core's companions are in [`companion/`](../../src/paizo-pathfinder-player-core/companion). The feats of two classes that
+advance the same companion share the questions under `$.animal-companion`.
 
 ---
 
