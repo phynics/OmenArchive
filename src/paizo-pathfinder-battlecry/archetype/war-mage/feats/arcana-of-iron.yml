@@ -35,30 +35,18 @@ rules:
 - key: martial-weapons-expert
   effect: core/add-weapon-proficiency@4
   prerequisites:
-  - anyOf:
-    - has: '@class.champion.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.investigator.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.oracle.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.sorcerer.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.swashbuckler.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.druid.features.weapon-expertise?source=paizo-pathfinder-player-core'
-    - has: '@class.witch.features.weapon-expertise?source=paizo-pathfinder-player-core'
-    - has: '@class.wizard.features.weapon-expertise?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.class-features.weapon-expertise.held
+      equals: {type: core/int, value: 1}
   inputs:
     weapons: {category: martial}
     rank: expert
 - key: advanced-weapons-expert
   effect: core/add-weapon-proficiency@4
   prerequisites:
-  - anyOf:
-    - has: '@class.champion.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.investigator.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.oracle.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.sorcerer.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.swashbuckler.features.weapon-expertise?source=paizo-pathfinder-player-core-2'
-    - has: '@class.druid.features.weapon-expertise?source=paizo-pathfinder-player-core'
-    - has: '@class.witch.features.weapon-expertise?source=paizo-pathfinder-player-core'
-    - has: '@class.wizard.features.weapon-expertise?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.class-features.weapon-expertise.held
+      equals: {type: core/int, value: 1}
   inputs:
     weapons: {category: advanced}
     rank: expert

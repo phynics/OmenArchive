@@ -43,8 +43,10 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.saves.<fortitude, reflex or will>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that saving throw, compared the same way |
 | `$.feats.<feat>.copies` | a list of `int` | builder | One item for each copy of that feat the character has, granted copies included |
 | `$.feats.<feat>.given-by-another` | `int` | builder | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
+| `$.class-features.<feature>.held` | `int` | builder | 1 when the character has a class feature of that file name, from any class and any book, 0 when not |
 | `$.archetype.<archetype>.feat-count` | `int` | builder | How many feats the character has from that archetype, dedication included |
 | `$.spellcasting.proficiency` | `int`, compared with a `rank` word | builder | The character's spell attack and spell DC rank, compared the same way |
+| `$.focus.pool` | `int` | builder | The most Focus Points the character's focus pool holds, 0 to 3; 0 with no pool |
 | `$.speed.land` | `int` | builder | The character's land Speed in feet |
 | `$.armor.worn.category` | `int`, compared with a `armor-category` word | sheet | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
 | `$.armor.worn.group` | a list of `string` | sheet | The group of the worn armor, a list of one; empty with none |

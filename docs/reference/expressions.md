@@ -83,6 +83,7 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.class.<class>.dc` | The class DC of a class the character has |
 | `$.feats.<feat>.class-dc` | The class DC a feat uses |
 | `$.feats.<feat>.given-by-another` | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
+| `$.class-features.<feature>.held` | 1 when the character has a class feature of that file name, from any class and any book, 0 when not |
 | `$.archetype.<archetype>.feat-count` | How many feats the character has from that archetype, dedication included |
 | `$.focus.pool` | The most Focus Points the character's focus pool holds, 0 to 3; 0 with no pool |
 | `$.speed.land` | The character's land Speed in feet |
@@ -112,6 +113,12 @@ record that asks: "if you would automatically gain that feat, you instead gain a
 prerequisites, `hasChoice: {name: $.feats.alchemical-crafting.given-by-another, equals: {type: core/int, value: 1}}`, which
 holds for a giver from any book, so the rule doesn't name them. The character has the feat once, whoever gives it. A giver that comes at a
 later level opens the rule from that level.
+
+**A class feature by its name.** `$.class-features.<feature>.held` is 1 when the character has a class feature of that file name at
+the level that is judged, whichever class and book gives it: "if you gain the weapon expertise class feature". A rule compares it in its
+prerequisites, `hasChoice: {name: $.class-features.weapon-expertise.held, equals: {type: core/int, value: 1}}`, and applies from the level
+the feature comes. Classes of later books count without a change to the rule. A feature that a class archetype takes away doesn't
+count, and an option of a class, such as an order, isn't a class feature. For a feature of one class, use `has`.
 
 **Reads of a Strike.** `$.strike.rank`, `$.strike.melee` and the list `$.strike.traits` (the traits of
 the Strike's weapon or unarmed attack, as lowercase words) read the Strike whose damage is worked out.

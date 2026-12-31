@@ -147,6 +147,8 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
 - **`$.feats.<feat>.given-by-another`** is a new read: 1 when another record gives the character that feat, else 0.
+- **`$.class-features.<feature>.held`** is a new read: 1 when the character has a class feature of that file name, from any class and
+  any book, else 0. A question or a list can no longer be named under `$.class-features`.
 - **`$.archetype.early-dedications`** is a new list the engine reads. An item is a dedication feat that a record gives even if
   the character hasn't taken enough feats from an earlier archetype. The record gives the feat with `core/add-feat` too.
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or
