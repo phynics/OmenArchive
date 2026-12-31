@@ -26,13 +26,15 @@ description: "This wooden staff is remarkably sturdy and unyielding. While wield
   Endurance](omen://spell/environmental-endurance?source=paizo-pathfinder-player-core),
   [Resist Energy](omen://spell/resist-energy?source=paizo-pathfinder-player-core)\n**Craft
   Requirements** Supply one casting of all listed ranks of all listed spells."
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Reflex and Fortitude DCs is a
+  note on those saves; the DCs don't include it.
 foundryID: 4O00N0HoPz5ywNyz
 rules:
-- key: reflex-and-fortitude-circumstance-bonus-against-trip
-  effect: core/add-modifier@2
+- key: reflex-and-fortitude-dc-note
+  effect: core/add-note
   inputs:
     target: [reflex, fortitude]
-    amount: 1
-    type: circumstance
-    when: against Trip or Shove
+    text: You have a +1 circumstance bonus to your Reflex and Fortitude DCs against
+      attempts to Shove or Trip you.

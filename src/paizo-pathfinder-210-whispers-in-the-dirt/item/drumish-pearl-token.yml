@@ -30,7 +30,10 @@ description: 'This silver brooch features an enormous freshwater pearl pulled fr
   target''s initial attitude was unfriendly or hostile, they revert to this attitude
   after 10 minutes and realize they''ve been manipulated by you. Afterward, they might
   decide to act against you.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 item bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: RpGBzy2OpdfgJmpo
 rules:
 - key: diplomacy-item-bonus-make-impression
@@ -40,10 +43,9 @@ rules:
     amount: 2
     type: item
     when: to Make an Impression
-- key: perception-item-bonus-against-lie
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 2
-    type: item
-    when: against an attempt to Lie to you
+    text: You have a +2 item bonus to your Perception DC when someone attempts to
+      Lie to you.
