@@ -1,0 +1,32 @@
+---
+name: body shield
+level: 4
+rarity: common
+type: class
+traits:
+- necromancer
+- occult
+action:
+  count: reaction
+  requirements: You are adjacent to at least one of your thralls.
+  trigger: A creature targets you with an attack, and you can see the attacker.
+description: You throw an adjacent thrall in between you and the attacker. The thrall
+  grants you a +2 circumstance bonus to AC against the triggering attack. If the attack
+  still hits, you gain resistance to the triggering attack's damage equal to your
+  level. Regardless of the result, the thrall is destroyed.
+mechanicsScope: mixed
+foundryID: XnFSS0nBcEMPA8oZ
+rules:
+- key: body-shield-armor-class
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against the attack that triggers Body Shield
+- key: body-shield-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: $.level
+    when: against the attack that triggers Body Shield

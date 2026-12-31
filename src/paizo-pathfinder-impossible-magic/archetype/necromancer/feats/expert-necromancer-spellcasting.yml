@@ -1,0 +1,78 @@
+---
+name: expert necromancer spellcasting
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Necromancer Spellcasting
+  has: '@archetype.necromancer.feats.basic-necromancer-spellcasting'
+- text: master in Occultism
+  hasSkillProficiency: {skill: occultism, rank: master}
+description: You gain the Expert Spellcasting Benefits.
+mechanicsScope: builder
+foundryID: GoFebeHcKrYfLhRj
+rules:
+- key: archetype-spellcasting-expert
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 12
+  inputs:
+    rank: expert
+- key: slot-12-4
+  effect: spellcasting/grant-slot
+  level: 12
+  inputs:
+    source: necromancer-archetype-spells
+    spellRank: 4
+    count: 1
+- key: known-12-spell-4
+  effect: spellcasting/allow-known-spells
+  level: 12
+  inputs:
+    source: necromancer-archetype-spells
+    count: 2
+    pick: {upTo: 4}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-14-5
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: necromancer-archetype-spells
+    spellRank: 5
+    count: 1
+- key: known-14-spell-5
+  effect: spellcasting/allow-known-spells
+  level: 14
+  inputs:
+    source: necromancer-archetype-spells
+    count: 2
+    pick: {upTo: 5}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-16-6
+  effect: spellcasting/grant-slot
+  level: 16
+  inputs:
+    source: necromancer-archetype-spells
+    spellRank: 6
+    count: 1
+- key: known-16-spell-6
+  effect: spellcasting/allow-known-spells
+  level: 16
+  inputs:
+    source: necromancer-archetype-spells
+    count: 2
+    pick: {upTo: 6}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}

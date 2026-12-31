@@ -1,0 +1,26 @@
+---
+name: song of the soul
+level: 2
+rarity: common
+type: class
+traits:
+- necromancer
+description: You transform a thrall into a special instrument that plays a silent,
+  soothing song heard only by a creature's soul. You learn the [Song of the Soul](omen://spell/song-of-the-soul)
+  grave spell.
+mechanicsScope: builder
+foundryID: iNlJL6UNe2RMHSv0
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: song-of-the-soul-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.song-of-the-soul'

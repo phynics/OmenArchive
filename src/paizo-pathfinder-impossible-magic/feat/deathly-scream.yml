@@ -1,0 +1,25 @@
+---
+name: deathly scream
+level: 2
+rarity: common
+type: class
+traits:
+- necromancer
+description: A thrall's scream mentally harms and frightens your foes. You learn the
+  [Deathly Scream](omen://spell/deathly-scream) grave spell.
+mechanicsScope: builder
+foundryID: lCUHxfZsMo0z6Qn7
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: deathly-scream-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.deathly-scream'

@@ -1,0 +1,34 @@
+---
+name: unholy resurrection
+level: 14
+rarity: uncommon
+type: class
+traits:
+- necromancer
+- unholy
+prerequisites:
+- text: You aren't holy
+  not: {hasTrait: holy}
+description: You can bring back the recently deceased, but at what cost? You add [Raise
+  Dead](omen://spell/raise-dead?source=paizo-pathfinder-player-core) to your dirge
+  and can cast it as an occult spell. However, when you Cast this Spell, the returned
+  creature gains the undead trait. \(The creature knows it will return as undead when
+  it decides whether to return.\) Only powerful magic such as a [Wish](omen://spell/wish?source=paizo-pathfinder-player-core)
+  ritual can return the target to true life again. You gain an additional spell slot
+  each day at your highest rank of necromancer spell slots. You can prepare only the
+  raise dead spell in this slot.
+mechanicsScope: mixed
+foundryID: z20cgfTqQaf18hRr
+rules:
+- key: raise-dead-known-spell
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: necromancer-spellcasting
+    spells: ['@spell.raise-dead?source=paizo-pathfinder-player-core']
+- key: raise-dead-daily
+  effect: spellcasting/grant-spell@2
+  inputs:
+    source: necromancer-spellcasting
+    spell: '@spell.raise-dead?source=paizo-pathfinder-player-core'
+    rankPolicy: (min 9 (ceil (divide $.level 2)))
+    castFrequency: {perDay: 1}

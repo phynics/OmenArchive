@@ -1,0 +1,25 @@
+---
+name: zombie horde (necromancer)
+level: 6
+rarity: common
+type: class
+traits:
+- necromancer
+description: You raise what seems like an endless torrent of walking corpses. You
+  learn the [Zombie Horde](omen://spell/zombie-horde) grave spell.
+mechanicsScope: builder
+foundryID: w8tnb88wkkNLPpPN
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: zombie-horde-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.zombie-horde'

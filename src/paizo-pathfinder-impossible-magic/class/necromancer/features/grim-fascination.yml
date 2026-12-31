@@ -1,0 +1,23 @@
+---
+name: grim fascination
+level: 1
+traits:
+- necromancer
+description: "As a necromancer, you select one grim fascination at 1st level. This
+  fascination is a focus of necrotic study that you have developed a greater mastery
+  over. However, grim fascinations don't prevent you from studying and using other
+  forms of necromancy. Your choice of grim fascination grants you a grave spell and
+  a thrall enhancement that applies to any thrall you create.\n\t•\t[Blood](omen://class/necromancer/grim-fascinations/blood)\n\t•\t[Bone](omen://class/necromancer/grim-fascinations/bone)\n\t•\t[Flesh](omen://class/necromancer/grim-fascinations/flesh)\n\t•\t[Spirit](omen://class/necromancer/grim-fascinations/spirit)"
+mechanicsScope: builder
+foundryID: PGUiN4995rreH3aU
+rules:
+- key: choice-necromancer-grim-fascination
+  choice:
+    name: $.necromancer.grim-fascination
+    label: Grim Fascination
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.necromancer.grim-fascinations'}}
+- key: chosen-grim-fascination-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.necromancer.grim-fascination}

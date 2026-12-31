@@ -1,0 +1,25 @@
+---
+name: flesh tsunami
+level: 16
+rarity: common
+type: class
+traits:
+- necromancer
+description: You unleash a wave of melted flesh. You learn the [Flesh Tsunami](omen://spell/flesh-tsunami)
+  grave spell.
+mechanicsScope: builder
+foundryID: sCUVKFGfaZzx6kz1
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: flesh-tsunami-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.flesh-tsunami'

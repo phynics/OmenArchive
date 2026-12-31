@@ -1,0 +1,25 @@
+---
+name: living graveyard
+level: 20
+rarity: common
+type: class
+traits:
+- necromancer
+description: You conjure forth a massive, animated graveyard. You learn the [Living
+  Graveyard](omen://spell/living-graveyard) grave spell.
+mechanicsScope: builder
+foundryID: tCi9hIvIWMXV2ziz
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: living-graveyard-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.living-graveyard'

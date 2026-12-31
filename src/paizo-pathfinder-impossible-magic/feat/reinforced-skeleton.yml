@@ -1,0 +1,53 @@
+---
+name: reinforced skeleton
+level: 12
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: bone grim fascination
+  has: '@class.necromancer.grim-fascinations.bone'
+description: You take on the toughness and lightness of bone. You gain resistance
+  equal to half your level to two damage types; one is your choice of cold, electricity,
+  or fire, and the other is your choice of slashing or piercing. You also gain a +5-foot
+  status bonus to your Speeds. Whenever you destroy a thrall, this bonus to your Speeds
+  increases to +10 feet for 1 round.
+mechanicsScope: mixed
+foundryID: Qc1ffiQRocCUD1JH
+rules:
+- key: choice-reinforced-skeleton-energy
+  choice:
+    name: $.feats.reinforced-skeleton.energy
+    label: Energy Resistance
+    type: core/string
+    cases: [cold, electricity, fire]
+- key: choice-reinforced-skeleton-physical
+  choice:
+    name: $.feats.reinforced-skeleton.physical
+    label: Physical Resistance
+    type: core/string
+    cases: [piercing, slashing]
+- key: chosen-energy-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: {choice: $.feats.reinforced-skeleton.energy}
+    value: (floor (divide $.level 2))
+- key: chosen-physical-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: {choice: $.feats.reinforced-skeleton.physical}
+    value: (floor (divide $.level 2))
+- key: speed-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 5
+    type: status
+- key: speed-after-thrall
+  effect: core/add-modifier@2
+  inputs:
+    target: speed
+    amount: 10
+    type: status
+    when: for 1 round after you destroy a thrall

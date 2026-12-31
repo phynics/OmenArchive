@@ -1,0 +1,32 @@
+---
+name: become as spirit
+level: 12
+rarity: common
+type: class
+traits:
+- necromancer
+prerequisites:
+- text: spirit grim fascination
+  has: '@class.necromancer.grim-fascinations.spirit'
+description: You can move through an unwilling creature's spaces as if they were difficult
+  terrain. Additionally, you ignore natural difficult terrain and gain a +2 circumstance
+  bonus to [Escape](omen://action/escape?source=paizo-pathfinder-player-core) attempts.
+  Whenever you destroy a thrall, you gain resistance to all damage \(except force,
+  ghost touch, spirit, or vitality\) equal to half your level for 1 round.
+mechanicsScope: mixed
+foundryID: JmDl4GXZEAomZYRO
+rules:
+- key: escape-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: [attack-rolls, acrobatics, athletics]
+    amount: 2
+    type: circumstance
+    when: to Escape
+- key: spirit-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (floor (divide $.level 2))
+    when: against damage other than force, ghost touch, spirit, or vitality for 1
+      round after you destroy a thrall

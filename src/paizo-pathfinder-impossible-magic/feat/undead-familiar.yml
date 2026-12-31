@@ -1,0 +1,41 @@
+---
+name: undead familiar
+level: 1
+rarity: common
+type: class
+traits:
+- necromancer
+description: You gain the ability to raise an undead familiar who will serve you as
+  your loyal and sometimes expendable partner as you explore your necromantic magic.
+  You gain a familiar. It has the undead trait instead of the animal trait and is
+  immune to bleed, death effects, disease, mental, and poison. You can choose only
+  one familiar ability per day for this familiar instead of two, and you can't choose
+  an ability that changes the creature's trait \(such as construct or dragon\). Additionally,
+  this familiar can be targeted by spells and abilities that target your thralls.
+  If you destroy your familiar, you can raise them back to undeath during your next
+  daily preparations.
+mechanicsScope: mixed
+foundryID: IrR9DjX72s5RVCBs
+rules:
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
+- key: familiar-abilities
+  effect: core/declare-list@2
+  inputs:
+    list: $.familiar.abilities
+    valueType: core/string
+    label: Familiar Abilities
+    display: count
+- key: familiar-ability-base-1
+  effect: core/add-to-list
+  inputs:
+    list: $.familiar.abilities
+    value: {type: core/string, literal: base-1}

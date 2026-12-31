@@ -1,0 +1,26 @@
+---
+name: void siphon (necromancer)
+level: 4
+rarity: common
+type: class
+traits:
+- concentrate
+- necromancer
+- occult
+action:
+  count: reaction
+  requirements: You are living.
+  trigger: You would take void damage.
+description: You open your body to absorb void energy. You gain resistance equal to
+  your level to the triggering void damage. After you take the triggering damage,
+  you gain temporary Hit Points equal to your level. These temporary Hit Points last
+  for 1 round.
+mechanicsScope: builder
+foundryID: Uiabur0YPdwoZmVH
+rules:
+- key: resistance-void
+  effect: core/add-resistance@4
+  inputs:
+    type: void
+    value: $.level
+    when: Void Siphon (Necromancer)

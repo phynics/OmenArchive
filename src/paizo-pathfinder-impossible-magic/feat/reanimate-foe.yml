@@ -1,0 +1,25 @@
+---
+name: reanimate foe
+level: 18
+rarity: common
+type: class
+traits:
+- necromancer
+description: You attempt to bring a creature back to life to fight by your side. You
+  learn the [Reanimate Foe](omen://spell/reanimate-foe) grave spell.
+mechanicsScope: builder
+foundryID: wT6No3nyea1djz1d
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: reanimate-foe-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.reanimate-foe'

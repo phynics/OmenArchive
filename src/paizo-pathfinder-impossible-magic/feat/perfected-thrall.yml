@@ -1,0 +1,26 @@
+---
+name: perfected thrall
+level: 20
+rarity: common
+type: class
+traits:
+- necromancer
+description: Using your accumulated knowledge of all forms of necromancy, you create
+  the perfect thrall. You learn the [Perfected Thrall](omen://spell/perfected-thrall)
+  grave spell.
+mechanicsScope: builder
+foundryID: o7Nrbfq9VCVNYK9G
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: perfected-thrall-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.perfected-thrall'

@@ -1,0 +1,25 @@
+---
+name: sanguine transference
+level: 8
+rarity: common
+type: class
+traits:
+- necromancer
+description: You transfer your blood and soul into a thrall. You learn the [Sanguine
+  Transference](omen://spell/sanguine-transference) grave spell.
+mechanicsScope: builder
+foundryID: 2SOiraJesv3dQY4J
+rules:
+- key: necromancer-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: necromancer-focus-spells
+    sourceName: Necromancer Focus Spells
+    castingKind: focus
+    tradition: occult
+    attribute: intelligence
+- key: sanguine-transference-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: necromancer-focus-spells
+    spell: '@spell.sanguine-transference'
