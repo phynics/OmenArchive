@@ -1,0 +1,56 @@
+---
+name: esoteric lore
+level: 1
+traits:
+- thaumaturge
+description: 'Your experience with the unknown has taught you about strange phenomena
+  of every kind. You become trained in Esoteric Lore, a special lore skill that can
+  be used to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  regarding haunts, curses, and creatures of any type, but that can''t be used to
+  Recall Knowledge of other topics. Unlike a normal Lore skill, you use Charisma as
+  your modifier on Esoteric Lore checks. You also gain the [Dubious Knowledge](omen://feat/dubious-knowledge?source=paizo-pathfinder-player-core)
+  skill feat.
+
+  At 3rd level, you become an expert in Esoteric Lore; at 7th level, you become a
+  master in Esoteric Lore; and at 15th level, you become legendary in Esoteric Lore.'
+mechanicsScope: builder
+foundryID: cvQmPkJtybMcHinK
+rules:
+- key: esoteric-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: esoteric}
+    rank: trained
+- key: esoteric-lore-expert
+  effect: core/add-skill-increase@3
+  level: 3
+  inputs:
+    skill: {lore: esoteric}
+    rank: expert
+- key: esoteric-lore-master
+  effect: core/add-skill-increase@3
+  level: 7
+  inputs:
+    skill: {lore: esoteric}
+    rank: master
+- key: esoteric-lore-legendary
+  effect: core/add-skill-increase@3
+  level: 15
+  inputs:
+    skill: {lore: esoteric}
+    rank: legendary
+- key: esoteric-lore-charisma
+  effect: core/add-modifier@2
+  inputs:
+    target:
+      description:
+      - skill:
+          '_0':
+            lore:
+              '_0': esoteric
+    amount: (subtract $.attributes.cha $.attributes.int)
+    type: untyped
+- key: dubious-knowledge-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.dubious-knowledge?source=paizo-pathfinder-player-core'

@@ -1,0 +1,37 @@
+---
+name: paragon benefit (regalia)
+level: 17
+traits:
+- thaumaturge
+description: 'Your regalia grants you the true gravitas of rulership, tying together
+  the hearts and minds of your allies and making it impossible for you to leave a
+  bad impression. If you roll a critical failure on a check to [Coerce](omen://action/coerce?source=paizo-pathfinder-player-core),
+  [Make an Impression](omen://action/make-an-impression?source=paizo-pathfinder-player-core),
+  or [Request](omen://action/request?source=paizo-pathfinder-player-core), you get
+  a failure instead. When others use [Follow the Expert](omen://action/follow-the-expert?source=paizo-pathfinder-player-core)
+  to follow you, you grant them a +3 circumstance bonus if you are trained or +4 if
+  you are an expert or above.
+
+  Allies in your inspiring aura aren''t [Off-Guard](omen://condition/off-guard?source=paizo-pathfinder-player-core)
+  from being flanked unless you too are flanked. If one of your allies in the aura
+  is [Clumsy](omen://condition/clumsy?source=paizo-pathfinder-player-core), [Enfeebled](omen://condition/enfeebled?source=paizo-pathfinder-player-core),
+  [Frightened](omen://condition/frightened?source=paizo-pathfinder-player-core), [Sickened](omen://condition/sickened?source=paizo-pathfinder-player-core),
+  or [Stupefied](omen://condition/stupefied?source=paizo-pathfinder-player-core),
+  the status penalty your ally takes from the condition is 1 lower than the condition''s
+  value as long as the ally remains in the aura, unless you too are affected by the
+  same condition.'
+mechanicsScope: mixed
+foundryID: zOMYv2nl2gGICErA
+rules:
+- key: impression-note
+  effect: core/add-note
+  inputs:
+    target: diplomacy
+    text: If you roll a critical failure, you get a failure instead.
+    when: to Make an Impression or Request while holding your regalia
+- key: coerce-note
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: If you roll a critical failure, you get a failure instead.
+    when: to Coerce while holding your regalia

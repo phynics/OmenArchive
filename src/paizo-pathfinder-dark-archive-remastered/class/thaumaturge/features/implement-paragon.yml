@@ -1,0 +1,17 @@
+---
+name: implement paragon
+level: 17
+traits:
+- thaumaturge
+description: You have unlocked the last secrets of an implement. Choose one of your
+  implements that already gained the adept benefit; you gain the paragon benefit for
+  that implement.
+mechanicsScope: builder
+foundryID: QEtgbY8N2V4wTbsI
+rules:
+- key: choice-paragon-implement
+  choice:
+    name: $.thaumaturge.paragon-implement
+    label: Paragon Implement
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}, from: $.thaumaturge.adept-implements}

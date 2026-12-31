@@ -1,0 +1,55 @@
+---
+name: thaumaturge dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+- multiclass
+prerequisites:
+- text: Charisma +2
+  hasAttributeModifier: {attribute: charisma, modifier: 2}
+- text: not a member of the thaumaturge class
+  not: {hasClassWithName: thaumaturge}
+description: You've uncovered the hidden art of basic thaumaturgy. You become trained
+  in thaumaturge class DC. Choose an implement; you can use it to Glimpse Vulnerability,
+  but don't gain its benefits. You also gain a few esoterica, allowing you to use
+  esoterica actions. You become trained in your choice of Arcana, Nature, Occultism,
+  or Religion; if you were already trained in these, you become trained in a skill
+  of your choice. You gain the [Glimpse Vulnerability](omen://action/glimpse-vulnerability)
+  action.
+mechanicsScope: builder
+foundryID: gQAQRHxpFKEkNQFs
+rules:
+- key: class-dc-trained
+  effect: core/add-class-dc@2
+  inputs:
+    rank: trained
+    className: thaumaturge
+    keyAttribute: charisma
+- key: choice-implement
+  choice:
+    name: $.feats.thaumaturge-dedication.implement
+    label: Implement
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}}
+- key: choice-skill
+  choice:
+    name: $.feats.thaumaturge-dedication.skill
+    label: Skill
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: chosen-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.feats.thaumaturge-dedication.skill}
+    rank: trained
+- key: glimpse-vulnerability-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.glimpse-vulnerability'

@@ -1,0 +1,22 @@
+---
+name: initiate benefit (wand)
+level: 1
+traits:
+- thaumaturge
+description: Your wand slowly collects ambient magic, which you can project at a foe
+  in a barely controlled display of charged energy. When you gain this implement,
+  choose whether your wand is attuned to cold, electricity, or fire. You gain the
+  [Fling Magic](omen://action/fling-magic) activity.
+mechanicsScope: mixed
+foundryID: YbRVsHfmhPXLfCTB
+rules:
+- key: choice-wand-damage-type
+  choice:
+    name: $.thaumaturge.wand-damage-type
+    label: Wand Damage Type
+    type: core/string
+    cases: [cold, electricity, fire]
+- key: fling-magic-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.fling-magic'

@@ -1,0 +1,28 @@
+---
+name: third implement
+level: 15
+traits:
+- thaumaturge
+description: As you come closer to the culmination of your journey, you gain your
+  final implement, completing your set of three. It must be a different type of implement
+  than your first and second implements. You gain the initiate benefit and intensify
+  vulnerability benefit of your new implement.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The implement itself, a mundane item, isn't added to your inventory.
+foundryID: zxZzjN2T53wnH4vU
+rules:
+- key: choice-third-implement
+  choice:
+    name: $.thaumaturge.third-implement
+    label: Third Implement
+    distinct:
+    - $.thaumaturge.first-implement
+    - $.thaumaturge.second-implement
+    addTo: $.thaumaturge.implements
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}}
+- key: chosen-third-implement-feature
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.thaumaturge.third-implement}

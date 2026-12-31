@@ -1,0 +1,34 @@
+---
+name: advanced thaumaturgy
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Thaumaturgy
+  has: '@archetype.thaumaturge.feats.basic-thaumaturgy'
+repeatPolicy: {}
+description: You gain one thaumaturge feat. For the purpose of meeting its prerequisites,
+  your thaumaturge level is equal to half your character level.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another thaumaturge feat.
+mechanicsScope: builder
+foundryID: FIVuc2TRaLXiCGkn
+rules:
+- key: choice-feats-advanced-thaumaturgy-feat
+  choice:
+    name: $.feats.advanced-thaumaturgy.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: thaumaturge}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-thaumaturgy.feat}

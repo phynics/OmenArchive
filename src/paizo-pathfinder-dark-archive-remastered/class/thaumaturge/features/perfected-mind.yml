@@ -1,0 +1,29 @@
+---
+name: perfected mind
+level: 13
+traits:
+- thaumaturge
+description: Your unbelievable training grants you mental resiliency. Your proficiency
+  rank for Will saves increases to legendary. When you roll a success at a Will save,
+  you get a critical success. When you roll a critical failure at a Will save, you
+  get a failure instead. When you roll a failure on a Will save against a damaging
+  effect, you take half damage.
+mechanicsScope: mixed
+foundryID: HlRYDdBh8oydCWgj
+rules:
+- key: will-legendary
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: will
+    rank: legendary
+- key: will-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: When you roll a critical failure on a Will save, you get a failure instead.
+- key: will-failure-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: When you roll a failure on a Will save, you take half damage.
+    when: against a damaging effect

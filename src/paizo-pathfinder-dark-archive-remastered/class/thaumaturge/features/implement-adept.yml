@@ -1,0 +1,18 @@
+---
+name: implement adept
+level: 7
+traits:
+- thaumaturge
+description: You have deepened your connection to one of your implements, unlocking
+  its adept power. Choose one of your implements and gain the adept benefit for that
+  implement.
+mechanicsScope: builder
+foundryID: Obm4ItMIIr0whYeO
+rules:
+- key: choice-first-adept
+  choice:
+    name: $.thaumaturge.first-adept
+    label: Adept Implement
+    addTo: $.thaumaturge.adept-implements
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.thaumaturge.implements'}, from: $.thaumaturge.implements}

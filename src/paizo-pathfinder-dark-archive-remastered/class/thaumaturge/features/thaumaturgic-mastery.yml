@@ -1,0 +1,33 @@
+---
+name: thaumaturgic mastery
+level: 17
+traits:
+- thaumaturge
+description: 'You''ve become a master in paranormal phenomena, and your esoterica
+  grow in power. Your proficiency rank for your thaumaturge class DC increases to
+  master.
+
+  You also gain an additional skill increase, which you can apply only to Arcana,
+  Nature, Occultism, or Religion.'
+mechanicsScope: builder
+foundryID: VywXtJCa0Y9fdGVH
+rules:
+- key: class-dc-master
+  effect: core/add-class-dc@2
+  inputs:
+    rank: master
+- key: choice-mastery-skill
+  choice:
+    name: $.thaumaturge.mastery-skill
+    label: Skill Increase
+    type: core/skill
+    cases:
+    - {key: arcana, value: arcana}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: religion, value: religion}
+- key: chosen-mastery-skill-increase
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.mastery-skill}
+    rank: legendary
