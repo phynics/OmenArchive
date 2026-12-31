@@ -42,11 +42,146 @@ rules:
     list: $.feats.assurance.skills
     valueType: core/skill
     label: Assurance
+- key: options-skill
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.assurance.skill-options
+    valueType: core/skill
+- key: allow-skill-acrobatics
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: acrobatics, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-skill-arcana
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: arcana, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: arcana}
+- key: allow-skill-athletics
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: athletics, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-skill-crafting
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: crafting, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: crafting}
+- key: allow-skill-deception
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: deception, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: deception}
+- key: allow-skill-diplomacy
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: diplomacy, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-skill-intimidation
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: intimidation, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-skill-medicine
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: medicine, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: medicine}
+- key: allow-skill-nature
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: nature, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: nature}
+- key: allow-skill-occultism
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: occultism, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: occultism}
+- key: allow-skill-performance
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: performance, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: performance}
+- key: allow-skill-religion
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: religion, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: religion}
+- key: allow-skill-society
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: society, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: society}
+- key: allow-skill-stealth
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: stealth, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: stealth}
+- key: allow-skill-survival
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: survival, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: survival}
+- key: allow-skill-thievery
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasSkillProficiency: {skill: thievery, rank: trained}
+  inputs:
+    list: $.feats.assurance.skill-options
+    value: {type: core/skill, literal: thievery}
 - key: choice-feats-assurance-skill
   choice:
     name: $.feats.assurance.skill
     label: Skill
     addTo: $.feats.assurance.skills
+    allowedFrom: $.feats.assurance.skill-options
+    lockedReason: You aren't trained in this skill.
     type: core/skill
     cases:
     - {key: acrobatics, value: acrobatics}

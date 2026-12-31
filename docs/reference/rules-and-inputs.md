@@ -259,7 +259,9 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   is the value it grants: a bare value is a **skill** (`$.feats.assurance.skill: athletics`), and a value of
   any other type is spelled with its type (`{type: core/terrain, value: underground}`, the same
   spelling `type:` has anywhere). The two other settings are `{from: [arcana, nature]}`, which
-  offers values, and `{choice: $.feats.gnome-obsession.lore}`, which reads a choice.
+  leaves only those options of the question, and `{choice: $.feats.gnome-obsession.lore}`, which reads a
+  choice. An option that the question locks stays locked under `from`. A value set outright is given even
+  when the question locks it.
 
 ### Left-out inputs
 

@@ -91,7 +91,6 @@ This product is based on the following Licensed Material:
 
 * **Pathfinder #221: Into the Apocalypse Archive** © 2025, Paizo Inc.; Author: Jessica Redekop, with Jeremy Corff, Bill Fischer, James Jacobs, and Linda Zayas-Palmer.
 
-* **Pathfinder #223: Hell's Destiny** © 2026, Paizo Inc.; Authors: Rigby Bendele, Michael Bramnik, Jason Keeley, and Cole Kronewitter, with John Compton, John Curtin, Joshua Foster, and Collette Quach.
 
 * **Pathfinder Adventure Path: Gatewalkers** © 2025, Paizo Inc.; Authors: James Jacobs, Jason Keeley, and James L. Sutter with Ivis K. Flanagan, Jacob W. Michaels, Patrick Renie, Jordan Shiveley, and Rodney Sloan.
 
@@ -161,9 +160,9 @@ This product is based on the following Licensed Material:
 
 * **Pathfinder Treasure Vault (Remastered)** © 2025, Paizo Inc.; Authors: Michael Sayre, Mark Seifter, and Kendra Leigh Speedling, with Logan Bonner, Dan Cascone, Jessica Catalan, Kim Frandsen, Andrew Geels, Sen H.H.S., Steven Hammond, Joshua Kim, Dustin Knight, Luis Loza, Jacob W. Michaels, Matt Morris, Dave Nelson, Stephen Radney-McFarland, Jessica Redekop, Andrew Stoeckle, Mari Tokuda, and Andrew White.
 
-* **Pathfinder Triumph of The Tusk Player's Guide** © 2024, Paizo Inc.; Authors: John Compton and Michelle Y. Kim.
+* **Pathfinder Triumph of the Tusk Player's Guide** © 2024, Paizo Inc.; Authors: John Compton and Michelle Y. Kim.
 
-* **Pathfinder Vautlines Player's Guide** © 2026 Paizo Inc., Author: Bill Fischer.
+* **Pathfinder Vaultlines Player's Guide** © 2026 Paizo Inc., Author: Bill Fischer.
 
 * **Pathfinder War of Immortals** © 2024, Paizo Inc.; Authors: James Case, Liane Merciel, and Michael Sayre. Additional writing by Jessica Catalan, Matt Chapmond, Steven Hammond, Steven T. Helt, Brent Holtsberry, Jason Keeley, Michelle Y. Kim, Luis Loza, Erik Mona, AJ Neuro, Joaquin Kyle "Makapatag" Saavedra, Tony Saunders, Andrew Stoeckle, Greg A. Vaughan, and Ruvaid Virk.
 
