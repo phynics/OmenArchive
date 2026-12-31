@@ -20,17 +20,18 @@ description: Your Hellknight training gives you the ability to focus your senses
   to locate a [Hidden](omen://condition/hidden?source=paizo-pathfinder-player-core)
   creature or to see through a creature's [Impersonate](omen://action/impersonate?source=paizo-pathfinder-player-core)
   attempt, you gain a +2 status bonus to the Perception check.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 status bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: 3XFKXB3ffeIkrQYe
 rules:
-- key: perception-status-bonus-perception-dc
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 2
-    type: status
-    when: to your Perception DC against attempts to Create a Diversion, Feint you,
-      or Lie to you, for 1 minute after using Sense Iniquity
+    text: For 1 minute after using Sense Iniquity, you have a +2 status bonus to your
+      Perception DC against attempts to Create a Diversion, Feint you or Lie to you.
 - key: perception-status-bonus-seek
   effect: core/add-modifier@2
   inputs:

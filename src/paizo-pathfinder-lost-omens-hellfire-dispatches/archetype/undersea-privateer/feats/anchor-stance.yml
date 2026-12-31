@@ -21,19 +21,21 @@ description: You tense your muscles to make yourself neutrally buoyant and more 
   Flat check. On a success, you move only 5 feet. Additionally, you don't have to
   take a Swim action each turn to avoid sinking or moving with the current.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Fortitude and Reflex DCs is a
+  note on those saves; the DCs don't include it.
 foundryID: 9nT7E44aTosTrzhb
 rules:
-- key: fortitude-circumstance-bonus
+- key: fortitude-and-reflex-dc-note
+  effect: core/add-note
+  inputs:
+    target: [fortitude, reflex]
+    text: While in Anchor Stance, you have a +2 circumstance bonus to your Fortitude
+      and Reflex DCs against attempts to Reposition or Shove you.
+- key: saving-throws-circumstance-bonus-against-would-move
   effect: core/add-modifier@2
   inputs:
-    target: fortitude
+    target: saving-throws
     amount: 2
     type: circumstance
-    when: against Reposition, Shove and other forced movement while in Anchor Stance
-- key: reflex-circumstance-bonus
-  effect: core/add-modifier@2
-  inputs:
-    target: reflex
-    amount: 2
-    type: circumstance
-    when: against Reposition, Shove and other forced movement while in Anchor Stance
+    when: against a spell or effect that would force you to move while in Anchor Stance

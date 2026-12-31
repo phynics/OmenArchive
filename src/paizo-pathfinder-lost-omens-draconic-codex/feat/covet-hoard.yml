@@ -13,7 +13,10 @@ description: 'You have a dragon''s desire for treasure. You gain the [Hefty Haul
 
   At 11th level, you gain the [Incredible Investiture](omen://feat/incredible-investiture?source=paizo-pathfinder-player-core)
   general feat, even if you don''t meet the prerequisites.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: zoZRiXMyAuULzChA
 rules:
 - key: hefty-hauler-feat
@@ -25,13 +28,12 @@ rules:
   level: 11
   inputs:
     feat: '@feat.incredible-investiture?source=paizo-pathfinder-player-core'
-- key: perception-dc-steal-bonus
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 2
-    type: circumstance
-    when: against attempts to Steal from you
+    text: You have a +2 circumstance bonus to your Perception DC against attempts
+      to Steal from you.
 - key: saving-throw-item-bonus
   effect: core/add-modifier@2
   inputs:

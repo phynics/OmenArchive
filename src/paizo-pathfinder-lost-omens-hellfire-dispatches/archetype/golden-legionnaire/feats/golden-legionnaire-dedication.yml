@@ -28,17 +28,18 @@ description: '**Access** You''re invited by a current member of the Eagle Knight
 specialText: You can take this dedication even if you haven't taken more than two
   non-dedication feats from the [Eagle Knight](omen://archetype/eagle-knight?source=paizo-pathfinder-lost-omens-shining-kingdoms)
   archetype.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Your shield's circumstance bonus to your Fortitude DC is a note
+  on Fortitude saves; the DC doesn't include it.
 foundryID: 2z583cNP2e585eJC
 rules:
-- key: fortitude-circumstance-bonus-while-shield-raised
-  effect: core/add-modifier@2
+- key: fortitude-dc-note
+  effect: core/add-note
   inputs:
     target: fortitude
-    amount: $.shield.held.ac-bonus
-    type: circumstance
-    when: against attempts to Grapple, Reposition, or Shove you, while your shield
-      is raised
+    text: While your shield is raised, you have its circumstance bonus to your Fortitude
+      DC against attempts to Grapple, Reposition or Shove you.
     requires: (gte $.shield.held.ac-bonus 1)
 - key: additional-lore-warfare-feat
   effect: core/add-feat@3

@@ -11,7 +11,10 @@ prerequisites:
 description: Your mastery of the politics of your home nation is profound. Your circumstance
   bonus from [Political Acumen](omen://feat/political-acumen) becomes +4 instead of
   +2.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +4 circumstance bonus to your Perception DC is a note on Perception;
+  the DC doesn't include it.
 foundryID: S4rYzJqW3tbdXS1Z
 rules:
 - key: sense-motive-bonus
@@ -21,10 +24,9 @@ rules:
     amount: 4
     type: circumstance
     when: to Sense Motive against other elves
-- key: perception-dc-lies-bonus
-  effect: core/add-modifier@2
+- key: perception-dc-note
+  effect: core/add-note
   inputs:
     target: perception
-    amount: 4
-    type: circumstance
-    when: to your Perception DC against Lies spoken by agents of Tanglebriar
+    text: You have a +4 circumstance bonus to your Perception DC against Lies spoken
+      by agents of Tanglebriar, instead of Political Acumen's +2.

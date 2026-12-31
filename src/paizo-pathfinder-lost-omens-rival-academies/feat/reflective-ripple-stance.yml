@@ -21,6 +21,9 @@ description: You enter a stance of fluid grace as small amounts of water flow wi
 specialText: This feat gains your choice of either the divine or occult trait, matching
   your qi spell tradition if possible.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Reflex DC is a note on Reflex
+  saves; the DC doesn't include it.
 foundryID: knZUN4sYExIyRC4F
 rules:
 - key: unarmed-attack-flowing-wave
@@ -43,10 +46,9 @@ rules:
     amount: 1
     type: circumstance
     when: to Disarm, Swim or Trip while in Reflective Ripple Stance
-- key: reflex-circumstance-bonus
-  effect: core/add-modifier@2
+- key: reflex-dc-note
+  effect: core/add-note
   inputs:
     target: reflex
-    amount: 2
-    type: circumstance
-    when: against being Disarmed or Tripped while in Reflective Ripple Stance
+    text: While in Reflective Ripple Stance, you have a +2 circumstance bonus to your
+      Reflex DC against attempts to Disarm or Trip you.
