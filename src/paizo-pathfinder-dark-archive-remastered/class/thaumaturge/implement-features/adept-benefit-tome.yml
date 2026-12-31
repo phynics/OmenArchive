@@ -14,9 +14,6 @@ description: 'In addition to the initiate benefits, your tome inscribes insights
   is at expert proficiency and the other at master proficiency. At 9th level, you
   have master proficiency in both.'
 mechanicsScope: mixed
-unsupportedCategory: choice
-unsupportedReason: The higher ranks of the two skills you choose each day are not
-  applied yet.
 foundryID: gR8ODlO6au0laXo4
 rules:
 - key: tome-attack
@@ -28,3 +25,14 @@ rules:
     when: for your next attack against the creature before the start of your next
       turn after successfully Recalling Knowledge about it with your tome
     requires: (not (contains $.thaumaturge.paragon-implements tome))
+- key: first-skill-master
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.first}
+    rank: master
+- key: second-skill-master
+  effect: core/add-skill-increase@3
+  level: 9
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.second}
+    rank: master

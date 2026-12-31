@@ -14,9 +14,6 @@ description: 'In addition to the other benefits, your tome''s information alerts
   the start of your next turn, not just your next one. Lastly, when you gain temporary
   skill proficiencies, both are legendary.'
 mechanicsScope: mixed
-unsupportedCategory: choice
-unsupportedReason: The legendary rank of the two skills you choose each day is not
-  applied yet.
 foundryID: IGv5wS17AAi0U87W
 rules:
 - key: tome-attack
@@ -44,3 +41,13 @@ rules:
   inputs:
     list: $.thaumaturge.paragon-implements
     value: {type: core/string, literal: tome}
+- key: first-skill-legendary
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.first}
+    rank: legendary
+- key: second-skill-legendary
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.second}
+    rank: legendary

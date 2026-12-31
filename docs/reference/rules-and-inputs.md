@@ -350,7 +350,8 @@ character. The answer holds until the next daily preparations:
     records: {filter: {all: [{type: feat}, {feat.type: class}, {trait: fighter}, {maxLevel: 8}]}}
 ```
 
-A rule that reads the answer waits for it. The key goes with `optional`, `cases`, `records`, `distinct` and `addTo`.
+A rule that reads the answer waits for it, and what it gives lasts as long as the answer. An expression in the filter that
+reads `$.level` reads the character's current level, not the level at which it gained the record. The key goes with `optional`, `cases`, `records`, `distinct` and `addTo`.
 Several picks a day are several questions. It is refused under a root that records share (`$.deity`, `$.qi`). A question
 without `until` can't read a daily answer, or a list that a daily question adds to: its own answer would outlive what it
 was chosen from.
