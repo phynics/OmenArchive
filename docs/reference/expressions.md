@@ -84,6 +84,7 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.feats.<feat>.class-dc` | The class DC a feat uses |
 | `$.feats.<feat>.given-by-another` | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
 | `$.archetype.<archetype>.feat-count` | How many feats the character has from that archetype, dedication included |
+| `$.focus.pool` | The most Focus Points the character's focus pool holds, 0 to 3; 0 with no pool |
 | `$.speed.land` | The character's land Speed in feet |
 | `$.armor.worn.category` | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
 | `$.armor.worn.potency` | The potency rune of the worn armor, 0 with none or while the armor isn't invested |

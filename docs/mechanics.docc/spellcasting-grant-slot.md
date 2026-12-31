@@ -1,6 +1,6 @@
 # spellcasting/grant-slot
 
-Grants one or more spell slots of a specific spell rank to a spellcasting source.
+Grants one or more spell slots of a specific spell rank to a spellcasting source. The slots of a group take only the spells named for it, and are counted apart from the source's others.
 
 Effect `grant-slot`, revision 1, from module `me.atkn.omen.pf2e.playercore-spellcasting`.
 
@@ -11,6 +11,8 @@ Effect `grant-slot`, revision 1, from module `me.atkn.omen.pf2e.playercore-spell
 | `source` | `source-key` | yes |
 | `spellRank` | `int` | yes |
 | `count` | `int` | yes |
+| `group` | `string` | no |
+| `only` | `spell-id-list` | no |
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
@@ -20,16 +22,15 @@ Effect `grant-slot`, revision 1, from module `me.atkn.omen.pf2e.playercore-spell
 
 ## Usage in the archive
 
-Used by 115 rules.
+Used by 261 rules.
 
-Example, from `paizo-pathfinder-player-core-2/archetype/oracle/feats/basic-oracle-spellcasting.yml`:
+Example, from `paizo-pathfinder-adventure-path-gatewalkers/archetype/oatia-skysage/feats/oatia-skysage-dedication.yml`:
 
 ```yaml
 - effect: spellcasting/grant-slot
   inputs:
-    count: 1
-    source: oracle-archetype-spells
-    spellRank: 1
-  key: slot-4-1
-  level: 4
+    count: 2
+    source: oatia-skysage-spellcasting
+    spellRank: 0
+  key: archetype-cantrip-slots
 ```

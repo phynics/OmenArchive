@@ -1,6 +1,6 @@
 # spellcasting/add-spell-list
 
-Expands a spellcasting source's available spell list with an additional list of spells.
+Expands a spellcasting source's available spell list with an additional list of spells, or, with a group, the spells that the slots of that group take.
 
 Effect `add-spell-list`, revision 1, from module `me.atkn.omen.pf2e.playercore-spellcasting`.
 
@@ -10,6 +10,7 @@ Effect `add-spell-list`, revision 1, from module `me.atkn.omen.pf2e.playercore-s
 |---|---|---|
 | `source` | `source-key` | yes |
 | `spells` | `spell-id-list` | yes |
+| `group` | `string` | no |
 
 `source` is the key of a spellcasting source the publication declares in `spellcastingSources`, such as `ranger-focus-spells`. The wire form calls the input `sourceId` and holds the source's ID.
 
@@ -19,22 +20,15 @@ Effect `add-spell-list`, revision 1, from module `me.atkn.omen.pf2e.playercore-s
 
 ## Usage in the archive
 
-Used by 19 rules.
+Used by 23 rules.
 
-Example, from `paizo-pathfinder-player-core-2/class/oracle/features/divine-access.yml`:
+Example, from `paizo-pathfinder-dark-archive-remastered/feat/forgotten-presence.yml`:
 
 ```yaml
 - effect: spellcasting/add-spell-list
   inputs:
-    source: oracle-spellcasting
+    source: druid-spellcasting
     spells:
-      choiceList: $.deity.spells.rank-1
-  key: divine-access-list-rank-1
-  level: 11
-  prerequisites:
-  - hasChoice:
-      contains:
-        type: core/int
-        value: 1
-      name: $.oracle.divine-access
+    - '@spell.rewrite-memory?source=paizo-pathfinder-player-core'
+  key: rewrite-memory-spell-list
 ```

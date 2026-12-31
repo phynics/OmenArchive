@@ -130,6 +130,17 @@
             "type": "string"
           },
           "description": "One more spellbook pick, from exactly these spells (@ references)"
+        },
+        "group": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "description": "The name of the block's slots, which take only the spells in `only` and are kept apart from the source's other slots (font). A curriculum's slots are the group curriculum without it."
+        },
+        "only": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "utility-types/rules.schema.json#/$defs/spellReference" },
+          "description": "The spells the slots of the group take, heightened ones included"
         }
       },
       "required": [

@@ -159,6 +159,32 @@ The change is one or more of `damageDice` (the new die), `dieStep: 1`, `addTrait
 With `when`, the sheet shows one more Strike that has the change, with the situation beside it. The archive check refuses an
 attack that no record gives, a `from` whose record gives no attack, and an attack that the record in `from` doesn't give.
 
+### Focus Points without a focus spell
+
+Each focus spell is worth one Focus Point ([the focus pool](spellcasting.md#focus-pool-and-spell-proficiency)). A record that
+gives points without a spell adds a whole number, 1 to 3, to the engine list `$.focus.points`. The number of every rule counts,
+also when two rules add the same one, and the pool never holds more than 3.
+
+A text that gives a pool only to a character without one is judged once, when the character gains the record. A focus spell
+gained at a later level then adds its own point.
+
+<!-- docs-check: not a whole example — two rules on their own -->
+```yaml
+- key: focus-pool                 # "You start with a focus pool of 2 Focus Points."
+  effect: core/add-to-list
+  inputs:
+    list: $.focus.points
+    value: {type: core/int, literal: 2}
+- key: first-focus-point          # "If you don't have one, you gain a focus pool of 1 Focus Point."
+  asked: on-gain
+  prerequisites:
+  - hasChoice: {name: $.focus.pool, equals: {type: core/int, value: 0}}
+  effect: core/add-to-list
+  inputs:
+    list: $.focus.points
+    value: {type: core/int, literal: 1}
+```
+
 ### `addTo` on a question
 
 A question can name the list its answer goes to:

@@ -8,27 +8,17 @@ description: You gain 4 additional spell slots each day at your highest rank of 
   At 5th level, the number of additional slots increases to 5, and at 15th level,
   the total number of additional slots increases to 6.
 mechanicsScope: builder
-rules:
-- key: harmful-font-spell-level-1
-  effect: spellcasting/grant-spell@2
-  inputs:
-    source: cleric-spellcasting
-    spell: '@spell.harm'
-    rankPolicy: (min 9 (ceil (divide $.level 2)))
-    castFrequency: {perDay: 4}
-- key: harmful-font-spell-level-5
-  effect: spellcasting/grant-spell@2
-  level: 5
-  inputs:
-    source: cleric-spellcasting
-    spell: '@spell.harm'
-    rankPolicy: (min 9 (ceil (divide $.level 2)))
-    castFrequency: {perDay: 1}
-- key: harmful-font-spell-level-15
-  effect: spellcasting/grant-spell@2
-  level: 15
-  inputs:
-    source: cleric-spellcasting
-    spell: '@spell.harm'
-    rankPolicy: (min 9 (ceil (divide $.level 2)))
-    castFrequency: {perDay: 1}
+spellcasting:
+  source: cleric-spellcasting
+  group: font
+  only: ['@spell.harm']
+  slots:
+    1: [0, 4]
+    3: [0, 0, 4]
+    5: [0, 0, 0, 5]
+    7: [0, 0, 0, 0, 5]
+    9: [0, 0, 0, 0, 0, 5]
+    11: [0, 0, 0, 0, 0, 0, 5]
+    13: [0, 0, 0, 0, 0, 0, 0, 5]
+    15: [0, 0, 0, 0, 0, 0, 0, 0, 6]
+    17: [0, 0, 0, 0, 0, 0, 0, 0, 0, 6]

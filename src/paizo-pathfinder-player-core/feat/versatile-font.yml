@@ -21,5 +21,12 @@ prerequisites:
 description: As you explore your deity's aspects, you move beyond restrictions on
   healing or harming. You can prepare either [Harm](omen://spell/harm) or [Heal](omen://spell/heal)
   in the spell slots gained from the harmful font or healing font.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: yZ7EcM9CLddZz8Hl
+rules:
+- key: versatile-font-spells
+  effect: spellcasting/add-spell-list
+  inputs:
+    source: cleric-spellcasting
+    group: font
+    spells: ['@spell.harm', '@spell.heal']

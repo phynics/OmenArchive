@@ -69,6 +69,44 @@ Each difference between two rows expands to one `grant-slot` rule. Its `count` i
 
 Spells stay in the repertoire or spellbook when their rank's slots go away.
 
+## Slots That Take Only Some Spells
+
+Some slots take only the spells a text names: a cleric's font, a wizard's curriculum. They are a **group** of the source, apart from its other slots of the same rank. The player prepares and spends them on their own.
+
+A block states the group and its spells beside its `slots`. All the slots of the block are the group's:
+
+```yaml
+spellcasting:
+  source: cleric-spellcasting
+  group: font
+  only: ['@spell.heal']
+  slots:
+    1: [0, 4]
+    3: [0, 0, 4]
+    5: [0, 0, 0, 5]
+```
+
+A `grant-slot` rule has the same two inputs:
+
+```yaml
+- key: creed-slots-10-3
+  effect: spellcasting/grant-slot
+  level: 10
+  inputs:
+    source: cleric-spellcasting
+    spellRank: 3
+    count: 2
+    group: creed
+    only: ['@spell.haste?source=paizo-pathfinder-player-core', '@spell.heroism?source=paizo-pathfinder-player-core']
+```
+
+- `group` names the slots in kebab-case. The app shows the name as a title ("Font", "Curriculum"), so take the word the text uses. It is written in the rule, never read from a choice.
+- `only` lists the spells. In a block, `group` and `only` stand together. In a rule, `only` needs a `group`, and a rule with a `group` alone adds slots to a group that another rule opens, or takes them away.
+- A group holds one list for all its ranks. Each rule with `only` adds its spells to it. A slot of the group takes a spell of the list whose own rank isn't higher than the slot's, so a lower spell can be heightened into it.
+- To add a spell to a group that another record opens, use `add-spell-list` with the `group`: Versatile Font adds the other of Heal and Harm to the group `font`.
+- A caster who prepares from a spellbook or a familiar still needs the spell in it. A caster who prepares from the whole spell list doesn't need the group's spells on that list.
+- A spontaneous caster's group is spent like its other slots. The sheet names the spells it takes.
+
 ## Source Linkage and Curricula
 
 When a subclass or archetype adds to an existing spellcasting feature, it names that source by its key rather than redefining it:
@@ -109,7 +147,7 @@ spellcastingSources:
 - To add a source, choose its key, write a new lowercase UUID for it under `spellcastingSources`, and name the key in the rules.
 - To add to a source of another publication (a feat that gives a wizard one more focus spell), declare the same key with the same ID in your own `publication.yml`. The archive check refuses one key with two IDs, and one ID under two keys, and names both files.
 
-A wizard school providing curriculum spells declares its slots and spells in a `curriculum:` block on the school feature record. The block lists `@spell.` references by rank.
+A wizard school lists its curriculum spells by rank under `curriculum:`, as `@spell.` references. The slots of its `spellcasting:` block are the group `curriculum`, which takes those spells, so the block of a school states neither `group` nor `only`.
 
 ## Witch Patrons and Traditions
 
@@ -127,6 +165,6 @@ A witch's spellcasting source tradition depends on their patron:
 
 ## Focus pool and spell proficiency
 
-- **Focus pool**: derived, never written. A character has one focus point for each focus spell granted (`spellcasting/grant-focus-spell`, which is the only way to grant one), up to 3. A focus cantrip cast at will adds nothing. Domain spells are granted by reading the chosen domain's `domain-spell` or `advanced-domain-spell` field: `spell: $.cleric.domains.domain-spell`.
+- **Focus pool**: worked out, never written. A character has one Focus Point for each focus spell granted (`spellcasting/grant-focus-spell`, which is the only way to grant one) and the points records add to [`$.focus.points`](character-lists.md#focus-points-without-a-focus-spell), up to 3 in all. A focus cantrip cast at will adds nothing. `$.focus.pool` reads the result: a prerequisite "focus pool" is `{text: focus pool, when: (gte $.focus.pool 1)}`. Domain spells are granted by reading the chosen domain's `domain-spell` or `advanced-domain-spell` field: `spell: $.cleric.domains.domain-spell`.
 - **Spell proficiency**: a character has one spell attack and spell DC rank, raised with `spellcasting/increase-spell-proficiency`; each source keeps its own key attribute. A character with an innate source is at least trained.
-- **Known spells and the spell list**: `add-known-spell` adds a list of spells the feature names to the repertoire or spellbook; `allow-known-spells` lets the player pick a number of spells for it; `add-spell-list` adds spells to the source's spell list only. A feature that does both (the oracle's Divine Access) carries one rule of each.
+- **Known spells and the spell list**: `add-known-spell` adds a list of spells the feature names to the repertoire or spellbook; `allow-known-spells` lets the player pick a number of spells for it; `add-spell-list` adds spells to the source's spell list only, or with a `group` to the spells that [group of slots](#slots-that-take-only-some-spells) takes. A feature that does both (the oracle's Divine Access) carries one rule of each.
