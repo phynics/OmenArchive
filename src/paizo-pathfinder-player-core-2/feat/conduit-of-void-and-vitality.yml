@@ -9,31 +9,7 @@ traits:
 - oracle
 prerequisites:
 - text: any oracle mystery
-  anyOf:
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.ancestors'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.battle'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.bones'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.cosmos'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.flames'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.life'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.lore'}
-  - hasChoice:
-      name: $.oracle.mystery
-      equals: {type: core/feature-id, value: '@class.oracle.mysteries.tempest'}
+  hasChoice: {name: $.oracle.mystery, isSet: true}
 action:
   count: two_actions
   requirements: You have [Heal](omen://spell/heal?source=paizo-pathfinder-player-core)
