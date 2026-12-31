@@ -17,7 +17,7 @@ Detailed technical specifications are divided into focused topic guides:
 | [**Sheet Expressions**](docs/reference/expressions.md) | The expression language of sheet values: grammar, operators, `$` reads, conditions and rounding. |
 | [**Filters**](docs/reference/filters.md) | Filtering syntax for dynamic choices (`all`, `any`, traits, levels, and prerequisites). |
 | [**Spellcasting Tables**](docs/reference/spellcasting.md) | Compact class spell tables (`spellcasting:` block), slot progression, and repertoires. |
-| [**Family Conventions**](docs/reference/family-conventions.md) | Structural schemas, directory locations, and examples for all 13 content families. |
+| [**Family Conventions**](docs/reference/family-conventions.md) | Structural schemas, directory locations, and examples for all 14 content families. |
 | [**Consuming the Archive**](docs/consuming-the-archive.md) | Guide for third parties reading the archive's YAML without Swift. |
 | [**Converter Ownership**](docs/converter-ownership.md) | Field ownership during upstream refreshes (`"x-omen-ownership": "archive"`). |
 | [**Moving From Format 7 to Format 8**](docs/migrations/format-8.md) | What format 8 adds. |
@@ -64,7 +64,7 @@ that type ([the full rules](docs/reference/rules-and-inputs.md)):
 
 ---
 
-## 13 Content Families Index
+## 14 Content Families Index
 
 - **Actions**: `src/{pub}/action/{slug}.yml` — [Action Conventions](docs/reference/family-conventions.md#1-actions)
 - **Spells**: `src/{pub}/spell/{slug}.yml` — [Spell Conventions](docs/reference/family-conventions.md#2-spells)

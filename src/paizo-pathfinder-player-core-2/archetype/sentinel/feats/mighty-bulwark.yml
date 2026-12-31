@@ -8,6 +8,8 @@ traits:
 prerequisites:
 - text: Sentinel Dedication
   has: '@archetype.sentinel.feats.sentinel-dedication'
+- text: You can have this feat only once, as a guardian's or a sentinel's.
+  not: {hasChoice: {name: $.feats.mighty-bulwark.versions, contains: guardian}}
 description: Thanks to the incredible connection you have forged with your armor,
   you can use it to shrug off an extensive array of dangers. Your bonus from the bulwark
   armor trait increases from +3 to +4, and it applies on all Reflex saves, not just
@@ -25,3 +27,8 @@ rules:
     text: On every Reflex save, your bonus from the bulwark armor trait is +4 instead
       of +3, in place of your Dexterity modifier.
     when: while you wear armor with the bulwark trait
+- key: versions
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.mighty-bulwark.versions
+    valueType: core/string
