@@ -9,32 +9,36 @@ rules:
   choice:
     name: $.companion.racer-speed
     label: Faster Speed
+    optionsFrom: $.speed.movements
     type: core/string
     cases:
     - key: land
       value: land
       effects:
       - key: faster-land
-        effect: core/add-speed@2
+        effect: core/add-modifier@2
         inputs:
-          movement: land
-          bonus: 10
+          target: speed
+          amount: 10
+          type: status
     - key: swim
       value: swim
       effects:
       - key: faster-swim
-        effect: core/add-speed@2
+        effect: core/add-modifier@2
         inputs:
-          movement: swim
-          bonus: 10
+          target: swim-speed
+          amount: 10
+          type: status
     - key: fly
       value: fly
       effects:
       - key: faster-fly
-        effect: core/add-speed@2
+        effect: core/add-modifier@2
         inputs:
-          movement: fly
-          bonus: 10
+          target: fly-speed
+          amount: 10
+          type: status
 - key: fortitude
   effect: core/add-saving-throw@2
   inputs:

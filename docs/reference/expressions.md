@@ -108,6 +108,10 @@ character has, granted copies included, numbered 1, 2, 3. `(count $.feats.multil
 many copies the character has. A rule with `forEach: $.feats.<feat>.copies` runs once for each copy, at
 the level the copy is taken (see [Rules for each item](character-lists.md#rules-for-each-item)).
 
+**The movements.** The list `$.speed.movements` holds the movements the character always has a Speed in, as `add-speed` writes
+them (`land`, `swim`). A question with `optionsFrom: $.speed.movements` offers only those: "your Speed, climb Speed or swim Speed
+(your choice)".
+
 **Another record gives the feat.** `$.feats.<feat>.given-by-another` is 1 when a record gives the character the feat, without the
 record that asks: "if you would automatically gain that feat, you instead gain another". A rule compares it in its
 prerequisites, `hasChoice: {name: $.feats.alchemical-crafting.given-by-another, equals: {type: core/int, value: 1}}`, which
