@@ -82,6 +82,7 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.class.dc` | The class DC of the character's class |
 | `$.class.<class>.dc` | The class DC of a class the character has |
 | `$.feats.<feat>.class-dc` | The class DC a feat uses |
+| `$.feats.<feat>.given-by-another` | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
 | `$.archetype.<archetype>.feat-count` | How many feats the character has from that archetype, dedication included |
 | `$.speed.land` | The character's land Speed in feet |
 | `$.armor.worn.category` | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
@@ -104,6 +105,12 @@ can be the first argument of `count` and `contains`. A Lore has no rank read.
 character has, granted copies included, numbered 1, 2, 3. `(count $.feats.multilingual.copies)` is how
 many copies the character has. A rule with `forEach: $.feats.<feat>.copies` runs once for each copy, at
 the level the copy is taken (see [Rules for each item](character-lists.md#rules-for-each-item)).
+
+**Another record gives the feat.** `$.feats.<feat>.given-by-another` is 1 when a record gives the character the feat, without the
+record that asks: "if you would automatically gain that feat, you instead gain another". A rule compares it in its
+prerequisites, `hasChoice: {name: $.feats.alchemical-crafting.given-by-another, equals: {type: core/int, value: 1}}`, which
+holds for a giver from any book, so the rule doesn't name them. The character has the feat once, whoever gives it. A giver that comes at a
+later level opens the rule from that level.
 
 **Reads of a Strike.** `$.strike.rank`, `$.strike.melee` and the list `$.strike.traits` (the traits of
 the Strike's weapon or unarmed attack, as lowercase words) read the Strike whose damage is worked out.

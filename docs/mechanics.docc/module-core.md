@@ -42,6 +42,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.armor.<unarmored, light, medium or heavy>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that kind of armor, compared the same way |
 | `$.saves.<fortitude, reflex or will>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that saving throw, compared the same way |
 | `$.feats.<feat>.copies` | a list of `int` | builder | One item for each copy of that feat the character has, granted copies included |
+| `$.feats.<feat>.given-by-another` | `int` | builder | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
 | `$.archetype.<archetype>.feat-count` | `int` | builder | How many feats the character has from that archetype, dedication included |
 | `$.spellcasting.proficiency` | `int`, compared with a `rank` word | builder | The character's spell attack and spell DC rank, compared the same way |
 | `$.speed.land` | `int` | builder | The character's land Speed in feet |
