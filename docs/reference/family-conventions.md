@@ -315,6 +315,16 @@ description: |
 
 Feats can include `prerequisites`, `relatedArchetype`, `specialText`, `repeatPolicy`, and `action`.
 
+A class feat has the trait of its class, and an ancestry feat the trait of its ancestry. From format 8, a feat that a character of any class or any ancestry can take says so with `forAny`, which is the same word as its `type`:
+
+<!-- docs-check: not a whole example — two fields on their own -->
+```yaml
+type: class
+forAny: class
+```
+
+Such a feat gains the trait of the class or ancestry of the character that takes it, so the record has no such trait. `forAny` doesn't stand for a forgotten trait, or for a feat that only another record gives.
+
 `repeatPolicy` marks a feat that can be taken more than once. `maxCount` is the number of copies, and `{}` is no limit.
 `instanceLevelGates` gives the level from which a further copy is open, as in Major Lesson:
 
