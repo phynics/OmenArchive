@@ -8,5 +8,23 @@ description: Your extensive experience gives you even greater ability to adapt t
   feats instead of one. While the first feat must still be 8th level or lower, the
   second feat can be up to 14th level, and you can use the first feat to meet the
   prerequisites of the second feat. You must meet all of the feats' prerequisites.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: W2rwudMNcAxs8VoX
+rules:
+- key: choice-feat
+  choice:
+    name: $.fighter.improved-flexibility
+    until: daily-preparations
+    label: Improved Flexibility Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: fighter}
+        - {maxLevel: 14}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.fighter.improved-flexibility}

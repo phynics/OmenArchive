@@ -20,5 +20,110 @@ description: 'During your daily preparations, you can create two temporary scrol
   If you have master proficiency in spell DC, you can create three temporary scrolls
   during your daily preparations, and if you have legendary proficiency, you can create
   four temporary scrolls.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The first scroll has the highest rank you can make, and each other
+  scroll is one rank lower. You can't choose lower ranks. A character with the wizard
+  archetype gets no scrolls on the sheet yet.
 foundryID: u5DBg0LrBUKP0JsJ
+rules:
+- key: choice-first
+  prerequisites:
+  - hasClassWithName: wizard
+  choice:
+    name: $.feats.scroll-adept.first
+    until: daily-preparations
+    label: First Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: wizard-spellcasting}
+        - {maxLevel: (subtract (ceil (divide $.level 2)) 2)}
+- key: first-scroll
+  effect: spellcasting/grant-spell@2
+  prerequisites:
+  - hasClassWithName: wizard
+  inputs:
+    source: wizard-spellcasting
+    spell: {choice: $.feats.scroll-adept.first}
+    rankPolicy: (subtract (ceil (divide $.level 2)) 2)
+    castFrequency: {perDay: 1}
+- key: choice-second
+  prerequisites:
+  - hasClassWithName: wizard
+  choice:
+    name: $.feats.scroll-adept.second
+    until: daily-preparations
+    label: Second Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: wizard-spellcasting}
+        - {maxLevel: (subtract (ceil (divide $.level 2)) 3)}
+- key: second-scroll
+  effect: spellcasting/grant-spell@2
+  prerequisites:
+  - hasClassWithName: wizard
+  inputs:
+    source: wizard-spellcasting
+    spell: {choice: $.feats.scroll-adept.second}
+    rankPolicy: (subtract (ceil (divide $.level 2)) 3)
+    castFrequency: {perDay: 1}
+- key: choice-third
+  level: 15
+  prerequisites:
+  - hasClassWithName: wizard
+  choice:
+    name: $.feats.scroll-adept.third
+    until: daily-preparations
+    label: Third Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: wizard-spellcasting}
+        - {maxLevel: (subtract (ceil (divide $.level 2)) 4)}
+- key: third-scroll
+  effect: spellcasting/grant-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: wizard
+  inputs:
+    source: wizard-spellcasting
+    spell: {choice: $.feats.scroll-adept.third}
+    rankPolicy: (subtract (ceil (divide $.level 2)) 4)
+    castFrequency: {perDay: 1}
+- key: choice-fourth
+  level: 19
+  prerequisites:
+  - hasClassWithName: wizard
+  choice:
+    name: $.feats.scroll-adept.fourth
+    until: daily-preparations
+    label: Fourth Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: wizard-spellcasting}
+        - {maxLevel: (subtract (ceil (divide $.level 2)) 5)}
+- key: fourth-scroll
+  effect: spellcasting/grant-spell@2
+  level: 19
+  prerequisites:
+  - hasClassWithName: wizard
+  inputs:
+    source: wizard-spellcasting
+    spell: {choice: $.feats.scroll-adept.fourth}
+    rankPolicy: (subtract (ceil (divide $.level 2)) 5)
+    castFrequency: {perDay: 1}

@@ -15,5 +15,57 @@ description: 'You have prepared a special knife to direct energies when spellcas
 
   At 8th level, and every 2 levels thereafter, the maximum rank of spell your ceremonial
   knife can hold increases by 1.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Overcharging the knife isn't tracked. The spell is always of the
+  highest rank the knife can hold.
 foundryID: 78pkCdFaY8hI07Lj
+rules:
+- key: choice-spell
+  prerequisites:
+  - hasClassWithName: witch
+  choice:
+    name: $.feats.ceremonial-knife.spell
+    until: daily-preparations
+    label: Knife Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: witch-spellcasting}
+        - {maxLevel: (subtract (floor (divide $.level 2)) 2)}
+- key: knife-spell
+  effect: spellcasting/grant-spell@2
+  prerequisites:
+  - hasClassWithName: witch
+  inputs:
+    source: witch-spellcasting
+    spell: {choice: $.feats.ceremonial-knife.spell}
+    rankPolicy: (subtract (floor (divide $.level 2)) 2)
+    castFrequency: {perDay: 1}
+- key: choice-archetype-spell
+  prerequisites:
+  - has: '@archetype.witch.feats.witch-dedication'
+  choice:
+    name: $.feats.ceremonial-knife.archetype-spell
+    until: daily-preparations
+    label: Knife Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: witch-archetype-spells}
+        - {maxLevel: (subtract (floor (divide $.level 2)) 2)}
+- key: archetype-knife-spell
+  effect: spellcasting/grant-spell@2
+  prerequisites:
+  - has: '@archetype.witch.feats.witch-dedication'
+  inputs:
+    source: witch-archetype-spells
+    spell: {choice: $.feats.ceremonial-knife.archetype-spell}
+    rankPolicy: (subtract (floor (divide $.level 2)) 2)
+    castFrequency: {perDay: 1}

@@ -16,7 +16,7 @@ description: 'While you hold your tome, lines of text appear on the open pages, 
   a feat.'
 mechanicsScope: mixed
 unsupportedCategory: choice
-unsupportedReason: The two skills you choose each day are not applied yet.
+unsupportedReason: You can't choose a Lore as one of the two skills yet.
 foundryID: oADE2kM43wpF7MT5
 rules:
 - key: tome-knowledge
@@ -26,3 +26,72 @@ rules:
     amount: (add 1 (contains $.thaumaturge.paragon-implements tome))
     type: circumstance
     when: to Recall Knowledge while holding your tome
+- key: choice-first-skill
+  choice:
+    name: $.thaumaturge.tome-skills.first
+    until: daily-preparations
+    label: First Tome Skill
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: choice-second-skill
+  choice:
+    name: $.thaumaturge.tome-skills.second
+    until: daily-preparations
+    label: Second Tome Skill
+    distinct: $.thaumaturge.tome-skills.first
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: first-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.first}
+    rank: trained
+- key: second-skill-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.second}
+    rank: trained
+- key: first-skill-expert
+  effect: core/add-skill-increase@3
+  level: 3
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.first}
+    rank: expert
+- key: second-skill-expert
+  effect: core/add-skill-increase@3
+  level: 5
+  inputs:
+    skill: {choice: $.thaumaturge.tome-skills.second}
+    rank: expert

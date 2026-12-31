@@ -15,7 +15,27 @@ description: The truest depths of your divine mystery are fathomless and contrad
   to which you have access, or any initial or advanced revelation spell from another
   mystery. You gain that spell as a revelation spell until your next daily preparations.
 mechanicsScope: mixed
-unsupportedCategory: choice
-unsupportedReason: The domain or revelation spell you choose each day is not added
-  to your spells yet.
+unsupportedCategory: text
+unsupportedReason: Every domain spell of your books is offered, also of a domain you
+  have no access to.
 foundryID: fMAUsLdBd5SDoHBz
+rules:
+- key: choice-spell
+  choice:
+    name: $.feats.paradoxical-mystery.spell
+    until: daily-preparations
+    label: Domain or Revelation Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: focus}
+        - any:
+          - {trait: cleric}
+          - {all: [{trait: oracle}, {maxLevel: 3}]}
+- key: chosen-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: oracle-focus-spells
+    spell: {choice: $.feats.paradoxical-mystery.spell}

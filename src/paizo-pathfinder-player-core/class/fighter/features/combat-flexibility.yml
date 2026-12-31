@@ -7,5 +7,23 @@ description: You can prepare your tactics to suit different situations. When you
   your daily preparations, you gain one fighter feat of 8th level or lower that you
   meet the prerequisites for and don't already have. You can use that feat until your
   next daily preparations.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 8g6HzARbhfcgilP8
+rules:
+- key: choice-feat
+  choice:
+    name: $.fighter.combat-flexibility
+    until: daily-preparations
+    label: Combat Flexibility Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: fighter}
+        - {maxLevel: 8}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.fighter.combat-flexibility}

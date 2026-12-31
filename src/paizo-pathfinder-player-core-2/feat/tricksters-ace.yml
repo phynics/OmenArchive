@@ -24,5 +24,33 @@ description: Whether from jury-rigged magic items, deduction from the study of m
   you define particularly complicated conditions, as determined by the GM, the trigger
   might fail. Once the contingency is triggered, the spell is expended until your
   next daily preparations.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: The trigger you specify isn't saved. Only common spells are offered,
+  and nothing checks the spell's cost, casting time or targets. The sheet shows the
+  spell as an innate arcane spell of 4th rank.
 foundryID: POrE3ZgBRdBL9MsW
+rules:
+- key: choice-spell
+  choice:
+    name: $.feats.tricksters-ace.spell
+    until: daily-preparations
+    label: Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 4}
+- key: chosen-spell
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: tricksters-ace
+    sourceName: Trickster's Ace
+    spell: {choice: $.feats.tricksters-ace.spell}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}

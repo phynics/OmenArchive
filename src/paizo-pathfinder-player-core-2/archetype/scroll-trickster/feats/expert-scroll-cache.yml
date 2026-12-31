@@ -13,5 +13,84 @@ description: 'Your scroll collection has vastly grown, both in size and potency.
   In addition to your daily scrolls from Basic Scroll Cache, add a scroll with a 3rd-rank
   spell. At 14th level, add a scroll with a 4th-rank spell. At 16th level, add a scroll
   with a 5th-rank spell.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The sheet shows the scroll's spell as an innate arcane spell with
+  your own spell DC. Use the spell's tradition, and the DC you activate scrolls with.
+  Only common spells are offered, and nothing checks that you are trained in a skill
+  of the spell's tradition.
 foundryID: UrOj9TROtn8nuxPf
+rules:
+- key: choice-rank-3
+  choice:
+    name: $.feats.expert-scroll-cache.rank-3
+    until: daily-preparations
+    label: Rank 3 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 3}
+- key: rank-3-scroll
+  effect: spellcasting/grant-innate-spell@2
+  inputs:
+    source: expert-scroll-cache
+    sourceName: Expert Scroll Cache
+    spell: {choice: $.feats.expert-scroll-cache.rank-3}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 3}
+    castFrequency: {perDay: 1}
+- key: choice-rank-4
+  level: 14
+  choice:
+    name: $.feats.expert-scroll-cache.rank-4
+    until: daily-preparations
+    label: Rank 4 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 4}
+- key: rank-4-scroll
+  effect: spellcasting/grant-innate-spell@2
+  level: 14
+  inputs:
+    source: expert-scroll-cache
+    sourceName: Expert Scroll Cache
+    spell: {choice: $.feats.expert-scroll-cache.rank-4}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 4}
+    castFrequency: {perDay: 1}
+- key: choice-rank-5
+  level: 16
+  choice:
+    name: $.feats.expert-scroll-cache.rank-5
+    until: daily-preparations
+    label: Rank 5 Scroll
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {maxLevel: 5}
+- key: rank-5-scroll
+  effect: spellcasting/grant-innate-spell@2
+  level: 16
+  inputs:
+    source: expert-scroll-cache
+    sourceName: Expert Scroll Cache
+    spell: {choice: $.feats.expert-scroll-cache.rank-5}
+    tradition: arcane
+    attribute: intelligence
+    rankPolicy: {fixed: 5}
+    castFrequency: {perDay: 1}

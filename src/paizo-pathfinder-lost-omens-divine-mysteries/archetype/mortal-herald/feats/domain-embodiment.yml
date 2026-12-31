@@ -23,12 +23,105 @@ description: 'Your deity contains multitudes, and you can express any aspect of 
   spells is Wisdom.'
 mechanicsScope: mixed
 unsupportedCategory: choice
-unsupportedReason: The daily choice of two initial or advanced domain spells from
-  your deity's domains or alternate domains, cast as innate spells until your next
-  daily preparations, is left out.
+unsupportedReason: Your deity's alternate domains aren't offered.
 foundryID: MLWizLC44RZ3bYAN
 rules:
 - key: spell-proficiency-trained
   effect: spellcasting/increase-spell-proficiency@2
   inputs:
     rank: trained
+- key: choice-deity-domains
+  choice:
+    name: $.deity.domains
+    label: Deity's domains
+    multiple: {min: 1, max: 4}
+    type: core/domain-id
+    records: {filter: {type: domain}}
+- key: choice-first-domain
+  choice:
+    name: $.feats.domain-embodiment.first-domain
+    until: daily-preparations
+    label: First Domain
+    type: core/domain-id
+    records: {filter: {type: domain}, from: $.deity.domains}
+- key: choice-first-spell
+  choice:
+    name: $.feats.domain-embodiment.first-spell
+    until: daily-preparations
+    label: First Domain Spell
+    type: core/string
+    cases:
+    - {label: Initial spell, value: initial}
+    - {label: Advanced spell, value: advanced}
+- key: first-initial-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.first-spell
+      equals: {type: core/string, value: initial}
+  inputs:
+    source: domain-embodiment
+    sourceName: Domain Embodiment
+    spell: $.feats.domain-embodiment.first-domain.domain-spell
+    tradition: divine
+    attribute: wisdom
+    rankPolicy: cantrip
+    castFrequency: focus
+- key: first-advanced-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.first-spell
+      equals: {type: core/string, value: advanced}
+  inputs:
+    source: domain-embodiment
+    sourceName: Domain Embodiment
+    spell: $.feats.domain-embodiment.first-domain.advanced-domain-spell
+    tradition: divine
+    attribute: wisdom
+    rankPolicy: cantrip
+    castFrequency: focus
+- key: choice-second-domain
+  choice:
+    name: $.feats.domain-embodiment.second-domain
+    until: daily-preparations
+    label: Second Domain
+    type: core/domain-id
+    records: {filter: {type: domain}, from: $.deity.domains}
+- key: choice-second-spell
+  choice:
+    name: $.feats.domain-embodiment.second-spell
+    until: daily-preparations
+    label: Second Domain Spell
+    type: core/string
+    cases:
+    - {label: Initial spell, value: initial}
+    - {label: Advanced spell, value: advanced}
+- key: second-initial-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.second-spell
+      equals: {type: core/string, value: initial}
+  inputs:
+    source: domain-embodiment
+    sourceName: Domain Embodiment
+    spell: $.feats.domain-embodiment.second-domain.domain-spell
+    tradition: divine
+    attribute: wisdom
+    rankPolicy: cantrip
+    castFrequency: focus
+- key: second-advanced-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.second-spell
+      equals: {type: core/string, value: advanced}
+  inputs:
+    source: domain-embodiment
+    sourceName: Domain Embodiment
+    spell: $.feats.domain-embodiment.second-domain.advanced-domain-spell
+    tradition: divine
+    attribute: wisdom
+    rankPolicy: cantrip
+    castFrequency: focus

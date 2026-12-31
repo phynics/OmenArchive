@@ -17,5 +17,110 @@ description: 'You keep a book of occult spells, similar to a wizard''s spellbook
   If that spell is already in your spell repertoire, you can treat it as an additional
   signature spell that day. If it isn''t in your repertoire, treat it as though it
   were until your next daily preparations.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: Your book of occult spells isn't kept. Every common occult spell
+  up to your highest rank is offered, so choose one that is in the book.
 foundryID: 4HZTLPKPteEFsa7n
+rules:
+- key: choice-use
+  choice:
+    name: $.feats.esoteric-polymath.use
+    until: daily-preparations
+    label: Spell from Your Book
+    type: core/string
+    cases:
+    - {label: Add a spell to your repertoire, value: repertoire}
+    - {label: Make a spell of your repertoire a signature spell, value: signature}
+- key: choice-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: repertoire}
+  choice:
+    name: $.feats.esoteric-polymath.spell
+    until: daily-preparations
+    label: Added Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {rarity: common}
+        - {spell.category: spell}
+        - {spell.tradition: occult}
+        - {maxLevel: (ceil (divide $.level 2))}
+- key: choice-signature
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: signature}
+  - hasClassWithName: bard
+  choice:
+    name: $.feats.esoteric-polymath.signature
+    until: daily-preparations
+    label: Signature Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: bard-spellcasting}
+- key: choice-archetype-signature
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: signature}
+  - has: '@archetype.bard.feats.bard-dedication'
+  choice:
+    name: $.feats.esoteric-polymath.archetype-signature
+    until: daily-preparations
+    label: Signature Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {type: spell}
+        - {spell.category: spell}
+        - {knownBySource: bard-archetype-spells}
+- key: added-spell
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: repertoire}
+  - hasClassWithName: bard
+  inputs:
+    source: bard-spellcasting
+    spells: {choiceList: $.feats.esoteric-polymath.spell}
+- key: signature-spell
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: signature}
+  - hasClassWithName: bard
+  inputs:
+    source: bard-spellcasting
+    spell: {choice: $.feats.esoteric-polymath.signature}
+- key: archetype-added-spell
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: repertoire}
+  - has: '@archetype.bard.feats.bard-dedication'
+  inputs:
+    source: bard-archetype-spells
+    spells: {choiceList: $.feats.esoteric-polymath.spell}
+- key: archetype-signature-spell
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.esoteric-polymath.use
+      equals: {type: core/string, value: signature}
+  - has: '@archetype.bard.feats.bard-dedication'
+  inputs:
+    source: bard-archetype-spells
+    spell: {choice: $.feats.esoteric-polymath.archetype-signature}
