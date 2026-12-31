@@ -15,6 +15,10 @@ rules:
   choice:
     name: $.feats.signature-spell-expansion.signature-spell-one
     label: Signature spell
+    distinct:
+    - $.sorcerer.signature-spells.rank-1
+    - $.sorcerer.signature-spells.rank-2
+    - $.sorcerer.signature-spells.rank-3
     type: spellcasting/spell-id
     records:
       filter:
@@ -30,6 +34,11 @@ rules:
   choice:
     name: $.feats.signature-spell-expansion.signature-spell-two
     label: Signature spell
+    distinct:
+    - $.sorcerer.signature-spells.rank-1
+    - $.sorcerer.signature-spells.rank-2
+    - $.sorcerer.signature-spells.rank-3
+    - $.feats.signature-spell-expansion.signature-spell-one
     type: spellcasting/spell-id
     records:
       filter:

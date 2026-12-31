@@ -21,3 +21,7 @@ rules:
   effect: core/add-feat@3
   inputs:
     feat: '@feat.specialty-crafting?source=paizo-pathfinder-player-core'
+    with:
+      $.feats.specialty-crafting.specialty: {from: [{type: core/crafting-specialty,
+            value: blacksmithing}, {type: core/crafting-specialty, value: leatherworking},
+          {type: core/crafting-specialty, value: stonemasonry}]}
