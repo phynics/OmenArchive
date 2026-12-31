@@ -12,5 +12,100 @@ description: You can prepare a spell slot that exists in your mind as many diffe
   ranks lower than the slot you designate; the spell acts in all ways as a spell of
   2 ranks lower. You don't have any particular spell prepared in that slot until you
   cast it.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The sheet doesn't list the spells the slot can cast. Spend its
+  use and cast any spell in your spellbook at least 2 ranks lower than the slot, as
+  a spell of 2 ranks lower.
 foundryID: LAHiW98iPJKplFyK
+rules:
+- key: options-slots
+  effect: core/declare-list@2
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    valueType: core/int
+- key: allow-rank-3
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 3}
+- key: allow-rank-4
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 4}
+- key: allow-rank-5
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 5}
+- key: allow-rank-6
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 6}
+- key: allow-rank-7
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 7}
+- key: allow-rank-8
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 8}
+- key: allow-rank-9
+  effect: core/add-to-list
+  level: 18
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 9}
+- key: allow-rank-10
+  effect: core/add-to-list
+  level: 19
+  inputs:
+    list: $.feats.infinite-possibilities.ranks
+    value: {type: core/int, literal: 10}
+- key: choice-slot
+  level: 18
+  choice:
+    name: $.feats.infinite-possibilities.slot
+    until: daily-preparations
+    label: Slot for Any Spell
+    optional: true
+    optionsFrom: $.feats.infinite-possibilities.ranks
+    type: core/int
+    cases:
+    - {key: rank-3, label: Use a rank 3 slot, value: 3}
+    - {key: rank-4, label: Use a rank 4 slot, value: 4}
+    - {key: rank-5, label: Use a rank 5 slot, value: 5}
+    - {key: rank-6, label: Use a rank 6 slot, value: 6}
+    - {key: rank-7, label: Use a rank 7 slot, value: 7}
+    - {key: rank-8, label: Use a rank 8 slot, value: 8}
+    - {key: rank-9, label: Use a rank 9 slot, value: 9}
+    - {key: rank-10, label: Use a rank 10 slot, value: 10}
+- key: held-slot
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: wizard-spellcasting
+    spellRank: {choice: $.feats.infinite-possibilities.slot}
+    count: -1
+- key: held-slot-use
+  effect: core/add-resource-pool
+  level: 18
+  prerequisites:
+  - hasChoice:
+      name: $.feats.infinite-possibilities.slot
+      isSet: true
+  inputs:
+    name: infinite-possibilities
+    maximum: 1
+    refresh: daily

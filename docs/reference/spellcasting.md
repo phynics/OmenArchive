@@ -107,6 +107,32 @@ A `grant-slot` rule has the same two inputs:
 - A caster who prepares from a spellbook or a familiar still needs the spell in it. A caster who prepares from the whole spell list doesn't need the group's spells on that list.
 - A spontaneous caster's group is spent like its other slots. The sheet names the spells it takes.
 
+## Slots Traded for Others
+
+Two optional inputs of `grant-slot` make it a trade. `tradedRank` is the rank of the slots the source gives up, and
+`tradedCount` is how many. They stand together:
+
+```yaml
+- key: bonus-rank-3
+  effect: spellcasting/grant-slot
+  level: 5
+  inputs:
+    source: wizard-spellcasting
+    spellRank: 3
+    count: 1
+    tradedRank: {choice: $.wizard.spell-blending.rank-3}
+    tradedCount: 2
+```
+
+- The trade happens whole or not at all. When the source has fewer slots of the rank than `tradedCount`, the rule gives and takes nothing.
+- It takes any slot of the rank, and a [group's](#slots-that-take-only-some-spells) before the others, because those take fewer spells.
+- `count: 0` with a trade gives nothing back: the slot is set aside. Give its use in another rule, such as `add-resource-pool`. A `count` of 0 without a trade is refused, and so is a negative `count` with one.
+- `tradedRank` is from 1 to 10. A cantrip isn't a spell slot; `spellRank: 0` gives cantrips for a slot.
+- When the text lets a slot be used for any spell, a group's slot can't be the one, because it takes only its own spells. Write a negative `count` with no `group`, which takes only slots that take any spell: `spellRank: {choice: …}`, `count: -1`.
+- The player chooses the rank each day in a [daily question](rules-and-inputs.md#daily-questions). List only the ranks the text allows: a 10th-rank slot can't be used for more slots.
+
+[Spell Blending](../../src/paizo-pathfinder-player-core/class/wizard/theses/spell-blending.yml) and [Staff Nexus](../../src/paizo-pathfinder-player-core/class/wizard/theses/staff-nexus.yml) trade slots, and [Infinite Possibilities](../../src/paizo-pathfinder-player-core/feat/infinite-possibilities.yml) takes one away.
+
 ## Source Linkage and Curricula
 
 When a subclass or archetype adds to an existing spellcasting feature, it names that source by its key rather than redefining it:
