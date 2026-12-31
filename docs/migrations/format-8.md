@@ -94,6 +94,27 @@ source:
 Ten records use the new keys: seven versatile heritages state their `traits`, two champion causes are
 `uncommon`, and Gain Contact's special text moved out of its `description`.
 
+## Spell Slots That Take Only Some Spells
+
+A `spellcasting:` block and a `spellcasting/grant-slot` rule have two new optional keys. `group` names slots that stand apart
+from the source's others, and `only` lists the spells they take. `spellcasting/add-spell-list` has an optional `group`, which
+adds its spells to that group instead of the source's spell list.
+
+```yaml
+spellcasting:
+  source: cleric-spellcasting
+  group: font
+  only: ['@spell.heal']
+  slots: {1: [0, 4], 3: [0, 0, 4]}
+```
+
+- The slots a wizard school's block gives are now the group `curriculum`, with the spells of the school's `curriculum:`. The
+  authored records didn't change: the inputs are in the rules the block expands into.
+- A cleric's font was a number of daily castings of one spell (`grant-spell`). It is now slots of the group `font`.
+- A reader that ignores the two keys counts these slots with the others and lets any spell into them.
+
+[Slots That Take Only Some Spells](../reference/spellcasting.md#slots-that-take-only-some-spells) has the details.
+
 ## Publications
 
 - **`kind`** is optional and says what sort of book it is: `rulebook`, `setting`, `adventure` or
@@ -120,6 +141,9 @@ Ten records use the new keys: seven versatile heritages state their `traits`, tw
   `weapons` says which, and `damageDice`, `dieStep`, `addTraits`, `removeTraits` and `range` say what changes. `from`, alone or
   beside `attack`, names the record that gives the attack. `when` is
   optional. The records whose attack changes were notes use it.
+- **`$.focus.points`** is a new list the engine reads, of the spellcasting descriptor. An item is a whole number: the Focus Points
+  a record gives without a focus spell.
+- **`$.focus.pool`** is a new read: the most Focus Points the character's focus pool holds, 0 to 3.
 - **`rankPolicy`** of `grant-spell` and `grant-innate-spell` also takes an expression, for a rank that rises with the level or
   a proficiency rank. A bare number is refused: `{fixed: 5}` says it.
 - **`$.strikes.unarmed`** has a new optional field, `range`, the range increment in feet.

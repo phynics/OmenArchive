@@ -4,6 +4,14 @@ Module `me.atkn.omen.pf2e.playercore-spellcasting`, revision 1. Depends on: `me.
 
 Rules refer to it with the alias `spellcasting`, declared in a publication's `mechanicsModules`.
 
+## Lists
+
+Character lists the module declares for the engine. Rules add to and read them like a list a record declares (<doc:character-lists>).
+
+| List | Holds | Label |
+|---|---|---|
+| `$.focus.points` | `int` | Focus Points |
+
 ## Value types
 
 | Type | Rev | Shape |
