@@ -43,6 +43,11 @@ rules:
   inputs:
     list: $.companion.names
     value: {choice: $.companion.name}
+- key: specializations
+  effect: core/declare-list@2
+  inputs:
+    list: $.companion.specializations
+    valueType: {records: '@companion'}
 - key: hit-points
   effect: core/add-hit-points@2
   inputs:

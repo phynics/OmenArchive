@@ -12,5 +12,20 @@ description: Your mature animal companions continue to grow and develop. Each of
   becomes a nimble or savage animal companion, gaining additional capabilities determined
   by the type of companion. You choose nimble or savage individually for each companion,
   including any companion that becomes mature after you take this feat.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: aEws1NR19Lbu1Kio
+rules:
+- key: choice-kind
+  companion: {trait: animal-companion}
+  choice:
+    name: $.companion.kind
+    label: Nimble or Savage
+    type: core/companion-id
+    cases:
+    - {key: nimble, value: '@companion.nimble?source=paizo-pathfinder-player-core'}
+    - {key: savage, value: '@companion.savage?source=paizo-pathfinder-player-core'}
+- key: kind
+  companion: {trait: animal-companion}
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.companion.kind}

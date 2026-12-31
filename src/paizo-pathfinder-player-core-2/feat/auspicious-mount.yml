@@ -23,5 +23,31 @@ description: "Guided by your ongoing care, your steed has developed incredible i
   the extra HP increase by 5, and the mount gains weakness 5 to unholy. If it has
   the fiend trait, the extra HP increase by 5, and the mount gains weakness 5 to holy.\n\t•\tIt
   gains wings that grant it a fly Speed equal to its land Speed."
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: uixN9wbfe0veOHRn
+rules:
+- key: choice-specialization
+  companion: faithful-steed
+  choice:
+    name: $.feats.auspicious-mount.specialization
+    label: Specialization
+    addTo: $.companion.specializations
+    type: core/companion-id
+    cases:
+    - {key: ambusher, value: '@companion.ambusher?source=paizo-pathfinder-player-core'}
+    - {key: bully, value: '@companion.bully?source=paizo-pathfinder-player-core'}
+    - {key: daredevil, value: '@companion.daredevil?source=paizo-pathfinder-player-core'}
+    - {key: racer, value: '@companion.racer?source=paizo-pathfinder-player-core'}
+    - {key: tracker, value: '@companion.tracker?source=paizo-pathfinder-player-core'}
+    - {key: wrecker, value: '@companion.wrecker?source=paizo-pathfinder-player-core'}
+    - {key: auspice, value: '@companion.auspice'}
+- key: specialized
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.specialized?source=paizo-pathfinder-player-core'
+- key: specialization
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.feats.auspicious-mount.specialization}

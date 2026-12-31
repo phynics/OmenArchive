@@ -23,6 +23,7 @@ Character lists the module declares for the engine. Rules add to and read them l
 | `$.strikes.changes` | entries of `addTraits` (`trait-list`, optional), `attack` (`string`, optional), `damageDice` (`string`, optional), `dice` (`int`, optional), `dieStep` (`int`, optional), `from` (any record, optional), `range` (`int`, optional), `removeTraits` (`trait-list`, optional), `weapon` (`weapon-reference`, optional), `weapons` (`weapon-designation`, optional), `when` (`string`, optional) | Strike changes |
 | `$.attributes.changes` | entries of `amount` (`int`), `attribute` (`attribute`) | Attribute changes |
 | `$.companion.names` | `string` | Companion name |
+| `$.companions.active` | entries of `count` (`int`), `trait` (`string`) | Active companions |
 | `$.class.withheld-features` | any record under `omen://class` | Withheld class features |
 | `$.class.withheld-skills` | `skill` | Withheld class skills |
 | `$.class.withheld-armor` | `armor-designation` | Withheld class armor |

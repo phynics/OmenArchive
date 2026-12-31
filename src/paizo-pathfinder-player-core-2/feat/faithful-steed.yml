@@ -11,5 +11,68 @@ description: You gain the service of a young animal companion as a mount. See An
   ability \(such as a horse\). The GM might allow another animal companion option,
   or allow the creature to have a different appearance that thematically fits your
   deity.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 9umJBQEcV1Fax4bd
+rules:
+- key: choice-animal
+  choice:
+    name: $.feats.faithful-steed.mount
+    label: Mount (a horse or a riding drake, or another animal if your GM allows it)
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.feats.faithful-steed.mount}
+- key: young
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young?source=paizo-pathfinder-player-core'
+- key: holy-steed
+  companion: faithful-steed
+  effect: core/add-trait
+  prerequisites:
+  - hasChoice:
+      name: $.master.deity.sanctification
+      contains: {type: core/string, value: holy}
+  inputs:
+    trait: holy
+- key: holy-strikes
+  companion: faithful-steed
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.master.deity.sanctification
+      contains: {type: core/string, value: holy}
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [holy]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}
+- key: unholy-steed
+  companion: faithful-steed
+  effect: core/add-trait
+  prerequisites:
+  - hasChoice:
+      name: $.master.deity.sanctification
+      contains: {type: core/string, value: unholy}
+  inputs:
+    trait: unholy
+- key: unholy-strikes
+  companion: faithful-steed
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.master.deity.sanctification
+      contains: {type: core/string, value: unholy}
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        addTraits: {type: core/trait-list, value: [unholy]}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}

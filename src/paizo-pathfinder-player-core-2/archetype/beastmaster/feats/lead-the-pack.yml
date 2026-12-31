@@ -9,9 +9,12 @@ prerequisites:
 - text: Mature Beastmaster Companion
   has: '@archetype.beastmaster.feats.mature-beastmaster-companion'
 - text: you have multiple animal companions
-  unsupported: Unsupported prerequisite for source Aeea44xyJqYArFun "you have multiple
-    animal companions".
-  diagnostic: true
+  anyOf:
+  - has: '@archetype.beastmaster.feats.additional-companion'
+  - has: '@feat.animal-companion?source=paizo-pathfinder-player-core'
+  - has: '@feat.animal-companion-ranger?source=paizo-pathfinder-player-core'
+  - has: '@archetype.cavalier.feats.cavalier-dedication'
+  - has: '@feat.faithful-steed'
 description: 'You can have up to two animal companions active at once. However, when
   you do, it''s slightly more difficult to [Command](omen://action/command-an-animal?source=paizo-pathfinder-player-core)
   them. If you don''t Command either of your companions, one of the two \(your choice\)
@@ -22,5 +25,17 @@ description: 'You can have up to two animal companions active at once. However, 
   as normal, or else each companion can take 1 action to Stride or Strike. Either
   way, you can''t Command an Animal to make either companion act again until your
   next turn.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: How the two share the actions of a command is up to you at the
+  table.
 foundryID: Aeea44xyJqYArFun
+rules:
+- key: two-active
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.active
+    value:
+      entry:
+        count: {type: core/int, value: 2}
+        trait: {type: core/string, value: animal-companion}

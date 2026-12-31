@@ -1,0 +1,135 @@
+---
+name: auspice
+description: '- Your steed gains the celestial, fiend, or monitor trait—whichever
+  best matches your deity''s servitors, and its appearance shifts to look more like
+  those servitors. It also gains the holy trait if it''s a celestial or the unholy
+  trait if it''s a fiend.
+
+
+  - Its Intelligence modifier increases by 2 and its Wisdom modifier by 1.
+
+
+  - Its proficiency rank in Religion increases to expert.
+
+
+  - It can speak the language associated with your deity''s servitors (such as Empyrean
+  for celestials, Chthonian for demons, or Requian for psychopomps).
+
+
+  - Its maximum Hit Points increase by 20, increasing to 25 at 18th level and 30 at
+  20th level. If the mount has the celestial trait, the extra HP increase by 5, and
+  the mount gains weakness 5 to unholy. If it has the fiend trait, the extra HP increase
+  by 5, and the mount gains weakness 5 to holy.
+
+
+  - It gains wings that grant it a fly Speed equal to its land Speed.'
+mechanicsScope: builder
+rules:
+- key: servitors
+  choice:
+    name: $.companion.servitors
+    label: Your deity's servitors
+    type: core/string
+    cases:
+    - key: celestial
+      value: celestial
+      effects:
+      - key: celestial-trait
+        effect: core/add-trait
+        inputs:
+          trait: celestial
+      - key: celestial-holy
+        effect: core/add-trait
+        inputs:
+          trait: holy
+      - key: celestial-hit-points
+        effect: core/add-hit-points@2
+        inputs:
+          amount: 5
+      - key: celestial-weakness
+        effect: core/add-defense
+        inputs:
+          defense: weakness
+          type: unholy
+          value: 5
+    - key: fiend
+      value: fiend
+      effects:
+      - key: fiend-trait
+        effect: core/add-trait
+        inputs:
+          trait: fiend
+      - key: fiend-unholy
+        effect: core/add-trait
+        inputs:
+          trait: unholy
+      - key: fiend-hit-points
+        effect: core/add-hit-points@2
+        inputs:
+          amount: 5
+      - key: fiend-weakness
+        effect: core/add-defense
+        inputs:
+          defense: weakness
+          type: holy
+          value: 5
+    - key: monitor
+      value: monitor
+      effects:
+      - key: monitor-trait
+        effect: core/add-trait
+        inputs:
+          trait: monitor
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: religion-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: trained
+- key: religion
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: religion
+    rank: expert
+- key: choice-language
+  choice:
+    name: $.companion.servitor-language
+    label: The servitors' language
+    type: core/language
+    cases:
+    - chthonian
+    - daemonic
+    - diabolic
+    - empyrean
+    - protean
+    - requian
+    - utopian
+- key: language
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.granted
+    value: {choice: $.companion.servitor-language}
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: (add 20 (multiply 5 (gte $.level 18)) (multiply 5 (gte $.level 20)))
+- key: speed-fly
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land

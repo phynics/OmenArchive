@@ -514,8 +514,9 @@ A creature starts with nothing, so its records state everything it has:
 - **Hit Points, Speeds, senses, ranks and actions** have the same effects as a character's.
 - **What all of them share** is a stage of its own (Young), given beside the creature.
 
-Player Core's companions are in [`companion/`](../../src/paizo-pathfinder-player-core/companion). The feats of two classes that
-advance the same companion share the questions under `$.animal-companion`.
+Player Core's companions are in [`companion/`](../../src/paizo-pathfinder-player-core/companion). The druid's and the ranger's feats
+advance one companion, so the question for its animal is one, `$.animal-companion.type`. A companion's own questions, such as its size or its
+kind, are under `$.companion`.
 
 ---
 

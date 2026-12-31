@@ -11,5 +11,14 @@ prerequisites:
 description: The loyalty you and your mount share is unbreakable. The mount you gained
   with Faithful Steed is now a mature animal companion. In addition, your mount never
   attacks you, even if it is magically compelled to do so.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: That your mount never attacks you, even under magic, is a rule
+  for the table.
 foundryID: axvGLVoAvuD9jU78
+rules:
+- key: mature
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.mature?source=paizo-pathfinder-player-core'

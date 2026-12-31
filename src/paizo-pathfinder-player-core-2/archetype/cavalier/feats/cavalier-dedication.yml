@@ -22,9 +22,37 @@ specialText: If you have pledged yourself to a cause, you can take a second dedi
   feats. For instance, if you pledged yourself to fight crime with a group of vigilantes,
   you could take the vigilante dedication without first completing the cavalier archetype.
   The GM determines what archetypes, if any, are valid choices.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Your mount must be at least one size larger than you, so choose
+  an animal and a size that are.
 foundryID: 5Q69PI8jdQVkb1ZT
 rules:
+- key: choice-animal
+  choice:
+    name: $.archetype.cavalier.mount
+    label: Mount (a horse or a riding drake, or another animal if your GM allows it)
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: cavalier-mount
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.archetype.cavalier.mount}
+- key: young
+  companion: cavalier-mount
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young?source=paizo-pathfinder-player-core'
+- key: medium-version
+  companion: cavalier-mount
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        max: {type: core/size, value: medium}
+        step: {type: core/int, value: 1}
 - key: choice-cavalier-pledge
   level: 2
   choice:

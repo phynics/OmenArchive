@@ -12,5 +12,20 @@ description: Under your care and training, your mount has realized its innate po
   The mount you gained through the Cavalier Dedication feat becomes a nimble or savage
   animal companion \(your choice\), gaining additional capabilities determined by
   the type of companion.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: AYBfwGImT28lUdue
+rules:
+- key: choice-kind
+  companion: cavalier-mount
+  choice:
+    name: $.companion.kind
+    label: Nimble or Savage
+    type: core/companion-id
+    cases:
+    - {key: nimble, value: '@companion.nimble?source=paizo-pathfinder-player-core'}
+    - {key: savage, value: '@companion.savage?source=paizo-pathfinder-player-core'}
+- key: kind
+  companion: cavalier-mount
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.companion.kind}

@@ -15,8 +15,9 @@ mechanicsScope: builder
 foundryID: U52NMdeSNbjSSRHE
 rules:
 - key: choice-kind
+  companion: animal-companion
   choice:
-    name: $.animal-companion.kind
+    name: $.companion.kind
     label: Nimble or Savage
     type: core/companion-id
     cases:
@@ -26,4 +27,4 @@ rules:
   companion: animal-companion
   effect: core/add-feature@2
   inputs:
-    feature: {choice: $.master.animal-companion.kind}
+    feature: {choice: $.companion.kind}

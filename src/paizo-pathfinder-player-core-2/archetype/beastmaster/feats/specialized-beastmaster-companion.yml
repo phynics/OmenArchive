@@ -17,5 +17,30 @@ description: Your nimble and savage animal companions become cunning enough to b
 specialText: You can select this feat more than once. Each time, add a different specialization
   to your nimble and savage companions. Your nimble and savage companions can have
   up to three specializations each.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: bki36RiEM5FR4aiT
+rules:
+- key: choice-specialization
+  companion: {trait: animal-companion}
+  choice:
+    name: $.archetype.beastmaster.specialization
+    label: Specialization
+    addTo: $.companion.specializations
+    type: core/companion-id
+    cases:
+    - {key: ambusher, value: '@companion.ambusher?source=paizo-pathfinder-player-core'}
+    - {key: bully, value: '@companion.bully?source=paizo-pathfinder-player-core'}
+    - {key: daredevil, value: '@companion.daredevil?source=paizo-pathfinder-player-core'}
+    - {key: racer, value: '@companion.racer?source=paizo-pathfinder-player-core'}
+    - {key: tracker, value: '@companion.tracker?source=paizo-pathfinder-player-core'}
+    - {key: wrecker, value: '@companion.wrecker?source=paizo-pathfinder-player-core'}
+- key: specialized
+  companion: {trait: animal-companion}
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.specialized?source=paizo-pathfinder-player-core'
+- key: specialization
+  companion: {trait: animal-companion}
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.archetype.beastmaster.specialization}

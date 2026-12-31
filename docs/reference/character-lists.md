@@ -181,6 +181,28 @@ fields of its records.
 
 The engine list `$.companion.names` has the name that the player gives a companion. The sheet shows it in place of the creature's.
 
+### How many companions follow
+
+All of a character's companions are with it, unless the engine list `$.companions.active` sets a number. An entry says how many companions
+with a trait can follow (`count`, 1 to 10); the others are away until the player calls them. The entry with the highest count is the one that
+holds:
+
+<!-- docs-check: not a whole example — one rule on its own -->
+```yaml
+- key: one-active
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.active
+    value:
+      entry:
+        trait: {type: core/string, value: animal-companion}
+        count: {type: core/int, value: 1}
+```
+
+[Beastmaster Dedication](../../src/paizo-pathfinder-player-core-2/archetype/beastmaster/feats/beastmaster-dedication.yml) lets one follow, and
+[Lead the Pack](../../src/paizo-pathfinder-player-core-2/archetype/beastmaster/feats/lead-the-pack.yml) two. The list is the character's: a rule
+that adds to it has no `companion`.
+
 ### Focus Points without a focus spell
 
 Each focus spell is worth one Focus Point ([the focus pool](spellcasting.md#focus-pool-and-spell-proficiency)). A record that
@@ -235,7 +257,7 @@ distinct: {list: $.feats.assurance.skills}
 distinct: [$.ancestry.name, {list: $.feats.assurance.skills}]
 ```
 
-It is **one-way**: a question leaves out only items that rules authored before it added (earlier copies, earlier levels), so retraining an earlier copy never invalidates a later one. `addTo` implies it for its own list; `distinct: false` lets a question's answer repeat an item already on the list.
+It is **one-way**: a question leaves out only items that rules authored before it added (earlier copies, earlier levels), so retraining an earlier copy never invalidates a later one. `addTo` implies it for its own list; `distinct: false` lets a question's answer repeat an item already on the list, or an earlier copy's answer.
 
 ## Offering options by rank
 

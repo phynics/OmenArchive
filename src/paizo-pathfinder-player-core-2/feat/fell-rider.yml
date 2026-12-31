@@ -19,5 +19,18 @@ description: You have trained with your animal companion to become a terrifying 
   of the [Aid](omen://action/aid?source=paizo-pathfinder-player-core) reaction on
   your first Intimidation check to [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core)
   on the same turn, even though it can't take reactions.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: mXNwdRSM9kZrT2Um
+rules:
+- key: intimidation
+  companion: {trait: animal-companion}
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: trained
+- key: support-demoralize
+  effect: core/add-note
+  inputs:
+    target: intimidation
+    text: Your first check to Demoralize has the effects of your companion's Aid reaction.
+    when: on a turn when the companion you ride used Support

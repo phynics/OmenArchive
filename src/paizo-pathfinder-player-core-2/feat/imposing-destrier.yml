@@ -16,5 +16,23 @@ description: 'Under your care, your mount has realized its innate potential. The
   that round on your turn to Stride or Strike. It can do this at any point during
   your turn, as long as you aren''t currently taking an action. If it does, that''s
   all the actions it gets that round—you can''t Command it later.'
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: What your mount does when you don't command it is up to you at
+  the table.
 foundryID: 07jxXvRZ8nD3JLF4
+rules:
+- key: choice-kind
+  companion: faithful-steed
+  choice:
+    name: $.companion.kind
+    label: Nimble or Savage
+    type: core/companion-id
+    cases:
+    - {key: nimble, value: '@companion.nimble?source=paizo-pathfinder-player-core'}
+    - {key: savage, value: '@companion.savage?source=paizo-pathfinder-player-core'}
+- key: kind
+  companion: faithful-steed
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.companion.kind}

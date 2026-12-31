@@ -52,7 +52,9 @@ A rule in a character's record is the character's. With `companion` it is a comp
 ```
 
 - **A slot** is a kebab-case word that the data chooses. Each source of a companion has its own, because a character can
-  have several: `animal-companion`, `cavalier-mount`, `eidolon`. A rule for a slot waits until the slot has a creature.
+  have several: `animal-companion`, `cavalier-mount`, `eidolon`. A rule for a slot waits until the slot has a creature. Each copy of a
+  repeatable record that gives a creature has a slot of its own, with the same word (Additional Companion). The copies of a record that
+  gives only stages share the slot.
 - **A creature or a stage.** A `companion` record with `traits` is a creature, and `core/add-feature` puts it in a slot. A
   record without `traits` is a stage, such as Mature, and joins a slot that has a creature.
 - **Everything in the rule means the companion**: its level, ranks, lists, answers, `prerequisites` and expressions. The
@@ -61,9 +63,11 @@ A rule in a character's record is the character's. With `companion` it is a comp
   The answer to a question of the character's own record is the master's too: `{choice: $.master.animal-companion.type}`.
 - **In a `companion` record** every rule is that companion's, without the key.
 - **On a question**, the answer is the companion's, and so is what its cases give. In a character's question, the effect of
-  a case can name its own `companion`.
+  a case can name its own `companion`. A question that each companion answers once, whichever records ask it, is named under `$.companion`:
+  three classes' feats ask `$.companion.kind`, nimble or savage. Any other name is one record's: each copy of the record asks each companion it
+  reaches.
 - **Refused:** a slot that no rule of the book, or of a book it requires, puts a creature in; a trait that no creature has;
-  a companion record given without `companion`; a creature, or a chosen companion, given to `{trait: …}`; `companion` in a companion record, and in
+  a companion record given without `companion`; a creature given to `{trait: …}`, or the answer to a question that offers one; `companion` in a companion record, and in
   a case of a question that has it; `$.master` in the character's rule; a companion's rule that
   reads a question only the character asks, without `$.master`; a question named, or a list written, under `$.master`.
 
@@ -335,7 +339,7 @@ rules:
 - **`multiple`**: Specifies multi-selection: `multiple: { min: 1, max: 3 }`.
 - **`optionsFrom`**: The same limit on a choice with `cases`: `optionsFrom: $.feats.armor-proficiency.armor-options`. The rules offer nothing else: what the list leaves out isn't shown, and one option left answers the question. On a `records` choice it is written `records: { from: … }`; `optionsFrom` beside `records` is refused.
 - **`allowedFrom`** and **`lockedReason`**: Always together: the list of the options the character may pick now, and why the others can't be picked. The question lists every option and locks those that aren't on the list, with the reason. The player answers it even when one option is left. The [Divine Font](../../src/paizo-pathfinder-player-core/class/cleric/features/divine-font.yml) question lists both fonts and locks the one the deity doesn't allow. Beside `optionsFrom`, it locks only what that list offers ([Stylish Tricks](../../src/paizo-pathfinder-player-core-2/class/swashbuckler/features/stylish-tricks.yml)).
-- **`distinct`**: Leaves out the value of one or more `$` paths: another choice or a built-in. One path is bare, `distinct: $.ancestry.name`; several are a list, `distinct: [$.bard.muse, $.feats.other]`. It is one-way: the choice it names keeps its own options. An unanswered path leaves out nothing. `{list: $.path}` leaves out the items on a [character list](character-lists.md), and `distinct: false` goes with `addTo`.
+- **`distinct`**: Leaves out the value of one or more `$` paths: another choice or a built-in. One path is bare, `distinct: $.ancestry.name`; several are a list, `distinct: [$.bard.muse, $.feats.other]`. It is one-way: the choice it names keeps its own options. An unanswered path leaves out nothing. `{list: $.path}` leaves out the items on a [character list](character-lists.md), and `distinct: false` lets the answer repeat: an item on the `addTo` list, or what an earlier copy of a repeatable record answered ([Additional Companion](../../src/paizo-pathfinder-player-core-2/archetype/beastmaster/feats/additional-companion.yml) can bring a second wolf).
 - **`addTo`**: Names the character list the answer goes to (`addTo: $.feats.assurance.skills`). The reader expands it into an `add-to-list` rule keyed `<question key>-add` and a `distinct` over the same list; the wire form carries only those rules. See [Character lists](character-lists.md#addto-on-a-question).
 - **`optional: true`**: Marks the choice as optional, excluding it from blocking open-question counts. An optional `records` question that no record of the character's books fits isn't asked, so a class can ask about a list that is still empty.
 - **`until: daily-preparations`**: The answer holds for a day. See [Daily questions](#daily-questions).

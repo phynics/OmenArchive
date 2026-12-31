@@ -32,16 +32,45 @@ description: 'You gain the service of a young animal companion that travels with
   to switch your active companion. These rules apply to all your companions, regardless
   of whether you got the animal companion from the beastmaster archetype or from another
   source.'
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The companion it grants is not applied yet.
+mechanicsScope: builder
 foundryID: wdmUH6hdat7jpEWt
 rules:
+- key: choice-animal
+  choice:
+    name: $.archetype.beastmaster.companion
+    label: Animal
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: beastmaster-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.archetype.beastmaster.companion}
+- key: young
+  companion: beastmaster-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young?source=paizo-pathfinder-player-core'
+- key: one-active
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.active
+    value:
+      entry:
+        count: {type: core/int, value: 1}
+        trait: {type: core/string, value: animal-companion}
 - key: dedication-spell-proficiency
   effect: spellcasting/increase-spell-proficiency@2
   inputs:
     rank: trained
 - key: call-companion-action
   effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@archetype.beastmaster.feats.additional-companion'
+    - has: '@feat.animal-companion?source=paizo-pathfinder-player-core'
+    - has: '@feat.animal-companion-ranger?source=paizo-pathfinder-player-core'
+    - has: '@archetype.cavalier.feats.cavalier-dedication'
+    - has: '@feat.faithful-steed'
   inputs:
     action: '@action.call-companion'

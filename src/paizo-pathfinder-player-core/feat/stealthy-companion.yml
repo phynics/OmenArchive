@@ -14,5 +14,18 @@ description: You've trained your animal companion to blend in to its surrounding
   Your animal companion gains the benefit of the [Camouflage](omen://feat/camouflage)
   feat. If your companion is a specialized ambusher, its proficiency rank for Stealth
   increases to master \(or legendary if it was already master\).
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: MwozkE6aj42WZ7Z1
+rules:
+- key: camouflage-feat
+  companion: {trait: animal-companion}
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.camouflage'
+- key: camouflage
+  companion: {trait: animal-companion}
+  effect: core/add-note
+  inputs:
+    target: stealth
+    text: It can Hide and Sneak even without cover or being concealed.
+    when: in natural terrain

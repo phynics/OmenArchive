@@ -17,16 +17,12 @@ specialText: You can select this feat up to three times. Each time, add a differ
 mechanicsScope: builder
 foundryID: 3r5rg0BCqSh5RBNS
 rules:
-- key: specialization-list
-  effect: core/declare-list@2
-  inputs:
-    list: $.animal-companion.specializations
-    valueType: {records: '@companion'}
 - key: choice-specialization
+  companion: animal-companion
   choice:
     name: $.feats.specialized-companion-druid.specialization
     label: Specialization
-    addTo: $.animal-companion.specializations
+    addTo: $.companion.specializations
     type: core/companion-id
     cases:
     - {key: ambusher, value: '@companion.ambusher'}
@@ -44,4 +40,4 @@ rules:
   companion: animal-companion
   effect: core/add-feature@2
   inputs:
-    feature: {choice: $.master.feats.specialized-companion-druid.specialization}
+    feature: {choice: $.feats.specialized-companion-druid.specialization}
