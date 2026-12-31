@@ -1,0 +1,50 @@
+---
+name: racer
+description: Your companion races. It gains a +10-foot status bonus to its Speed,
+  swim Speed, or fly Speed \(your choice\). Its proficiency in Fortitude saves increases
+  to legendary, and its Constitution modifier increases by 1.
+mechanicsScope: builder
+rules:
+- key: choice-speed
+  choice:
+    name: $.companion.racer-speed
+    label: Faster Speed
+    type: core/string
+    cases:
+    - key: land
+      value: land
+      effects:
+      - key: faster-land
+        effect: core/add-speed@2
+        inputs:
+          movement: land
+          bonus: 10
+    - key: swim
+      value: swim
+      effects:
+      - key: faster-swim
+        effect: core/add-speed@2
+        inputs:
+          movement: swim
+          bonus: 10
+    - key: fly
+      value: fly
+      effects:
+      - key: faster-fly
+        effect: core/add-speed@2
+        inputs:
+          movement: fly
+          bonus: 10
+- key: fortitude
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: legendary
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}

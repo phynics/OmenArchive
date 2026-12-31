@@ -11,7 +11,22 @@ prerequisites:
 description: You gain the service of a young animal companion that travels with you
   on your adventures and obeys any simple commands you give it to the best of its
   abilities.
-mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The companion it grants is not applied yet.
+mechanicsScope: builder
 foundryID: f2Pl5dWEL9ZvEyI1
+rules:
+- key: choice-animal
+  choice:
+    name: $.animal-companion.type
+    label: Animal
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.animal-companion.type}
+- key: young
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young'

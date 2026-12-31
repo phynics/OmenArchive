@@ -1,0 +1,31 @@
+---
+name: wrecker
+description: Your companion smashes things. Its unarmed attacks ignore half an object's
+  Hardness. Its Athletics proficiency increases to master, and its Strength modifier
+  increases by 1.
+mechanicsScope: builder
+rules:
+- key: athletics
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: master
+- key: athletics-second-step
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: master
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: strength}
+- key: half-hardness
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: It ignores half the object's Hardness.
+    when: against an object

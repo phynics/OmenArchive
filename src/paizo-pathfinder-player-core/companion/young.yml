@@ -1,0 +1,87 @@
+---
+name: young
+description: 'These are the base statistics for a young animal companion, the first
+  animal companion most characters get. You adjust these statistics depending on the
+  type of animal you choose. Animal companions calculate their modifiers and DCs just
+  as you do with one difference: the only item bonuses they can benefit from are to
+  Speed and AC \(their maximum item bonus to AC is +3\).
+
+
+  **Level** Your animal companion''s level is equal to yours.
+
+
+  **Proficiencies** Your animal companion is trained in its unarmed attacks, unarmored
+  defense, barding \(a type of armor for animals\), all saving throws, Perception,
+  Acrobatics, and Athletics. Animal companions can''t use abilities that require greater
+  Intelligence, such as [Coerce](omen://action/coerce) or [Decipher Writing](omen://action/decipher-writing),
+  even if trained in the appropriate skill, unless they have a specialization that
+  allows it.
+
+
+  **Hit Points** Your animal companion has ancestry Hit Points from its type, plus
+  a number of Hit Points equal to 6 plus its Constitution modifier for each level
+  you have.'
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: Barding and a companion's other items aren't on its sheet, so add
+  their bonuses yourself.
+rules:
+- key: name
+  choice:
+    name: $.companion.name
+    label: Name
+    optional: true
+    type: core/string
+    freeText: true
+- key: own-name
+  effect: core/add-to-list
+  inputs:
+    list: $.companion.names
+    value: {choice: $.companion.name}
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: (multiply 6 $.level)
+- key: fortitude
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: trained
+- key: reflex
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: reflex
+    rank: trained
+- key: will
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: will
+    rank: trained
+- key: perception
+  effect: core/add-perception
+  inputs:
+    rank: trained
+- key: unarmed-attacks
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: unarmed}
+    rank: trained
+- key: unarmored-defense
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: unarmored}
+    rank: trained
+- key: acrobatics
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: trained
+- key: athletics
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: athletics
+    rank: trained
+- key: support
+  effect: core/add-action@2
+  inputs:
+    action: '@action.support'

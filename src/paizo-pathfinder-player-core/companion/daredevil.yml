@@ -1,0 +1,39 @@
+---
+name: daredevil
+description: Your companion joins the fray with graceful leaps and dives. It gains
+  the deny advantage ability, so it isn't [off-guard](omen://condition/off-guard)
+  to hidden, undetected, or flanking creatures unless such a creature's level is greater
+  than yours. Its proficiency rank in Acrobatics increases to master, and its Dexterity
+  modifier increases by 1. Its proficiency rank in unarmored defense increases to
+  expert.
+mechanicsScope: builder
+rules:
+- key: acrobatics
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: master
+- key: acrobatics-second-step
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: acrobatics
+    rank: master
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: dexterity}
+- key: unarmored-defense
+  effect: core/add-armor-proficiency@3
+  inputs:
+    armor: {category: unarmored}
+    rank: expert
+- key: deny-advantage
+  effect: core/add-note
+  inputs:
+    target: armor-class
+    text: It isn't off-guard to hidden, undetected or flanking creatures unless the
+      creature's level is greater than yours.

@@ -10,6 +10,24 @@ description: You gain the service of a young animal companion that travels with 
   companion gains the action's benefits and your hunter's edge benefit if you have
   one.
 mechanicsScope: mixed
-unsupportedCategory: benefit
-unsupportedReason: The companion it grants is not applied yet.
+unsupportedCategory: text
+unsupportedReason: Your prey and your hunter's edge aren't on the companion's sheet,
+  so add their benefits at the table.
 foundryID: 1JnERVwnPtX620f2
+rules:
+- key: choice-animal
+  choice:
+    name: $.animal-companion.type
+    label: Animal
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.animal-companion.type}
+- key: young
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young'

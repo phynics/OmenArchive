@@ -1,0 +1,153 @@
+---
+name: crocodile
+traits:
+- animal
+- minion
+- animal-companion
+description: 'Your companion is a crocodile or a similar crocodilian reptile, such
+  as an alligator or caiman.
+
+
+  **Size** Small
+
+
+  **Melee** jaws, **Damage** 1d8 piercing
+
+
+  **Melee** tail \(agile\), **Damage** 1d6 bludgeoning
+
+
+  **Str** +3, **Dex** +2, **Con** +2, **Int** –4, **Wis** +1, **Cha** +0
+
+
+  **Hit Points** 6
+
+
+  **Skill** Stealth
+
+
+  **Senses** low-light vision
+
+
+  **Speed** 20 feet, swim 25 feet
+
+
+  **Special** The crocodile can hold its breath for about 2 hours.
+
+
+  **Support Benefit** Your crocodile clamps its jaws on your foe, refusing to let
+  go. Until the start of your next turn, if your Strike damages a creature in your
+  crocodile''s reach, your crocodile can latch onto the creature. While thus attached,
+  the crocodile can move along with the target whenever the target moves until the
+  end of your next turn. Your crocodile can latch onto only one creature in this way,
+  and it must release the creature to make a jaws Strike. If the target is smaller
+  than the crocodile, it takes a –10-foot circumstance penalty to its Speeds and can''t
+  [Fly](omen://action/fly) while the crocodile is latched on.
+
+
+  **Advanced Maneuver** [Death Roll](omen://action/death-roll)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 6
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-jaws
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d8}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: jaws}
+        traits: {type: core/trait-list, value: [unarmed]}
+- key: attack-tail
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: tail}
+        traits: {type: core/trait-list, value: [agile, unarmed]}
+- key: low-light-vision
+  effect: core/add-sense@3
+  inputs:
+    sense: low-light-vision
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 20
+- key: speed-swim
+  effect: core/add-speed@2
+  inputs:
+    movement: swim
+    speed: 25
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.death-roll'

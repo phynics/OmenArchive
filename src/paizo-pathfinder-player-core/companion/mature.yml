@@ -1,0 +1,101 @@
+---
+name: mature
+description: 'When you advance a young animal companion to a mature animal companion:
+
+
+  - If your companion is Medium or smaller, it grows by one size.
+
+  - Increase its Strength, Dexterity, Constitution, and Wisdom modifiers by 1.
+
+  - Increase its proficiency rank for Perception and all saving throws to expert.
+  Increase its proficiency ranks in Intimidation, Stealth, and Survival to trained,
+  and if it was already trained in one of those skills from its type, increase its
+  proficiency rank in that skill to expert.
+
+  - Increase its unarmed attack damage from one die to two dice \(for instance 1d8
+  to 2d8\).'
+mechanicsScope: builder
+rules:
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        max: {type: core/size, value: large}
+        step: {type: core/int, value: 1}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: fortitude
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: expert
+- key: reflex
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: reflex
+    rank: expert
+- key: will
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: will
+    rank: expert
+- key: perception
+  effect: core/add-perception
+  inputs:
+    rank: expert
+- key: intimidation
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: intimidation
+    rank: expert
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: expert
+- key: survival
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: survival
+    rank: expert
+- key: two-dice
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dice: {type: core/int, value: 2}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}

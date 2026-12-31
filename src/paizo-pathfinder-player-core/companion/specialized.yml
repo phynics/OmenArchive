@@ -1,0 +1,66 @@
+---
+name: specialized
+description: 'Specialized animal companions are more intelligent and engage in more
+  complex behaviors. The first time an animal gains a specialization, it also gains
+  the following.
+
+
+  - Its proficiency rank for unarmed attacks increases to expert.
+
+  - Its proficiency ranks for saving throws and Perception increase to master.
+
+  - Increase its Dexterity modifier by 1 and its Intelligence modifier by 2.
+
+  - Its unarmed attack damage increases from two dice to three dice, and it increases
+  its additional damage with unarmed attacks from 2 to 4 or from 3 to 6.'
+mechanicsScope: builder
+rules:
+- key: unarmed-attacks
+  effect: core/add-weapon-proficiency@4
+  inputs:
+    weapons: {category: unarmed}
+    rank: expert
+- key: fortitude
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: fortitude
+    rank: master
+- key: reflex
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: reflex
+    rank: master
+- key: will
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: will
+    rank: master
+- key: perception
+  effect: core/add-perception
+  inputs:
+    rank: master
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: dexterity}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 2}
+        attribute: {type: core/attribute, value: intelligence}
+- key: three-dice
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.changes
+    value:
+      entry:
+        dice: {type: core/int, value: 3}
+        weapons: {type: core/weapon-designation, value: {kind: filter, weaponGroup: any,
+            weaponKind: unarmed}}

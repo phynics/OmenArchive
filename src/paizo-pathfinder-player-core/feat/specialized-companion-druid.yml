@@ -14,5 +14,34 @@ description: Your animal companion continues to grow in power and ability. It ga
   one specialization of your choice
 specialText: You can select this feat up to three times. Each time, add a different
   specialization to your companion.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 3r5rg0BCqSh5RBNS
+rules:
+- key: specialization-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.animal-companion.specializations
+    valueType: {records: '@companion'}
+- key: choice-specialization
+  choice:
+    name: $.feats.specialized-companion-druid.specialization
+    label: Specialization
+    addTo: $.animal-companion.specializations
+    type: core/companion-id
+    cases:
+    - {key: ambusher, value: '@companion.ambusher'}
+    - {key: bully, value: '@companion.bully'}
+    - {key: daredevil, value: '@companion.daredevil'}
+    - {key: racer, value: '@companion.racer'}
+    - {key: tracker, value: '@companion.tracker'}
+    - {key: wrecker, value: '@companion.wrecker'}
+- key: specialized
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.specialized'
+- key: specialization
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.feats.specialized-companion-druid.specialization}

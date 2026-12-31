@@ -11,5 +11,19 @@ prerequisites:
 description: Your animal companion continues to grow and develop. It becomes a nimble
   or savage animal companion \(your choice\), gaining additional capabilities determined
   by the type of companion.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: U52NMdeSNbjSSRHE
+rules:
+- key: choice-kind
+  choice:
+    name: $.animal-companion.kind
+    label: Nimble or Savage
+    type: core/companion-id
+    cases:
+    - {key: nimble, value: '@companion.nimble'}
+    - {key: savage, value: '@companion.savage'}
+- key: kind
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.animal-companion.kind}

@@ -1,0 +1,151 @@
+---
+name: scorpion
+traits:
+- animal
+- minion
+- animal-companion
+description: 'Your companion is one of the various species of giant scorpion.
+
+
+  **Size** Small
+
+
+  **Melee** stinger, **Damage** 1d6 piercing plus poison \(see Special\)
+
+
+  **Melee** pincer \(agile\), **Damage** 1d6 slashing
+
+
+  **Str** +3, **Dex** +3, **Con** +1, **Int** –4, **Wis** +1, **Cha** +0
+
+
+  **Hit Points** 6
+
+
+  **Skill** Stealth
+
+
+  **Senses** darkvision
+
+
+  **Speed** 30 feet
+
+
+  **Special** The scorpion''s stinger attack deals an additional 1d4 poison damage
+  or 2d4 poison damage if the scorpion is a specialized companion.
+
+
+  **Support Benefit** Your scorpion drips poison from its stinger when you create
+  an opening. Until the start of your next turn, your Strikes that damage a creature
+  in your scorpion''s reach also deal 1d6 [persistent poison damage](omen://condition/persistent-damage).
+  If your scorpion is nimble or savage, the persistent poison damage increases to
+  2d6.
+
+
+  **Advanced Maneuver** [Grab and Sting](omen://action/grab-and-sting)'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its Support benefit changes your own Strikes for a turn, so you
+  apply it at the table.
+rules:
+- key: hit-points
+  effect: core/add-hit-points@2
+  inputs:
+    amount: 6
+- key: size
+  effect: core/add-to-list
+  inputs:
+    list: $.size.changes
+    value:
+      entry:
+        size: {type: core/size, value: small}
+- key: strength
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: strength}
+- key: dexterity
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 3}
+        attribute: {type: core/attribute, value: dexterity}
+- key: constitution
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: constitution}
+- key: intelligence
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: -4}
+        attribute: {type: core/attribute, value: intelligence}
+- key: wisdom
+  effect: core/add-to-list
+  inputs:
+    list: $.attributes.changes
+    value:
+      entry:
+        amount: {type: core/int, value: 1}
+        attribute: {type: core/attribute, value: wisdom}
+- key: attack-stinger
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: piercing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: stinger}
+        traits: {type: core/trait-list, value: [unarmed]}
+- key: attack-pincer
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: slashing}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: pincer}
+        traits: {type: core/trait-list, value: [agile, unarmed]}
+- key: darkvision
+  effect: core/add-sense@3
+  inputs:
+    sense: darkvision
+- key: speed-land
+  effect: core/add-speed@2
+  inputs:
+    movement: land
+    speed: 30
+- key: stealth
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: stealth
+    rank: trained
+- key: extra-damage
+  effect: core/add-note
+  inputs:
+    target: strike-damage
+    text: 1d4 extra poison damage, or 2d4 if the scorpion is specialized.
+    when: with the stinger
+- key: advanced-maneuver
+  effect: core/add-action@2
+  prerequisites:
+  - anyOf:
+    - has: '@companion.nimble'
+    - has: '@companion.savage'
+  inputs:
+    action: '@action.grab-and-sting'
