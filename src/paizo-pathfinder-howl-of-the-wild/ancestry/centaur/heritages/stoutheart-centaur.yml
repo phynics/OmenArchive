@@ -7,6 +7,9 @@ description: You're a hardy centaur, firm of stance and strong of heart. You gai
   Acrobatics checks to [Balance](omen://action/balance?source=paizo-pathfinder-player-core)
   and to your Reflex DC to avoid being tripped.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Reflex DC is a note on Reflex
+  saves; the DC doesn't include it.
 rules:
 - key: hit-points-ancestry
   effect: core/add-hit-points@2
@@ -19,10 +22,9 @@ rules:
     amount: 1
     type: circumstance
     when: to Balance
-- key: reflex-circumstance-bonus-avoid-trip
-  effect: core/add-modifier@2
+- key: reflex-dc-note
+  effect: core/add-note
   inputs:
     target: reflex
-    amount: 1
-    type: circumstance
-    when: to avoid being tripped
+    text: You have a +1 circumstance bonus to your Reflex DC against attempts to Trip
+      you.

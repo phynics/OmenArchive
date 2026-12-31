@@ -36,6 +36,9 @@ description: 'You fly the banner of your pledge from your mount, raising your al
   ritual. Changing the subject of your pledge is equivalent to retraining a class
   feature.'
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Will DC is a note on Will saves;
+  the DC doesn't include it.
 foundryID: CAaXGhHDMRM3Pt4J
 rules:
 - key: will-circumstance-bonus-against-fear
@@ -45,3 +48,9 @@ rules:
     amount: 1
     type: circumstance
     when: against fear effects while your banner is flown from your mount
+- key: will-dc-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: While your banner is flown from your mount, you have a +1 circumstance bonus
+      to your Will DC against fear effects.

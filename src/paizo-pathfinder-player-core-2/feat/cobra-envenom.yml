@@ -25,6 +25,9 @@ description: You slightly dislocate your joints to lash out with devious intent 
 specialText: If you have this feat, the circumstance bonus to Fortitude saves and
   Fortitude DC granted by Cobra Stance increases from +1 to +2.
 mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Fortitude DC is a note on Fortitude
+  saves; the DC doesn't include it.
 foundryID: xQuNswWB3eg1UM28
 rules:
 - key: cobra-stance-fortitude-bonus
@@ -34,3 +37,9 @@ rules:
     amount: 2
     type: circumstance
     when: while in Cobra Stance
+- key: fortitude-dc-note
+  effect: core/add-note
+  inputs:
+    target: fortitude
+    text: While in Cobra Stance, you have a +2 circumstance bonus to your Fortitude
+      DC, instead of Cobra Stance's +1.

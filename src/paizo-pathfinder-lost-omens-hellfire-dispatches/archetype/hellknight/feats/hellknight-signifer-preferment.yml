@@ -31,7 +31,10 @@ description: You've bolstered your force of will with the power of the Measure a
   as well as in your choice of Arcana, Nature, Occultism, or Religion.
 specialText: You can't take both this feat and [Hellknight-Errant](omen://archetype/hellknight/feats/hellknight-errant)
   or [Hellknight Preferment](omen://archetype/hellknight/feats/hellknight-preferment).
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +1 circumstance bonus to your Deception DC is a note on Deception
+  checks; the DC doesn't include it.
 foundryID: 62hpJOuvYYSa4X7u
 rules:
 - key: signifers-mask
@@ -42,11 +45,16 @@ rules:
 - key: deception-circumstance-bonus-lie
   effect: core/add-modifier@2
   inputs:
-    amount: 1
     target: deception
+    amount: 1
     type: circumstance
-    when: while wearing your signifer's mask, to Lie and to your Deception DC against
-      Sense Motive
+    when: while wearing your signifer's mask, to Lie
+- key: deception-dc-note
+  effect: core/add-note
+  inputs:
+    target: deception
+    text: While wearing your signifer's mask, you have a +1 circumstance bonus to
+      your Deception DC against attempts to Sense Motive.
 - key: intimidation-circumstance-bonus-coerce
   effect: core/add-modifier@2
   inputs:

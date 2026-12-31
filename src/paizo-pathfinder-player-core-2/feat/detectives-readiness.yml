@@ -12,8 +12,10 @@ description: When you're on a case, you stay watchful and resolute to avoid tric
   [Clue In](omen://action/clue-in) to assist an ally's saving throw against that creature
   or effect.
 mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to another item's text is not applied.
+unsupportedCategory: numbers
+unsupportedReason: Its change to another item's text is not applied. The +1 circumstance
+  bonus to your Fortitude, Reflex and Will DCs is a note on those saves; the DCs don't
+  include it.
 foundryID: 5cYFHKQK6OZCwavI
 rules:
 - key: saving-throws-circumstance-bonus-against-creature
@@ -23,3 +25,9 @@ rules:
     amount: 1
     type: circumstance
     when: against a creature or an effect related to your open investigation
+- key: saving-throw-dcs-note
+  effect: core/add-note
+  inputs:
+    target: saving-throws
+    text: You have a +1 circumstance bonus to your Fortitude, Reflex and Will DCs
+      against a creature or an effect related to your open investigation.

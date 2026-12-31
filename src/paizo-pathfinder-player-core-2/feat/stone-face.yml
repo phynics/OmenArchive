@@ -10,7 +10,8 @@ description: You've mastered the art of composure, even in the face of fear. You
   bonus to your Will DC against Intimidation skill actions, such as [Demoralize](omen://action/demoralize?source=paizo-pathfinder-player-core).
 mechanicsScope: mixed
 unsupportedCategory: numbers
-unsupportedReason: Its bonus or penalty in some situations is not applied yet.
+unsupportedReason: The +2 circumstance bonus to your Will DC is a note on Will saves;
+  the DC doesn't include it.
 foundryID: Nn80wBZYJZxcuKsJ
 rules:
 - key: saving-throws-circumstance-bonus-against-fear
@@ -20,3 +21,9 @@ rules:
     amount: 1
     type: circumstance
     when: against a fear effect
+- key: will-dc-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: You have a +2 circumstance bonus to your Will DC against Intimidation skill
+      actions, such as Demoralize.
