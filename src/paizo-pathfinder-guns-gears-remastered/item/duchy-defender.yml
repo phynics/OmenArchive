@@ -85,13 +85,15 @@ description: '**Perception** +26; precise vision 60 feet, imprecise hearing 30 f
   travels to a random public location within Alkenstar. Traveling to an unknown location
   is draining; after doing so, the duchy defender can''t transport itself anywhere
   for 1d4 days.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to your Reflex DC is a note on Reflex
+  saves; the DC doesn't include it.
 foundryID: K5PVPhK5EVM2Fxgg
 rules:
-- key: reflex-circumstance-bonus-against-disarm
-  effect: core/add-modifier@2
+- key: reflex-dc-note
+  effect: core/add-note
   inputs:
     target: reflex
-    amount: 2
-    type: circumstance
-    when: against Disarm
+    text: You have a +2 circumstance bonus to your Reflex DC against attempts to Disarm
+      you of the duchy defender.
