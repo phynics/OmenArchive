@@ -138,10 +138,14 @@ inputs:
 
 ## Ranks
 
-A rank is a word in an expression: untrained, trained, expert, master or legendary. A comparison reads
+A rank is a word in an expression and in a `hasChoice`: untrained, trained, expert, master or legendary. A comparison reads
 the words by position, so `(gte $.skills.diplomacy.rank master)` holds for master and legendary.
 Comparing a rank read with a number is an error that names the word to use. Attribute reads and the
 level stay number.
+
+A `hasChoice` beside a rank read takes one word in `equals`, or a list of words in `oneOf`: `hasChoice: {name: $.skills.arcana.rank,
+oneOf: [master, legendary]}`. It holds only for the ranks it names, so "at least master" names both. A number, a value with a type
+and `contains` are errors there. Any other name, such as a question whose answer is a whole number, takes a value with its type.
 
 **When a rank is read.** A skill, armor or saving throw rank that a rule's condition reads is the rank the character
 holds as the level begins, plus the skill increases the player chose for that level. A rank another rule

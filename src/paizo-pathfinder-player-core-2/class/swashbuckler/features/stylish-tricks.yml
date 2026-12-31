@@ -22,9 +22,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.acrobatics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: acrobatics}
@@ -34,9 +32,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.athletics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: athletics}
@@ -46,9 +42,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.deception.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: deception}
@@ -58,9 +52,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.diplomacy.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: diplomacy}
@@ -70,9 +62,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: intimidation}
@@ -82,9 +72,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.performance.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: performance}
@@ -94,9 +82,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.thievery.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-3-options
     value: {type: core/skill, literal: thievery}
@@ -135,10 +121,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.acrobatics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: acrobatics}
@@ -148,10 +131,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.athletics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: athletics}
@@ -161,10 +141,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.deception.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: deception}
@@ -174,10 +151,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.diplomacy.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: diplomacy}
@@ -187,10 +161,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: intimidation}
@@ -200,10 +171,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.performance.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: performance}
@@ -213,10 +181,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.thievery.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
+      oneOf: [untrained, trained, expert]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-7-options
     value: {type: core/skill, literal: thievery}
@@ -255,11 +220,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.acrobatics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: acrobatics}
@@ -269,11 +230,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.athletics.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: athletics}
@@ -283,11 +240,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.deception.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: deception}
@@ -297,11 +250,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.diplomacy.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: diplomacy}
@@ -311,11 +260,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: intimidation}
@@ -325,11 +270,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.performance.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: performance}
@@ -339,11 +280,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.thievery.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
+      oneOf: [untrained, trained, expert, master]
   inputs:
     list: $.swashbuckler.stylish-tricks-skill-15-options
     value: {type: core/skill, literal: thievery}

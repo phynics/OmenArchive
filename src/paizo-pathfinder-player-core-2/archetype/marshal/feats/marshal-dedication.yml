@@ -36,9 +36,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.diplomacy.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.feats.marshal-dedication.marshal-skill-options
     value: {type: core/skill, literal: diplomacy}
@@ -49,9 +47,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.feats.marshal-dedication.marshal-skill-options
     value: {type: core/skill, literal: intimidation}
@@ -61,14 +57,10 @@ rules:
   - anyOf:
     - hasChoice:
         name: $.skills.diplomacy.rank
-        oneOf:
-        - {type: core/int, value: 0}
-        - {type: core/int, value: 1}
+        oneOf: [untrained, trained]
     - hasChoice:
         name: $.skills.intimidation.rank
-        oneOf:
-        - {type: core/int, value: 0}
-        - {type: core/int, value: 1}
+        oneOf: [untrained, trained]
   choice:
     name: $.feats.marshal-dedication.marshal-skill
     label: Marshal Skill

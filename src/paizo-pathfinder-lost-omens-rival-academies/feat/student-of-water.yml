@@ -19,11 +19,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.athletics.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   inputs:
     feat: '@feat.underwater-marauder?source=paizo-pathfinder-player-core'
 - key: water-sprint-feat
@@ -31,9 +27,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.athletics.rank
-      oneOf:
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [master, legendary]
   inputs:
     feat: '@feat.water-sprint?source=paizo-pathfinder-player-core-2'
 - key: underwater-cover-note

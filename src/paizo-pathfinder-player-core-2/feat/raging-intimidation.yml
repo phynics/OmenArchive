@@ -19,11 +19,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   inputs:
     feat: '@feat.intimidating-glare?source=paizo-pathfinder-player-core'
 - key: scare-to-death-feat
@@ -31,6 +27,6 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.intimidation.rank
-      equals: {type: core/int, value: 4}
+      equals: legendary
   inputs:
     feat: '@feat.scare-to-death?source=paizo-pathfinder-player-core'

@@ -706,12 +706,12 @@
                   "const": true
                 },
                 "equals": {
-                  "$ref": "#/$defs/typedValue"
+                  "$ref": "#/$defs/rankOrTypedValue"
                 },
                 "oneOf": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/typedValue"
+                    "$ref": "#/$defs/rankOrTypedValue"
                   },
                   "minItems": 1
                 },
@@ -888,6 +888,17 @@
       "description": "An effect: <module alias>/<effect>, with @<revision> for a revision other than 1 (core/add-feat@2).",
       "type": "string",
       "pattern": "^(?:[a-z][a-z0-9-]*/[a-z0-9-]+|[a-z0-9.-]+/effect/[a-z0-9-]+)(?:@[0-9]+)?$"
+    },
+    "rankOrTypedValue": {
+      "description": "What hasChoice compares with. Beside a read that holds a proficiency rank ($.skills.athletics.rank) it is the rank's word, and beside any other name a value with its type. The archive check refuses one in the place of the other.",
+      "anyOf": [
+        {
+          "$ref": "proficiency-rank.schema.json"
+        },
+        {
+          "$ref": "#/$defs/typedValue"
+        }
+      ]
     },
     "typedValue": {
       "description": "A value that names its type, where the context doesn't.",
@@ -1432,12 +1443,12 @@
                   "const": true
                 },
                 "equals": {
-                  "$ref": "#/$defs/typedValue"
+                  "$ref": "#/$defs/rankOrTypedValue"
                 },
                 "oneOf": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/typedValue"
+                    "$ref": "#/$defs/rankOrTypedValue"
                   },
                   "minItems": 1
                 },

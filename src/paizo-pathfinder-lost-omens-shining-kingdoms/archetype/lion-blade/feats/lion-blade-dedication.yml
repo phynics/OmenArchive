@@ -38,9 +38,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.deception.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.feats.lion-blade-dedication.skill-options
     value: {type: core/skill, literal: deception}
@@ -50,9 +48,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.skills.stealth.rank
-      oneOf:
-      - {type: core/int, value: 0}
-      - {type: core/int, value: 1}
+      oneOf: [untrained, trained]
   inputs:
     list: $.feats.lion-blade-dedication.skill-options
     value: {type: core/skill, literal: stealth}
@@ -61,14 +57,10 @@ rules:
   - anyOf:
     - hasChoice:
         name: $.skills.deception.rank
-        oneOf:
-        - {type: core/int, value: 0}
-        - {type: core/int, value: 1}
+        oneOf: [untrained, trained]
     - hasChoice:
         name: $.skills.stealth.rank
-        oneOf:
-        - {type: core/int, value: 0}
-        - {type: core/int, value: 1}
+        oneOf: [untrained, trained]
   choice:
     name: $.feats.lion-blade-dedication.skill
     label: Skill

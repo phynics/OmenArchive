@@ -27,7 +27,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.armor.light.rank
-      equals: {type: core/int, value: 0}
+      equals: untrained
   inputs:
     list: $.feats.armor-proficiency.armor-options
     value: {type: core/armor-designation, literal: {armorKind: light, kind: type}}
@@ -37,14 +37,10 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.armor.medium.rank
-      equals: {type: core/int, value: 0}
+      equals: untrained
   - hasChoice:
       name: $.armor.light.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   inputs:
     list: $.feats.armor-proficiency.armor-options
     value: {type: core/armor-designation, literal: {armorKind: medium, kind: type}}
@@ -54,18 +50,10 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.armor.light.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   - hasChoice:
       name: $.armor.medium.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   inputs:
     list: $.feats.armor-proficiency.armor-options
     value: {type: core/armor-designation, literal: {armorKind: heavy, kind: type}}
@@ -74,33 +62,21 @@ rules:
   - anyOf:
     - hasChoice:
         name: $.armor.light.rank
-        equals: {type: core/int, value: 0}
+        equals: untrained
     - allOf:
       - hasChoice:
           name: $.armor.medium.rank
-          equals: {type: core/int, value: 0}
+          equals: untrained
       - hasChoice:
           name: $.armor.light.rank
-          oneOf:
-          - {type: core/int, value: 1}
-          - {type: core/int, value: 2}
-          - {type: core/int, value: 3}
-          - {type: core/int, value: 4}
+          oneOf: [trained, expert, master, legendary]
     - allOf:
       - hasChoice:
           name: $.armor.light.rank
-          oneOf:
-          - {type: core/int, value: 1}
-          - {type: core/int, value: 2}
-          - {type: core/int, value: 3}
-          - {type: core/int, value: 4}
+          oneOf: [trained, expert, master, legendary]
       - hasChoice:
           name: $.armor.medium.rank
-          oneOf:
-          - {type: core/int, value: 1}
-          - {type: core/int, value: 2}
-          - {type: core/int, value: 3}
-          - {type: core/int, value: 4}
+          oneOf: [trained, expert, master, legendary]
   choice:
     name: $.feats.armor-proficiency.armor
     label: Armor

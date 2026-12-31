@@ -6,8 +6,9 @@ schemas stay in [format-7-schemas](format-7-schemas/) for one release, so you ca
 
 ## What Format 8 Is
 
-Format 8 adds optional keys. It removes and renames nothing, so a format 7 record is a format 8 record
-as it stands. A reader accepts exactly the version it was written for: a format 7 reader refuses a
+Format 8 adds optional keys and changes one spelling: a condition on a proficiency rank names the rank with a
+word ([Ranks in Conditions](#ranks-in-conditions)). It removes and renames nothing else, so any other format 7 record is a format 8
+record as it stands. A reader accepts exactly the version it was written for: a format 7 reader refuses a
 format 8 archive, and a format 8 reader refuses a format 7 archive.
 
 A reader that knows only format 7 can't read a record that uses a new key, and must not ignore one: a
@@ -33,6 +34,19 @@ on the rule, `companion` on a case's effect, and `until` in the choice.
 [A Companion's Rules](../reference/rules-and-inputs.md#a-companions-rules),
 [Conditions Judged Once](../reference/rules-and-inputs.md#conditions-judged-once) and
 [Daily Questions](../reference/rules-and-inputs.md#daily-questions) have the details.
+
+## Ranks in Conditions
+
+A `hasChoice` on a read that holds a proficiency rank takes the rank's word. Format 7 took a whole number, 0 for untrained to 4 for
+legendary. The reads are `$.skills.<skill>.rank`, `$.armor.<kind>.rank`, `$.saves.<save>.rank` and `$.spellcasting.proficiency`, also under `$.master`.
+
+| Format 7 | Format 8 |
+|---|---|
+| `equals: {type: core/int, value: 4}` | `equals: legendary` |
+| `oneOf:` with `{type: core/int, value: 0}` and `{type: core/int, value: 1}` | `oneOf: [untrained, trained]` |
+
+A number, a value with a type and `contains` are errors there, and the error names the word to write. The wire form didn't change: it
+holds the whole number. A question whose answer is a whole number still takes `{type: core/int, value: 4}`.
 
 ## A Field That Not Every Record States
 

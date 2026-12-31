@@ -30,7 +30,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.saves.fortitude.rank
-      equals: {type: core/int, value: 2}
+      equals: expert
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: fortitude}
@@ -40,7 +40,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.saves.reflex.rank
-      equals: {type: core/int, value: 2}
+      equals: expert
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: reflex}
@@ -50,7 +50,7 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.saves.will.rank
-      equals: {type: core/int, value: 2}
+      equals: expert
   inputs:
     list: $.feats.perfections-path.save-options
     value: {type: core/saving-throw, literal: will}
@@ -60,13 +60,13 @@ rules:
   - anyOf:
     - hasChoice:
         name: $.saves.fortitude.rank
-        equals: {type: core/int, value: 2}
+        equals: expert
     - hasChoice:
         name: $.saves.reflex.rank
-        equals: {type: core/int, value: 2}
+        equals: expert
     - hasChoice:
         name: $.saves.will.rank
-        equals: {type: core/int, value: 2}
+        equals: expert
   choice:
     name: $.feats.perfections-path.save
     label: Saving Throw

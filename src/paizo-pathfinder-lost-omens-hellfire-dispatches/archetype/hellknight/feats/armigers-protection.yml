@@ -41,10 +41,10 @@ rules:
   - anyOf:
     - hasChoice:
         name: $.armor.light.rank
-        equals: {type: core/int, value: 0}
+        equals: untrained
     - hasChoice:
         name: $.armor.medium.rank
-        equals: {type: core/int, value: 0}
+        equals: untrained
   inputs:
     list: $.feats.armigers-protection.armor-options
     value: {type: core/string, literal: light-and-medium}
@@ -54,18 +54,10 @@ rules:
   prerequisites:
   - hasChoice:
       name: $.armor.light.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   - hasChoice:
       name: $.armor.medium.rank
-      oneOf:
-      - {type: core/int, value: 1}
-      - {type: core/int, value: 2}
-      - {type: core/int, value: 3}
-      - {type: core/int, value: 4}
+      oneOf: [trained, expert, master, legendary]
   inputs:
     list: $.feats.armigers-protection.armor-options
     value: {type: core/string, literal: heavy}
@@ -75,25 +67,17 @@ rules:
     - anyOf:
       - hasChoice:
           name: $.armor.light.rank
-          equals: {type: core/int, value: 0}
+          equals: untrained
       - hasChoice:
           name: $.armor.medium.rank
-          equals: {type: core/int, value: 0}
+          equals: untrained
     - allOf:
       - hasChoice:
           name: $.armor.light.rank
-          oneOf:
-          - {type: core/int, value: 1}
-          - {type: core/int, value: 2}
-          - {type: core/int, value: 3}
-          - {type: core/int, value: 4}
+          oneOf: [trained, expert, master, legendary]
       - hasChoice:
           name: $.armor.medium.rank
-          oneOf:
-          - {type: core/int, value: 1}
-          - {type: core/int, value: 2}
-          - {type: core/int, value: 3}
-          - {type: core/int, value: 4}
+          oneOf: [trained, expert, master, legendary]
   choice:
     name: $.feats.armigers-protection.armor
     label: Armor
