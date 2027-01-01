@@ -24,11 +24,11 @@ rules:
     target: armor-class
     amount: (add 1 (gte $.level 5) $.armor.worn.potency)
     type: item
-    when: while unarmored
+    requires: (eq $.armor.worn.category unarmored)
 - key: armor-class-dexterity-cap
   effect: core/add-modifier@2
   inputs:
     target: armor-class
     amount: (subtract (min $.attributes.dex 3) $.attributes.dex)
     type: untyped
-    when: while unarmored
+    requires: (eq $.armor.worn.category unarmored)

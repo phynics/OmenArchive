@@ -79,32 +79,87 @@ rules:
         - {hasChoiceTradition: $.feats.greater-esoteric-spellcasting.tradition}
 - key: chosen-spell-4-innate-spell
   effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: divine}
   inputs:
     attribute: charisma
     castFrequency: {perDay: 1}
     rankPolicy: {fixed: 4}
-    source: greater-esoteric-spellcasting
-    sourceName: Greater Esoteric Spellcasting
+    source: greater-esoteric-spellcasting-divine
+    sourceName: Greater Esoteric Spellcasting (Divine)
     spell: {choice: $.feats.greater-esoteric-spellcasting.spell-4}
-    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+    tradition: divine
+- key: chosen-spell-4-occult-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: occult}
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 4}
+    source: greater-esoteric-spellcasting-occult
+    sourceName: Greater Esoteric Spellcasting (Occult)
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-4}
+    tradition: occult
 - key: chosen-spell-5-innate-spell
   effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: divine}
   inputs:
     attribute: charisma
     castFrequency: {perDay: 1}
     rankPolicy: {fixed: 5}
-    source: greater-esoteric-spellcasting
-    sourceName: Greater Esoteric Spellcasting
+    source: greater-esoteric-spellcasting-divine
+    sourceName: Greater Esoteric Spellcasting (Divine)
     spell: {choice: $.feats.greater-esoteric-spellcasting.spell-5}
-    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+    tradition: divine
+- key: chosen-spell-5-occult-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: occult}
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 5}
+    source: greater-esoteric-spellcasting-occult
+    sourceName: Greater Esoteric Spellcasting (Occult)
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-5}
+    tradition: occult
 - key: chosen-spell-6-innate-spell
   effect: spellcasting/grant-innate-spell@2
   level: 14
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: divine}
   inputs:
     attribute: charisma
     castFrequency: {perDay: 1}
     rankPolicy: {fixed: 6}
-    source: greater-esoteric-spellcasting
-    sourceName: Greater Esoteric Spellcasting
+    source: greater-esoteric-spellcasting-divine
+    sourceName: Greater Esoteric Spellcasting (Divine)
     spell: {choice: $.feats.greater-esoteric-spellcasting.spell-6}
-    tradition: {choice: $.feats.greater-esoteric-spellcasting.tradition}
+    tradition: divine
+- key: chosen-spell-6-occult-innate-spell
+  effect: spellcasting/grant-innate-spell@2
+  level: 14
+  prerequisites:
+  - hasChoice:
+      name: $.feats.greater-esoteric-spellcasting.tradition
+      equals: {type: spellcasting/tradition, value: occult}
+  inputs:
+    attribute: charisma
+    castFrequency: {perDay: 1}
+    rankPolicy: {fixed: 6}
+    source: greater-esoteric-spellcasting-occult
+    sourceName: Greater Esoteric Spellcasting (Occult)
+    spell: {choice: $.feats.greater-esoteric-spellcasting.spell-6}
+    tradition: occult
