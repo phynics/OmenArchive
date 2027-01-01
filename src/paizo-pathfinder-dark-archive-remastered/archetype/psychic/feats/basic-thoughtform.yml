@@ -1,0 +1,30 @@
+---
+name: basic thoughtform
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Psychic Dedication
+  has: '@archetype.psychic.feats.psychic-dedication'
+description: You gain a 1st- or 2nd-level psychic feat of your choice.
+mechanicsScope: builder
+foundryID: sHS5LQfBHdCsv6vZ
+rules:
+- key: choice-feats-basic-thoughtform-feat
+  choice:
+    name: $.feats.basic-thoughtform.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: psychic}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-thoughtform.feat}

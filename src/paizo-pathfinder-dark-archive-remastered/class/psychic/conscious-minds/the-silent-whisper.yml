@@ -1,0 +1,136 @@
+---
+name: the silent whisper
+level: 1
+traits:
+- psychic
+description: "Every mind murmurs constantly, and the static from those nearby reverberates
+  in your head like wind through leaves. What better focus for your magic then, than
+  the very thoughts of those around you? Your versatile telepathic abilities let you
+  soothe and communicate with your allies or control your enemies.\n**Granted Spells**\n\t•\t1st:
+  [Mindlink](omen://spell/mindlink?source=paizo-pathfinder-player-core)\n\t•\t2nd:
+  [Stupefy](omen://spell/stupefy?source=paizo-pathfinder-player-core)\n\t•\t3rd: [Heroism](omen://spell/heroism?source=paizo-pathfinder-player-core)\n\t•\t4th:
+  [Telepathy](omen://spell/telepathy?source=paizo-pathfinder-player-core)\n\t•\t5th:
+  [Synaptic Pulse](omen://spell/synaptic-pulse?source=paizo-pathfinder-player-core)\n\t•\t6th:
+  [Sending](omen://spell/sending?source=paizo-pathfinder-player-core)\n\t•\t7th: [Visions
+  of Danger](omen://spell/visions-of-danger?source=paizo-pathfinder-player-core-2)\n\t•\t8th:
+  [Uncontrollable Dance](omen://spell/uncontrollable-dance?source=paizo-pathfinder-player-core)\n\t•\t9th:
+  [Telepathic Demand](omen://spell/telepathic-demand?source=paizo-pathfinder-player-core-2)\n**Standard
+  Psi Cantrips**\n[Daze](omen://spell/daze?source=paizo-pathfinder-player-core)\nYou
+  can daze from a great distance, your thoughts resounding like a siren in your foes'
+  minds. The range increases to 120 feet. Your daze also gains the following amp.\n**Amp**
+  Your spell cracks the target's mental defenses, leaving it susceptible to further
+  psychic attack. The spell's damage changes to 1d10. If the target fails its Will
+  save, until the end of its next turn, it gains weakness 1 to mental damage and takes
+  a –1 status penalty to Will saves. On a critical failure, the weakness is 3 \\(in
+  addition to the target being [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core)\\).
+  The weakness applies before daze deals damage.\n**Amp Heightened \\(+2\\)** The
+  spell's damage increases by 2d10, and the weakness on a failure or critical failure
+  increases by 1.\n[Message](omen://spell/message?source=paizo-pathfinder-player-core)\nYour
+  message spell can travel up to 120 feet to reach the target, bending around walls
+  and obstacles; this means you don't need a straight line of effect or line of sight
+  to cast message as long as you know the target's space and there is an unblocked
+  path of 120 feet or less that can reach them. You can cast message in a purely telepathic
+  manner, causing the spell to lose the auditory trait. It also gains the following
+  amp.\n**Amp** Your telepathic message allows you to coordinate your actions while
+  you pass on information. The target of the message can immediately spend its reaction
+  to Step or Stride.\n**Amp Heightened \\(4th\\)** The target of the message can choose
+  to [Shove](omen://action/shove?source=paizo-pathfinder-player-core), Strike, or
+  [Trip](omen://action/trip?source=paizo-pathfinder-player-core) with its reaction
+  instead.\n**Unique Psi Cantrips**\nsurface: [Forbidden Thought](omen://spell/forbidden-thought)\n**Amp**
+  Your telepathic push is particularly shocking to those who resist it. If the target
+  fails its save, it's also [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core).\ndeeper:
+  [Shatter Mind](omen://spell/shatter-mind)\n**Amp** You increase the area of the
+  spell to a 30-foot cone or 60-foot cone, and the damage dice for the spell change
+  to d10s. Creatures that fail are [Stupefied 1](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  until the start of your next turn \\(or [Stupefied 2](omen://condition/stupefied?source=paizo-pathfinder-player-core)
+  on a critical failure\\).\ndeepest: [Contagious Idea](omen://spell/contagious-idea)\n**Amp**
+  You can choose to spread the thought from the second target to a third target, in
+  the same manner as spreading it from the first target to the second. A pleasant
+  thought grants twice as many temporary Hit Points \\(10, plus an additional 2 for
+  each rank heightened\\)."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The amps and the other benefits of its psi cantrips are in its
+  text and are applied at the table.
+foundryID: rdWWlqvxXgfWDaSO
+rules:
+- key: standard-psi-cantrip-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.daze?source=paizo-pathfinder-player-core']
+- key: standard-psi-cantrip-2
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.message?source=paizo-pathfinder-player-core']
+- key: surface-psi-cantrip
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.forbidden-thought']
+- key: deeper-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 6
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.shatter-mind']
+- key: deepest-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 10
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.contagious-idea']
+- key: granted-rank-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.mindlink?source=paizo-pathfinder-player-core']
+- key: granted-rank-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.stupefy?source=paizo-pathfinder-player-core']
+- key: granted-rank-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.heroism?source=paizo-pathfinder-player-core']
+- key: granted-rank-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telepathy?source=paizo-pathfinder-player-core']
+- key: granted-rank-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.synaptic-pulse?source=paizo-pathfinder-player-core']
+- key: granted-rank-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.sending?source=paizo-pathfinder-player-core']
+- key: granted-rank-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.visions-of-danger?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.uncontrollable-dance?source=paizo-pathfinder-player-core']
+- key: granted-rank-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telepathic-demand?source=paizo-pathfinder-player-core-2']

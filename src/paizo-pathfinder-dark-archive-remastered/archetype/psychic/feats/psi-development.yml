@@ -1,0 +1,112 @@
+---
+name: psi development
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Psychic Dedication
+  has: '@archetype.psychic.feats.psychic-dedication'
+description: 'You''ve found a new mental form. You gain another psi cantrip from your
+  conscious mind: either the standard cantrip you didn''t take with Psychic Dedication,
+  or the unique surface psi cantrip. You gain the psychic benefits for this second
+  psi cantrip. You gain the ability to amp your psi cantrips. If you don''t have one,
+  you gain a focus pool of 1 Focus Point, which you can use to amp your psi cantrips,
+  and you can Refocus by meditating on your new powers.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The benefits of the second psi cantrip and amps are applied at
+  the table. The Focus Point of a character without a focus pool is tracked by hand.
+foundryID: HkbP5zbN2meRiP7w
+rules:
+- key: second-psi-cantrip-of-the-distant-grasp
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.telekinetic-projectile?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.telekinetic-rend'}
+- key: second-psi-cantrip-of-the-infinite-eye
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.detect-magic?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.guidance?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.glimpse-weakness'}
+- key: second-psi-cantrip-of-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.frostbite?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.ignition?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.thermal-stasis'}
+- key: second-psi-cantrip-of-the-silent-whisper
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.daze?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.message?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.forbidden-thought'}
+- key: second-psi-cantrip-of-the-tangible-dream
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.figment?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.shield?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.imaginary-weapon'}
+- key: second-psi-cantrip-of-the-unbound-step
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.phase-bolt'}
+      - {pathPrefix: '@spell.warp-step'}
+      - {pathPrefix: '@spell.distortion-lens'}

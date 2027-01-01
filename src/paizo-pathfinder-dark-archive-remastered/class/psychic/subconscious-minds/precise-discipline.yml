@@ -1,0 +1,36 @@
+---
+name: precise discipline
+level: 1
+traits:
+- psychic
+description: 'Determine intended outcome. Align thoughts. Identify and resolve distractions.
+  Manifest. Intentional focus is the key to unleashing your abilities, whether that''s
+  because your power naturally tends to precise, discrete effects, or because you''ve
+  adopted strict discipline to ensure your mind can change the world only when you
+  intend it to.
+
+  Your thoughtforms are calculations you make to determine the forces you need to
+  call upon. Perhaps you mentally weigh the mass of an object against the force of
+  gravity to levitate it or you might determine exactly how much energy is needed
+  for an object to combust. Calculation thoughtforms tend to impart ordered visual
+  and auditory effects to your spell manifestation, such as regular tessellations
+  of light, mathematical spirals, or harmonic tones.
+
+  **Key Attribute** Your key attribute is Intelligence.
+
+  **Psyche Action** [Calculate Threats](omen://action/calculate-threats)'
+mechanicsScope: builder
+foundryID: Qrhw4SILfT8YNQgB
+rules:
+- key: psychic-spellcasting-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: psychic-spellcasting
+    sourceName: Psychic Spellcasting
+    castingKind: spontaneous
+    tradition: occult
+    attribute: intelligence
+- key: calculate-threats-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.calculate-threats'

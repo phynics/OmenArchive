@@ -1,0 +1,141 @@
+---
+name: the tangible dream
+level: 1
+traits:
+- psychic
+description: "You pull colors and shapes from the depth of your mind, projecting impossible
+  creations into the world as tapestries of astral thread or sculptures of force and
+  light.\n**Granted Spells**\n\t•\t1st: [Dizzying Colors](omen://spell/dizzying-colors?source=paizo-pathfinder-player-core)\n\t•\t2nd:
+  [Invisibility](omen://spell/invisibility?source=paizo-pathfinder-player-core)\n\t•\t3rd:
+  [Sea of Thought](omen://spell/sea-of-thought)\n\t•\t4th: [Containment](omen://spell/containment?source=paizo-pathfinder-player-core-2)\n\t•\t5th:
+  [Etheric Shards](omen://spell/etheric-shards)\n\t•\t6th: [Scintillating Safeguard](omen://spell/scintillating-safeguard?source=paizo-pathfinder-player-core-2)\n\t•\t7th:
+  [Project Image](omen://spell/project-image?source=paizo-pathfinder-player-core)\n\t•\t8th:
+  [Confusing Colors](omen://spell/confusing-colors?source=paizo-pathfinder-player-core-2)\n\t•\t9th:
+  [Resplendent Mansion](omen://spell/resplendent-mansion?source=paizo-pathfinder-player-core-2)\n**Standard
+  Psi Cantrips**\n[Figment](omen://spell/figment?source=paizo-pathfinder-player-core)\nYour
+  minor illusions shift and dance in a way that draws the eye. The range of figment
+  increases to 60 feet. When you Sustain the spell, you can move the apparent sound
+  or vision up to 15 feet. You can then attempt to [Create A Diversion](omen://action/create-a-diversion?source=paizo-pathfinder-player-core)
+  as usual. Those creatures who disbelieved the illusion aren't affected by this diversion.
+  Your figment also gains the following amp.\n**Amp** When you amp the spell, you
+  can create a particularly distracting illusion as part of its normal effects. Choose
+  an unoccupied square within the spell's range. The illusion in that square provides
+  flanking for a single melee attack made before the beginning of your next turn.
+  If you Sustain the spell, the details of the illusion change and shift to keep your
+  enemies unsettled; the flanking illusion's duration extends until the beginning
+  of your next turn and you can move it to any unoccupied square in the spell's range.
+  The flanking illusion can't provide its benefit against any creature who has disbelieved
+  the figment.\n[Shield](omen://spell/shield?source=paizo-pathfinder-player-core)\nYour
+  shield spell can be deployed on behalf of others. When you cast shield, you can
+  choose a target ally within 30 feet to gain the benefits of the spell instead of
+  you. The option to Shield Block with the spell is up to you and uses your reaction,
+  not the target's. Your shield also gains the following amp.\n**Amp** You create
+  a layered barrier of three shields to improve your defenses. The duration increases
+  to sustained up to 1 minute. The shield still lowers at the start of each of your
+  turns, but you can raise it again when you Sustain the Spell.\nWhen you Shield Block
+  with this spell, one of the three layers breaks and you cease to gain the bonus
+  to AC, but the spell doesn't end. You can keep using the spell until the final layer
+  breaks; once it does, the spell ends and you can't cast shield or amped shield again
+  for 10 minutes. You can choose to break additional layers when you Shield Block
+  with this spell to improve your defenses. If you break two layers instead of one,
+  increase the Hardness to 1-1/2 × the normal amount \\(7 at 1st rank, 15 at 3rd rank,
+  22 at 5th rank, 30 at 7th rank, and 37 at 9th rank\\). If you break all three layers,
+  increase the Hardness to double the normal amount.\n**Unique Psi Cantrips**\nsurface:
+  [Imaginary Weapon](omen://spell/imaginary-weapon)\n**Amp** You form multiple force
+  weapons to lash out at multiple foes. You can target two creatures, making an attack
+  against each. These attacks each increase your multiple attack penalty, but you
+  don't increase your multiple attack penalty until after you make all the spell attack
+  rolls.\n**Amp Heightened \\(+1\\)** The damage increases by 2d6 instead of 1d6.\ndeeper:
+  [Astral Rain](omen://spell/astral-rain)\n**Amp** The area changes to a 5-foot burst,
+  and you can Sustain the Spell up to 1 minute. The first time each round that you
+  Sustain the Spell, you can move the burst up to 20 feet.\ndeepest: [Hologram Cage](omen://spell/hologram-cage)\n**Amp**
+  Force walls make the cage's barrier physical as well as visual. Each 10-foot-by-10-foot
+  section of the cage's wall has AC 10, Hardness equal to double the spell's rank,
+  and HP equal to quadruple the spell's rank. The spell is disrupted if any of its
+  walls would pass through a creature when you cast it."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The amps and the other benefits of its psi cantrips are in its
+  text and are applied at the table.
+foundryID: 8dAm3ULUqaK4N5a7
+rules:
+- key: standard-psi-cantrip-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.figment?source=paizo-pathfinder-player-core']
+- key: standard-psi-cantrip-2
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.shield?source=paizo-pathfinder-player-core']
+- key: surface-psi-cantrip
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.imaginary-weapon']
+- key: deeper-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 6
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.astral-rain']
+- key: deepest-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 10
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.hologram-cage']
+- key: granted-rank-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.dizzying-colors?source=paizo-pathfinder-player-core']
+- key: granted-rank-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.invisibility?source=paizo-pathfinder-player-core']
+- key: granted-rank-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.sea-of-thought']
+- key: granted-rank-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.containment?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.etheric-shards']
+- key: granted-rank-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.scintillating-safeguard?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.project-image?source=paizo-pathfinder-player-core']
+- key: granted-rank-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.confusing-colors?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2']

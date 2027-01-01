@@ -1,0 +1,154 @@
+---
+name: psychic dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+- multiclass
+prerequisites:
+- text: Intelligence +2 or Charisma +2
+  anyOf:
+  - hasAttributeModifier: {attribute: intelligence, modifier: 2}
+  - hasAttributeModifier: {attribute: charisma, modifier: 2}
+- text: not a member of the psychic class
+  not: {hasClassWithName: psychic}
+description: 'You feel something awaken within your mind. You become trained in Occultism;
+  if you were already trained in Occultism, you become trained in a skill of your
+  choice.
+
+  You cast spells like a psychic and gain the Cast a Spell activity; as you don''t
+  have a subconscious mind class feature, your thoughtforms are simple intentions.
+  Choose a conscious mind. You gain a spell repertoire with one standard psi cantrip
+  of your choice from your conscious mind, which you cast as a psi cantrip.
+
+  You gain the normal benefits for this psi cantrip, but not any other benefits from
+  the conscious mind. You''re trained in the spell attack modifier and spell DC statistics.
+  Your key spellcasting attribute for psychic archetype spells is the attribute you
+  used to qualify for the archetype, and they are occult psychic spells.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: If you were already trained in Occultism, train another skill by
+  hand. The benefits of the psi cantrip are applied at the table.
+foundryID: OW3W2vMARiojda7e
+rules:
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: occultism-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: occultism
+    rank: trained
+- key: choice-psychic-dedication-attribute
+  choice:
+    name: $.feats.psychic-dedication.attribute
+    label: Key Spellcasting Attribute
+    type: core/attribute
+    cases: [intelligence, charisma]
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: psychic-archetype-spells
+    sourceName: Psychic Archetype Spells
+    castingKind: spontaneous
+    tradition: occult
+    attribute: {choice: $.feats.psychic-dedication.attribute}
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 0
+    count: 1
+- key: choice-psychic-dedication-conscious-mind
+  choice:
+    name: $.feats.psychic-dedication.conscious-mind
+    label: Conscious Mind
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.psychic.conscious-minds'}}
+- key: psi-cantrip-of-the-distant-grasp
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.telekinetic-projectile?source=paizo-pathfinder-player-core'}
+- key: psi-cantrip-of-the-infinite-eye
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.detect-magic?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.guidance?source=paizo-pathfinder-player-core'}
+- key: psi-cantrip-of-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.frostbite?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.ignition?source=paizo-pathfinder-player-core'}
+- key: psi-cantrip-of-the-silent-whisper
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.daze?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.message?source=paizo-pathfinder-player-core'}
+- key: psi-cantrip-of-the-tangible-dream
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.figment?source=paizo-pathfinder-player-core'}
+      - {pathPrefix: '@spell.shield?source=paizo-pathfinder-player-core'}
+- key: psi-cantrip-of-the-unbound-step
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: cantrip
+    filter:
+      any:
+      - {pathPrefix: '@spell.phase-bolt'}
+      - {pathPrefix: '@spell.warp-step'}

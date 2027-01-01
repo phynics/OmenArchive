@@ -1,0 +1,25 @@
+---
+name: mental buffer
+level: 1
+rarity: common
+type: class
+traits:
+- psychic
+description: Your mind deflects some amount of harm from attacks that induce pain
+  or manipulate your mind directly. You gain resistance to mental damage equal to
+  half your level \(minimum 1\). This resistance increases to equal to your level
+  while your Psyche is Unleashed.
+mechanicsScope: builder
+foundryID: UtRW3hYBTFG8HQLh
+rules:
+- key: resistance-mental
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: (max 1 (floor (divide $.level 2)))
+- key: resistance-mental-2
+  effect: core/add-resistance@4
+  inputs:
+    type: mental
+    value: $.level
+    when: while unleash psyche is in effect

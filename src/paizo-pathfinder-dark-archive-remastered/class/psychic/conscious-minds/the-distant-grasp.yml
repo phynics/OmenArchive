@@ -1,0 +1,143 @@
+---
+name: the distant grasp
+level: 1
+traits:
+- psychic
+description: "Motion characterizes the physical—a boulder falls, creatures move, the
+  world turns. You believe the truest form of mind over matter is therefore to move
+  things as well, wielding telekinesis as an arm that can grasp the furthest and finest
+  of objects.\n**Granted Spells**\n\t•\t1st: [Kinetic Ram](omen://spell/kinetic-ram)\n\t•\t2nd:
+  [Telekinetic Maneuver](omen://spell/telekinetic-maneuver?source=paizo-pathfinder-player-core)\n\t•\t3rd:
+  [Gravity Well](omen://spell/gravity-well?source=paizo-pathfinder-player-core-2)\n\t•\t4th:
+  [Fly](omen://spell/fly?source=paizo-pathfinder-player-core)\n\t•\t5th: [Telekinetic
+  Haul](omen://spell/telekinetic-haul?source=paizo-pathfinder-player-core)\n\t•\t6th:
+  [Poltergeist's Fury](omen://spell/poltergeists-fury)\n\t•\t7th: [Telekinetic Bombardment](omen://spell/telekinetic-bombardment)\n\t•\t8th:
+  [Falling Sky](omen://spell/falling-sky)\n\t•\t9th: [Implosion](omen://spell/implosion?source=paizo-pathfinder-player-core)\n**Standard
+  Psi Cantrips**\n[Telekinetic Hand](omen://spell/telekinetic-hand?source=paizo-pathfinder-player-core)\nYour
+  telekinetic hand can carry up to 1 Bulk instead of only light Bulk. If the spell
+  is heightened to 3rd rank or higher, its maximum Bulk is 2. If the spell is heightened
+  to 7th rank or higher, its maximum Bulk is 3. It also gains the following amp.\n**Amp**
+  You create a multitude of telekinetic hands that grip onto a creature and move it
+  about. Target a creature of Medium size or smaller with the amped spell instead
+  of an object. You attempt to [Shove](omen://action/shove?source=paizo-pathfinder-player-core)
+  the target in a direction of your choice, rolling a spell attack roll against its
+  Fortitude DC instead of an Athletics check. The creature takes a –10-foot circumstance
+  penalty to its Speeds until the spell ends. Starting the round after you Cast the
+  Spell, the first time each round you Sustain the Spell, you can attempt to Shove
+  the creature again.\n**Amp Heightened \\(4th\\)**\nYou can attempt to [Disarm](omen://action/disarm?source=paizo-pathfinder-player-core)
+  the creature instead of attempting to Shove it. If you knock an item out of the
+  creature's grasp in this way, the telekinetic hand immediately grabs it. Any effect
+  of the telekinetic hand on the creature ends, and the spell now carries the item,
+  just like you had picked it up with an unamped telekinetic hand.\n[Telekinetic Projectile](omen://spell/telekinetic-projectile?source=paizo-pathfinder-player-core)\nYour
+  telekinetic projectiles can fly much further away. Increase the range of telekinetic
+  projectile to 60 feet. It also gains the following amp.\n**Amp** You fling objects
+  with even more force, driving your opponents backwards in a hail of objects. On
+  a success, you push the target 5 feet away from you, and on a critical success,
+  you push the target 10 feet away from you in addition to dealing double damage.\n**Amp
+  Heightened \\(+1\\)** The damage increases by 2d6 instead of by 1d6.\n**Unique Psi
+  Cantrips**\nsurface: [Telekinetic Rend](omen://spell/telekinetic-rend)\n**Amp**
+  Your thoughts expand in scope and power. The bursts deal 1d6 bludgeoning damage
+  and 1d6 slashing damage, instead of the usual damage. A creature that critically
+  fails its save is also [Stunned 1](omen://condition/stunned?source=paizo-pathfinder-player-core).\n**Amp
+  Heightened \\(+2\\)** Both types of damage increase by 1d6 instead of just one.
+  Add a third non-overlapping 5-foot burst to the area.\ndeeper: [Vector Screen](omen://spell/vector-screen)\n**Amp**
+  Your screen persists for longer, and you can detonate it in an explosive counterattack.
+  The duration of the spell increases to 1 minute. You can Dismiss the spell. If there
+  are any projectiles trapped in the screen, you can cast telekinetic projectile to
+  fire them at one creature as part of Dismissing the spell. Measure the range for
+  the telekinetic projectile from where the vector screen was, instead of from you.\ndeepest:
+  [Dancing Blade](omen://spell/dancing-blade)\n**Amp** The weapon's attacks increase
+  in strength, and your control is fine enough for advanced technique. The damage
+  dice for the weapon's Strike change from d6s to d10s. When you Cast or Sustain the
+  spell, you can choose from the following options in addition to the standard ones.\n\t•\t**Guard**
+  Rather than attacking, the weapon grants a +2 circumstance bonus to AC against melee
+  attacks to the creature it's following. The bonus lasts until the start of your
+  next turn or until the weapon Changes Partners, whichever comes first.\n\t•\t**Push**\\(attack\\)
+  The weapon attempts to Push its target, using your spell attack roll instead of
+  an Athletics check to determine the results of the Push."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The amps and the other benefits of its psi cantrips are in its
+  text and are applied at the table.
+foundryID: 1rlBo3LcwIuPDCvz
+rules:
+- key: standard-psi-cantrip-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-hand?source=paizo-pathfinder-player-core']
+- key: standard-psi-cantrip-2
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-projectile?source=paizo-pathfinder-player-core']
+- key: surface-psi-cantrip
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-rend']
+- key: deeper-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 6
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.vector-screen']
+- key: deepest-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 10
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.dancing-blade']
+- key: granted-rank-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.kinetic-ram']
+- key: granted-rank-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-maneuver?source=paizo-pathfinder-player-core']
+- key: granted-rank-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.gravity-well?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.fly?source=paizo-pathfinder-player-core']
+- key: granted-rank-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-haul?source=paizo-pathfinder-player-core']
+- key: granted-rank-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.poltergeists-fury']
+- key: granted-rank-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.telekinetic-bombardment']
+- key: granted-rank-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.falling-sky']
+- key: granted-rank-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.implosion?source=paizo-pathfinder-player-core']

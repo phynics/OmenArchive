@@ -1,0 +1,34 @@
+---
+name: advanced thoughtform
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Thoughtform
+  has: '@archetype.psychic.feats.basic-thoughtform'
+repeatPolicy: {}
+description: You gain one psychic feat. For the purpose of meeting its prerequisites,
+  your psychic level is equal to half your character level.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another psychic feat.
+mechanicsScope: builder
+foundryID: BxO5l9tH9y1xNzzi
+rules:
+- key: choice-feats-advanced-thoughtform-feat
+  choice:
+    name: $.feats.advanced-thoughtform.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: psychic}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-thoughtform.feat}

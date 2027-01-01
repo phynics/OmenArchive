@@ -1,0 +1,24 @@
+---
+name: fortress of will
+level: 17
+traits:
+- psychic
+description: Your trained mind is as a fortress that none can breach. Your proficiency
+  rank for Will saves increases to legendary. When you critically fail a Will save,
+  you get a failure instead. When you fail a Will save against a damaging effect,
+  you take half damage.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its notes on rolls are in its text.
+foundryID: Hw6Ji7Fgx0XkVkac
+rules:
+- key: will-legendary
+  effect: core/add-saving-throw@2
+  inputs:
+    savingThrow: will
+    rank: legendary
+- key: will-critical-failure-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: When you roll a critical failure on a Will save, you get a failure instead.

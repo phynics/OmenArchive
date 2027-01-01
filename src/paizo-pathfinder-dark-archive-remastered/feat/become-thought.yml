@@ -1,0 +1,31 @@
+---
+name: become thought
+level: 20
+rarity: common
+type: class
+traits:
+- psychic
+description: "You shed some of your material form, becoming a being of pure thought.
+  This has the following effects.\n\t•\tYou gain resistance 10 to physical damage
+  but weakness 5 to mental damage.\n\t•\tYou can change your appearance on a whim.
+  This takes a single action, which has the concentrate trait, has the effects of
+  [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core),
+  and lasts until you change your appearance again.\n\t•\tOnce per year, when you
+  die, you automatically return to life the next day as long as one living sentient
+  creature on your plane remembers you; the memories enable you to reconstruct yourself
+  from their thoughts. You appear in the vicinity of the creature that remembers you
+  most strongly."
+mechanicsScope: builder
+foundryID: 5C0XMnfTuvgSKD7o
+rules:
+- key: resistance-physical
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: 10
+- key: weakness-mental
+  effect: core/add-defense
+  inputs:
+    defense: weakness
+    type: mental
+    value: 5

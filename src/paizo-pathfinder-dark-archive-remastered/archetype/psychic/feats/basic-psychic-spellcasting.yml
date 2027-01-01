@@ -1,0 +1,74 @@
+---
+name: basic psychic spellcasting
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Psychic Dedication
+  has: '@archetype.psychic.feats.psychic-dedication'
+description: 'You gain the Basic Spellcasting Feat benefits. When you gain a spell
+  slot of a new rank from the psychic archetype, add a spell of the appropriate spell
+  rank to your repertoire: a common occult spell, one of the granted spells from your
+  conscious mind, or another spell you''ve learned or discovered.'
+mechanicsScope: builder
+foundryID: ePKe13FzKWaQqLo6
+rules:
+- key: slot-4-1
+  effect: spellcasting/grant-slot
+  level: 4
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 1
+    count: 1
+- key: known-4-spell-1
+  effect: spellcasting/allow-known-spells
+  level: 4
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 1}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-6-2
+  effect: spellcasting/grant-slot
+  level: 6
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 2
+    count: 1
+- key: known-6-spell-2
+  effect: spellcasting/allow-known-spells
+  level: 6
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 2}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-8-3
+  effect: spellcasting/grant-slot
+  level: 8
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 3
+    count: 1
+- key: known-8-spell-3
+  effect: spellcasting/allow-known-spells
+  level: 8
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}

@@ -1,0 +1,147 @@
+---
+name: the oscillating wave
+level: 1
+traits:
+- psychic
+description: "At the heart of all things is energy. Though it may change its form
+  or resting place, it is eternal, fundamental, the purest of building blocks. Your
+  powers let you shift energy—either concentrating it in a single point to explosive
+  end or freezing objects by plundering it away—in an endless oscillation of temperature.\n**Granted
+  Spells**\n\t•\t1st: [Breathe Fire](omen://spell/breathe-fire?source=paizo-pathfinder-player-core)\n\t•\t2nd:
+  [Blazing Bolt](omen://spell/blazing-bolt?source=paizo-pathfinder-player-core)\n\t•\t3rd:
+  [Fireball](omen://spell/fireball?source=paizo-pathfinder-player-core)\n\t•\t4th:
+  [Ice Storm](omen://spell/ice-storm?source=paizo-pathfinder-player-core-2)\n\t•\t5th:
+  [Howling Blizzard](omen://spell/howling-blizzard?source=paizo-pathfinder-player-core)\n\t•\t6th:
+  [Frozen Fog](omen://spell/frozen-fog?source=paizo-pathfinder-battlecry)\n\t•\t7th:
+  [Volcanic Eruption](omen://spell/volcanic-eruption?source=paizo-pathfinder-player-core)\n\t•\t8th:
+  [Arctic Rift](omen://spell/arctic-rift?source=paizo-pathfinder-player-core)\n\t•\t9th:
+  [Falling Stars](omen://spell/falling-stars?source=paizo-pathfinder-player-core)\n**Standard
+  Psi Cantrips**\n[Frostbite](omen://spell/frostbite?source=paizo-pathfinder-player-core)\nYou
+  can freeze people from even farther away. The range of your frostbite increases
+  to 120 feet. Your frostbite also gains the following amp.\n**Amp** You drain thermal
+  energy at a distance, using what you plunder to replenish yourself. The orb deals
+  3d4 cold damage. You gain temporary Hit Points equal to half the damage the target
+  takes \\(after applying resistances and the like\\). You lose any remaining temporary
+  Hit Points after 1 minute.\n**Amp Heightened \\(+1\\)** The initial damage increases
+  by 2d4 instead of 1d4. The weakness on a critical failure increases by 1.\n[Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core)\nYou
+  can drastically increase the heat against targets at a distance. When using ignition
+  as a ranged attack, increase the range to 60 feet. When using ignition as a melee
+  attack, your reach increases by 5 feet. Your ignition also gains the following amp.\n**Amp**
+  You project pure heat that causes a target to combust. The initial damage changes
+  to 1d10 fire damage plus 1 fire splash damage. When using amped ignition as a melee
+  attack, increase the damage dice of the initial damage from d10s to d12s. You are
+  not harmed by splash damage from amped ignition.\n**Amp Heightened \\(+1\\)** Instead
+  of using ignition's normal heightened entry, the initial damage increases by 1d10
+  \\(1d12 for melee\\) and the splash damage increases by 1. The persistent fire damage
+  on a critical hit increases by 1d4.\n**Unique Psi Cantrips**\nsurface: [Thermal
+  Stasis](omen://spell/thermal-stasis)\n**Amp** The spell's duration becomes 1 minute.\ndeeper:
+  [Entropic Wheel](omen://spell/entropic-wheel)\n**Amp** You gain two motes instead
+  of one when you Cast the Spell and each time the wheel gains another mote.\ndeepest:
+  [Redistribute Potential](omen://spell/redistribute-potential)\n**Amp** You can affect
+  the flow of energy on a much grander scale. Instead of two 5-foot squares, you create
+  two 10-foot bursts. They still must be adjacent to one another and can overlap.
+  A creature in both areas can still be affected by only one of your choice. The spell's
+  damage increases to 6d6. The conditions last for 1 minute.\n**Amp Heightened \\(+1\\)**
+  Increase the damage by 2d6 instead of 1d4.\nConservation of Energy\nEnergy can't
+  be created or destroyed, only transferred or changed—whenever you use your magic
+  to add or remove energy, you must then balance it with the opposing force. While
+  this allows you to invert your spells to cast a scorching frostbite or frozen fireball,
+  it also means your spells alternate between fire and cold in equal measure. The
+  first time in an encounter that you cast a granted spell from your conscious mind
+  or a standard psi cantrip, decide whether you're adding energy or removing it. Once
+  you add energy, you must remove energy the next time you cast one of these spells,
+  and vice versa. When you Refocus, you restore yourself to a neutral state, allowing
+  you to once again freely choose whether you add or remove energy on your next spell.\n**Adding
+  Energy:** The ability gains the fire trait and any damage it deals is fire damage.
+  It loses any traits matching damage types it no longer deals.\n**Removing Energy:**
+  The ability gains the cold trait and any damage it deals is cold damage. It loses
+  any traits matching damage types it no longer deals.\n**Mindshift:** When you use
+  an action that has the mindshift trait, you can choose to add or remove energy to
+  it instead of making it mental. Alter it as normal for adding or removing energy
+  and change any save it requires to a Reflex save."
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The amps and the other benefits of its psi cantrips are in its
+  text and are applied at the table.
+foundryID: 5tSR0WzMPFn5s3Xs
+rules:
+- key: standard-psi-cantrip-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.frostbite?source=paizo-pathfinder-player-core']
+- key: standard-psi-cantrip-2
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.ignition?source=paizo-pathfinder-player-core']
+- key: surface-psi-cantrip
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.thermal-stasis']
+- key: deeper-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 6
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.entropic-wheel']
+- key: deepest-psi-cantrip
+  effect: spellcasting/add-known-spell
+  level: 10
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.redistribute-potential']
+- key: granted-rank-1
+  effect: spellcasting/add-known-spell
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.breathe-fire?source=paizo-pathfinder-player-core']
+- key: granted-rank-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.blazing-bolt?source=paizo-pathfinder-player-core']
+- key: granted-rank-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.fireball?source=paizo-pathfinder-player-core']
+- key: granted-rank-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.ice-storm?source=paizo-pathfinder-player-core-2']
+- key: granted-rank-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.howling-blizzard?source=paizo-pathfinder-player-core']
+- key: granted-rank-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.frozen-fog?source=paizo-pathfinder-battlecry']
+- key: granted-rank-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.volcanic-eruption?source=paizo-pathfinder-player-core']
+- key: granted-rank-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.arctic-rift?source=paizo-pathfinder-player-core']
+- key: granted-rank-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  inputs:
+    source: psychic-spellcasting
+    spells: ['@spell.falling-stars?source=paizo-pathfinder-player-core']

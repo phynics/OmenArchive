@@ -1,0 +1,59 @@
+---
+name: master psychic spellcasting
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Psychic Spellcasting
+  has: '@archetype.psychic.feats.expert-psychic-spellcasting'
+- text: legendary in Occultism
+  hasSkillProficiency: {skill: occultism, rank: legendary}
+description: You gain the Master Spellcasting Feat benefits.
+mechanicsScope: builder
+foundryID: PzbfpOQXOjpUWKkL
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 18
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 7
+    count: 1
+- key: known-18-spell-7
+  effect: spellcasting/allow-known-spells
+  level: 18
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 7}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: psychic-archetype-spells
+    spellRank: 8
+    count: 1
+- key: known-20-spell-8
+  effect: spellcasting/allow-known-spells
+  level: 20
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 8}
+    filter:
+      all:
+      - {type: spell}
+      - {spell.tradition: occult}
+      - {rarity: common}

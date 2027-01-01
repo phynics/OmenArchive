@@ -1,0 +1,20 @@
+---
+name: psychic weapon specialization
+level: 13
+traits:
+- psychic
+description: As you touch a weapon, you glimpse the hands that made and wielded it,
+  teaching you how to inflict greater injuries. You deal 2 additional Damage with
+  weapons and unarmed attacks in which you are an expert. This damage increases to
+  3 if you're a master, and 4 if you're legendary.
+mechanicsScope: builder
+foundryID: a58MGVX2L589sC9g
+rules:
+- key: strike-damage-untyped-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: strike-damage
+    amount: (max 2 (multiply 3 (eq $.strike.rank master)) (multiply 4 (eq $.strike.rank
+      legendary)))
+    type: untyped
+    requires: (gte $.strike.rank expert)
