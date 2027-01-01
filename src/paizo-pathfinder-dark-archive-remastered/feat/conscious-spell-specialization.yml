@@ -9,5 +9,122 @@ description: You become more adept with the spells that are always in your mind.
   gain an additional spell slot of 1st, 2nd, 3rd, and 4th ranks. You can use these
   spell slots to cast only a spell granted by your conscious mind. At 18th level,
   you also gain an additional 5th-rank spell slot, with the same restrictions.
-mechanicsScope: encounter
+mechanicsScope: builder
 foundryID: 3tm0TzyjO1I378fw
+rules:
+- key: the-distant-grasp-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.kinetic-ram', '@spell.telekinetic-maneuver?source=paizo-pathfinder-player-core',
+      '@spell.gravity-well?source=paizo-pathfinder-player-core-2', '@spell.fly?source=paizo-pathfinder-player-core',
+      '@spell.telekinetic-haul?source=paizo-pathfinder-player-core']
+- key: the-infinite-eye-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.augury?source=paizo-pathfinder-player-core',
+      '@spell.locate?source=paizo-pathfinder-player-core', '@spell.clairvoyance?source=paizo-pathfinder-player-core',
+      '@spell.scouting-eye?source=paizo-pathfinder-player-core']
+- key: the-oscillating-wave-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.breathe-fire?source=paizo-pathfinder-player-core', '@spell.blazing-bolt?source=paizo-pathfinder-player-core',
+      '@spell.fireball?source=paizo-pathfinder-player-core', '@spell.ice-storm?source=paizo-pathfinder-player-core-2',
+      '@spell.howling-blizzard?source=paizo-pathfinder-player-core']
+- key: the-silent-whisper-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.mindlink?source=paizo-pathfinder-player-core', '@spell.stupefy?source=paizo-pathfinder-player-core',
+      '@spell.heroism?source=paizo-pathfinder-player-core', '@spell.telepathy?source=paizo-pathfinder-player-core',
+      '@spell.synaptic-pulse?source=paizo-pathfinder-player-core']
+- key: the-tangible-dream-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.dizzying-colors?source=paizo-pathfinder-player-core', '@spell.invisibility?source=paizo-pathfinder-player-core',
+      '@spell.sea-of-thought', '@spell.containment?source=paizo-pathfinder-player-core-2',
+      '@spell.etheric-shards']
+- key: the-unbound-step-slot
+  effect: spellcasting/grant-slot
+  prerequisites:
+  - hasChoice:
+      name: $.psychic.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 1
+    count: 1
+    group: conscious-mind
+    only: ['@spell.thoughtful-gift?source=paizo-pathfinder-player-core-2', '@spell.enlarge?source=paizo-pathfinder-player-core',
+      '@spell.rally-point', '@spell.translocate?source=paizo-pathfinder-player-core',
+      '@spell.strange-geometry?source=paizo-pathfinder-player-core-2']
+- key: conscious-mind-slot-2
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 2
+    count: 1
+    group: conscious-mind
+- key: conscious-mind-slot-3
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 3
+    count: 1
+    group: conscious-mind
+- key: conscious-mind-slot-4
+  effect: spellcasting/grant-slot
+  level: 14
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 4
+    count: 1
+    group: conscious-mind
+- key: conscious-mind-slot-5
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: psychic-spellcasting
+    spellRank: 5
+    count: 1
+    group: conscious-mind

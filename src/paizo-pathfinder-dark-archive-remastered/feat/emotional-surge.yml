@@ -19,3 +19,18 @@ description: Your heart soars, increasing your power for a moment. You gain a +2
   bonus to attack rolls and skill checks until the start of your next turn.
 mechanicsScope: mixed
 foundryID: d8DI7wLxtUy99g9K
+rules:
+- key: attack-rolls-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: status
+    when: after Emotional Surge, until the start of your next turn
+- key: skills-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: status
+    when: after Emotional Surge, until the start of your next turn

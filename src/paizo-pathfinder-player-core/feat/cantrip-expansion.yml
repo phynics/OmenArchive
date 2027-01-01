@@ -27,10 +27,7 @@ description: '**Bard, Oracle, Sorcerer** Study broadens your range of simple spe
   **Prepared** You can prepare two additional cantrips each day.
 
   **Spontaneous** Add two additional cantrips from your spell list to your repertoire.'
-mechanicsScope: mixed
-unsupportedCategory: scope
-unsupportedReason: The additional repertoire cantrips for psychic are left out because
-  that class is not in the archive.
+mechanicsScope: builder
 foundryID: A7ofsoPva0UtjqrX
 rules:
 - key: cleric-cantrip-slots
@@ -106,4 +103,18 @@ rules:
       - {type: spell}
       - {spell.category: cantrip}
       - {hasSourceTradition: sorcerer-spellcasting}
+      - {rarity: common}
+- key: psychic-repertoire-cantrips
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.category: cantrip}
+      - {spell.tradition: occult}
       - {rarity: common}

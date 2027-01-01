@@ -21,6 +21,13 @@ description: 'Your spells release soothing mental waves. Use this amp in place o
   and stupefied conditions, not any other part of the effect.'
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: Its notes on rolls are in its text. Its change to another item's
-  text is not applied.
+unsupportedReason: Choose the recipient and resolve the counteract check at the table.
 foundryID: pEFcWRYiWLSjxvkW
+rules:
+- key: will-status-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 2
+    type: status
+    when: against emotion effects for 1 minute after receiving Mental Balm

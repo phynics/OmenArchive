@@ -8,7 +8,18 @@ traits:
 description: Your power has unbound you from the earth below. You're affected by a
   constant [Fly](omen://spell/fly?source=paizo-pathfinder-player-core) spell, and
   when your Psyche is Unleashed, you gain a +10-foot status bonus to your fly Speed.
-mechanicsScope: mixed
-unsupportedCategory: numbers
-unsupportedReason: Its change to movement is not applied yet.
+mechanicsScope: builder
 foundryID: PiKWzPloAR2nqIcC
+rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: (max 20 $.speed.land)
+- key: unleashed-fly-speed
+  effect: core/add-modifier@2
+  inputs:
+    target: fly-speed
+    amount: 10
+    type: status
+    when: while your psyche is unleashed

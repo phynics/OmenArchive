@@ -11,6 +11,34 @@ description: Your telepathic sensitivity intensifies when you're affected by men
   bonus to Deception, Diplomacy, and Intimidation checks, and to Perception checks
   to Sense Motive.
 mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its change to another item's text is not applied.
 foundryID: 9oKtrUzXixj58hOg
+rules:
+- key: deception-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: deception
+    amount: 1
+    type: circumstance
+    when: after casting a mental spell, until the start of your next turn
+- key: diplomacy-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: diplomacy
+    amount: 1
+    type: circumstance
+    when: after casting a mental spell, until the start of your next turn
+- key: intimidation-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: intimidation
+    amount: 1
+    type: circumstance
+    when: after casting a mental spell, until the start of your next turn
+- key: perception-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: perception
+    amount: 1
+    type: circumstance
+    when: to Sense Motive after casting a mental spell, until the start of your next
+      turn
