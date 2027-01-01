@@ -109,6 +109,8 @@ In the items, 182 records state a `spell` and 51 a `material`:
 
 - The ten scrolls and 78 wands hold any spell of a `rank`, and 94 wands name the spell they are sold with. An item with the
   trait `scroll` and no `spell` is refused.
+- Every wand that was a `consumable` with one use is now `equipment` without `uses`, 118 records: a wand casts its spell once a
+  day and isn't used up. A reader that kept a count of its uses should drop it.
 - 16 wands cast a spell that isn't in the archive, so they have no `spell`, and their `unsupportedReason` says so.
 - 51 wands take only some spells. Only their text and their `unsupportedReason` say so.
 - A record with a `material` keeps its own numbers, which are those of the finished item.
