@@ -13,9 +13,11 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion that's Large or greater
-  unsupported: Unsupported prerequisite for source bHHBEVmrY61MIgsP "animal companion
-    that's Large or greater".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.riding-drake?source=paizo-pathfinder-player-core'
+  - unsupported: 'Not checked: "animal companion that''s Large or greater".'
 description: Your companion's mere presence is enough to rattle creatures that fall
   under its shadow. When a creature adjacent to your animal companion that's smaller
   than it targets you with an attack, that creature becomes [Frightened 1](omen://condition/frightened?source=paizo-pathfinder-player-core).

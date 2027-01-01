@@ -12,9 +12,15 @@ prerequisites:
     weapon is a simple weapon or a d4 unarmed attack)".'
   diagnostic: true
 - text: trained with your deity's favored weapon
-  unsupported: Unsupported prerequisite for source DfLkIIg2reyYW3a8 "trained with
-    your deity's favored weapon".
-  diagnostic: true
+  anyOf:
+  - allOf:
+    - hasClassWithName: cleric
+    - hasChoice:
+        name: $.deity.favored-weapon
+        isSet: true
+  - allOf:
+    - not: {hasClassWithName: cleric}
+    - unsupported: 'Not checked: "trained with your deity''s favored weapon".'
 description: 'When you are wielding your deity''s favored weapon, increase the damage
   die size of that weapon by one step.
 

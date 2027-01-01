@@ -7,9 +7,9 @@ traits:
 - dhampir
 prerequisites:
 - text: fangs unarmed attack
-  unsupported: Unsupported prerequisite for source YDHr12qVA3XRjkLP "fangs unarmed
-    attack".
-  diagnostic: true
+  hasChoice:
+    name: $.strikes.unarmed[].name
+    contains: {type: core/string, value: fangs}
 description: You emulate your vampiric parent's techniques for drawing blood from
   a victim. Your fangs Strikes deal an additional 1d4 persistent bleed damage on a
   critical hit.

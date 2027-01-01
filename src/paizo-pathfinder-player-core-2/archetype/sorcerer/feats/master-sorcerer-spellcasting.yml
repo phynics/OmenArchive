@@ -9,9 +9,11 @@ prerequisites:
 - text: Expert Sorcerer Spellcasting
   has: '@archetype.sorcerer.feats.expert-sorcerer-spellcasting'
 - text: legendary in Arcana, Nature, Occultism, or Religion depending on bloodline
-  unsupported: Unsupported prerequisite for source phD0PbElkEeldZ2U "legendary in
-    Arcana, Nature, Occultism, or Religion depending on bloodline".
-  diagnostic: true
+  when: (or (and (contains $.sorcerer.traditions arcane) (gte $.skills.arcana.rank
+    legendary)) (and (contains $.sorcerer.traditions divine) (gte $.skills.religion.rank
+    legendary)) (and (contains $.sorcerer.traditions occult) (gte $.skills.occultism.rank
+    legendary)) (and (contains $.sorcerer.traditions primal) (gte $.skills.nature.rank
+    legendary)))
 description: You gain the Master Spellcasting Feat benefits.
 mechanicsScope: builder
 foundryID: phD0PbElkEeldZ2U

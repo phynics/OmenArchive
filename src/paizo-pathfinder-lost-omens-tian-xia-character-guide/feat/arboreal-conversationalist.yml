@@ -8,9 +8,11 @@ traits:
 prerequisites:
 - text: kijimuna gnome heritage or at least one primal innate spell from a gnome heritage
     or feat
-  unsupported: Unsupported prerequisite for source AO45is6WXyK9XzMl "kijimuna gnome
-    heritage or at least one primal innate spell from a gnome heritage or feat".
-  diagnostic: true
+  anyOf:
+  - has: '@ancestry.gnome.heritages.kijimuna-gnome'
+  - hasChoice:
+      name: $.spellcasting.innate.gnome.traditions
+      contains: {type: core/string, value: primal}
 description: '**Access** kijimuna gnome heritage or Tian Xia origin
 
   With your close connection to primal energies and the First World, you can communicate

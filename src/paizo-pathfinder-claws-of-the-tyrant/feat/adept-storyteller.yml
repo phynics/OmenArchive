@@ -11,9 +11,10 @@ prerequisites:
   unsupported: Unsupported prerequisite for source Lj39KxIDs7irpOHs "Uzunjati Storytelling".
   diagnostic: true
 - text: master in a Recall Knowledge skill
-  unsupported: Unsupported prerequisite for source Lj39KxIDs7irpOHs "master in a Recall
-    Knowledge skill".
-  diagnostic: true
+  when: (or (gte $.skills.arcana.rank master) (gte $.skills.crafting.rank master)
+    (gte $.skills.lore.rank master) (gte $.skills.medicine.rank master) (gte $.skills.nature.rank
+    master) (gte $.skills.occultism.rank master) (gte $.skills.religion.rank master)
+    (gte $.skills.society.rank master))
 description: Your ability to tell stories rivals those of the finest bards. You can
   use your proficiency rank in any skill that can be used to Recall Knowledge to meet
   the requirements of skill feats that require a particular rank in Performance. You

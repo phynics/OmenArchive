@@ -7,9 +7,13 @@ traits:
 - witch
 prerequisites:
 - text: arcane or primal patron
-  unsupported: Unsupported prerequisite for source TO7YGGr38shgxV6l "arcane or primal
-    patron".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.witch.traditions
+      contains: arcane
+  - hasChoice:
+      name: $.witch.traditions
+      contains: primal
 description: Your familiar can shed its material form, becoming a mass of animated
   magic. Your familiar gains the [Stitching Strike](omen://action/stitching-strike)
   activity.

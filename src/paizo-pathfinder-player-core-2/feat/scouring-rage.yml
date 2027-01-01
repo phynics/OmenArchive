@@ -8,9 +8,26 @@ traits:
 prerequisites:
 - text: an instinct that allows you to change your additional damage from Rage to
     a different damage type
-  unsupported: Unsupported prerequisite for source VqVgcqmG6xmYuDbK "an instinct that
-    allows you to change your additional damage from Rage to a different damage type".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.barbarian.instinct
+      oneOf:
+      - {type: core/feature-id, value: '@class.barbarian.instincts.dragon-instinct'}
+      - {type: core/feature-id, value: '@class.barbarian.instincts.spirit-instinct'}
+  - allOf:
+    - hasChoice:
+        name: $.barbarian.instinct
+        isSet: true
+    - not:
+        hasChoice:
+          name: $.barbarian.instinct
+          oneOf:
+          - {type: core/feature-id, value: '@class.barbarian.instincts.animal-instinct'}
+          - {type: core/feature-id, value: '@class.barbarian.instincts.fury-instinct'}
+          - {type: core/feature-id, value: '@class.barbarian.instincts.giant-instinct'}
+          - {type: core/feature-id, value: '@class.barbarian.instincts.superstition-instinct'}
+    - unsupported: 'Not checked: "an instinct of another book that lets you change
+        your additional damage from Rage to a different damage type".'
 action:
   count: free_action
   trigger: You [Rage](omen://action/rage).

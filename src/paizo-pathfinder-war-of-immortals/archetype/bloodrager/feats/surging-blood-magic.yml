@@ -9,9 +9,17 @@ prerequisites:
 - text: Rising Blood Magic
   has: '@archetype.bloodrager.feats.rising-blood-magic'
 - text: master in Arcana or Religion, depending on your chosen tradition
-  unsupported: Unsupported prerequisite for source LLhVVhDPv9Z8Kd1k "master in Arcana
-    or Religion, depending on your chosen tradition".
-  diagnostic: true
+  anyOf:
+  - allOf:
+    - hasChoice:
+        name: $.bloodrager.tradition
+        equals: {type: spellcasting/tradition, value: arcane}
+    - hasSkillProficiency: {skill: arcana, rank: master}
+  - allOf:
+    - hasChoice:
+        name: $.bloodrager.tradition
+        equals: {type: spellcasting/tradition, value: divine}
+    - hasSkillProficiency: {skill: religion, rank: master}
 description: Your blood courses with magic. You gain the Expert Spellcasting Feat
   benefits. In addition, when you Cast a Spell from your repertoire and you are at
   least [Drained 2](omen://condition/drained?source=paizo-pathfinder-player-core),

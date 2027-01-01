@@ -10,9 +10,11 @@ prerequisites:
 - text: expert in Religion
   hasSkillProficiency: {skill: religion, rank: expert}
 - text: follower of a specific religion
-  unsupported: Unsupported prerequisite for source QvBIYW6aAqoiyim3 "follower of a
-    specific religion".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.deity.name
+      isSet: true
+  - unsupported: 'Not checked: "follower of a specific religion".'
 description: 'Your knowledge of the tenets of your faith gives you insight into the
   best ways to get others of your faith to help you or to follow your directions.
 

@@ -22,6 +22,11 @@ description: 'You weren''t born with the power to cast spells, nor have you spen
 mechanicsScope: builder
 foundryID: KPtF29AaeX2sJW0K
 rules:
+- key: witch-traditions
+  effect: core/declare-list@2
+  inputs:
+    list: $.witch.traditions
+    valueType: core/string
 - key: choice-witch-patron
   choice:
     name: $.witch.patron
@@ -32,3 +37,8 @@ rules:
   effect: core/add-feature@2
   inputs:
     feature: {choice: $.witch.patron}
+- key: patron-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.witch.traditions
+    value: {type: core/string, choice: $.witch.patron, field: patron-tradition, ifStated: true}

@@ -18,3 +18,14 @@ unsupportedCategory: benefit
 unsupportedReason: The animal companion it grants, its scent and that scent's bonus
   against fiends are not applied.
 foundryID: cTTOH6yJibgvRlLX
+rules:
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-an-animal-companion
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: animal-companion}

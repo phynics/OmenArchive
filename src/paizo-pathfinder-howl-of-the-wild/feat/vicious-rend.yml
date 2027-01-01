@@ -10,9 +10,28 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion with a claw, fist, pincer, or talon unarmed attack
-  unsupported: Unsupported prerequisite for source NtWM5UgKBYvrTLQ4 "animal companion
-    with a claw, fist, pincer, or talon unarmed attack".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.ape?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.badger?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bear?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bird?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.cat?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.dromaeosaur?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.scorpion?source=paizo-pathfinder-player-core'
 description: 'Your companion sinks its claws and rips. Your companions with a qualifying
   unarmed attack learn the Vicious Rend activity.
 

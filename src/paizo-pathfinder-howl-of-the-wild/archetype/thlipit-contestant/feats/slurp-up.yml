@@ -9,9 +9,11 @@ prerequisites:
 - text: Thlipit Contestant Dedication
   has: '@archetype.thlipit-contestant.feats.thlipit-contestant-dedication'
 - text: unarmed attack with your tongue
-  unsupported: Unsupported prerequisite for source GjcAvxbJ6PgD2Lsi "unarmed attack
-    with your tongue".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.strikes.unarmed[].name
+      contains: {type: core/string, value: tongue}
+  - unsupported: 'Not checked: "unarmed attack with your tongue".'
 action:
   count: one_action
 description: Your tongue darts out in search of refreshment. Choose a liquid container

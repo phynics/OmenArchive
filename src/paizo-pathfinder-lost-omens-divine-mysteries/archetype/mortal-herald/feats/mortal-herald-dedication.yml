@@ -8,13 +8,15 @@ traits:
 - dedication
 prerequisites:
 - text: worshipper of a specific deity
-  unsupported: Unsupported prerequisite for source XmvIQ4iJ2euOgLYb "worshipper of
-    a specific deity".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.deity.name
+      isSet: true
+  - unsupported: 'Not checked: "worshipper of a specific deity".'
 - text: master in Religion or your deity's divine skill
-  unsupported: Unsupported prerequisite for source XmvIQ4iJ2euOgLYb "master in Religion
-    or your deity's divine skill".
-  diagnostic: true
+  anyOf:
+  - hasSkillProficiency: {skill: religion, rank: master}
+  - unsupported: 'Not checked: "master in your deity''s divine skill".'
 description: 'You become a mortal herald of your deity, gaining power in return for
   your service. Others intuitively sense your connection with your deity, which subtly
   influences the way they act around you. You become bound by your deity''s anathema.

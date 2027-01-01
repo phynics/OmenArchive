@@ -1437,7 +1437,15 @@
               "type": "object",
               "properties": {
                 "name": {
-                  "$ref": "#/$defs/choiceName"
+                  "description": "A choice, a list, or one field of every item of a list ($.list[].field).",
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/choiceName"
+                    },
+                    {
+                      "$ref": "#/$defs/listRead"
+                    }
+                  ]
                 },
                 "isSet": {
                   "const": true
@@ -1453,7 +1461,7 @@
                   "minItems": 1
                 },
                 "contains": {
-                  "description": "A repeatable choice holds a list, one answer per copy; one of them equals this value. A list declared by a record takes the bare value, typed by the declaration.",
+                  "description": "A list (or a repeatable choice, one answer per copy) holds this value. A list declared by a record takes the bare value, typed by the declaration.",
                   "anyOf": [
                     {
                       "$ref": "#/$defs/typedValue"

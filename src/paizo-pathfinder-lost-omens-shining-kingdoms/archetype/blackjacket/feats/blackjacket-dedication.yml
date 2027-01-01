@@ -8,9 +8,7 @@ traits:
 - dedication
 prerequisites:
 - text: trained in medium armor and martial weapons
-  unsupported: Unsupported prerequisite for source PWKHlkSx7baAcPw4 "trained in medium
-    armor and martial weapons".
-  diagnostic: true
+  when: (and (gte $.armor.medium.rank trained) (gte $.weapons.martial.rank trained))
 description: '**Access** You''re from Druma.
 
   You have entered the ranks of the Mercenary League and now wear the black uniform

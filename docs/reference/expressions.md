@@ -75,8 +75,9 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 |---|---|
 | `$.level` | The character's level, 1 to 20 |
 | `$.attributes.<str, dex, con, int, wis or cha>` | The attribute modifier |
-| `$.skills.<skill>.rank` | The skill's proficiency rank, compared with a rank word |
+| `$.skills.<skill>.rank` | The skill's proficiency rank, compared with a rank word; `lore` is the best rank among the character's Lore skills |
 | `$.armor.<unarmored, light, medium or heavy>.rank` | The proficiency rank in that kind of armor, compared the same way |
+| `$.weapons.<weapon>.rank` | The best proficiency rank given for a weapon category (`unarmed`, `simple`, `martial`, `advanced`), a weapon group or one weapon, compared the same way; `any` is the best rank with any weapon or unarmed attack |
 | `$.saves.<fortitude, reflex or will>.rank` | The proficiency rank in that saving throw, compared the same way |
 | `$.spellcasting.proficiency` | The character's spell attack and spell DC rank, compared the same way |
 | `$.class.dc` | The class DC of the character's class |
@@ -85,6 +86,8 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.feats.<feat>.given-by-another` | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
 | `$.class-features.<feature>.held` | 1 when the character has a class feature of that file name, from any class and any book, 0 when not |
 | `$.archetype.<archetype>.feat-count` | How many feats the character has from that archetype, dedication included |
+| `$.spellcasting.slot-rank` | The highest spell rank the character has a spell slot of, 0 to 10; 0 with no slots or only cantrips |
+| `$.heritage.versatile` | 1 when the character's heritage is a versatile heritage, 0 when not |
 | `$.focus.pool` | The most Focus Points the character's focus pool holds, 0 to 3; 0 with no pool |
 | `$.speed.land` | The character's land Speed in feet |
 | `$.armor.worn.category` | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
@@ -101,7 +104,19 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 
 A read can also name a question the record's rules declare, when its answer is a whole number. Reads
 that give text or lists, such as `$.ancestry.name`, can't be used as a value in an expression. A list
-can be the first argument of `count` and `contains`. A Lore has no rank read.
+can be the first argument of `count` and `contains`. A single Lore skill has no rank read of its own.
+
+**Weapon ranks.** `$.weapons.<weapon>.rank` takes a category (`unarmed`, `simple`, `martial`, `advanced`), a weapon group (`bow`), one
+weapon by its file name (`sawtooth-saber`) or `any`. It is the best rank that the character's class and records give for exactly that. A group's rank
+doesn't include the ranks of the categories its weapons are in, and a category's rank doesn't include a rank for some of its
+weapons. So "trained in at least one firearm" names both: `(or (gte $.weapons.simple.rank trained) (gte $.weapons.firearm.rank trained))`.
+`any` is the best of all, for "expert in any kind of weapon or unarmed attack".
+
+**Traditions.** The list `$.spellcasting.<any, focus, innate or whole-list>.traditions` holds the traditions of the character's spells, each once:
+of all spells, of the focus spells, of the innate spells, or of the lists that a caster prepares from whole, as a cleric or druid does, without
+a spellbook. `(contains $.spellcasting.any.traditions divine)` is "ability to cast divine spells". The list
+`$.spellcasting.innate.<ancestry>.traditions` holds the tradition of the innate spells from each heritage and feat with that ancestry's trait, one
+item for each such record. A character with no such spells has an empty list, so the condition doesn't hold.
 
 **Copies of a feat.** The list `$.feats.<feat>.copies` holds one item for each copy of that feat the
 character has, granted copies included, numbered 1, 2, 3. `(count $.feats.multilingual.copies)` is how
@@ -151,7 +166,7 @@ A `hasChoice` beside a rank read takes one word in `equals`, or a list of words 
 oneOf: [master, legendary]}`. It holds only for the ranks it names, so "at least master" names both. A number, a value with a type
 and `contains` are errors there. Any other name, such as a question whose answer is a whole number, takes a value with its type.
 
-**When a rank is read.** A skill, armor or saving throw rank that a rule's condition reads is the rank the character
+**When a rank is read.** A skill, weapon, armor or saving throw rank that a rule's condition reads is the rank the character
 holds as the level begins, plus the skill increases the player chose for that level. A rank another rule
 grants at the same level doesn't count until the next level, so a rule that offers an option by rank
 offers the same options whatever order the level's other rules apply in. A `hasChoice` on one of these

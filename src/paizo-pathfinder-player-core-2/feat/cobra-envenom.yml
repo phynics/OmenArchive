@@ -10,9 +10,7 @@ prerequisites:
 - text: Cobra Stance
   has: '@feat.cobra-stance'
 - text: expert in unarmed attacks
-  unsupported: Unsupported prerequisite for source xQuNswWB3eg1UM28 "expert in unarmed
-    attacks".
-  diagnostic: true
+  when: (gte $.weapons.unarmed.rank expert)
 action:
   count: one_action
   frequency: once per minute

@@ -11,9 +11,11 @@ prerequisites:
 - text: Mortal Herald Dedication
   has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
 - text: fly Speed of at least 20 feet
-  unsupported: Unsupported prerequisite for source Y5fO1ooNuCFPCB0s "fly Speed of
-    at least 20 feet".
-  diagnostic: true
+  allOf:
+  - hasChoice:
+      name: $.speed.movements
+      contains: {type: core/string, value: fly}
+  - unsupported: 'Not checked: "a fly Speed of at least 20 feet".'
 action:
   count: two_actions
   requirements: You are at least 20 feet above the ground.

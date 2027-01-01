@@ -9,9 +9,7 @@ prerequisites:
 - text: Fighter Dedication
   has: '@archetype.fighter.feats.fighter-dedication'
 - text: expert in any kind of weapon or unarmed attacks
-  unsupported: Unsupported prerequisite for source pu1U9ZWVVG1Lc94t "expert in any
-    kind of weapon or unarmed attacks".
-  diagnostic: true
+  when: (gte $.weapons.any.rank expert)
 description: Your proficiency ranks for simple weapons and martial weapons increase
   to expert, and your proficiency rank for advanced weapons increases to trained.
 mechanicsScope: builder

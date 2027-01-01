@@ -11,9 +11,10 @@ prerequisites:
   hasAttributeModifier: {attribute: charisma, modifier: 2}
 - text: you don't have an animal companion, construct companion, or other companion
     that functions similarly
-  unsupported: Unsupported prerequisite for source bw2atPkRJL83Av9G "you don't have
-    an animal companion, construct companion, or other companion that functions similarly".
-  diagnostic: true
+  allOf:
+  - not: {hasChoice: {name: $.companions.kinds, contains: animal-companion}}
+  - unsupported: 'Not checked: "you don''t have a construct companion, or other companion
+      that functions similarly".'
 description: 'You become trained in your choice of Diplomacy or Intimidation; if you
   are already trained in both of these skills, you become trained in a skill of your
   choice. You also gain your choice of the [Group Impression](omen://feat/group-impression?source=paizo-pathfinder-player-core)

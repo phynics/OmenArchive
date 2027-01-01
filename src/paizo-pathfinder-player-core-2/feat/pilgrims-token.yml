@@ -10,9 +10,11 @@ prerequisites:
 - text: trained in Religion
   hasSkillProficiency: {skill: religion, rank: trained}
 - text: follower of a specific religion
-  unsupported: Unsupported prerequisite for source BqceQIKE0lwIS98s "follower of a
-    specific religion".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.deity.name
+      isSet: true
+  - unsupported: 'Not checked: "follower of a specific religion".'
 description: 'You carry a small token of protection from a site holy to your faith.
   You gain a wooden religious symbol for your deity for free. As long as this religious
   symbol is in your possession, when you tie an adversary''s initiative roll, you

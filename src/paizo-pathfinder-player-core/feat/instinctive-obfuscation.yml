@@ -10,9 +10,8 @@ traits:
 prerequisites:
 - text: at least one arcane or occult innate spell gained from a gnome heritage or
     gnome ancestry feat
-  unsupported: Unsupported prerequisite for source jatfexNkXaTs9s5Q "at least one
-    arcane or occult innate spell gained from a gnome heritage or gnome ancestry feat".
-  diagnostic: true
+  when: (or (contains $.spellcasting.innate.gnome.traditions arcane) (contains $.spellcasting.innate.gnome.traditions
+    occult))
 action:
   count: reaction
   frequency: once per hour

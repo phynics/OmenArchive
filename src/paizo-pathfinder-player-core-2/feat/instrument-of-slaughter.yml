@@ -8,10 +8,12 @@ traits:
 prerequisites:
 - text: champion's reaction that grants extra damage with your Strikes (including
     the desecration, iniquity, and obedience causes)
-  unsupported: Unsupported prerequisite for source i98NcWSAbWmNmBik "champion's reaction
-    that grants extra damage with your Strikes (including the desecration, iniquity,
-    and obedience causes)".
-  diagnostic: true
+  hasChoice:
+    name: $.champion.cause
+    oneOf:
+    - {type: core/feature-id, value: '@class.champion.causes.desecration'}
+    - {type: core/feature-id, value: '@class.champion.causes.iniquity'}
+    - {type: core/feature-id, value: '@class.champion.causes.obedience'}
 description: Your blessed armament thirsts for the blood of your foes. Whenever you
   critically hit an enemy with a Strike that has the extra damage from your champion's
   reaction, the target also takes persistent bleed damage equal to two of the weapon's

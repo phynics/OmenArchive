@@ -8,9 +8,14 @@ traits:
 prerequisites:
 - text: budding speaker centaur heritage or the ability to cast a divine or primal
     spell
-  unsupported: Unsupported prerequisite for source gVCP5lZEWviHMGdV "budding speaker
-    centaur heritage or the ability to cast a divine or primal spell".
-  diagnostic: true
+  anyOf:
+  - has: '@ancestry.centaur.heritages.budding-speaker-centaur'
+  - hasChoice:
+      name: $.spellcasting.any.traditions
+      contains: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.spellcasting.any.traditions
+      contains: {type: core/string, value: primal}
 description: You've begun your training as a Speaker. Select divine or primal. If
   you selected divine, you're a Faithspeaker. If you selected primal, you're a Greenspeaker.
   If you've already made this decision \(such as due to being a budding speaker\)

@@ -17,12 +17,33 @@ specialText: When you use Command an Animal to command the companion granted by 
 mechanicsScope: builder
 foundryID: cxWEBBu8oyKTrqbi
 rules:
+- key: companion-animals
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.animals
+    valueType: core/companion-id
 - key: choice-animal
   choice:
     name: $.animal-companion.type
     label: Animal
+    distinct: false
+    addTo: $.companions.animals
     type: core/companion-id
     records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-an-animal-companion
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.animal-companion.type
+      isSet: true
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: animal-companion}
 - key: animal
   companion: animal-companion
   effect: core/add-feature@2

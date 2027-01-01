@@ -10,9 +10,9 @@ prerequisites:
 - text: Battle Medicine
   has: '@feat.battle-medicine?source=paizo-pathfinder-player-core'
 - text: can't have a patron deity
-  unsupported: Unsupported prerequisite for source tnzZvaJ97t0N9g6y "can't have a
-    patron deity".
-  diagnostic: true
+  allOf:
+  - not: {hasChoice: {name: $.deity.name, isSet: true}}
+  - unsupported: 'Not checked: "can''t have a patron deity".'
 description: You recover an additional 5 Hit Points from a successful attempt to [Treat
   your Wounds](omen://action/treat-wounds?source=paizo-pathfinder-player-core) or
   use [Battle Medicine](omen://feat/battle-medicine?source=paizo-pathfinder-player-core)

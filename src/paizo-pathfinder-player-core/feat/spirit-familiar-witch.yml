@@ -7,9 +7,13 @@ traits:
 - witch
 prerequisites:
 - text: divine or occult patron
-  unsupported: Unsupported prerequisite for source FCivW0HZhm7PoxrC "divine or occult
-    patron".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.witch.traditions
+      contains: divine
+  - hasChoice:
+      name: $.witch.traditions
+      contains: occult
 description: Your familiar can subsume its body to become pure spirit. Your familiar
   gains the [Shed Spirit](omen://action/shed-spirit) activity.
 mechanicsScope: encounter

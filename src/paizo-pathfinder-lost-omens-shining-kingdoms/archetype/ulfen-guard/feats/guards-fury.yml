@@ -9,9 +9,9 @@ prerequisites:
 - text: Ulfen Guard Dedication
   has: '@archetype.ulfen-guard.feats.ulfen-guard-dedication'
 - text: you can't already use the Rage action
-  unsupported: Unsupported prerequisite for source AAhRUP6Uvy8gE1jA "you can't already
-    use the Rage action".
-  diagnostic: true
+  anyOf:
+  - not: {has: '@action.rage?source=paizo-pathfinder-player-core-2'}
+  - has: '@archetype.ulfen-guard.feats.guards-fury'
 description: Some Ulfen Guards tap into a well of fury to protect their charges. You
   can use the [Rage](omen://action/rage?source=paizo-pathfinder-player-core-2) action.
   While raging, you take a –1 penalty to AC. If you're adjacent to your designated

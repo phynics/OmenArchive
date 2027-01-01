@@ -7,9 +7,14 @@ traits:
 - sorcerer
 prerequisites:
 - text: a bloodline based on a specific type of creature
-  unsupported: Unsupported prerequisite for source N1ajKcWRo3O0oMQg "a bloodline based
-    on a specific type of creature".
-  diagnostic: true
+  allOf:
+  - hasChoice:
+      name: $.sorcerer.bloodline
+      isSet: true
+  - not:
+      hasChoice:
+        name: $.sorcerer.bloodline
+        equals: {type: core/feature-id, value: '@class.sorcerer.bloodlines.bloodline-imperial'}
 description: "You permanently mutate to become more like the creatures of your bloodline.
   You gain the appropriate trait or traits for those types of creatures \\(aberration
   for aberrant, angel and celestial for angelic, demon and fiend for demonic, and

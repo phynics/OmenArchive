@@ -8,9 +8,8 @@ traits:
 prerequisites:
 - text: at least one arcane or occult innate spell gained from a gnome heritage or
     gnome ancestry feat
-  unsupported: Unsupported prerequisite for source ZPK2Un5ChzeNc9Dx "at least one
-    arcane or occult innate spell gained from a gnome heritage or gnome ancestry feat".
-  diagnostic: true
+  when: (or (contains $.spellcasting.innate.gnome.traditions arcane) (contains $.spellcasting.innate.gnome.traditions
+    occult))
 description: You've learned a few magical techniques for getting yourself both into
   and out of trouble unnoticed. You gain [Disguise Magic](omen://spell/disguise-magic)
   and [Silence](omen://spell/silence) as 2nd-rank arcane or occult innate spells.

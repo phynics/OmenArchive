@@ -10,9 +10,14 @@ prerequisites:
 - text: expert in Religion
   hasSkillProficiency: {skill: religion, rank: expert}
 - text: must worship a deity that lists "holy" or "unholy" in their sanctification
-  unsupported: Unsupported prerequisite for source P9dVBWB8nYZt4AFA "must worship
-    a deity that lists "holy" or "unholy" in their sanctification".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.deity.sanctification
+      oneOf:
+      - {type: core/string, value: holy}
+      - {type: core/string, value: unholy}
+  - unsupported: 'Not checked: "must worship a deity that lists "holy" or "unholy"
+      in their sanctification".'
 action:
   count: one_action
 description: You imbue water with your deity's blessing. Choose a container of water

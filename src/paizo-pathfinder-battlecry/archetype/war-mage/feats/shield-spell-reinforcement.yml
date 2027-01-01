@@ -10,9 +10,17 @@ prerequisites:
 - text: War Mage Dedication
   has: '@archetype.war-mage.feats.war-mage-dedication'
 - text: you can cast the shield cantrip
-  unsupported: Unsupported prerequisite for source V6RsK1B39FTgmYMv "you can cast
-    the shield cantrip".
-  diagnostic: true
+  anyOf:
+  - has: '@spell.shield?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: occult}
 action:
   count: free_action
   requirements: You are wielding a shield.

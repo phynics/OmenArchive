@@ -9,9 +9,17 @@ prerequisites:
 - text: Surging Blood Magic
   has: '@archetype.bloodrager.feats.surging-blood-magic'
 - text: legendary in Arcana or Religion, depending on your chosen tradition
-  unsupported: Unsupported prerequisite for source Iqlv8dQHGweSNW7V "legendary in
-    Arcana or Religion, depending on your chosen tradition".
-  diagnostic: true
+  anyOf:
+  - allOf:
+    - hasChoice:
+        name: $.bloodrager.tradition
+        equals: {type: spellcasting/tradition, value: arcane}
+    - hasSkillProficiency: {skill: arcana, rank: legendary}
+  - allOf:
+    - hasChoice:
+        name: $.bloodrager.tradition
+        equals: {type: spellcasting/tradition, value: divine}
+    - hasSkillProficiency: {skill: religion, rank: legendary}
 description: The magic in your blood sings an exultant song of battle. You gain the
   master spellcasting benefits. Increase the spell slots you gain from the bloodrager
   archetype feats by 1 for each spell rank. In addition, when you Cast a Spell from

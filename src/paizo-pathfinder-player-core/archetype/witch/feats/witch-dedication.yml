@@ -28,12 +28,22 @@ description: 'You cast spells like a witch. Choose a [Patron](omen://class/witch
 mechanicsScope: builder
 foundryID: y0vdu6DGhKKElmE6
 rules:
+- key: witch-traditions
+  effect: core/declare-list@2
+  inputs:
+    list: $.witch.traditions
+    valueType: core/string
 - key: choice-witch-patron
   choice:
     name: $.witch.patron
     label: Patron
     type: core/feature-id
     records: {filter: {pathPrefix: '@class.witch.patrons'}}
+- key: patron-tradition
+  effect: core/add-to-list
+  inputs:
+    list: $.witch.traditions
+    value: {type: core/string, choice: $.witch.patron, field: patron-tradition, ifStated: true}
 - key: archetype-source
   effect: spellcasting/configure-source
   inputs:

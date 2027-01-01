@@ -10,10 +10,10 @@ prerequisites:
   has: '@archetype.thaumaturge.feats.thaumaturge-dedication'
 - text: trained in at least one of Arcana, Nature, Occultism, or Religion and expert
     in at least one other
-  unsupported: Unsupported prerequisite for source yOybxBkebeeuHWuy "trained in at
-    least one of Arcana, Nature, Occultism, or Religion and expert in at least one
-    other".
-  diagnostic: true
+  when: (and (or (gte $.skills.arcana.rank expert) (gte $.skills.nature.rank expert)
+    (gte $.skills.occultism.rank expert) (gte $.skills.religion.rank expert)) (gte
+    (add (gte $.skills.arcana.rank trained) (gte $.skills.nature.rank trained) (gte
+    $.skills.occultism.rank trained) (gte $.skills.religion.rank trained)) 2))
 description: Increase your proficiency rank in one of Arcana, Nature, Occultism, or
   Religion from expert to master and in another from trained to expert. You gain a
   skill feat associated with each of the skills you chose.

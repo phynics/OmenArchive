@@ -11,9 +11,17 @@ prerequisites:
   unsupported: Unsupported prerequisite for source 2i6sEZ4rQm1Pd5nD "Uzunjati Storytelling".
   diagnostic: true
 - text: ability to cast shield
-  unsupported: Unsupported prerequisite for source 2i6sEZ4rQm1Pd5nD "ability to cast
-    shield".
-  diagnostic: true
+  anyOf:
+  - has: '@spell.shield?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: divine}
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: occult}
 action:
   count: free_action
   frequency: once per round

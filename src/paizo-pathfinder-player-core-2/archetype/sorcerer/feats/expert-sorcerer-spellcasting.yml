@@ -9,9 +9,11 @@ prerequisites:
 - text: Basic Sorcerer Spellcasting
   has: '@archetype.sorcerer.feats.basic-sorcerer-spellcasting'
 - text: master in Arcana, Nature, Occultism, or Religion, depending on bloodline
-  unsupported: Unsupported prerequisite for source 1k5PZAYth8u4Fqyr "master in Arcana,
-    Nature, Occultism, or Religion, depending on bloodline".
-  diagnostic: true
+  when: (or (and (contains $.sorcerer.traditions arcane) (gte $.skills.arcana.rank
+    master)) (and (contains $.sorcerer.traditions divine) (gte $.skills.religion.rank
+    master)) (and (contains $.sorcerer.traditions occult) (gte $.skills.occultism.rank
+    master)) (and (contains $.sorcerer.traditions primal) (gte $.skills.nature.rank
+    master)))
 description: You gain the Expert Spellcasting Feat benefits.
 mechanicsScope: builder
 foundryID: 1k5PZAYth8u4Fqyr
