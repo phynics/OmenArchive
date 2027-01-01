@@ -10,15 +10,21 @@ prerequisites:
   anyOf:
   - has: '@spell.humanoid-form?source=paizo-pathfinder-player-core'
   - has: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
-  - hasChoice:
-      name: $.spellcasting.whole-list.traditions
-      contains: {type: core/string, value: arcane}
-  - hasChoice:
-      name: $.spellcasting.whole-list.traditions
-      contains: {type: core/string, value: occult}
+  - allOf:
+    - anyOf:
+      - hasChoice:
+          name: $.spellcasting.list.traditions
+          contains: {type: core/string, value: arcane}
+      - hasChoice:
+          name: $.spellcasting.list.traditions
+          contains: {type: core/string, value: occult}
+    - not:
+        hasChoice:
+          name: $.spellcasting.slot-rank
+          equals: {type: core/int, value: 0}
   - allOf:
     - hasChoice:
-        name: $.spellcasting.whole-list.traditions
+        name: $.spellcasting.list.traditions
         contains: {type: core/string, value: primal}
     - not:
         hasChoice:
