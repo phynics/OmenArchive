@@ -1,0 +1,75 @@
+---
+name: master tactician
+level: 15
+traits:
+- commander
+description: You are among the greatest tacticians to have ever led forces on the
+  field of battle. Your proficiency rank for commander class DC increases to master,
+  and you add two new tactics to your folio; these can be any mobility or offensive
+  tactics you don't already have in your folio, or you can choose from expert tactics
+  or master tactics you have access to. The total number of tactics you can have prepared
+  increases to five. In addition, you gain legendary proficiency in Warfare Lore.
+mechanicsScope: builder
+foundryID: wHVfwjs6LJOgDERO
+rules:
+- key: class-dc-master
+  effect: core/add-class-dc@2
+  inputs:
+    rank: master
+- key: qualify-bloody-guillotine
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.bloody-guillotine'}
+- key: qualify-mirrored-wall
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.mirrored-wall'}
+- key: qualify-piranha-assault
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.piranha-assault'}
+- key: qualify-pop-drop-and-lock
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.pop-drop-and-lock'}
+- key: qualify-ready-aim-fire
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.ready-aim-fire'}
+- key: qualify-roaring-charge
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.roaring-charge'}
+- key: master-folio-1
+  choice:
+    name: $.commander.tactics.master-folio-1
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: master-folio-2
+  choice:
+    name: $.commander.tactics.master-folio-2
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: prepared-5
+  choice:
+    name: $.commander.tactics.prepared-5
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: warfare-lore-legendary
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: legendary

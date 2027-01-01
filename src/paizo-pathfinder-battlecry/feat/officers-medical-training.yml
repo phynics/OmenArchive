@@ -1,0 +1,29 @@
+---
+name: officer's medical training
+level: 1
+rarity: common
+type: class
+traits:
+- commander
+action:
+  requirements: You can prepare at least three tactics.
+description: You received formal training in battlefield triage and wound treatment.
+  You are trained in Medicine and can use your Intelligence modifier in place of your
+  Wisdom modifier for Medicine checks. If you are already trained in Medicine, you
+  instead become trained in another skill of your choosing. You gain the [Battle Medicine](omen://feat/battle-medicine?source=paizo-pathfinder-player-core)
+  feat.
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: A bonus or other change to a statistic that always applies is not
+  applied yet.
+foundryID: YgVl3kHqhavaqcEw
+rules:
+- key: medicine-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: medicine
+    rank: trained
+- key: battle-medicine-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.battle-medicine?source=paizo-pathfinder-player-core'

@@ -1,0 +1,30 @@
+---
+name: basic field training
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Commander Dedication
+  has: '@archetype.commander.feats.commander-dedication'
+description: You gain a 1st- or 2nd-level commander feat.
+mechanicsScope: builder
+foundryID: pYG2LqJ644pzwtIG
+rules:
+- key: choice-feats-basic-field-training-feat
+  choice:
+    name: $.feats.basic-field-training.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: commander}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.basic-field-training.feat}

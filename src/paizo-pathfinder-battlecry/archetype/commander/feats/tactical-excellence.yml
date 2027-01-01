@@ -1,0 +1,47 @@
+---
+name: tactical excellence
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Commander Dedication
+  has: '@archetype.commander.feats.commander-dedication'
+repeatPolicy:
+  instanceLevelGates:
+  - instanceNumber: 2
+    minimumLevel: 8
+  maxCount: 2
+description: You add two new mobility or offensive tactics to your folio and increase
+  your maximum number of tactics prepared by 1.
+specialText: You can select this feat a second time at 8th level; when you do, you
+  may choose your new tactics from either mobility or offensive tactics you do not
+  already know or from any of the expert tactics you have access to.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: A second copy can't choose expert tactics yet.
+foundryID: a7sCZ2ehfsLQutvO
+rules:
+- key: tactics-1
+  choice:
+    name: $.feats.tactical-excellence.tactics-1
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: tactics-2
+  choice:
+    name: $.feats.tactical-excellence.tactics-2
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: prepared
+  choice:
+    name: $.feats.tactical-excellence.prepared
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}

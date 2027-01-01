@@ -1,0 +1,527 @@
+---
+name: officer's education
+level: 8
+rarity: common
+type: class
+traits:
+- commander
+repeatPolicy:
+  maxCount: 2
+description: You know that a broad knowledge base is critical for a competent commander.
+  You become trained in two skills you are not already trained in, become an expert
+  in one skill you are currently trained in, learn one common language you do not
+  already know, and gain any one general feat that you meet the prerequisites for.
+specialText: You can take this feat twice, gaining its benefits each time.
+mechanicsScope: builder
+foundryID: ciI4pld6HFRUjFB6
+rules:
+- key: options-second-trained-skill
+  effect: core/declare-list@2
+  level: 8
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    valueType: core/skill
+- key: allow-second-trained-skill-acrobatics
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.acrobatics.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-second-trained-skill-arcana
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.arcana.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: arcana}
+- key: allow-second-trained-skill-athletics
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-second-trained-skill-crafting
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.crafting.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: crafting}
+- key: allow-second-trained-skill-deception
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: deception}
+- key: allow-second-trained-skill-diplomacy
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.diplomacy.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-second-trained-skill-intimidation
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.intimidation.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-second-trained-skill-medicine
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.medicine.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: medicine}
+- key: allow-second-trained-skill-nature
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.nature.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: nature}
+- key: allow-second-trained-skill-occultism
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.occultism.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: occultism}
+- key: allow-second-trained-skill-performance
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.performance.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: performance}
+- key: allow-second-trained-skill-religion
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.religion.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: religion}
+- key: allow-second-trained-skill-society
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.society.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: society}
+- key: allow-second-trained-skill-stealth
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.stealth.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: stealth}
+- key: allow-second-trained-skill-survival
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.survival.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: survival}
+- key: allow-second-trained-skill-thievery
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.thievery.rank
+      equals: untrained
+  inputs:
+    list: $.feats.officers-education.second-trained-skill-options
+    value: {type: core/skill, literal: thievery}
+- key: choice-second-trained-skill
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.skills.acrobatics.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.arcana.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.athletics.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.crafting.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.deception.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.diplomacy.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.intimidation.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.medicine.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.nature.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.occultism.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.performance.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.religion.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.society.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.stealth.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.survival.rank
+        equals: untrained
+    - hasChoice:
+        name: $.skills.thievery.rank
+        equals: untrained
+  choice:
+    name: $.feats.officers-education.second-trained-skill
+    label: Second Trained Skill
+    allowedFrom: $.feats.officers-education.second-trained-skill-options
+    lockedReason: You're already trained in this skill.
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: raise-second-trained-skill
+  effect: core/add-skill-increase@3
+  level: 8
+  inputs:
+    skill: {choice: $.feats.officers-education.second-trained-skill}
+    rank: trained
+- key: options-expert-skill
+  effect: core/declare-list@2
+  level: 8
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    valueType: core/skill
+- key: allow-expert-skill-acrobatics
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.acrobatics.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: acrobatics}
+- key: allow-expert-skill-arcana
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.arcana.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: arcana}
+- key: allow-expert-skill-athletics
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.athletics.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: athletics}
+- key: allow-expert-skill-crafting
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.crafting.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: crafting}
+- key: allow-expert-skill-deception
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.deception.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: deception}
+- key: allow-expert-skill-diplomacy
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.diplomacy.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: diplomacy}
+- key: allow-expert-skill-intimidation
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.intimidation.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: intimidation}
+- key: allow-expert-skill-medicine
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.medicine.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: medicine}
+- key: allow-expert-skill-nature
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.nature.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: nature}
+- key: allow-expert-skill-occultism
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.occultism.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: occultism}
+- key: allow-expert-skill-performance
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.performance.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: performance}
+- key: allow-expert-skill-religion
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.religion.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: religion}
+- key: allow-expert-skill-society
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.society.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: society}
+- key: allow-expert-skill-stealth
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.stealth.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: stealth}
+- key: allow-expert-skill-survival
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.survival.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: survival}
+- key: allow-expert-skill-thievery
+  effect: core/add-to-list
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.skills.thievery.rank
+      equals: trained
+  inputs:
+    list: $.feats.officers-education.expert-skill-options
+    value: {type: core/skill, literal: thievery}
+- key: choice-expert-skill
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.skills.acrobatics.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.arcana.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.athletics.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.crafting.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.deception.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.diplomacy.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.intimidation.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.medicine.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.nature.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.occultism.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.performance.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.religion.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.society.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.stealth.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.survival.rank
+        equals: trained
+    - hasChoice:
+        name: $.skills.thievery.rank
+        equals: trained
+  choice:
+    name: $.feats.officers-education.expert-skill
+    label: Expert Skill
+    distinct: $.feats.officers-education.second-trained-skill
+    allowedFrom: $.feats.officers-education.expert-skill-options
+    lockedReason: You can only pick a skill you're trained in.
+    type: core/skill
+    cases:
+    - {key: acrobatics, value: acrobatics}
+    - {key: arcana, value: arcana}
+    - {key: athletics, value: athletics}
+    - {key: crafting, value: crafting}
+    - {key: deception, value: deception}
+    - {key: diplomacy, value: diplomacy}
+    - {key: intimidation, value: intimidation}
+    - {key: medicine, value: medicine}
+    - {key: nature, value: nature}
+    - {key: occultism, value: occultism}
+    - {key: performance, value: performance}
+    - {key: religion, value: religion}
+    - {key: society, value: society}
+    - {key: stealth, value: stealth}
+    - {key: survival, value: survival}
+    - {key: thievery, value: thievery}
+- key: raise-expert-skill
+  effect: core/add-skill-increase@3
+  level: 8
+  inputs:
+    skill: {choice: $.feats.officers-education.expert-skill}
+    rank: expert
+- key: language-picks
+  effect: core/add-to-list
+  inputs:
+    list: $.languages.picks
+    value: {type: core/int, literal: 1}
+- key: choice-officers-education-general-feat
+  choice:
+    name: $.feats.officers-education.general-feat
+    label: General Feat
+    type: core/feat-id
+    records: {filter: {all: [{type: feat}, {feat.type: general}]}}
+- key: chosen-general-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.officers-education.general-feat}

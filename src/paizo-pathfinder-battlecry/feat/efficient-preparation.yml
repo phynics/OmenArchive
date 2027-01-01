@@ -1,0 +1,21 @@
+---
+name: efficient preparation
+level: 6
+rarity: common
+type: class
+traits:
+- commander
+description: You've developed techniques for drilling your allies on multiple tactics
+  in a succinct and efficient manner. Increase the number of tactics you can have
+  prepared by 1.
+mechanicsScope: builder
+foundryID: UvQjCHNAQVhKvTWb
+rules:
+- key: prepared
+  choice:
+    name: $.feats.efficient-preparation.prepared
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}

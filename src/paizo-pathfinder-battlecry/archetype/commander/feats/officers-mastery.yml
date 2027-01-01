@@ -1,0 +1,29 @@
+---
+name: officer's mastery
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Commander Dedication
+  has: '@archetype.commander.feats.commander-dedication'
+description: Your proficiency in commander class DC increases to master, and you become
+  a master in Warfare Lore. If you're already a master in Warfare Lore, you instead
+  become a master in another Lore skill you're an expert in, an expert in another
+  Lore skill you're trained in, or trained in another Lore skill of your choice.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you already have that rank in Warfare Lore, apply the increase
+  to another Lore by hand.
+foundryID: mEY7ezGTjoVOH5Q4
+rules:
+- key: class-dc-master
+  effect: core/add-class-dc@2
+  inputs:
+    rank: master
+- key: warfare-lore-master
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: master

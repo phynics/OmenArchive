@@ -1,0 +1,34 @@
+---
+name: advanced field training
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Field Training
+  has: '@archetype.commander.feats.basic-field-training'
+repeatPolicy: {}
+description: You gain a commander feat. For the purpose of meeting its prerequisites,
+  your commander level is equal to half your character level.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another commander feat.
+mechanicsScope: builder
+foundryID: mFk9QMPrubJ1xfIU
+rules:
+- key: choice-advanced-field-training-feat
+  choice:
+    name: $.feats.advanced-field-training.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: commander}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.advanced-field-training.feat}
