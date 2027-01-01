@@ -30,6 +30,22 @@ description: 'A commander needs a battle standard to help guide their allies on 
   its type \(usually cloth, thin leather, or thin wood\) or the Hardness and Hit Points
   of the object it is affixed to, whichever is greater.'
 mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: Its notes on rolls are in its text. Its effect is used at the table.
+unsupportedCategory: numbers
+unsupportedReason: The +1 status bonus to your Will DC is a note on Will saves; the
+  DC doesn't include it. Your allies' bonus and pausing the aura are handled at the
+  table.
 foundryID: 8NtRuNYGiU2iTwgL
+rules:
+- key: will-status-bonus-against-fear
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: status
+    when: against fear effects while your banner is visible and in your possession
+- key: will-dc-note
+  effect: core/add-note
+  inputs:
+    target: will
+    text: While your banner is visible and in your possession, you have a +1 status
+      bonus to your Will DC against fear effects.
