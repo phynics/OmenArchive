@@ -1,0 +1,29 @@
+---
+name: officer's expertise
+level: 12
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Commander Dedication
+  has: '@archetype.commander.feats.commander-dedication'
+description: Your proficiency in commander class DC increases to expert, and you become
+  an expert in Warfare Lore. If you're already an expert in Warfare Lore, you instead
+  become an expert in another Lore skill you're trained in or trained in another Lore
+  skill of your choice.
+mechanicsScope: mixed
+unsupportedCategory: choice
+unsupportedReason: If you already have that rank in Warfare Lore, apply the increase
+  to another Lore by hand.
+foundryID: 1rsWyxs5xQV2FvEV
+rules:
+- key: class-dc-expert
+  effect: core/add-class-dc@2
+  inputs:
+    rank: expert
+- key: warfare-lore-expert
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: expert

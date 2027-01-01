@@ -1,0 +1,65 @@
+---
+name: legendary tactician
+level: 19
+traits:
+- commander
+description: You are an unrivaled legend in your use of battlefield tactics. Your
+  proficiency rank for your commander class DC increases to legendary, and you add
+  two new tactics to your folio; these can be any mobility or offensive tactics you
+  don't already have in your folio, or you can choose from expert tactics, master
+  tactics, or legendary tactics you have access to. The total number of tactics you
+  can have prepared increases to six.
+mechanicsScope: builder
+foundryID: jMxFu2vsw9ZOw61O
+rules:
+- key: class-dc-legendary
+  effect: core/add-class-dc@2
+  inputs:
+    rank: legendary
+- key: qualify-cry-havoc
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.cry-havoc'}
+- key: qualify-executioners-volley
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.executioners-volley'}
+- key: qualify-insta-ballista
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.insta-ballista'}
+- key: qualify-sanguine-revitalization
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.sanguine-revitalization'}
+- key: qualify-valkyries-charge
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.valkyries-charge'}
+- key: legendary-folio-1
+  choice:
+    name: $.commander.tactics.legendary-folio-1
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: legendary-folio-2
+  choice:
+    name: $.commander.tactics.legendary-folio-2
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: prepared-6
+  choice:
+    name: $.commander.tactics.prepared-6
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}

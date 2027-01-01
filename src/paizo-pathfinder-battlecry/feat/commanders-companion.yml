@@ -1,0 +1,35 @@
+---
+name: commander's companion
+level: 1
+rarity: common
+type: class
+traits:
+- commander
+description: You gain the service of a young animal companion. You can affix your
+  banner to your companion's saddle, barding, or a simple harness, determining the
+  effects of your commander's banner and other abilities that use your banner from
+  your companion's space, even if you are not currently riding your companion. A companion
+  granted by this feat always counts as one of your squadmates and does not count
+  against your maximum number of squadmates.
+specialText: When you use Command an Animal to command the companion granted by this
+  feat, it gains a reaction it can only use in response to your tactics. This reaction
+  is lost if it is not used by the end of your turn.
+mechanicsScope: builder
+foundryID: cxWEBBu8oyKTrqbi
+rules:
+- key: choice-animal
+  choice:
+    name: $.animal-companion.type
+    label: Animal
+    type: core/companion-id
+    records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: animal
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.master.animal-companion.type}
+- key: young
+  companion: animal-companion
+  effect: core/add-feature@2
+  inputs:
+    feature: '@companion.young?source=paizo-pathfinder-player-core'

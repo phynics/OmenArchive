@@ -1,0 +1,210 @@
+---
+name: tactics
+level: 1
+traits:
+- commander
+description: 'By studying and practicing the strategic arts of war, you can guide
+  your allies to victory. You begin play with a folio containing five tactics. These
+  are combat techniques and coordinated maneuvers you can instruct your allies in,
+  enabling them to respond to your signals in combat. As you increase in level, you
+  gain the ability to learn more potent tactics. When you gain the [Expert Tactician](omen://class/commander/features/expert-tactician)
+  class feature, you gain the ability to add expert tactics to your folio; when you
+  gain the [Master Tactician](omen://class/commander/features/master-tactician) class
+  feature, you can add master tactics to your folio; and when you gain the [Legendary
+  Tactician](omen://class/commander/features/legendary-tactician) class feature, you
+  can add legendary tactics to your folio.
+
+  Preparing and Changing Tactics
+
+  Each day during your daily preparations, you prepare three tactics from your folio
+  and drill in them alongside your allies, enabling you to use these tactics until
+  your next daily preparations. When you drill, you can instruct a total number of
+  allies equal to 2 + your Intelligence modifier, enabling these allies to respond
+  to your tactics in combat. These allies are your squadmates. A squadmate always
+  has the option not to respond to your tactical signal if they do not wish to. You
+  count as one of your squadmates for the purposes of participating in or benefiting
+  from a tactic \(though you do not count against your own maximum number of squadmates\).
+  The tactics trait is explained in more detail in the key terms sidebar on this page.
+
+  You can change which tactics you have prepared from those in your folio by spending
+  10 minutes to drill, replacing all previously prepared tactics and squadmates. This
+  does not prevent your allies from performing their own activities during this time
+  frame. Some tactics have a limited usage, such as the Valkyrie''s Charge tactic,
+  which can be used once per day. These tactics can never exceed their indicated use
+  limit even if you replace them with a different tactic and then prepare them again
+  later that same day, but you can replace a tactic whose limited use has been expended
+  with another tactic you know any time you are able to change your prepared tactics.
+
+  Gaining New Tactics
+
+  You add additional tactics to your folio and increase the number of tactics you
+  can prepare when you gain the expert tactician, master tactician, and legendary
+  tactician class features. You can also add tactics to your folio with the Tactical
+  Expansion feat, though this does not change the number you can have prepared. Because
+  tactics folios use shorthand and signals unique to each commander, there is typically
+  no benefit to using \(or stealing\) another commander''s folio, though you can train
+  with another commander to retrain one tactic in your folio to another that they
+  know.'
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Squadmates and their responses are handled at the table.
+foundryID: 2IysodKQuf62jmd7
+rules:
+- key: tactics-folio
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.folio
+    valueType: {records: '@action'}
+    label: Tactics Folio
+- key: tactics-qualified
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.qualified-tactics
+    valueType: {records: '@action'}
+    label: Tactics You Can Learn
+    display: hidden
+- key: tactics-prepared
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.prepared
+    valueType: {records: '@action'}
+    label: Prepared Tactics
+- key: qualify-coordinating-maneuvers
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.coordinating-maneuvers'}
+- key: qualify-defensive-retreat
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.defensive-retreat'}
+- key: qualify-double-team
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.double-team'}
+- key: qualify-end-it
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.end-it'}
+- key: qualify-gather-to-me
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.gather-to-me'}
+- key: qualify-mountaineering-training
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.mountaineering-training'}
+- key: qualify-naval-training
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.naval-training'}
+- key: qualify-passage-of-lines
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.passage-of-lines'}
+- key: qualify-pincer-attack
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.pincer-attack'}
+- key: qualify-protective-screen
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.protective-screen'}
+- key: qualify-reload
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.reload'}
+- key: qualify-shields-up
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.shields-up'}
+- key: qualify-strike-hard
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.strike-hard'}
+- key: qualify-tactical-takedown
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.tactical-takedown'}
+- key: folio-1
+  choice:
+    name: $.commander.tactics.folio-1
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-2
+  choice:
+    name: $.commander.tactics.folio-2
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-3
+  choice:
+    name: $.commander.tactics.folio-3
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-4
+  choice:
+    name: $.commander.tactics.folio-4
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-5
+  choice:
+    name: $.commander.tactics.folio-5
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-actions
+  forEach: $.commander.folio
+  effect: core/add-action@2
+  inputs:
+    action: {item: true}
+- key: prepared-1
+  choice:
+    name: $.commander.tactics.prepared-1
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: prepared-2
+  choice:
+    name: $.commander.tactics.prepared-2
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: prepared-3
+  choice:
+    name: $.commander.tactics.prepared-3
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: warfare-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: trained

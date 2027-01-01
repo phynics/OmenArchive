@@ -1,0 +1,80 @@
+---
+name: expert tactician
+level: 7
+traits:
+- commander
+description: Your time spent leading and training others on battlefield tactics has
+  improved your combat acumen. Your proficiency rank for your commander class DC increases
+  to expert, and you add two new tactics to your folio; these can be any mobility
+  or offensive tactics you don't already know, or you can choose from expert tactics
+  you have access to. The total number of tactics you can have prepared increases
+  to four. In addition, your proficiency rank in Warfare Lore increases to master.
+mechanicsScope: builder
+foundryID: ZvsiPWL9mVZk5Tz1
+rules:
+- key: class-dc-expert
+  effect: core/add-class-dc@2
+  inputs:
+    rank: expert
+- key: qualify-alley-oop
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.alley-oop'}
+- key: qualify-buckle-cut-blitz
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.buckle-cut-blitz'}
+- key: qualify-demoralizing-charge
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.demoralizing-charge'}
+- key: qualify-slip-and-sizzle
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.slip-and-sizzle'}
+- key: qualify-stupefying-raid
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.stupefying-raid'}
+- key: qualify-take-the-high-ground
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.take-the-high-ground'}
+- key: qualify-the-bigger-they-are
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.the-bigger-they-are'}
+- key: expert-folio-1
+  choice:
+    name: $.commander.tactics.expert-folio-1
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: expert-folio-2
+  choice:
+    name: $.commander.tactics.expert-folio-2
+    label: New Tactics
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: prepared-4
+  choice:
+    name: $.commander.tactics.prepared-4
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: warfare-lore-master
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: master

@@ -1,0 +1,153 @@
+---
+name: commander dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+- multiclass
+prerequisites:
+- text: Intelligence +2
+  hasAttributeModifier: {attribute: intelligence, modifier: 2}
+- text: not a member of the commander class
+  not: {hasClassWithName: commander}
+description: You gain the tactics class feature like a commander and gain your own
+  folio; this folio contains two common mobility or offensive tactics of your choosing.
+  You can prepare one of these tactics whenever a commander would be able to prepare
+  tactics. You gain a commander's banner that grants you a 30-foot aura for the purposes
+  of using your tactics, but the banner does not grant the commander's banner bonus
+  to Will saves and DCs against fear effects. You become trained in commander class
+  DC and Warfare Lore; if you were already trained in Warfare Lore, you become trained
+  in another Lore skill of your choice.
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: The banner's aura and your squadmates are handled at the table.
+  If you already had Warfare Lore, add another Lore by hand.
+foundryID: e9iVLfL7KIfUG3NV
+rules:
+- key: tactics-folio
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.folio
+    valueType: {records: '@action'}
+    label: Tactics Folio
+- key: tactics-qualified
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.qualified-tactics
+    valueType: {records: '@action'}
+    label: Tactics You Can Learn
+    display: hidden
+- key: tactics-prepared
+  effect: core/declare-list@2
+  inputs:
+    list: $.commander.prepared
+    valueType: {records: '@action'}
+    label: Prepared Tactics
+- key: qualify-coordinating-maneuvers
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.coordinating-maneuvers'}
+- key: qualify-defensive-retreat
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.defensive-retreat'}
+- key: qualify-double-team
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.double-team'}
+- key: qualify-end-it
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.end-it'}
+- key: qualify-gather-to-me
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.gather-to-me'}
+- key: qualify-mountaineering-training
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.mountaineering-training'}
+- key: qualify-naval-training
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.naval-training'}
+- key: qualify-passage-of-lines
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.passage-of-lines'}
+- key: qualify-pincer-attack
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.pincer-attack'}
+- key: qualify-protective-screen
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.protective-screen'}
+- key: qualify-reload
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.reload'}
+- key: qualify-shields-up
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.shields-up'}
+- key: qualify-strike-hard
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.strike-hard'}
+- key: qualify-tactical-takedown
+  effect: core/add-to-list
+  inputs:
+    list: $.commander.qualified-tactics
+    value: {type: core/action-id, literal: '@action.tactical-takedown'}
+- key: tactics-1
+  choice:
+    name: $.feats.commander-dedication.tactics-1
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: tactics-2
+  choice:
+    name: $.feats.commander-dedication.tactics-2
+    label: Tactics in Your Folio
+    addTo: $.commander.folio
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.qualified-tactics}
+- key: folio-actions
+  forEach: $.commander.folio
+  effect: core/add-action@2
+  inputs:
+    action: {item: true}
+- key: prepared
+  choice:
+    name: $.feats.commander-dedication.prepared
+    until: daily-preparations
+    label: Prepared Tactic
+    addTo: $.commander.prepared
+    type: core/action-id
+    records: {filter: {all: [{type: action}, {trait: tactic}]}, from: $.commander.folio}
+- key: warfare-lore-trained
+  effect: core/add-skill-increase@3
+  inputs:
+    skill: {lore: warfare}
+    rank: trained
+- key: class-dc-trained
+  effect: core/add-class-dc@2
+  inputs:
+    rank: trained
