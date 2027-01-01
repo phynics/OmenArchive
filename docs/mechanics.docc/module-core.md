@@ -43,7 +43,8 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.feats.<feat>.class-dc` | `int` | sheet | The class DC a feat uses |
 | `$.skills.<skill>.rank` | `int`, compared with a `rank` word | builder | The skill's proficiency rank, compared with a rank word; `lore` is the best rank among the character's Lore skills |
 | `$.armor.<unarmored, light, medium or heavy>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that kind of armor, compared the same way |
-| `$.weapons.<weapon>.rank` | `int`, compared with a `rank` word | builder | The best proficiency rank given for a weapon category (`unarmed`, `simple`, `martial`, `advanced`), a weapon group or one weapon, compared the same way; `any` is the best rank with any weapon or unarmed attack |
+| `$.weapons.<weapon>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in a whole weapon category (`unarmed`, `simple`, `martial`, `advanced`), or the best rank with a weapon of a group or with one weapon, compared the same way; `any` is the best rank with any weapon or unarmed attack |
+| `$.weapons.<unarmed, simple, martial or advanced>.<weapon-group>.rank` | `int`, compared with a `rank` word | builder | The best proficiency rank with a weapon of that category and that weapon group, compared the same way |
 | `$.saves.<fortitude, reflex or will>.rank` | `int`, compared with a `rank` word | builder | The proficiency rank in that saving throw, compared the same way |
 | `$.feats.<feat>.copies` | a list of `int` | builder | One item for each copy of that feat the character has, granted copies included |
 | `$.feats.<feat>.given-by-another` | `int` | builder | 1 when another record gives the character that feat, 0 when none does; a feat the player picks doesn't count |
@@ -51,7 +52,7 @@ The `$` reads the engine provides. A rule reads them without a rule that defines
 | `$.archetype.<archetype>.feat-count` | `int` | builder | How many feats the character has from that archetype, dedication included |
 | `$.spellcasting.proficiency` | `int`, compared with a `rank` word | builder | The character's spell attack and spell DC rank, compared the same way |
 | `$.spellcasting.slot-rank` | `int` | builder | The highest spell rank the character has a spell slot of, 0 to 10; 0 with no slots or only cantrips |
-| `$.spellcasting.<any, focus, innate or whole-list>.traditions` | a list of `string` | builder | The traditions of the character's spells: all of them, the focus spells, the innate spells, or the lists a caster prepares from whole, without a spellbook |
+| `$.spellcasting.<any, focus, innate or list>.traditions` | a list of `string` | builder | The traditions of the character's spells: all of them, the focus spells, the innate spells, or those the character prepares or learns from the tradition's list |
 | `$.spellcasting.innate.<ancestry>.traditions` | a list of `string` | builder | The tradition of the innate spells from each heritage and feat of that ancestry, one item for each such record |
 | `$.heritage.versatile` | `int` | builder | 1 when the character's heritage is a versatile heritage, 0 when not |
 | `$.focus.pool` | `int` | builder | The most Focus Points the character's focus pool holds, 0 to 3; 0 with no pool |

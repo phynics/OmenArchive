@@ -178,10 +178,10 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 - **`$.feats.<feat>.given-by-another`** is a new read: 1 when another record gives the character that feat, else 0.
 - **`$.class-features.<feature>.held`** is a new read: 1 when the character has a class feature of that file name, from any class and
   any book, else 0. A question or a list can no longer be named under `$.class-features`.
-- **`$.weapons.<weapon>.rank`** is a new read: the best proficiency rank given for a weapon category, a weapon group or one weapon; `any`
-  is the best of all. **`$.skills.lore.rank`** is the best rank among the Lore skills.
+- **`$.weapons.<weapon>.rank`** is a new read: the proficiency rank in a weapon category, or the best rank with a weapon of a group or with one
+  weapon; `any` is the best of all. **`$.weapons.<category>.<group>.rank`** is the best rank with a weapon that is in both. **`$.skills.lore.rank`** is the best rank among the Lore skills.
 - **`$.spellcasting.slot-rank`** is a new read: the highest rank of spell slot the character has, 0 with none.
-- **`$.spellcasting.<any, focus, innate or whole-list>.traditions`** and **`$.spellcasting.innate.<ancestry>.traditions`** are new lists to read:
+- **`$.spellcasting.<any, focus, innate or list>.traditions`** and **`$.spellcasting.innate.<ancestry>.traditions`** are new lists to read:
   the traditions of the character's spells, and those of the innate spells an ancestry's heritages and feats give.
 - **`$.heritage.versatile`** is a new read: 1 when the heritage is a versatile one, else 0.
 - **A feat's prerequisite** takes the field of a list's items in `hasChoice`, as a rule's does:

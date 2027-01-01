@@ -77,7 +77,8 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.attributes.<str, dex, con, int, wis or cha>` | The attribute modifier |
 | `$.skills.<skill>.rank` | The skill's proficiency rank, compared with a rank word; `lore` is the best rank among the character's Lore skills |
 | `$.armor.<unarmored, light, medium or heavy>.rank` | The proficiency rank in that kind of armor, compared the same way |
-| `$.weapons.<weapon>.rank` | The best proficiency rank given for a weapon category (`unarmed`, `simple`, `martial`, `advanced`), a weapon group or one weapon, compared the same way; `any` is the best rank with any weapon or unarmed attack |
+| `$.weapons.<weapon>.rank` | The proficiency rank in a whole weapon category (`unarmed`, `simple`, `martial`, `advanced`), or the best rank with a weapon of a group or with one weapon, compared the same way; `any` is the best rank with any weapon or unarmed attack |
+| `$.weapons.<unarmed, simple, martial or advanced>.<weapon-group>.rank` | The best proficiency rank with a weapon of that category and that weapon group, compared the same way |
 | `$.saves.<fortitude, reflex or will>.rank` | The proficiency rank in that saving throw, compared the same way |
 | `$.spellcasting.proficiency` | The character's spell attack and spell DC rank, compared the same way |
 | `$.class.dc` | The class DC of the character's class |
@@ -107,14 +108,16 @@ that give text or lists, such as `$.ancestry.name`, can't be used as a value in 
 can be the first argument of `count` and `contains`. A single Lore skill has no rank read of its own.
 
 **Weapon ranks.** `$.weapons.<weapon>.rank` takes a category (`unarmed`, `simple`, `martial`, `advanced`), a weapon group (`bow`), one
-weapon by its file name (`sawtooth-saber`) or `any`. It is the best rank that the character's class and records give for exactly that. A group's rank
-doesn't include the ranks of the categories its weapons are in, and a category's rank doesn't include a rank for some of its
-weapons. So "trained in at least one firearm" names both: `(or (gte $.weapons.simple.rank trained) (gte $.weapons.firearm.rank trained))`.
-`any` is the best of all, for "expert in any kind of weapon or unarmed attack".
+weapon by its file name (`sawtooth-saber`) or `any`. A category's rank is the one the character has in all of it, so a rank for some of its weapons
+doesn't count. A group's rank is the best rank with one of its weapons, whether the category, the group, a trait or the weapon's own name gives it:
+"trained in at least one firearm" is `(gte $.weapons.firearm.rank trained)`. It reads the weapons of the character's books.
+`$.weapons.<category>.<group>.rank` is the same for the group's weapons of one category: "trained in martial firearms" is
+`(gte $.weapons.martial.firearm.rank trained)`. `any` is the best of all, for "expert in any kind of weapon or unarmed attack".
 
-**Traditions.** The list `$.spellcasting.<any, focus, innate or whole-list>.traditions` holds the traditions of the character's spells, each once:
-of all spells, of the focus spells, of the innate spells, or of the lists that a caster prepares from whole, as a cleric or druid does, without
-a spellbook. `(contains $.spellcasting.any.traditions divine)` is "ability to cast divine spells". The list
+**Traditions.** The list `$.spellcasting.<any, focus, innate or list>.traditions` holds the traditions of the character's spells, each once:
+of all spells, of the focus spells, of the innate spells, or of the spells that the character prepares or learns from the tradition's list, as a
+cleric, a wizard or a bard does. `list` includes an archetype that gives only cantrips, and leaves out one whose cantrips are a few named spells.
+`(contains $.spellcasting.any.traditions divine)` is "ability to cast divine spells". The list
 `$.spellcasting.innate.<ancestry>.traditions` holds the tradition of the innate spells from each heritage and feat with that ancestry's trait, one
 item for each such record. A character with no such spells has an empty list, so the condition doesn't hold.
 
