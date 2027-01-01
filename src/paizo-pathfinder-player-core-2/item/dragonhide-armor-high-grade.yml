@@ -1,0 +1,46 @@
+---
+name: dragonhide armor (high-grade)
+level: 19
+rarity: uncommon
+type: equipment
+physical:
+  price: 32000 gp + 3200 gp per Bulk
+  usage: leather-hide-and-plate-armor
+details:
+  equipment:
+    material:
+      onto: armor
+      type: dragonhide
+      grade: high
+description: 'Dragonhide armor is immune to one damage type based on the type of dragon
+  it''s made from (as listed below). Wearing armor made from dragonhide also grants
+  you a +1 circumstance bonus to your AC and saving throws against attacks and spells
+  that deal the corresponding damage type.
+
+
+  **Dragon Tradition: Damage**
+
+
+  Arcane: Force
+
+
+  Divine: Spirit
+
+
+  Occult: Mental
+
+
+  Primal: Poison
+
+
+  **Craft Requirements** The initial raw materials must include dragonhide worth at
+  least 16,000 gp + 1,600 gp per Bulk.'
+mechanicsScope: builder
+rules:
+- key: armor-class-and-saves-against-the-dragons-damage
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 1
+    type: circumstance
+    when: against attacks and spells that deal the damage type of the armor's dragon

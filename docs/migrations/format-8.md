@@ -114,6 +114,9 @@ In the items, 182 records state a `spell` and 51 a `material`:
 - 16 wands cast a spell that isn't in the archive, so they have no `spell`, and their `unsupportedReason` says so.
 - 51 wands take only some spells. Only their text and their `unsupportedReason` say so.
 - A record with a `material` keeps its own numbers, which are those of the finished item.
+- 58 new records hold a material to put on another item: 52 in GM Core and 6, of dragonhide, in Player Core 2. Each is one
+  material, one grade and one kind of item, such as Silver Weapon (Low-Grade). A shield's record states the Hardness and the
+  Hit Points the shield then has, and `base` when it fits one shield only. They have no `foundryID`.
 
 Ten records use the new keys: seven versatile heritages state their `traits`, two champion causes are
 `uncommon`, and Gain Contact's special text moved out of its `description`.
@@ -167,6 +170,8 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 - **`{records: omen://}`** is a new type for a field of an engine list: a record of any kind.
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
   `duskwood`, `orichalcum` and `silver`. Three books add terms: `siccatite`, `inubrix`, `throneglass` and `peachwood`.
+- **`item-usage`** has four terms more, from two books: `metal-weapons`, `wooden-weapons` and `metal-armor` in GM Core, and
+  `leather-hide-and-plate-armor` in Player Core 2. They say what a material is put on.
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
