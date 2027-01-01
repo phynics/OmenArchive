@@ -105,6 +105,16 @@ source:
 
 [Family Conventions](../reference/family-conventions.md) has an example of each.
 
+In the items, 182 records state a `spell` and 51 a `material`:
+
+- The ten scrolls and 78 wands hold any spell of a `rank`, and 94 wands name the spell they are sold with. An item with the
+  trait `scroll` and no `spell` is refused.
+- Every wand that was a `consumable` with one use is now `equipment` without `uses`, 118 records: a wand casts its spell once a
+  day and isn't used up. A reader that kept a count of its uses should drop it.
+- 16 wands cast a spell that isn't in the archive, so they have no `spell`, and their `unsupportedReason` says so.
+- 51 wands take only some spells. Only their text and their `unsupportedReason` say so.
+- A record with a `material` keeps its own numbers, which are those of the finished item.
+
 Ten records use the new keys: seven versatile heritages state their `traits`, two champion causes are
 `uncommon`, and Gain Contact's special text moved out of its `description`.
 
@@ -156,7 +166,7 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 
 - **`{records: omen://}`** is a new type for a field of an engine list: a record of any kind.
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
-  `duskwood`, `orichalcum` and `silver`. A book can add terms.
+  `duskwood`, `orichalcum` and `silver`. Three books add terms: `siccatite`, `inubrix`, `throneglass` and `peachwood`.
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
