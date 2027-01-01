@@ -170,8 +170,8 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 - **`{records: omen://}`** is a new type for a field of an engine list: a record of any kind.
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
   `duskwood`, `orichalcum` and `silver`. Three books add terms: `siccatite`, `inubrix`, `throneglass` and `peachwood`.
-- **`item-usage`** has four terms more, from two books: `metal-weapons`, `wooden-weapons` and `metal-armor` in GM Core, and
-  `leather-hide-and-plate-armor` in Player Core 2. They say what a material is put on.
+- **`item-usage`** has five terms more, from two books: `metal-weapons`, `wooden-weapons`, `metal-armor` and `wooden-armor` in
+  GM Core, and `leather-hide-and-plate-armor` in Player Core 2. They say what a material is put on.
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
