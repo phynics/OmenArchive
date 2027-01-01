@@ -9,9 +9,9 @@ prerequisites:
 - text: Draconic Aspect
   has: '@feat.draconic-aspect?source=paizo-pathfinder-player-core-2'
 - text: jaws unarmed attack
-  unsupported: Unsupported prerequisite for source 1KtlTS3dWcqRWwb8 "jaws unarmed
-    attack".
-  diagnostic: true
+  hasChoice:
+    name: $.strikes.unarmed[].name
+    contains: {type: core/string, value: jaws}
 description: Your teeth are curved or hooked to hold on to your enemies. Your jaws
   unarmed attack gains the grapple trait. When you use your [Breath of the Dragon](omen://feat/breath-of-the-dragon-dragonblood?source=paizo-pathfinder-player-core-2),
   an opponent [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)

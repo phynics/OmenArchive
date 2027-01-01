@@ -9,8 +9,14 @@ prerequisites:
 - text: arcane bond
   has: '@class.wizard.features.arcane-bond'
 - text: curriculum spells
-  unsupported: Unsupported prerequisite for source JGfJPx6xkx11zHlW "curriculum spells".
-  diagnostic: true
+  allOf:
+  - hasChoice:
+      name: $.wizard.school
+      isSet: true
+  - not:
+      hasChoice:
+        name: $.wizard.school
+        equals: {type: core/feature-id, value: '@class.wizard.schools.unified-magical-theory'}
 description: You have linked your bonded item to the well of energy that powers your
   school spells. Once per day when you [Drain your Bonded Item](omen://action/drain-bonded-item)
   to cast one of your arcane school's curriculum spells, you also regain 1 Focus Point.

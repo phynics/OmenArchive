@@ -8,10 +8,12 @@ traits:
 prerequisites:
 - text: champion's reaction that grants extra damage with your Strikes (including
     the desecration, iniquity, and obedience causes)
-  unsupported: Unsupported prerequisite for source PEszRpnrcB7VPS9G "champion's reaction
-    that grants extra damage with your Strikes (including the desecration, iniquity,
-    and obedience causes)".
-  diagnostic: true
+  hasChoice:
+    name: $.champion.cause
+    oneOf:
+    - {type: core/feature-id, value: '@class.champion.causes.desecration'}
+    - {type: core/feature-id, value: '@class.champion.causes.iniquity'}
+    - {type: core/feature-id, value: '@class.champion.causes.obedience'}
 action:
   count: one_action
   requirements: Your Strikes currently deal extra damage from your champion's reaction.

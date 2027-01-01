@@ -10,9 +10,40 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion with a jaws or fangs unarmed attack
-  unsupported: Unsupported prerequisite for source obqFjbH0fciMH5F9 "animal companion
-    with a jaws or fangs unarmed attack".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.badger?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bat?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bear?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bird?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.cat?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.crocodile?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.dromaeosaur?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.riding-drake?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.shark?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.snake?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.wolf?source=paizo-pathfinder-player-core'
 action:
   requirements: This companion has a creature [Grabbed](omen://condition/grabbed?source=paizo-pathfinder-player-core)
     or [Restrained](omen://condition/restrained?source=paizo-pathfinder-player-core)

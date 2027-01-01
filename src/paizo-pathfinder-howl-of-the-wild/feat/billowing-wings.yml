@@ -11,9 +11,13 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion with wings
-  unsupported: Unsupported prerequisite for source um6NtNmEpWxGelom "animal companion
-    with wings".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bat?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bird?source=paizo-pathfinder-player-core'
 description: You've trained your winged companions to gather air in their wings, whipping
   up a concentrated gust of wind at opponents, potentially staggering them. Your companions
   with wings gain a gust ranged unarmed attack, which deals 1d4 bludgeoning damage

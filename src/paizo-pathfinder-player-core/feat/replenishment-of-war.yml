@@ -7,9 +7,18 @@ traits:
 - cleric
 prerequisites:
 - text: expert in your deity's favoured weapon
-  unsupported: Unsupported prerequisite for source aMef2VM4mSxl0pmy "expert in your
-    deity's favoured weapon".
-  diagnostic: true
+  anyOf:
+  - allOf:
+    - hasClassWithName: cleric
+    - hasChoice:
+        name: $.deity.favored-weapon
+        isSet: true
+    - hasChoice:
+        name: $.weapons.simple.rank
+        oneOf: [expert, master, legendary]
+  - allOf:
+    - not: {hasClassWithName: cleric}
+    - unsupported: 'Not checked: "expert in your deity''s favored weapon".'
 description: Striking out against your enemies draws praise and protection from your
   deity. When you damage a creature with a Strike using your deity's favored weapon,
   you gain a number of temporary Hit Points equal to half your level, or equal to

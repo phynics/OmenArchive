@@ -9,10 +9,15 @@ traits:
 prerequisites:
 - text: You have a long prehensile tongue or a tail. At the GM's discretion, similar
     flexible appendages, such as tentacles, can be used to qualify instead.
-  unsupported: Unsupported prerequisite for source LKHfdSmIg8ZNWDyc "You have a long
-    prehensile tongue or a tail. At the GM's discretion, similar flexible appendages,
-    such as tentacles, can be used to qualify instead.".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.strikes.unarmed[].name
+      contains: {type: core/string, value: tongue}
+  - hasChoice:
+      name: $.strikes.unarmed[].name
+      contains: {type: core/string, value: tail}
+  - unsupported: 'Not checked: "a long prehensile tongue or a tail with no attack
+      of its own, or a similar flexible appendage, at the GM''s discretion".'
 description: Grueling practice has strengthened your tongue or tail to the point where
   it's become a formidable weapon. You gain a lash melee unarmed attack that is in
   the flail weapon group, deals 1d4 bludgeoning damage, and has the grapple and reach

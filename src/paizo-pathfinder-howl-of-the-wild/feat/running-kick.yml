@@ -10,9 +10,16 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion with a foot, hoof, or talon unarmed attack
-  unsupported: Unsupported prerequisite for source NfNCSLCNmLZZyGqU "animal companion
-    with a foot, hoof, or talon unarmed attack".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.bird?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.dromaeosaur?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.horse?source=paizo-pathfinder-player-core'
 description: 'Your companion weaves in and out of combat, swiftly attacking before
   getting to a better position. Your companions with a qualifying unarmed attack learn
   the Running Kick activity.

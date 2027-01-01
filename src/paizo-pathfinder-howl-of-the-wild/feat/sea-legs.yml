@@ -7,9 +7,12 @@ traits:
 - awakened-animal
 prerequisites:
 - text: You don't have a swim Speed.
-  unsupported: Unsupported prerequisite for source ZYNpncz5wwJmduf2 "You don't have
-    a swim Speed.".
-  diagnostic: true
+  anyOf:
+  - not:
+      hasChoice:
+        name: $.speed.movements
+        contains: {type: core/string, value: swim}
+  - has: '@feat.sea-legs'
 description: You are comfortable on the water for short bursts. You gain a swim Speed
   of 10 feet and can breathe underwater for 5 minutes.
 mechanicsScope: builder

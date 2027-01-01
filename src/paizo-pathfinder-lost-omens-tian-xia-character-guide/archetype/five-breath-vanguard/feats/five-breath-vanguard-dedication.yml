@@ -9,10 +9,9 @@ traits:
 prerequisites:
 - text: Two of the five elemental stances (Ironblood Stance, Mountain Stance, Reflective
     Ripple Stance, Stoked Flame Stance, and Tangled Forest Stance)
-  unsupported: Unsupported prerequisite for source 8aYizNbZP8wyyj9y "Two of the five
-    elemental stances (Ironblood Stance, Mountain Stance, Reflective Ripple Stance,
-    Stoked Flame Stance, and Tangled Forest Stance)".
-  diagnostic: true
+  when: (gte (add (count $.feats.ironblood-stance.copies) (count $.feats.mountain-stance.copies)
+    (count $.feats.reflective-ripple-stance.copies) (count $.feats.tangled-forest-stance.copies))
+    2)
 description: '**Access** Tian Xia origin or exposure to Tian elementalism
 
   You flow like the elemental cycle, adapting your stance and techniques constantly

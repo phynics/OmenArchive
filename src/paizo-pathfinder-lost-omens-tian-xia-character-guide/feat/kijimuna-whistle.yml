@@ -8,9 +8,11 @@ traits:
 prerequisites:
 - text: kijimuna gnome heritage or at least one primal innate spell from a gnome heritage
     or feat
-  unsupported: Unsupported prerequisite for source Bekco7lCUkqyLi6S "kijimuna gnome
-    heritage or at least one primal innate spell from a gnome heritage or feat".
-  diagnostic: true
+  anyOf:
+  - has: '@ancestry.gnome.heritages.kijimuna-gnome'
+  - hasChoice:
+      name: $.spellcasting.innate.gnome.traditions
+      contains: {type: core/string, value: primal}
 description: '**Access** kijimuna gnome heritage or Tian Xia origin
 
   Your connection to nature—and trees, in particular—has become so strong that you

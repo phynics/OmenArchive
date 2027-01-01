@@ -9,9 +9,11 @@ prerequisites:
 - text: Thlipit Contestant Dedication
   has: '@archetype.thlipit-contestant.feats.thlipit-contestant-dedication'
 - text: unarmed attack with your tail
-  unsupported: Unsupported prerequisite for source 4bxAxvC2YYuM4Mwy "unarmed attack
-    with your tail".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.strikes.unarmed[].name
+      contains: {type: core/string, value: tail}
+  - unsupported: 'Not checked: "unarmed attack with your tail".'
 action:
   count: reaction
   trigger: A creature enters a square that would flank you.

@@ -9,9 +9,7 @@ prerequisites:
 - text: Reactive Strike
   has: '@action.reactive-strike?source=paizo-pathfinder-player-core'
 - text: trained in martial firearms
-  unsupported: Unsupported prerequisite for source YNypgzb58G3HKT6h "trained in martial
-    firearms".
-  diagnostic: true
+  when: (or (gte $.weapons.martial.rank trained) (gte $.weapons.firearm.rank trained))
 description: You can use [Reactive Strike](omen://action/reactive-strike?source=paizo-pathfinder-player-core)
   with a loaded firearm you're wielding. The triggering creature must be within 5
   feet of you for you to do so.

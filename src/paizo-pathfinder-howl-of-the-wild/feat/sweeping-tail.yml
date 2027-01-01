@@ -10,9 +10,13 @@ prerequisites:
 - text: Beastmaster Dedication
   has: '@archetype.beastmaster.feats.beastmaster-dedication?source=paizo-pathfinder-player-core-2'
 - text: animal companion with a tail unarmed attack
-  unsupported: Unsupported prerequisite for source RBvmQJ661GpT5lkt "animal companion
-    with a tail unarmed attack".
-  diagnostic: true
+  anyOf:
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.crocodile?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.companions.animals
+      contains: '@companion.riding-drake?source=paizo-pathfinder-player-core'
 description: 'Your companion swings its tail powerfully. Your companions with a qualifying
   unarmed attack learn the Sweeping Tail activity.
 

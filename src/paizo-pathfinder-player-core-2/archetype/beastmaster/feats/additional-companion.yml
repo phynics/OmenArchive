@@ -18,11 +18,17 @@ specialText: You can select this feat more than once, gaining an additional anim
 mechanicsScope: builder
 foundryID: zBLrZE5aCkpaTK2N
 rules:
+- key: companion-animals
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.animals
+    valueType: core/companion-id
 - key: choice-animal
   choice:
     name: $.archetype.beastmaster.additional-companion
     label: Animal
     distinct: false
+    addTo: $.companions.animals
     type: core/companion-id
     records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
 - key: animal

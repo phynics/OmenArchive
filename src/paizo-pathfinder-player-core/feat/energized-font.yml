@@ -10,10 +10,11 @@ prerequisites:
   when: (gte $.focus.pool 1)
 - text: at least one innate spell from a gnome heritage or ancestry feat that shares
     a tradition with at least one of your focus spells
-  unsupported: Unsupported prerequisite for source NBDwiz1NDioc2eMP "at least one
-    innate spell from a gnome heritage or ancestry feat that shares a tradition with
-    at least one of your focus spells".
-  diagnostic: true
+  when: (or (and (contains $.spellcasting.innate.gnome.traditions arcane) (contains
+    $.spellcasting.focus.traditions arcane)) (and (contains $.spellcasting.innate.gnome.traditions
+    divine) (contains $.spellcasting.focus.traditions divine)) (and (contains $.spellcasting.innate.gnome.traditions
+    occult) (contains $.spellcasting.focus.traditions occult)) (and (contains $.spellcasting.innate.gnome.traditions
+    primal) (contains $.spellcasting.focus.traditions primal)))
 action:
   count: one_action
   frequency: once per day

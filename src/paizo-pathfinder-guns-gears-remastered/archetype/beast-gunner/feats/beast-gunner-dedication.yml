@@ -9,9 +9,8 @@ traits:
 - magical
 prerequisites:
 - text: expert with at least one type of firearm
-  unsupported: Unsupported prerequisite for source L1gD3VMD5X9JNJzE "expert with at
-    least one type of firearm".
-  diagnostic: true
+  when: (or (gte $.weapons.simple.rank expert) (gte $.weapons.martial.rank expert)
+    (gte $.weapons.firearm.rank expert))
 - text: trained in Arcana or Crafting
   anyOf:
   - hasSkillProficiency: {skill: arcana, rank: trained}

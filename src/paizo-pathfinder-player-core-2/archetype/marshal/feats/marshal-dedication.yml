@@ -8,9 +8,8 @@ traits:
 - dedication
 prerequisites:
 - text: trained in martial weapons and either Diplomacy or Intimidation
-  unsupported: Unsupported prerequisite for source MYzRfNExDYp25rro "trained in martial
-    weapons and either Diplomacy or Intimidation".
-  diagnostic: true
+  when: (and (gte $.weapons.martial.rank trained) (or (gte $.skills.diplomacy.rank
+    trained) (gte $.skills.intimidation.rank trained)))
 description: 'You''ve combined your social skills and combat training to become a
   talented combat leader. Choose Diplomacy or Intimidation. You become trained in
   that skill or become an expert if you were already trained in it.

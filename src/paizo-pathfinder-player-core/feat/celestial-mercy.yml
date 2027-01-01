@@ -8,9 +8,10 @@ traits:
 prerequisites:
 - text: Angelkin, Lawbringer, Musetouched, or another lineage feat associated with
     celestials
-  unsupported: Unsupported prerequisite for source V6iJ4v15Qc8awVCH "Angelkin, Lawbringer,
-    Musetouched, or another lineage feat associated with celestials".
-  diagnostic: true
+  anyOf:
+  - has: '@feat.angelkin'
+  - has: '@feat.lawbringer'
+  - has: '@feat.musetouched'
 description: Your celestial powers allow you to remove lesser afflictions with ease.
   You can cast [Cleanse Affliction](omen://spell/cleanse-affliction) twice per day
   as a 4th-rank divine innate spell.

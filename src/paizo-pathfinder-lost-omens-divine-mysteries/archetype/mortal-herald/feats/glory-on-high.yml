@@ -11,9 +11,11 @@ prerequisites:
 - text: Mortal Herald Dedication
   has: '@archetype.mortal-herald.feats.mortal-herald-dedication'
 - text: fly Speed of at least 20 feet
-  unsupported: Unsupported prerequisite for source mgbCNt7MgEVbMlJ7 "fly Speed of
-    at least 20 feet".
-  diagnostic: true
+  allOf:
+  - hasChoice:
+      name: $.speed.movements
+      contains: {type: core/string, value: fly}
+  - unsupported: 'Not checked: "a fly Speed of at least 20 feet".'
 action:
   count: two_actions
   criticalFailure: The creature is blinded for 1 minute, dazzled for 1 hour, and takes

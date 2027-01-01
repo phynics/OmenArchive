@@ -35,12 +35,33 @@ description: 'You gain the service of a young animal companion that travels with
 mechanicsScope: builder
 foundryID: wdmUH6hdat7jpEWt
 rules:
+- key: companion-animals
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.animals
+    valueType: core/companion-id
 - key: choice-animal
   choice:
     name: $.archetype.beastmaster.companion
     label: Animal
+    distinct: false
+    addTo: $.companions.animals
     type: core/companion-id
     records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-an-animal-companion
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.archetype.beastmaster.companion
+      isSet: true
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: animal-companion}
 - key: animal
   companion: beastmaster-companion
   effect: core/add-feature@2

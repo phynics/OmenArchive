@@ -8,9 +8,7 @@ traits:
 - dedication
 prerequisites:
 - text: trained in light armor and simple weapons
-  unsupported: Unsupported prerequisite for source r72qcTupGzyRDiGe "trained in light
-    armor and simple weapons".
-  diagnostic: true
+  when: (and (gte $.armor.light.rank trained) (gte $.weapons.simple.rank trained))
 description: You are always ready to draw your weapon and begin a duel, no matter
   the circumstances. You gain the [Quick Draw](omen://feat/quick-draw?source=paizo-pathfinder-player-core)
   feat, enabling you to both draw and attack with a weapon as 1 action.

@@ -8,9 +8,9 @@ traits:
 - disease
 prerequisites:
 - text: claw unarmed attack
-  unsupported: Unsupported prerequisite for source G6rCbMrHacYWNu1K "claw unarmed
-    attack".
-  diagnostic: true
+  hasChoice:
+    name: $.strikes.unarmed[].name
+    contains: {type: core/string, value: claw}
 description: Your claws carry an irritant that is harmless to you but can be damaging
   to others. Your claw Strikes deal an additional 1d4 persistent poison damage on
   a critical hit.

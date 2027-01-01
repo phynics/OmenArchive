@@ -9,9 +9,10 @@ prerequisites:
 - text: Basic Witch Spellcasting
   has: '@archetype.witch.feats.basic-witch-spellcasting'
 - text: master in the skill associated with your patron's tradition
-  unsupported: Unsupported prerequisite for source x7vMKBSrxXmfs5C2 "master in the
-    skill associated with your patron's tradition".
-  diagnostic: true
+  when: (or (and (contains $.witch.traditions arcane) (gte $.skills.arcana.rank master))
+    (and (contains $.witch.traditions divine) (gte $.skills.religion.rank master))
+    (and (contains $.witch.traditions occult) (gte $.skills.occultism.rank master))
+    (and (contains $.witch.traditions primal) (gte $.skills.nature.rank master)))
 description: You gain the Expert Spellcasting Feat benefits.
 mechanicsScope: builder
 foundryID: x7vMKBSrxXmfs5C2

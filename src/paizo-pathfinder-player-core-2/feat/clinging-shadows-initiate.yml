@@ -12,7 +12,10 @@ description: You learn a mystical stance that transforms your qi into sticky smo
   that shrouds your limbs. You gain the [Clinging Shadows Stance](omen://spell/clinging-shadows-stance)
   qi spell. While entering the stance is a qi spell, the shadow grasp attacks it grants
   are not, so you can use them as often as you like while in the stance.
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: numbers
+unsupportedReason: The +2 circumstance bonus to the DC to Escape from you is a note
+  on Athletics; the DC doesn't include it.
 foundryID: QkKMile0qqmuVY67
 rules:
 - key: monk-focus-spells-source
@@ -32,3 +35,28 @@ rules:
   inputs:
     source: monk-focus-spells
     spell: '@spell.clinging-shadows-stance'
+- key: unarmed-attack-shadow-grasp
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d4}
+        damageType: {type: core/damage-type, value: void}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: shadow grasp}
+        traits: {type: core/trait-list, value: [agile, grapple, reach, unarmed]}
+        when: {type: core/string, value: while in Clinging Shadows Stance}
+- key: athletics-circumstance-bonus-to-grapple
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: circumstance
+    when: to Grapple while in Clinging Shadows Stance
+- key: escape-dc-note
+  effect: core/add-note
+  inputs:
+    target: athletics
+    text: While in Clinging Shadows Stance, you have a +2 circumstance bonus to the
+      DC for creatures to Escape from you.

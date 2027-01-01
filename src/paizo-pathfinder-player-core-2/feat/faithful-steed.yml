@@ -14,12 +14,33 @@ description: You gain the service of a young animal companion as a mount. See An
 mechanicsScope: builder
 foundryID: 9umJBQEcV1Fax4bd
 rules:
+- key: companion-animals
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.animals
+    valueType: core/companion-id
 - key: choice-animal
   choice:
     name: $.feats.faithful-steed.mount
     label: Mount (a horse or a riding drake, or another animal if your GM allows it)
+    distinct: false
+    addTo: $.companions.animals
     type: core/companion-id
     records: {filter: {all: [{type: companion}, {trait: animal-companion}]}}
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-an-animal-companion
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.faithful-steed.mount
+      isSet: true
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: animal-companion}
 - key: animal
   companion: faithful-steed
   effect: core/add-feature@2

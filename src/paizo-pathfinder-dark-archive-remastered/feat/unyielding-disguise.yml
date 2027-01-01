@@ -7,9 +7,25 @@ traits:
 - reflection
 prerequisites:
 - text: ability to cast humanoid form or illusory disguise
-  unsupported: Unsupported prerequisite for source bJTcHDqHOI6xD4AT "ability to cast
-    humanoid form or illusory disguise".
-  diagnostic: true
+  anyOf:
+  - has: '@spell.humanoid-form?source=paizo-pathfinder-player-core'
+  - has: '@spell.illusory-disguise?source=paizo-pathfinder-player-core'
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: arcane}
+  - hasChoice:
+      name: $.spellcasting.whole-list.traditions
+      contains: {type: core/string, value: occult}
+  - allOf:
+    - hasChoice:
+        name: $.spellcasting.whole-list.traditions
+        contains: {type: core/string, value: primal}
+    - not:
+        hasChoice:
+          name: $.spellcasting.slot-rank
+          oneOf:
+          - {type: core/int, value: 0}
+          - {type: core/int, value: 1}
 description: When you cast [Humanoid Form](omen://spell/humanoid-form?source=paizo-pathfinder-player-core)
   or [Illusory Disguise](omen://spell/illusory-disguise?source=paizo-pathfinder-player-core)
   to alter your appearance, the spell's duration is 2 hours. At the end of the duration,

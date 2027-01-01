@@ -170,14 +170,22 @@ A reader that ignores the two inputs grants the slots and keeps the ones traded 
 - **`{records: omen://}`** is a new type for a field of an engine list: a record of any kind.
 - **`precious-material`** is a new vocabulary: `adamantine`, `cold-iron`, `dawnsilver`, `dragonhide`,
   `duskwood`, `orichalcum` and `silver`. Three books add terms: `siccatite`, `inubrix`, `throneglass` and `peachwood`.
-- **`item-usage`** has four terms more, from two books: `metal-weapons`, `wooden-weapons` and `metal-armor` in GM Core, and
-  `leather-hide-and-plate-armor` in Player Core 2. They say what a material is put on.
+- **`item-usage`** has five terms more, from two books: `metal-weapons`, `wooden-weapons`, `metal-armor` and `wooden-armor` in
+  GM Core, and `leather-hide-and-plate-armor` in Player Core 2. They say what a material is put on.
 - **`size`** is a new closed vocabulary and a value type: `tiny`, `small`, `medium`, `large`, `huge` and `gargantuan`.
 - **`$.size.changes`** is a new list the engine reads. An entry has `size`, the size a record gives in place of the
   ancestry's, or `step`, a number of sizes larger, with an optional `max`.
 - **`$.feats.<feat>.given-by-another`** is a new read: 1 when another record gives the character that feat, else 0.
 - **`$.class-features.<feature>.held`** is a new read: 1 when the character has a class feature of that file name, from any class and
   any book, else 0. A question or a list can no longer be named under `$.class-features`.
+- **`$.weapons.<weapon>.rank`** is a new read: the best proficiency rank given for a weapon category, a weapon group or one weapon; `any`
+  is the best of all. **`$.skills.lore.rank`** is the best rank among the Lore skills.
+- **`$.spellcasting.slot-rank`** is a new read: the highest rank of spell slot the character has, 0 with none.
+- **`$.spellcasting.<any, focus, innate or whole-list>.traditions`** and **`$.spellcasting.innate.<ancestry>.traditions`** are new lists to read:
+  the traditions of the character's spells, and those of the innate spells an ancestry's heritages and feats give.
+- **`$.heritage.versatile`** is a new read: 1 when the heritage is a versatile one, else 0.
+- **A feat's prerequisite** takes the field of a list's items in `hasChoice`, as a rule's does:
+  `hasChoice: {name: '$.strikes.unarmed[].name', contains: {type: core/string, value: claw}}`.
 - **`$.archetype.early-dedications`** is a new list the engine reads. An item is a dedication feat that a record gives even if
   the character hasn't taken enough feats from an earlier archetype. The record gives the feat with `core/add-feat` too.
 - **`$.strikes.changes`** is a new list the engine reads. An entry changes Strikes the character has: `attack`, `weapon` or

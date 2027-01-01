@@ -13,7 +13,10 @@ description: 'You learn a stance that lets you attack from a distance. You gain 
 
   While entering the stance is a qi spell, the wind crash Strikes the stance grants
   are not, so you can use them as often as you like while in the stance.'
-mechanicsScope: builder
+mechanicsScope: mixed
+unsupportedCategory: text
+unsupportedReason: Its change to the character's Strikes is a note on their attack
+  or damage rolls; the sheet's numbers don't include it.
 foundryID: CL9pFxxMXqzIyg4j
 rules:
 - key: monk-focus-spells-source
@@ -33,3 +36,30 @@ rules:
   inputs:
     source: monk-focus-spells
     spell: '@spell.wild-winds-stance'
+- key: unarmed-attack-wind-crash
+  effect: core/add-to-list
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 1d6}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: wind crash}
+        range: {type: core/int, value: 30}
+        traits: {type: core/trait-list, value: [agile, nonlethal, propulsive, unarmed]}
+        when: {type: core/string, value: while in Wild Winds Stance}
+- key: armor-class-circumstance-bonus
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against ranged attacks while in Wild Winds Stance
+- key: wind-crash-note
+  effect: core/add-note
+  inputs:
+    target: attack-rolls
+    text: The target must be within 30 feet. The Strike ignores the concealed condition
+      and all cover.
+    when: with a wind crash while in Wild Winds Stance

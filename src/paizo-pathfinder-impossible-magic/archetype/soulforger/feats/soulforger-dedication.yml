@@ -8,9 +8,11 @@ traits:
 - dedication
 prerequisites:
 - text: Wis +2 or ability to cast divine spells
-  unsupported: Unsupported prerequisite for source SoocjFrWNOpchTVb "Wis +2 or ability
-    to cast divine spells".
-  diagnostic: true
+  anyOf:
+  - hasAttributeModifier: {attribute: wisdom, modifier: 2}
+  - hasChoice:
+      name: $.spellcasting.any.traditions
+      contains: {type: core/string, value: divine}
 description: 'You can manifest the power of your spirit in combat to realize your
   motivations. You bind a suit of armor, shield, or weapon as a soulforged armament.
   Choose a motivation or cause known as a soul path that ties you to your soulforged

@@ -7,9 +7,8 @@ traits:
 - nephilim
 prerequisites:
 - text: Grimspawn, Pitborn, Hellspawn, or another lineage feat associated with fiends
-  unsupported: Unsupported prerequisite for source UKYO5kiOnCY1hgCD "Grimspawn, Pitborn,
-    Hellspawn, or another lineage feat associated with fiends".
-  diagnostic: true
+  when: (gte (add (count $.feats.grimspawn.copies) (count $.feats.pitborn.copies)
+    (count $.feats.hellspawn.copies) (count $.feats.faultspawn.copies)) 1)
 description: 'You possess fiendish magic. Choose two of the following spells: [Disguise
   Magic](omen://spell/disguise-magic), [False Vitality](omen://spell/false-vitality),
   [Invisibility](omen://spell/invisibility), [See the Unseen](omen://spell/see-the-unseen),

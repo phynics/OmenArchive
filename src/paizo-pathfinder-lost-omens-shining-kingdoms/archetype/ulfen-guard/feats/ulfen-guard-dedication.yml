@@ -8,9 +8,10 @@ traits:
 - dedication
 prerequisites:
 - text: member of the Ulfen Guard, trained in Athletics and Intimidation
-  unsupported: Unsupported prerequisite for source w9HxCfZLsFcwXJRS "member of the
-    Ulfen Guard, trained in Athletics and Intimidation".
-  diagnostic: true
+  allOf:
+  - hasSkillProficiency: {skill: athletics, rank: trained}
+  - hasSkillProficiency: {skill: intimidation, rank: trained}
+  - unsupported: 'Not checked: "member of the Ulfen Guard".'
 description: '**Access** At least one of your parents is Ulfen.
 
   Central to your Ulfen Guard training is the ability to protect an ally. You gain

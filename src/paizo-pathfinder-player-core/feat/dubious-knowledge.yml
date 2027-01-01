@@ -8,9 +8,10 @@ traits:
 - skill
 prerequisites:
 - text: trained in a skill with the Recall Knowledge action
-  unsupported: Unsupported prerequisite for source 1Bt7uCW2WI4sM84P "trained in a
-    skill with the Recall Knowledge action".
-  diagnostic: true
+  when: (or (gte $.skills.arcana.rank trained) (gte $.skills.crafting.rank trained)
+    (gte $.skills.lore.rank trained) (gte $.skills.medicine.rank trained) (gte $.skills.nature.rank
+    trained) (gte $.skills.occultism.rank trained) (gte $.skills.religion.rank trained)
+    (gte $.skills.society.rank trained))
 description: You're a treasure trove of information, but not all of it comes from
   reputable sources. When you fail \(but don't critically fail\) a Recall Knowledge
   check using any skill, you learn the correct answer and an erroneous answer, but

@@ -20,3 +20,14 @@ mechanicsScope: mixed
 unsupportedCategory: benefit
 unsupportedReason: The dragon companion and its telepathic bond are not applied yet.
 foundryID: hh2aqd0TGsrcSXl0
+rules:
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-an-animal-companion
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: animal-companion}
