@@ -13,9 +13,9 @@ description: 'You gain the Basic Spellcasting Feat benefits. When you gain a spe
   rank to your repertoire: a common occult spell, one of the granted spells from your
   conscious mind, or another spell you''ve learned or discovered.'
 mechanicsScope: mixed
-unsupportedCategory: text
-unsupportedReason: The repertoire offers common occult spells. Add other spells you
-  can access, including those from your conscious mind, by hand.
+unsupportedCategory: choice
+unsupportedReason: The repertoire offers common occult spells and the granted spells
+  of your conscious mind. Add other spells you have learned or discovered by hand.
 foundryID: ePKe13FzKWaQqLo6
 rules:
 - key: slot-4-1
@@ -26,8 +26,14 @@ rules:
     spellRank: 1
     count: 1
 - key: known-4-spell-1
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 4
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -37,6 +43,24 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-4-spell-1-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 4
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 1}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.breathe-fire?source=paizo-pathfinder-player-core'}
 - key: slot-6-2
   effect: spellcasting/grant-slot
   level: 6
@@ -45,8 +69,18 @@ rules:
     spellRank: 2
     count: 1
 - key: known-6-spell-2
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 6
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -56,6 +90,42 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-6-spell-2-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 6
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 2}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.blazing-bolt?source=paizo-pathfinder-player-core'}
+- key: known-6-spell-2-the-unbound-step
+  effect: spellcasting/allow-known-spells
+  level: 6
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 2}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.enlarge?source=paizo-pathfinder-player-core'}
 - key: slot-8-3
   effect: spellcasting/grant-slot
   level: 8
@@ -64,8 +134,22 @@ rules:
     spellRank: 3
     count: 1
 - key: known-8-spell-3
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 8
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -75,3 +159,74 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-8-spell-3-the-infinite-eye
+  effect: spellcasting/allow-known-spells
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.locate?source=paizo-pathfinder-player-core'}
+- key: known-8-spell-3-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.fireball?source=paizo-pathfinder-player-core'}
+- key: known-8-spell-3-the-unbound-step
+  effect: spellcasting/allow-known-spells
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 3}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.rally-point'}
+- key: signature-spell-choice
+  level: 6
+  choice:
+    name: $.psychic.archetype.signature-1
+    label: Signature Spell
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {spell.category: spell}
+        - {knownBySource: psychic-archetype-spells}
+- key: signature-spell
+  effect: spellcasting/mark-signature-spell@2
+  level: 6
+  inputs:
+    source: psychic-archetype-spells
+    spell: {choice: $.psychic.archetype.signature-1}

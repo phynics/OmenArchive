@@ -27,8 +27,14 @@ rules:
     spellRank: 4
     count: 1
 - key: known-12-spell-4
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 12
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -38,6 +44,24 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-12-spell-4-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 12
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 4}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.ice-storm?source=paizo-pathfinder-player-core-2'}
 - key: slot-14-5
   effect: spellcasting/grant-slot
   level: 14
@@ -46,8 +70,14 @@ rules:
     spellRank: 5
     count: 1
 - key: known-14-spell-5
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 14
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -57,6 +87,24 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-14-spell-5-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 14
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 5}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.howling-blizzard?source=paizo-pathfinder-player-core'}
 - key: slot-16-6
   effect: spellcasting/grant-slot
   level: 16
@@ -65,8 +113,14 @@ rules:
     spellRank: 6
     count: 1
 - key: known-16-spell-6
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 16
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -76,3 +130,39 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-16-spell-6-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 16
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 6}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.frozen-fog?source=paizo-pathfinder-battlecry'}
+- key: signature-spell-choice
+  level: 12
+  choice:
+    name: $.psychic.archetype.signature-2
+    label: Signature Spell
+    distinct: $.psychic.archetype.signature-1
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {spell.category: spell}
+        - {knownBySource: psychic-archetype-spells}
+- key: signature-spell
+  effect: spellcasting/mark-signature-spell@2
+  level: 12
+  inputs:
+    source: psychic-archetype-spells
+    spell: {choice: $.psychic.archetype.signature-2}

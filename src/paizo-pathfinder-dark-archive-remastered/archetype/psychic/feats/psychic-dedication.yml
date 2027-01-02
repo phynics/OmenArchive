@@ -29,8 +29,7 @@ description: 'You feel something awaken within your mind. You become trained in 
   used to qualify for the archetype, and they are occult psychic spells.'
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: If you were already trained in Occultism, train another skill by
-  hand. The benefits of the psi cantrip are applied at the table.
+unsupportedReason: Apply the special benefit of your psi cantrip at the table.
 foundryID: OW3W2vMARiojda7e
 rules:
 - key: archetype-spellcasting-trained
@@ -42,10 +41,37 @@ rules:
   inputs:
     skill: occultism
     rank: trained
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
+- key: qualifying-attributes
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.psychic-dedication.qualifying-attributes
+    valueType: core/attribute
+- key: allow-intelligence
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasAttributeModifier: {attribute: intelligence, modifier: 2}
+  inputs:
+    list: $.feats.psychic-dedication.qualifying-attributes
+    value: {type: core/attribute, literal: intelligence}
+- key: allow-charisma
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasAttributeModifier: {attribute: charisma, modifier: 2}
+  inputs:
+    list: $.feats.psychic-dedication.qualifying-attributes
+    value: {type: core/attribute, literal: charisma}
 - key: choice-psychic-dedication-attribute
   choice:
     name: $.feats.psychic-dedication.attribute
     label: Key Spellcasting Attribute
+    allowedFrom: $.feats.psychic-dedication.qualifying-attributes
+    lockedReason: The attribute must be at least +2 when you take Psychic Dedication.
     type: core/attribute
     cases: [intelligence, charisma]
 - key: archetype-source

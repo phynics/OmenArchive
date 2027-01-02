@@ -34,3 +34,17 @@ rules:
   effect: core/add-action@2
   inputs:
     action: '@action.calculate-threats'
+- key: reflex-2
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 2
+    type: circumstance
+    when: after Calculate Threats until the beginning of your next turn
+- key: armor-class-2
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: after Calculate Threats until the beginning of your next turn

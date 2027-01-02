@@ -12,6 +12,8 @@ mechanicsScope: builder
 foundryID: C6BIHPqYiWM0wlvv
 rules:
 - key: choice-feats-signature-spell-expansion-psychic-signature-spell-one
+  prerequisites:
+  - hasClassWithName: psychic
   choice:
     name: $.feats.signature-spell-expansion-psychic.signature-spell-one
     label: Signature spell
@@ -28,10 +30,14 @@ rules:
         - {knownBySource: psychic-spellcasting}
 - key: chosen-signature-spell-one
   effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: psychic
   inputs:
     source: psychic-spellcasting
     spell: {choice: $.feats.signature-spell-expansion-psychic.signature-spell-one}
 - key: choice-feats-signature-spell-expansion-psychic-signature-spell-two
+  prerequisites:
+  - hasClassWithName: psychic
   choice:
     name: $.feats.signature-spell-expansion-psychic.signature-spell-two
     label: Signature spell
@@ -49,6 +55,57 @@ rules:
         - {knownBySource: psychic-spellcasting}
 - key: chosen-signature-spell-two
   effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: psychic
   inputs:
     source: psychic-spellcasting
     spell: {choice: $.feats.signature-spell-expansion-psychic.signature-spell-two}
+- key: archetype-choice-feats-signature-spell-expansion-psychic-signature-spell-one
+  prerequisites:
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  choice:
+    name: $.feats.signature-spell-expansion-psychic.archetype-signature-spell-one
+    label: Signature spell
+    distinct:
+    - $.psychic.archetype.signature-1
+    - $.psychic.archetype.signature-2
+    - $.psychic.archetype.signature-3
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {spell.category: spell}
+        - {maxLevel: 3}
+        - {knownBySource: psychic-archetype-spells}
+- key: archetype-chosen-signature-spell-one
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spell: {choice: $.feats.signature-spell-expansion-psychic.archetype-signature-spell-one}
+- key: archetype-choice-feats-signature-spell-expansion-psychic-signature-spell-two
+  prerequisites:
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  choice:
+    name: $.feats.signature-spell-expansion-psychic.archetype-signature-spell-two
+    label: Signature spell
+    distinct:
+    - $.psychic.archetype.signature-1
+    - $.psychic.archetype.signature-2
+    - $.psychic.archetype.signature-3
+    - $.feats.signature-spell-expansion-psychic.archetype-signature-spell-one
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {spell.category: spell}
+        - {maxLevel: 3}
+        - {knownBySource: psychic-archetype-spells}
+- key: archetype-chosen-signature-spell-two
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spell: {choice: $.feats.signature-spell-expansion-psychic.archetype-signature-spell-two}

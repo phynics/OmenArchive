@@ -17,9 +17,19 @@ description: 'You''ve found a new mental form. You gain another psi cantrip from
 mechanicsScope: mixed
 unsupportedCategory: text
 unsupportedReason: The benefits of the second psi cantrip and amps are applied at
-  the table. The Focus Point of a character without a focus pool is tracked by hand.
+  the table.
 foundryID: HkbP5zbN2meRiP7w
 rules:
+- key: first-focus-point
+  asked: on-gain
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.focus.pool
+      equals: {type: core/int, value: 0}
+  inputs:
+    list: $.focus.points
+    value: {type: core/int, literal: 1}
 - key: second-psi-cantrip-of-the-distant-grasp
   effect: spellcasting/allow-known-spells
   prerequisites:

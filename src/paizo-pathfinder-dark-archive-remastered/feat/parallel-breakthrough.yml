@@ -13,35 +13,225 @@ description: You expand your mind beyond your area of psychic specialty. You gai
   benefits of that conscious mind, such as additional spells known.
 mechanicsScope: mixed
 unsupportedCategory: text
-unsupportedReason: The benefit and amp of the cantrip are applied at the table. A
-  character with the psychic archetype adds the cantrip by hand.
+unsupportedReason: Apply the special benefit and amp of the cantrip at the table.
 foundryID: KgD26HpSrKyciB8f
 rules:
-- key: breakthrough-psi-cantrip
-  effect: spellcasting/allow-known-spells
+- key: other-mind
+  choice:
+    name: $.feats.parallel-breakthrough.mind
+    label: Other Conscious Mind
+    distinct:
+    - $.psychic.conscious-mind
+    - $.feats.psychic-dedication.conscious-mind
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.psychic.conscious-minds'}}
+- key: pick-the-distant-grasp
   prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-distant-grasp
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.telekinetic-projectile?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.telekinetic-rend'}
+- key: class-the-distant-grasp
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
   - hasClassWithName: psychic
   inputs:
     source: psychic-spellcasting
-    count: 1
-    pick: cantrip
-    filter:
-      any:
-      - {pathPrefix: '@spell.telekinetic-hand?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.telekinetic-projectile?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.telekinetic-rend'}
-      - {pathPrefix: '@spell.detect-magic?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.guidance?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.glimpse-weakness'}
-      - {pathPrefix: '@spell.frostbite?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.ignition?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.thermal-stasis'}
-      - {pathPrefix: '@spell.daze?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.message?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.forbidden-thought'}
-      - {pathPrefix: '@spell.figment?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.shield?source=paizo-pathfinder-player-core'}
-      - {pathPrefix: '@spell.imaginary-weapon'}
-      - {pathPrefix: '@spell.phase-bolt'}
-      - {pathPrefix: '@spell.warp-step'}
-      - {pathPrefix: '@spell.distortion-lens'}
+    spells: {choiceList: $.feats.parallel-breakthrough.the-distant-grasp}
+- key: archetype-the-distant-grasp
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-distant-grasp'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-distant-grasp}
+- key: pick-the-infinite-eye
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-infinite-eye
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.detect-magic?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.guidance?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.glimpse-weakness'}
+- key: class-the-infinite-eye
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    spells: {choiceList: $.feats.parallel-breakthrough.the-infinite-eye}
+- key: archetype-the-infinite-eye
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-infinite-eye'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-infinite-eye}
+- key: pick-the-oscillating-wave
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-oscillating-wave
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.frostbite?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.ignition?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.thermal-stasis'}
+- key: class-the-oscillating-wave
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    spells: {choiceList: $.feats.parallel-breakthrough.the-oscillating-wave}
+- key: archetype-the-oscillating-wave
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-oscillating-wave}
+- key: pick-the-silent-whisper
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-silent-whisper
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.daze?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.message?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.forbidden-thought'}
+- key: class-the-silent-whisper
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    spells: {choiceList: $.feats.parallel-breakthrough.the-silent-whisper}
+- key: archetype-the-silent-whisper
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-silent-whisper'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-silent-whisper}
+- key: pick-the-tangible-dream
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-tangible-dream
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.figment?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.shield?source=paizo-pathfinder-player-core'}
+        - {pathPrefix: '@spell.imaginary-weapon'}
+- key: class-the-tangible-dream
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    spells: {choiceList: $.feats.parallel-breakthrough.the-tangible-dream}
+- key: archetype-the-tangible-dream
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-tangible-dream'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-tangible-dream}
+- key: pick-the-unbound-step
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  choice:
+    name: $.feats.parallel-breakthrough.the-unbound-step
+    label: Psi Cantrip
+    type: spellcasting/spell-id
+    records:
+      filter:
+        any:
+        - {pathPrefix: '@spell.phase-bolt'}
+        - {pathPrefix: '@spell.warp-step'}
+        - {pathPrefix: '@spell.distortion-lens'}
+- key: class-the-unbound-step
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  - hasClassWithName: psychic
+  inputs:
+    source: psychic-spellcasting
+    spells: {choiceList: $.feats.parallel-breakthrough.the-unbound-step}
+- key: archetype-the-unbound-step
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasChoice:
+      name: $.feats.parallel-breakthrough.mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-unbound-step'}
+  - has: '@archetype.psychic.feats.psychic-dedication'
+  inputs:
+    source: psychic-archetype-spells
+    spells: {choiceList: $.feats.parallel-breakthrough.the-unbound-step}

@@ -21,3 +21,35 @@ description: Seeing an enemy's attack, you quickly consult multiple scraps of lo
   On a critical success, the bonuses are +2.
 mechanicsScope: mixed
 foundryID: KNhmeUpZCSW5eHqg
+rules:
+- key: attack-rolls-1
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 1
+    type: circumstance
+    when: on your next attack against that creature after a success with Scour the
+      Library
+- key: armor-class-1
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: circumstance
+    when: against that creature’s next attack after a success with Scour the Library
+- key: attack-rolls-2
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: circumstance
+    when: on your next attack against that creature after a critical success with
+      Scour the Library
+- key: armor-class-2
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 2
+    type: circumstance
+    when: against that creature’s next attack after a critical success with Scour
+      the Library

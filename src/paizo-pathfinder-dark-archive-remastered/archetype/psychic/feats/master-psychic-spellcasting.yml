@@ -27,8 +27,14 @@ rules:
     spellRank: 7
     count: 1
 - key: known-18-spell-7
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 18
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -38,6 +44,24 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-18-spell-7-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 18
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 7}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.volcanic-eruption?source=paizo-pathfinder-player-core'}
 - key: slot-20-8
   effect: spellcasting/grant-slot
   level: 20
@@ -46,8 +70,14 @@ rules:
     spellRank: 8
     count: 1
 - key: known-20-spell-8
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   level: 20
+  prerequisites:
+  - not:
+      hasChoice:
+        name: $.feats.psychic-dedication.conscious-mind
+        equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
   inputs:
     source: psychic-archetype-spells
     count: 1
@@ -57,3 +87,41 @@ rules:
       - {type: spell}
       - {spell.tradition: occult}
       - {rarity: common}
+- key: known-20-spell-8-the-oscillating-wave
+  effect: spellcasting/allow-known-spells
+  level: 20
+  prerequisites:
+  - hasChoice:
+      name: $.feats.psychic-dedication.conscious-mind
+      equals: {type: core/feature-id, value: '@class.psychic.conscious-minds.the-oscillating-wave'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 1
+    pick: {rank: 8}
+    filter:
+      any:
+      - all:
+        - {type: spell}
+        - {spell.tradition: occult}
+        - {rarity: common}
+      - {pathPrefix: '@spell.arctic-rift?source=paizo-pathfinder-player-core'}
+- key: signature-spell-choice
+  level: 18
+  choice:
+    name: $.psychic.archetype.signature-3
+    label: Signature Spell
+    distinct:
+    - $.psychic.archetype.signature-1
+    - $.psychic.archetype.signature-2
+    type: spellcasting/spell-id
+    records:
+      filter:
+        all:
+        - {spell.category: spell}
+        - {knownBySource: psychic-archetype-spells}
+- key: signature-spell
+  effect: spellcasting/mark-signature-spell@2
+  level: 18
+  inputs:
+    source: psychic-archetype-spells
+    spell: {choice: $.psychic.archetype.signature-3}

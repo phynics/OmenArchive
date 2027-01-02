@@ -12,5 +12,13 @@ description: 'Your spell leaves behind barriers that reduce shock and motion. Us
 
   **Amp** You or one target of the spell gains resistance to physical damage equal
   to 2 + the spell''s rank until the start of your next turn.'
-mechanicsScope: encounter
+mechanicsScope: mixed
 foundryID: Nm4yeoJVXRy0Wyth
+rules:
+- key: physical-resistance
+  effect: core/add-resistance@4
+  inputs:
+    type: physical
+    value: (add 2 (ceil (divide $.level 2)))
+    when: when you receive Inertial Barrier from your psi cantrip until the start
+      of your next turn

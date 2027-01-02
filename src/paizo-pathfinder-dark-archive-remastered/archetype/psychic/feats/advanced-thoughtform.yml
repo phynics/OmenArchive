@@ -28,7 +28,32 @@ rules:
         - {feat.type: class}
         - {trait: psychic}
         - {maxLevel: (divide $.level 2)}
+- key: cantrip-expansion-source
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.advanced-thoughtform.feat
+      equals: {type: core/feat-id, value: '@feat.cantrip-expansion?source=paizo-pathfinder-player-core'}
+  inputs:
+    list: $.feats.cantrip-expansion.archetypes
+    value: {type: core/string, literal: psychic}
 - key: chosen-feat
   effect: core/add-feat@3
   inputs:
     feat: {choice: $.feats.advanced-thoughtform.feat}
+- key: thoughtform-repertoire-cantrips
+  effect: spellcasting/allow-known-spells
+  prerequisites:
+  - hasChoice:
+      name: $.feats.advanced-thoughtform.feat
+      equals: {type: core/feat-id, value: '@feat.cantrip-expansion?source=paizo-pathfinder-player-core'}
+  inputs:
+    source: psychic-archetype-spells
+    count: 2
+    pick: cantrip
+    filter:
+      all:
+      - {type: spell}
+      - {spell.category: cantrip}
+      - {spell.tradition: occult}
+      - {rarity: common}

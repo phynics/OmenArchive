@@ -30,41 +30,56 @@ description: '**Bard, Oracle, Sorcerer** Study broadens your range of simple spe
 mechanicsScope: builder
 foundryID: A7ofsoPva0UtjqrX
 rules:
+- key: archetype-sources
+  effect: core/declare-list@2
+  inputs:
+    list: $.feats.cantrip-expansion.archetypes
+    valueType: core/string
 - key: cleric-cantrip-slots
+  asked: on-gain
   effect: spellcasting/grant-slot
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - has: '@class.cleric.features.cleric-spellcasting'
   inputs:
     source: cleric-spellcasting
     spellRank: 0
     count: 2
 - key: witch-cantrip-slots
+  asked: on-gain
   effect: spellcasting/grant-slot
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - has: '@class.witch.features.witch-spellcasting'
   inputs:
     source: witch-spellcasting
     spellRank: 0
     count: 2
 - key: wizard-cantrip-slots
+  asked: on-gain
   effect: spellcasting/grant-slot
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - has: '@class.wizard.features.wizard-spellcasting'
   inputs:
     source: wizard-spellcasting
     spellRank: 0
     count: 2
 - key: magus-cantrip-slots
+  asked: on-gain
   effect: spellcasting/grant-slot
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - hasClassWithName: magus
   inputs:
     source: magus-spellcasting
     spellRank: 0
     count: 2
 - key: bard-repertoire-cantrips
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - has: '@class.bard.features.bard-spellcasting'
   inputs:
     source: bard-spellcasting
@@ -77,8 +92,10 @@ rules:
       - {spell.tradition: occult}
       - {rarity: common}
 - key: oracle-repertoire-cantrips
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - hasClassWithName: oracle
   inputs:
     source: oracle-spellcasting
@@ -91,8 +108,10 @@ rules:
       - {spell.tradition: divine}
       - {rarity: common}
 - key: sorcerer-repertoire-cantrips
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - hasClassWithName: sorcerer
   inputs:
     source: sorcerer-spellcasting
@@ -105,8 +124,10 @@ rules:
       - {hasSourceTradition: sorcerer-spellcasting}
       - {rarity: common}
 - key: psychic-repertoire-cantrips
+  asked: on-gain
   effect: spellcasting/allow-known-spells
   prerequisites:
+  - not: {hasChoice: {name: $.feats.cantrip-expansion.archetypes, contains: psychic}}
   - hasClassWithName: psychic
   inputs:
     source: psychic-spellcasting
