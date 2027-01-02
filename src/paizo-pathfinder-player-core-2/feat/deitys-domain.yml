@@ -36,3 +36,9 @@ rules:
   inputs:
     source: champion-focus-spells
     spell: $.champion.domains.domain-spell
+- key: count-domain-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.champion.domains, field: domain-spell,
+      ifStated: true}

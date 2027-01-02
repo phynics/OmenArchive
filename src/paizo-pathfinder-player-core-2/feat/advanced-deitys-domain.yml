@@ -40,3 +40,9 @@ rules:
   inputs:
     source: champion-focus-spells
     spell: $.champion.advanced-domains.advanced-domain-spell
+- key: count-advanced-domain-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.champion.advanced-domains, field: advanced-domain-spell,
+      ifStated: true}

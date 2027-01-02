@@ -23,5 +23,14 @@ description: Since ancient times, the mightiest orc beast tamers would draw out 
   Ferocity](omen://feat/undying-ferocity) ancestry feat, all animal companions, pets,
   familiars, and bonded animals you have also gain the benefits of that feat when
   using the Orc Ferocity reaction.
-mechanicsScope: encounter
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Track the extra reaction, the benefits of Undying Ferocity, and
+  Orc Ferocity for pets, familiars, and bonded animals at the table.
 foundryID: wteuGNhOXLvBudRQ
+rules:
+- key: orc-ferocity-feat
+  companion: {trait: animal-companion}
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.orc-ferocity'

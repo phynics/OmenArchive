@@ -18,3 +18,9 @@ rules:
   inputs:
     source: rivethun-emissary-focus-spells
     spell: $.archetype.rivethun-emissary.domain.advanced-domain-spell
+- key: count-advanced-domain-spirit-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.archetype.rivethun-emissary.domain,
+      field: advanced-domain-spell, ifStated: true}

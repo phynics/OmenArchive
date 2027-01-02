@@ -51,6 +51,11 @@ rules:
   inputs:
     source: time-mage-focus-spells
     spell: '@spell.delay-consequence?source=paizo-pathfinder-lost-omens-divine-mysteries'
+- key: count-delay-consequence-focus-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, literal: '@spell.delay-consequence?source=paizo-pathfinder-lost-omens-divine-mysteries'}
 - key: time-sense-innate-spell
   effect: spellcasting/grant-innate-spell@2
   inputs:

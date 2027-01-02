@@ -26,6 +26,11 @@ specialText: You can select this feat multiple times, selecting a different doma
 mechanicsScope: builder
 foundryID: hT4INKGtly4QY8KN
 rules:
+- key: granted-domain-spells
+  effect: core/declare-list@2
+  inputs:
+    list: $.domains.granted-spells
+    valueType: spellcasting/spell-id
 - key: choice-deity-domains
   choice:
     name: $.deity.domains
@@ -52,3 +57,9 @@ rules:
   inputs:
     source: cleric-focus-spells
     spell: $.cleric.domains.domain-spell
+- key: count-domain-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.cleric.domains, field: domain-spell,
+      ifStated: true}

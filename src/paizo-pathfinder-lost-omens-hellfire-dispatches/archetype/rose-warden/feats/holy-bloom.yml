@@ -46,6 +46,12 @@ rules:
   inputs:
     source: cleric-focus-spells
     spell: $.feats.holy-bloom.domain.domain-spell
+- key: count-domain-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.holy-bloom.domain, field: domain-spell,
+      ifStated: true}
 - key: spell-proficiency-trained
   effect: spellcasting/increase-spell-proficiency@2
   inputs:

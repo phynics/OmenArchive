@@ -218,7 +218,8 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   Rules with one pool `name` make one pool, and the later rule replaces the first. When several records add to a pool, each
   adds names to a list and the rule in each counts them, as the records that give versatile vials do with `$.alchemy.vials`.
 - **What a character has a kind of.** A record that gives a familiar adds `familiar` to the list `$.companions.kinds`, and a
-  condition reads it: `hasChoice: {name: $.companions.kinds, contains: familiar}`.
+  condition reads it: `hasChoice: {name: $.companions.kinds, contains: familiar}`. A list projection such as
+  `$.strikes.unarmed[].name` also takes `contains`.
 - **A heritage's hit points are a field.** A heritage that gives hit points in place of its ancestry's writes
   `hitPoints: 10`; the effect that set them is gone.
 - **Hit points are one effect.** `add-hit-points {amount}` takes a number or an expression, worked out for the level
@@ -227,7 +228,9 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
 - **Prerequisites name a record by `has`.** `has: '@feat.aggressive-block'` is met when the character has that
   record: a feat, a class feature, a heritage, an action or an identity record. It is also met by a spell any of the
   character's spellcasting sources holds, however the spell got there (a chosen focus spell, a repertoire or spellbook
-  pick, a granted spell): `has: '@spell.lay-on-hands'`. A name never stands for a record (`hasFeatWithName` and its kin
+  pick, a granted spell, or a spell added to a prepared caster's list): `has: '@spell.lay-on-hands'`. To ask specifically
+  for a spell known in a spontaneous repertoire, use `hasChoice` with `$.spellcasting.repertoire.spells` and `contains`.
+  A name never stands for a record (`hasFeatWithName` and its kin
   are gone). A `has` on an item, a condition or any other record a character never has is an error; a companion's own
   rules may ask for a companion record, the stages it has reached (`has: '@companion.nimble'`). A sense is not a
   record: `hasSense: darkvision` is met by a character with that sense from any source.
