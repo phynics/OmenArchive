@@ -218,7 +218,8 @@ The operators, reads and rounding of sheet expressions are in [Sheet Expressions
   Rules with one pool `name` make one pool, and the later rule replaces the first. When several records add to a pool, each
   adds names to a list and the rule in each counts them, as the records that give versatile vials do with `$.alchemy.vials`.
 - **What a character has a kind of.** A record that gives a familiar adds `familiar` to the list `$.companions.kinds`, and a
-  condition reads it: `hasChoice: {name: $.companions.kinds, contains: familiar}`.
+  condition reads it: `hasChoice: {name: $.companions.kinds, contains: familiar}`. A list projection such as
+  `$.strikes.unarmed[].name` also takes `contains`.
 - **A heritage's hit points are a field.** A heritage that gives hit points in place of its ancestry's writes
   `hitPoints: 10`; the effect that set them is gone.
 - **Hit points are one effect.** `add-hit-points {amount}` takes a number or an expression, worked out for the level
