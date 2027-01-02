@@ -34,3 +34,9 @@ rules:
   inputs:
     source: cleric-focus-spells
     spell: $.feats.holy-flower.domain.advanced-domain-spell
+- key: count-holy-flower-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.holy-flower.domain, field: advanced-domain-spell,
+      ifStated: true}

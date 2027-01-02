@@ -8,7 +8,9 @@ traits:
 - spellshape
 prerequisites:
 - text: dispel magic in your spell repertoire
-  has: '@spell.dispel-magic?source=paizo-pathfinder-player-core'
+  hasChoice:
+    name: $.spellcasting.repertoire.spells
+    contains: {type: spellcasting/spell-id, value: '@spell.dispel-magic?source=paizo-pathfinder-player-core'}
 action:
   count: one_action
 description: You weave dispelling energy into a spell. If your next action is to cast

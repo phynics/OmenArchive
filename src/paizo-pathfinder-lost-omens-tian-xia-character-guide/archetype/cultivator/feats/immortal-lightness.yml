@@ -28,3 +28,8 @@ rules:
   inputs:
     source: cultivator-focus-spells
     spell: '@spell.athletic-rush?source=paizo-pathfinder-player-core'
+- key: count-athletic-rush-focus-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, literal: '@spell.athletic-rush?source=paizo-pathfinder-player-core'}

@@ -12,6 +12,14 @@ Character lists the module declares for the engine. Rules add to and read them l
 |---|---|---|
 | `$.focus.points` | `int` | Focus Points |
 
+## Reads
+
+The `$` reads the engine provides. A rule reads them without a rule that defines them.
+
+| Read | Gives | Stage | Value |
+|---|---|---|---|
+| `$.spellcasting.repertoire.spells` | a list of `spell-id` | builder | The spells in the character's spontaneous spell repertoires |
+
 ## Value types
 
 | Type | Rev | Shape |

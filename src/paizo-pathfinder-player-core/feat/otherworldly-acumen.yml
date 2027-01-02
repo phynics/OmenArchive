@@ -8,7 +8,9 @@ traits:
 prerequisites:
 - text: at least one innate spell gained from an elf ancestry feat
   anyOf:
-  - has: '@feat.otherworldly-magic'
+  - hasChoice:
+      name: $.feats.otherworldly-magic.cantrip
+      isSet: true
   - hasChoice:
       name: $.spellcasting.innate.elf.traditions
       contains: {type: core/string, value: divine}

@@ -43,3 +43,8 @@ rules:
   inputs:
     source: oatia-skysage-focus-spells
     spell: {choice: $.feats.nights-shine.spell}
+- key: count-nights-shine-focus-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {choice: $.feats.nights-shine.spell}

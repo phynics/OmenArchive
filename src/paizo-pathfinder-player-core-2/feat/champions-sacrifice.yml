@@ -7,7 +7,11 @@ traits:
 - champion
 prerequisites:
 - text: you aren't unholy
-  not: {hasTrait: unholy}
+  hasChoice:
+    name: $.deity.sanctification
+    oneOf:
+    - {type: core/string, value: holy}
+    - {type: core/string, value: none}
 description: You can suffer so that others might live. You can cast the [Champion's
   Sacrifice](omen://spell/champions-sacrifice) devotion spell.
 mechanicsScope: builder

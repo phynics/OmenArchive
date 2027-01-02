@@ -54,3 +54,8 @@ rules:
   inputs:
     source: cultivator-focus-spells
     spell: '@spell.adapt-self?source=paizo-pathfinder-lost-omens-divine-mysteries'
+- key: count-adapt-self-focus-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, literal: '@spell.adapt-self?source=paizo-pathfinder-lost-omens-divine-mysteries'}

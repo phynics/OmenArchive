@@ -93,6 +93,7 @@ descriptor lists every read it provides under `reads` (`mechanics/me.atkn.omen.p
 | `$.speed.land` | The character's land Speed in feet |
 | `$.armor.worn.category` | The category of the worn armor, compared with a word (unarmored, light, medium, heavy); unarmored with none |
 | `$.armor.worn.potency` | The potency rune of the worn armor, 0 with none or while the armor isn't invested |
+| `$.armor.worn.dexterity` | The Dexterity modifier used for Armor Class after the worn armor's cap |
 | `$.armor.worn.check-penalty` | What the worn armor takes off Strength and Dexterity skill checks, 0 or below; 0 with none or with enough Strength |
 | `$.armor.worn.speed-penalty` | The feet the worn armor takes off the land Speed, 0 or below; 0 with none |
 | `$.shield.held.ac-bonus` | The bonus to Armor Class the held shield gives when raised, 0 with none |
@@ -183,7 +184,8 @@ heavy, in that order. A comparison reads the words by position, as it reads rank
 whose category is unarmored, it is unarmored. `$.armor.worn.group` is a list with the armor's group in it, empty
 with no armor or an armor that has no group, so `(contains $.armor.worn.group plate)` holds in plate armor.
 `$.armor.worn.potency` is the number of the armor's potency rune, built in or etched, and 0 while the armor isn't
-invested. `$.armor.worn.check-penalty` and `$.armor.worn.speed-penalty` are what the armor takes off, 0 or
+invested. `$.armor.worn.dexterity` gives Dexterity’s contribution to Armor Class after applying the worn armor’s cap.
+`$.armor.worn.check-penalty` and `$.armor.worn.speed-penalty` are what the armor takes off, 0 or
 below, after its Strength value is compared with the character's Strength modifier: `-2`, or 0 when it takes
 nothing off. The two `$.shield.held` reads give the numbers of the shield the character holds, whether or not it is
 raised.

@@ -43,6 +43,18 @@ rules:
   inputs:
     source: gaze-of-veracity
     spell: '@spell.glimpse-the-truth?source=paizo-pathfinder-player-core'
+- key: count-glimpse-the-truth-focus-spell
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.gaze-of-veracity.tradition
+      isSet: true
+  - hasChoice:
+      name: $.feats.gaze-of-veracity.attribute
+      isSet: true
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, literal: '@spell.glimpse-the-truth?source=paizo-pathfinder-player-core'}
 - key: hellknight-archetype-feat
   effect: core/add-to-list
   inputs:
