@@ -36,3 +36,9 @@ rules:
   inputs:
     source: cleric-focus-spells
     spell: $.feats.expanded-domain-initiate.domain.domain-spell
+- key: count-expanded-domain-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.expanded-domain-initiate.domain,
+      field: domain-spell, ifStated: true}

@@ -39,3 +39,8 @@ rules:
   inputs:
     source: oracle-focus-spells
     spell: {choice: $.feats.paradoxical-mystery.spell}
+- key: count-chosen-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {choice: $.feats.paradoxical-mystery.spell}

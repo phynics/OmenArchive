@@ -30,3 +30,8 @@ rules:
   inputs:
     source: blessed-one-focus-spells
     spell: '@spell.protectors-sacrifice?source=paizo-pathfinder-player-core'
+- key: count-protectors-sacrifice-focus-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, literal: '@spell.protectors-sacrifice?source=paizo-pathfinder-player-core'}

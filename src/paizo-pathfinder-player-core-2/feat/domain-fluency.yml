@@ -29,3 +29,9 @@ rules:
   inputs:
     source: oracle-focus-spells
     spell: $.feats.domain-fluency.domain.advanced-domain-spell
+- key: count-domain-fluency-spell
+  effect: core/add-to-list
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.domain-fluency.domain, field: advanced-domain-spell,
+      ifStated: true}

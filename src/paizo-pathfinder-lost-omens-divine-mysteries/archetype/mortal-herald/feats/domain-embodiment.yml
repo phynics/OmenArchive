@@ -67,6 +67,16 @@ rules:
     attribute: wisdom
     rankPolicy: cantrip
     castFrequency: focus
+- key: count-first-initial-spell
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.first-spell
+      equals: {type: core/string, value: initial}
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.domain-embodiment.first-domain,
+      field: domain-spell, ifStated: true}
 - key: first-advanced-spell
   effect: spellcasting/grant-innate-spell@2
   prerequisites:
@@ -81,6 +91,16 @@ rules:
     attribute: wisdom
     rankPolicy: cantrip
     castFrequency: focus
+- key: count-first-advanced-spell
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.first-spell
+      equals: {type: core/string, value: advanced}
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.domain-embodiment.first-domain,
+      field: advanced-domain-spell, ifStated: true}
 - key: choice-second-domain
   choice:
     name: $.feats.domain-embodiment.second-domain
@@ -111,6 +131,16 @@ rules:
     attribute: wisdom
     rankPolicy: cantrip
     castFrequency: focus
+- key: count-second-initial-spell
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.second-spell
+      equals: {type: core/string, value: initial}
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.domain-embodiment.second-domain,
+      field: domain-spell, ifStated: true}
 - key: second-advanced-spell
   effect: spellcasting/grant-innate-spell@2
   prerequisites:
@@ -125,3 +155,13 @@ rules:
     attribute: wisdom
     rankPolicy: cantrip
     castFrequency: focus
+- key: count-second-advanced-spell
+  effect: core/add-to-list
+  prerequisites:
+  - hasChoice:
+      name: $.feats.domain-embodiment.second-spell
+      equals: {type: core/string, value: advanced}
+  inputs:
+    list: $.domains.granted-spells
+    value: {type: spellcasting/spell-id, choice: $.feats.domain-embodiment.second-domain,
+      field: advanced-domain-spell, ifStated: true}
