@@ -1,0 +1,288 @@
+---
+name: lamentation of sinister deals
+level: 1
+rarity: uncommon
+traits:
+- animist
+description: "Lamentations of sinister deals linger where mortals sold their integrity,
+  loyalties, or even their souls in pursuit of short-term gain. While some of these
+  apparitions lurk near corrupt courthouses or fey marketplaces, the greatest concentration
+  emanates from Cheliax's Whisperwood, where Abrogail I penned a baleful bargain with
+  Hell. These apparitions coach an animist in crafting their own deals, though the
+  same apparition often harbors an inconsolable fear of a specific contract type,
+  such as infernal contracts or real estate deeds. Some lamentations of sinister deals
+  might actually be damned souls that have narrowly avoided the River of Souls, knowing
+  they'll be dragged to Hell once they arrive. Theoretically, an animist could earn
+  the apparition's loyalty if they could unravel whatever contract cursed the apparition
+  in the first place.\nA lamentation of sinister deals tempts the animist with deals
+  of its own, granting minor wishes with its spirit magic to impart momentary knowledge
+  or power if the animist simply signs on the figurative line.\n**Apparition Skill**
+  Legal Lore, Scribing Lore\n**Apparition Spells**\n\t•\t**Cantrip** [Message](omen://spell/message?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Blistering Invective](omen://spell/blistering-invective?source=paizo-pathfinder-player-core-2)\n\t•\t**3rd**
+  [Hypercognition](omen://spell/hypercognition?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Honeyed Words](omen://spell/honeyed-words?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Breath of Life](omen://spell/breath-of-life?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Sacred Form](omen://spell/sacred-form?source=paizo-pathfinder-player-core-2)\n\t•\t**7th**
+  [Contingency](omen://spell/contingency?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Moment of Renewal](omen://spell/moment-of-renewal?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Resplendent Mansion](omen://spell/resplendent-mansion?source=paizo-pathfinder-player-core-2)\n**Vessel
+  Spell** [Wish Market](omen://spell/wish-market)\n**Avatar** Cosmic Notary Speed
+  30 feet, fly 50 feet\n**Melee** [one-action] burning pen \\(agile, reach 15 feet,
+  versatile fire\\), Damage 6d6 + 6 piercing\n**Ranged** [one-action] exacting language
+  \\(fatal d10, mental, range 60 feet\\), Damage 6d6 + 6 mental"
+facts: {vessel-spell: '@spell.wish-market'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar.
+foundryID: QWkvHt0godCcBAxG
+rules:
+- key: legal-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: legal}
+    rank: trained
+- key: legal-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: legal}
+    rank: expert
+- key: legal-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: legal}
+    rank: master
+- key: scribing-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scribing}
+    rank: trained
+- key: scribing-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scribing}
+    rank: expert
+- key: scribing-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scribing}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.message?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.sure-strike?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.sure-strike?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.blistering-invective?source=paizo-pathfinder-player-core-2']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.blistering-invective?source=paizo-pathfinder-player-core-2'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.hypercognition?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.hypercognition?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.honeyed-words?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.honeyed-words?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.breath-of-life?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.breath-of-life?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.sacred-form?source=paizo-pathfinder-player-core-2']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.sacred-form?source=paizo-pathfinder-player-core-2'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.contingency?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.contingency?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.moment-of-renewal?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.moment-of-renewal?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.message?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.basic-animist-spellcasting?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.blistering-invective?source=paizo-pathfinder-player-core-2',
+      '@spell.hypercognition?source=paizo-pathfinder-player-core', '@spell.honeyed-words?source=paizo-pathfinder-player-core',
+      '@spell.breath-of-life?source=paizo-pathfinder-player-core', '@spell.sacred-form?source=paizo-pathfinder-player-core-2',
+      '@spell.contingency?source=paizo-pathfinder-player-core', '@spell.moment-of-renewal?source=paizo-pathfinder-player-core']
+- key: bonded-slot
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - has: '@archetype.animist.feats.apparition-magic?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.blistering-invective?source=paizo-pathfinder-player-core-2',
+      '@spell.hypercognition?source=paizo-pathfinder-player-core', '@spell.honeyed-words?source=paizo-pathfinder-player-core',
+      '@spell.breath-of-life?source=paizo-pathfinder-player-core', '@spell.sacred-form?source=paizo-pathfinder-player-core-2']

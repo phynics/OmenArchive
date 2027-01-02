@@ -1,0 +1,233 @@
+---
+name: shepherd of errant winds
+level: 1
+traits:
+- animist
+description: "Often spun from eddies in the wake of air elementals, a shepherd of
+  errant winds delights in movement and freedom. They might seek animists in breezy
+  canyons or aboard ships cruising the trade winds, after which the apparition follows
+  an animist to less airy locales. However, a shepherd of errant winds chafes at idleness
+  and stirs up trouble if its surroundings seem too still.\n**Apparition Skill** Sailing
+  Lore, Scouting Lore\n**Apparition Spells**\n\t•\t**Cantrip** Slashing Gust\n\t•\t**1st**
+  [Tailwind](omen://spell/tailwind?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  Propulsive Breeze\n\t•\t**3rd** [Wall of Wind](omen://spell/wall-of-wind?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Vapor Form](omen://spell/vapor-form?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Scouting Eye](omen://spell/scouting-eye?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Mislead](omen://spell/mislead?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  Vacuum\n\t•\t**8th** [Punishing Winds](omen://spell/punishing-winds?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Wrathful Storm](omen://spell/wrathful-storm?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [Gift of the Anemos](omen://spell/gift-of-the-anemos)\n**Avatar** Avatar
+  Will of the Winds Speed 40 feet, fly 70 feet, ignore difficult terrain and greater
+  difficult terrain\n**Melee** [one-action] air blast \\(air, reach 20 feet\\), Damage
+  6d8+6 bludgeoning\n**Ranged** [one-action] thunderclap \\(electricity, range 120
+  feet, versatile sonic\\), Damage 6d6+3 electricity"
+facts: {vessel-spell: '@spell.gift-of-the-anemos'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar. The
+  archive lacks Slashing Gust, Propulsive Breeze, and Vacuum. Add them to your repertoire
+  or prepare them by hand.
+foundryID: aFVxfp7uQ0ac87GN
+rules:
+- key: sailing-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: sailing}
+    rank: trained
+- key: sailing-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: sailing}
+    rank: expert
+- key: sailing-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: sailing}
+    rank: master
+- key: scouting-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scouting}
+    rank: trained
+- key: scouting-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scouting}
+    rank: expert
+- key: scouting-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: scouting}
+    rank: master
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.tailwind?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.tailwind?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wall-of-wind?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wall-of-wind?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.vapor-form?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.vapor-form?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.scouting-eye?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.scouting-eye?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.mislead?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.mislead?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.punishing-winds?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.punishing-winds?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wrathful-storm?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wrathful-storm?source=paizo-pathfinder-player-core'
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.basic-animist-spellcasting?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.tailwind?source=paizo-pathfinder-player-core', '@spell.wall-of-wind?source=paizo-pathfinder-player-core',
+      '@spell.vapor-form?source=paizo-pathfinder-player-core', '@spell.scouting-eye?source=paizo-pathfinder-player-core',
+      '@spell.mislead?source=paizo-pathfinder-player-core', '@spell.punishing-winds?source=paizo-pathfinder-player-core']
+- key: bonded-slot
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - has: '@archetype.animist.feats.apparition-magic?source=paizo-pathfinder-war-of-immortals'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.tailwind?source=paizo-pathfinder-player-core', '@spell.wall-of-wind?source=paizo-pathfinder-player-core',
+      '@spell.vapor-form?source=paizo-pathfinder-player-core', '@spell.scouting-eye?source=paizo-pathfinder-player-core',
+      '@spell.mislead?source=paizo-pathfinder-player-core']
