@@ -29,6 +29,6 @@ rules:
   effect: core/add-modifier@2
   inputs:
     target: armor-class
-    amount: (subtract (min $.attributes.dex 3) $.attributes.dex)
+    amount: (subtract (min $.armor.worn.dexterity 3) $.armor.worn.dexterity)
     type: untyped
     requires: (eq $.armor.worn.category unarmored)
