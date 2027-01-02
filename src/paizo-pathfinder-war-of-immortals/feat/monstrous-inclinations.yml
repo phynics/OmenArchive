@@ -31,6 +31,13 @@ rules:
   effect: spellcasting/add-known-spell
   prerequisites:
   - hasClassWithName: animist
+  - anyOf:
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.stalker-in-darkened-boughs'
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.lurker-in-devouring-dark'
   inputs:
     source: apparition-attunement
     spells: ['@spell.monstrosity-form?source=paizo-pathfinder-player-core']
@@ -38,6 +45,13 @@ rules:
   effect: spellcasting/mark-signature-spell@2
   prerequisites:
   - hasClassWithName: animist
+  - anyOf:
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.stalker-in-darkened-boughs'
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.lurker-in-devouring-dark'
   inputs:
     source: apparition-attunement
     spell: '@spell.monstrosity-form?source=paizo-pathfinder-player-core'

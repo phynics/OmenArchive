@@ -98,6 +98,38 @@ rules:
   effect: core/add-feature@2
   inputs:
     feature: {choice: $.animist.second-apparition}
+- key: choice-third-apparition
+  prerequisites:
+  - has: '@class.animist.features.third-apparition'
+  choice:
+    name: $.animist.third-apparition
+    until: daily-preparations
+    label: Third Apparition
+    addTo: $.animist.attuned
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: third-apparition
+  effect: core/add-feature@2
+  prerequisites:
+  - has: '@class.animist.features.third-apparition'
+  inputs:
+    feature: {choice: $.animist.third-apparition}
+- key: choice-fourth-apparition
+  prerequisites:
+  - has: '@class.animist.features.fourth-apparition'
+  choice:
+    name: $.animist.fourth-apparition
+    until: daily-preparations
+    label: Fourth Apparition
+    addTo: $.animist.attuned
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: fourth-apparition
+  effect: core/add-feature@2
+  prerequisites:
+  - has: '@class.animist.features.fourth-apparition'
+  inputs:
+    feature: {choice: $.animist.fourth-apparition}
 - key: choice-primary-apparition
   choice:
     name: $.animist.primary-apparition

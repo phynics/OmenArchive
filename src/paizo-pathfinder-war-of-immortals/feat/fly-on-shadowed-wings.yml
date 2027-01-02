@@ -16,10 +16,15 @@ description: Your apparition embraces you, feeding on your magic to become a pai
   re-attuning to you after 10 minutes.
 mechanicsScope: mixed
 unsupportedCategory: benefit
-unsupportedReason: Use your land Speed as your fly Speed for 10 minutes. Set aside
-  the dispersed apparition’s gifts for that time.
+unsupportedReason: Set aside the dispersed apparition’s gifts for 10 minutes.
 foundryID: ekPCBxVAOugxpvUY
 rules:
+- key: fly-speed
+  effect: core/add-speed@2
+  inputs:
+    movement: fly
+    speed: $.speed.land
+    when: for the 10 minutes your apparition is dispersed to give you wings
 - key: resistance-precision
   effect: core/add-resistance@4
   inputs:

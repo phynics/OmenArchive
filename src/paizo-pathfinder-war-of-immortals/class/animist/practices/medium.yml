@@ -26,7 +26,7 @@ description: "You are particularly good at acting as a conduit for spiritual ene
 mechanicsScope: mixed
 unsupportedCategory: benefit
 unsupportedReason: Choose the avatar form when casting Avatar. While control is relinquished,
-  apply the spirit weakness equal to your level and the free Recall Knowledge action.
+  take the free Recall Knowledge action once per round.
 foundryID: k6c2gesVQ8QuEWGm
 rules:
 - key: grant-relinquish-control
@@ -39,6 +39,14 @@ rules:
   inputs:
     type: physical
     value: (floor (divide $.level 2))
+    when: while you have relinquished control to an apparition
+- key: spirit-weakness
+  effect: core/add-defense
+  level: 17
+  inputs:
+    defense: weakness
+    type: spirit
+    value: $.level
     when: while you have relinquished control to an apparition
 - key: spirit-damage
   effect: core/add-modifier@2

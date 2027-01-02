@@ -20,22 +20,6 @@ rules:
   level: 6
   inputs:
     target: perception
-    amount: 2
-    type: status
-    when: to Seek or to roll initiative using Perception
-- key: perception-12
-  effect: core/add-modifier@2
-  level: 12
-  inputs:
-    target: perception
-    amount: 3
-    type: status
-    when: to Seek or to roll initiative using Perception
-- key: perception-20
-  effect: core/add-modifier@2
-  level: 20
-  inputs:
-    target: perception
-    amount: 4
+    amount: (add 2 (gte $.level 12) (gte $.level 20))
     type: status
     when: to Seek or to roll initiative using Perception

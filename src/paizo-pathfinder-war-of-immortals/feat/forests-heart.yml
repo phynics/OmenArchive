@@ -23,4 +23,27 @@ description: You adopt a stance that allows your apparitions to channel spiritua
   to attack rolls and property runes of [Handwraps of Mighty Blows](omen://item/handwraps-of-mighty-blows?source=paizo-pathfinder-gm-core)
   you wear.
 mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Check which targets are within the roots’ 30-foot reach.
 foundryID: 2LjTxYTlRL7RwhOS
+rules:
+- key: roots
+  effect: core/add-to-list
+  prerequisites:
+  - anyOf:
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.stalker-in-darkened-boughs'
+    - hasChoice:
+        name: $.animist.attuned
+        contains: '@class.animist.apparitions.custodian-of-groves-and-gardens'
+  inputs:
+    list: $.strikes.unarmed
+    value:
+      entry:
+        damageDice: {type: core/string, value: 4d8}
+        damageType: {type: core/damage-type, value: bludgeoning}
+        group: {type: core/weapon-group, value: brawling}
+        name: {type: core/string, value: roots}
+        traits: {type: core/trait-list, value: [finesse, grapple, reach-30, unarmed]}
+        when: {type: core/string, value: while in Forest's Heart stance}
