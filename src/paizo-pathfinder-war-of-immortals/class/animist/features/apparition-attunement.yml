@@ -1,0 +1,136 @@
+---
+name: apparition attunement
+level: 1
+traits:
+- animist
+description: 'Animists have a gift for divine magic that allows them to serve as conduits
+  or bridges for otherworldly spiritual entities known collectively as apparitions;
+  through them, these entities can commune and interact with the physical world in
+  a process called attunement. Apparitions are myriad and diverse: they may be human
+  spirits lingering on the border between becoming phantoms or ghosts, animal spirits
+  with particularly strong connections to the physical world but lacking the malice
+  that would spur a transition into true undeath, manifestations of natural locations
+  that have grown thought and purpose over time, or they may be a different variation
+  altogether.
+
+  Some animists attune to one or more specific apparitions that accompany them in
+  their travels, forming deep partnerships over time, while others adapt to their
+  surroundings by befriending the local apparitions who dwell wherever the animist''s
+  journey takes them. Each day during your daily preparations, choose two apparitions
+  from the list on page 17 to attune to. Of these, choose one to be your primary apparition.
+  Your attuned apparitions each grant you knowledge in the form of Lore skills and
+  a repertoire of additional spells you can cast using apparition spellcasting \(see
+  below\), and your primary apparition grants you even further power in the form a
+  unique vessel focus spell and, when you are higher level, a unique avatar form.
+
+  When you Refocus, you can change which of your currently attuned apparitions is
+  your primary apparition, selecting from any of the apparitions you attuned to during
+  your daily preparations. All your apparitions typically remain attuned to you until
+  your next daily preparations, but some animist abilities can temporarily disperse
+  them, usually in exchange for a powerful boon. If an apparition is dispersed, you
+  lose access to its gifts—you forget its apparition skills, its spells are removed
+  from your apparition spell repertoire, and you can''t use its vessel spell or avatar
+  form—until you attune to it again. When you disperse your primary apparition, one
+  of your remaining apparitions becomes your primary apparition, chosen by you at
+  the time of dispersal.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Choose a new primary apparition after Refocusing or dispersing
+  a spirit by changing your daily choices. The effects of dispersal during an encounter
+  are left to the table.
+foundryID: AHMjKkIx21AoMc9W
+spellcasting:
+  source: {kind: spontaneous, tradition: divine, attribute: wisdom}
+  slots:
+    1: [2, 1]
+    3: [2, 1, 1]
+    5: [2, 1, 1, 1]
+    7: [3, 1, 1, 1, 1]
+    9: [3, 1, 1, 1, 1, 1]
+    10: [3, 2, 2, 2, 1, 1]
+    11: [3, 2, 2, 2, 2, 1, 1]
+    13: [3, 2, 2, 2, 2, 2, 1, 1]
+    15: [4, 2, 2, 2, 2, 2, 2, 1, 1]
+    17: [4, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+    19: [4, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+rules:
+- key: attuned-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.animist.attuned
+    valueType: {records: '@class.animist.apparitions'}
+    label: Attuned Apparitions
+- key: primaries-list
+  effect: core/declare-list@2
+  inputs:
+    list: $.animist.primaries
+    valueType: {records: '@class.animist.apparitions'}
+    label: Primary Apparitions
+- key: animist-focus-spells-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: vessel-spells
+    sourceName: Vessel Spells
+    castingKind: focus
+    tradition: divine
+    attribute: wisdom
+- key: choice-first-apparition
+  choice:
+    name: $.animist.first-apparition
+    until: daily-preparations
+    label: First Apparition
+    addTo: $.animist.attuned
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: first-apparition
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.animist.first-apparition}
+- key: choice-second-apparition
+  choice:
+    name: $.animist.second-apparition
+    until: daily-preparations
+    label: Second Apparition
+    addTo: $.animist.attuned
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: second-apparition
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.animist.second-apparition}
+- key: choice-primary-apparition
+  choice:
+    name: $.animist.primary-apparition
+    until: daily-preparations
+    label: Primary Apparition
+    addTo: $.animist.primaries
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}, from: $.animist.attuned}
+- key: primary-apparition-spell
+  effect: spellcasting/grant-focus-spell@2
+  inputs:
+    source: vessel-spells
+    spell: $.animist.primary-apparition.vessel-spell
+- key: choice-second-primary-apparition
+  level: 9
+  prerequisites:
+  - hasChoice:
+      name: $.animist.practice
+      equals: {type: core/feature-id, value: '@class.animist.practices.medium'}
+  choice:
+    name: $.animist.second-primary-apparition
+    until: daily-preparations
+    label: Second Primary Apparition
+    addTo: $.animist.primaries
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}, from: $.animist.attuned}
+- key: second-primary-apparition-spell
+  effect: spellcasting/grant-focus-spell@2
+  level: 9
+  prerequisites:
+  - hasChoice:
+      name: $.animist.practice
+      equals: {type: core/feature-id, value: '@class.animist.practices.medium'}
+  inputs:
+    source: vessel-spells
+    spell: $.animist.second-primary-apparition.vessel-spell

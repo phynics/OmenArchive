@@ -1,0 +1,27 @@
+---
+name: instinctive maneuvers
+level: 8
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+prerequisites:
+- text: Relinquish Control
+  has: '@feat.relinquish-control'
+description: When you allow an apparition control over your body, it might vent its
+  fury against your foes. When you [Relinquish Control](omen://feat/relinquish-control),
+  you add [Grapple](omen://action/grapple?source=paizo-pathfinder-player-core), [Reposition](omen://action/reposition?source=paizo-pathfinder-player-core),
+  [Shove](omen://action/shove?source=paizo-pathfinder-player-core), and [Trip](omen://action/trip?source=paizo-pathfinder-player-core)
+  to the list of actions you can take. You gain a +2 status bonus to the Athletics
+  check to attempt these actions.
+mechanicsScope: mixed
+foundryID: wLOt3Ejz3fLLRIqH
+rules:
+- key: athletics-status-bonus-grapple-reposition-shove
+  effect: core/add-modifier@2
+  inputs:
+    target: athletics
+    amount: 2
+    type: status
+    when: to Grapple, Reposition, Shove or Trip while relinquish control is in effect

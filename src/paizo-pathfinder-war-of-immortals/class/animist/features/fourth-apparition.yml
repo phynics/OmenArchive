@@ -1,0 +1,29 @@
+---
+name: fourth apparition
+level: 15
+traits:
+- animist
+description: You're truly loved by the spirits, with apparitions flocking to you from
+  far and wide. When you attune to apparitions during your daily preparations, you
+  choose four apparitions to attune to, with one of them being your primary apparition.
+  The number of Focus Points in your focus pool increases by 1 \(maximum 3\).
+mechanicsScope: builder
+foundryID: avLo2Jl3mNWssp0W
+rules:
+- key: choice-fourth-apparition
+  choice:
+    name: $.animist.fourth-apparition
+    until: daily-preparations
+    label: Fourth Apparition
+    addTo: $.animist.attuned
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: fourth-apparition
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.animist.fourth-apparition}
+- key: fourth-focus-point
+  effect: core/add-to-list
+  inputs:
+    list: $.focus.points
+    value: {type: core/int, literal: 1}

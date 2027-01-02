@@ -1,0 +1,237 @@
+---
+name: steward of stone and fire
+level: 1
+traits:
+- animist
+description: "Stewards of stone and fire linger near volcanoes and deep places near
+  the heart of the earth, hot springs where the water is too scorchingly hot to allow
+  casual enjoyment, and other places where the barrier between fire and earth is thin
+  or nonexistent, though particularly old rock formations, canyons, and other natural
+  features of earth may also spawn or attract them. Stewards of stone and fire are
+  quick to anger and slow to forget.\n**Apparition Skills** Mountain Lore, Volcano
+  Lore\n**Apparition Spells**\n\t•\t**Cantrip** [Ignition](omen://spell/ignition?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  Interposing Earth\n\t•\t**2nd** Exploding Earth\n\t•\t**3rd** [Fireball](omen://spell/fireball?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Wall of Fire](omen://spell/wall-of-fire?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Wall of Stone](omen://spell/wall-of-stone?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Petrify](omen://spell/petrify?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Volcanic Eruption](omen://spell/volcanic-eruption?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Earthquake](omen://spell/earthquake?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Falling Stars](omen://spell/falling-stars?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [Earth's Bile](omen://spell/earths-bile)\n**Avatar** Blood of Planets Speed
+  50 feet, burrow Speed 50 feet, ignore difficult terrain and greater difficult terrain\n**Melee**
+  [one-action] avalanche of molten stone \\(reach 15 feet, versatile B\\), Damage
+  6d10 + 6 fire\n**Ranged** [one-action] cleansing eruption \\(fire, range 120 feet\\),
+  Damage 6d6 + 6 fire"
+facts: {vessel-spell: '@spell.earths-bile'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar. The
+  archive lacks Interposing Earth, Exploding Earth. Add those spells to your repertoire
+  by hand.
+foundryID: ILGq8LQBnwsAz2jK
+rules:
+- key: mountain-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: trained
+- key: mountain-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: expert
+- key: mountain-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: master
+- key: volcano-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: volcano}
+    rank: trained
+- key: volcano-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: volcano}
+    rank: expert
+- key: volcano-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: volcano}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.ignition?source=paizo-pathfinder-player-core']
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.fireball?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.fireball?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wall-of-fire?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wall-of-fire?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wall-of-stone?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wall-of-stone?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.petrify?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.petrify?source=paizo-pathfinder-player-core'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.volcanic-eruption?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.volcanic-eruption?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.earthquake?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.earthquake?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.falling-stars?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.falling-stars?source=paizo-pathfinder-player-core'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.ignition?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.fireball?source=paizo-pathfinder-player-core', '@spell.wall-of-fire?source=paizo-pathfinder-player-core',
+      '@spell.wall-of-stone?source=paizo-pathfinder-player-core', '@spell.petrify?source=paizo-pathfinder-player-core',
+      '@spell.volcanic-eruption?source=paizo-pathfinder-player-core', '@spell.earthquake?source=paizo-pathfinder-player-core']

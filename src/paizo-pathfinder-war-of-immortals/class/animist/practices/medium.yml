@@ -1,0 +1,51 @@
+---
+name: medium
+level: 1
+traits:
+- animist
+description: "You are particularly good at acting as a conduit for spiritual energy
+  and tend to associate more freely with a wide array of apparitions, though you tend
+  not to form the deep bond with a single apparition that other animists often develop.\n**Invocation
+  of Unity \\(1st\\):** The lines between your body and your apparition are blurry.
+  You gain the [Relinquish Control](omen://feat/relinquish-control) feat.\n**Dual
+  Invocation \\(9th\\):** You can build powerful bonds with multiple apparitions.
+  You can select two of your attuned apparitions to be your primary apparitions. If
+  you have the [Supreme Incarnation](omen://class/animist/features/supreme-incarnation)
+  class feature, you choose which apparition's avatar form you manifest each time
+  you cast the [Avatar](omen://spell/avatar?source=paizo-pathfinder-player-core) spell.
+  The number of Focus Points in your focus pool is equal to the number of focus spells
+  you have or the number of primary apparitions you are attuned to, whichever is higher
+  \\(maximum 3\\).\n**Invocation of Synchronization \\(17th\\):** The line between
+  your intentions and those of the apparition possessing you blurs, leaving you better
+  able to support each other in the throes of combat. While you have Relinquished
+  Control to an apparition, you gain the following additional benefits:\n\t•\tOnce
+  per round, you can attempt a Recall Knowledge check as a free action.\n\t•\tAll
+  Strikes you make with a weapon or unarmed attack deal an additional 2 points of
+  spirit damage.\n\t•\tYou gain resistance equal to half your level against all physical
+  damage, but have weakness equal to your level to spirit damage."
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Choose the avatar form when casting Avatar. While control is relinquished,
+  apply the spirit weakness equal to your level and the free Recall Knowledge action.
+foundryID: k6c2gesVQ8QuEWGm
+rules:
+- key: grant-relinquish-control
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.relinquish-control'
+- key: resistance-physical
+  effect: core/add-resistance@4
+  level: 17
+  inputs:
+    type: physical
+    value: (floor (divide $.level 2))
+    when: while you have relinquished control to an apparition
+- key: spirit-damage
+  effect: core/add-modifier@2
+  level: 17
+  inputs:
+    target: strike-damage
+    amount: 2
+    type: untyped
+    when: with a weapon or unarmed attack as spirit damage while you have relinquished
+      control to an apparition

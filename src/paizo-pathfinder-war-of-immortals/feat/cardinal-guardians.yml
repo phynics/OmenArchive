@@ -1,0 +1,28 @@
+---
+name: cardinal guardians
+level: 14
+rarity: common
+type: class
+traits:
+- animist
+description: You focus your divine magic to allow your apparitions to work in concert
+  using the magic from one to weaken an enemy against the power of the next. Whenever
+  you succeed at a spell attack with an apparition spell or vessel spell, or when
+  a creature fails its save against such a spell, you gain a +2 status bonus to your
+  spell attack modifier against that creature with spells granted by any of your other
+  apparitions, and it takes a –2 status penalty to its saves against such spells.
+  These benefits last until the end of your next turn.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Apply the –2 status penalty to the affected creature’s saves against
+  those spells.
+foundryID: RFW7nDSqT1iupYDo
+rules:
+- key: attack
+  effect: core/add-modifier@2
+  inputs:
+    target: attack-rolls
+    amount: 2
+    type: status
+    when: to spell attacks from another apparition against the affected creature until
+      the end of your next turn

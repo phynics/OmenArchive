@@ -7,7 +7,7 @@ requires:
 - paizo-pathfinder-player-core
 - paizo-pathfinder-player-core-2
 - paizo-pathfinder-gm-core
-incompleteFamilies: [archetype, class, feat, feature]
+incompleteFamilies: [archetype, feat, feature]
 mechanicsModules:
 - moduleID: me.atkn.omen.pf2e.playercore
   alias: core
@@ -16,6 +16,10 @@ mechanicsModules:
   alias: spellcasting
   revision: 1
 spellcastingSources:
+  animist-archetype-spells: 11560cdd-4cbb-5d06-afbc-b8f4ad508b9b
+  vessel-spells: 683aca57-6784-57d2-922c-ec4d612241dc
+  animist-apparition-spellcasting: 91789886-1833-58f3-ae38-08873362e1ee
+  apparition-attunement: 277f2869-404b-54b4-ad6e-78ec699f9ccc
   arise-ye-worthy: 52ac8ce0-1cca-53c3-a9ff-3ab9841e29ab
   bloodrager-archetype-spells: f23d1eff-a2ad-51e4-b240-cdf6ecee4b42
   methodical-magic: 8873b6a6-d2af-5e69-8b42-692d5268761d
@@ -25,10 +29,17 @@ spellcastingSources:
   witch-focus-spells: cc4e5b41-33a6-5f96-8e85-78c3d94071c6
   witch-spellcasting: 0835758c-a3b1-57be-bafd-0a18c240f441
 vocabularies:
-  ikon-kind: {terms: [body, weapon, worn]}
+  ikon-kind:
+    terms:
+    - body
+    - weapon
+    - worn
 facts:
+- {collection: '@class.animist.apparitions', name: vessel-spell, type: '@spell'}
 - {collection: '@class.exemplar.ikons', name: ikon-kind, type: ikon-kind}
 optionLists:
+- {collection: '@class.animist.practices', noun: {one: animistic practice, other: animistic practices}}
+- {collection: '@class.animist.apparitions', noun: {one: apparition, other: apparitions}}
 - {collection: '@class.exemplar.dominion-epithets', noun: {one: dominion epithet, other: dominion epithets}}
 - {collection: '@class.exemplar.ikons', noun: {one: ikon, other: ikons}}
 - {collection: '@class.exemplar.root-epithets', noun: {one: root epithet, other: root epithets}}

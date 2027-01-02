@@ -1,0 +1,41 @@
+---
+name: channeled protection
+level: 4
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+- aura
+prerequisites:
+- text: Channeler's Stance
+  has: '@feat.channelers-stance'
+action:
+  count: one_action
+  requirements: You are in Channeler's Stance and your last action was to Cast a Spell
+    from your spell slots.
+description: Your apparition uses excess energy to protect you. You and all adjacent
+  allies gain a +1 status bonus to your AC and to your Reflex saving throws until
+  the start of your next turn. If the spell was at least 7th rank, the status bonus
+  increase to +2.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Apply the same bonus to adjacent allies.
+foundryID: vgR68JyGFRCcTSew
+rules:
+- key: protection-1
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, reflex]
+    amount: 1
+    type: status
+    when: while Channeled Protection lasts, until the start of your next turn, with
+      a spell of rank 6 or lower
+- key: protection-2
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, reflex]
+    amount: 2
+    type: status
+    when: while Channeled Protection lasts, until the start of your next turn, with
+      a spell of rank 7 or higher

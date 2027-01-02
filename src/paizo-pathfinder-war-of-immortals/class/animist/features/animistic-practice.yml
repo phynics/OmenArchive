@@ -1,0 +1,21 @@
+---
+name: animistic practice
+level: 1
+traits:
+- animist
+description: At 1st level, you choose an animistic practice that influences the way
+  your power grows and develops, and you gain its first invocation. At 9th level,
+  you gain its second invocation, and at 17th, you gain its third.
+mechanicsScope: builder
+foundryID: P3rO6yeGY7YbccRG
+rules:
+- key: choice-practice
+  choice:
+    name: $.animist.practice
+    label: Animistic Practice
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.practices'}}
+- key: practice
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.animist.practice}

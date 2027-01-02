@@ -1,0 +1,74 @@
+---
+name: animist dedication
+level: 2
+rarity: common
+type: archetype
+traits:
+- archetype
+- dedication
+- multiclass
+prerequisites:
+- text: Wisdom +2
+  hasAttributeModifier: {attribute: wisdom, modifier: 2}
+- text: not a member of the animist class
+  not: {hasClassWithName: animist}
+description: 'You have formed a bond with an apparition and can cast divine spells.
+  Choose a single apparition from those available to the animist. You become bound
+  to that apparition and can attune to it each day during your daily preparations
+  to become trained in its apparition skills. If you are 8th level, you are expert
+  in its apparition skills while attuned to it, and if you are 16th level, you are
+  a master in its apparition skills while attuned to it. You can spend 1 day of downtime
+  ending your relationship with this apparition and bonding to a new one.
+
+  You gain the Cast a Spell activity. You can prepare two common cantrips each day
+  from the divine spell list or any other divine cantrips you have access to, including
+  the cantrip listed in your apparition''s apparition spells. You''re trained in the
+  spell attack modifier and spell DC statistics. Your key spellcasting attribute for
+  animist archetype spells is Wisdom, and they are divine animist spells.'
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Change the bond after a day of downtime. A spell absent from the
+  archive must be prepared by hand.
+foundryID: 5hFFM5TmhKYSQwtG
+rules:
+- key: cast-a-spell-action
+  effect: core/add-action@2
+  inputs:
+    action: '@action.cast-a-spell?source=paizo-pathfinder-player-core'
+- key: archetype-source
+  effect: spellcasting/configure-source
+  inputs:
+    source: animist-archetype-spells
+    sourceName: Animist Archetype Spells
+    castingKind: prepared
+    tradition: divine
+    attribute: wisdom
+- key: archetype-spellcasting-trained
+  effect: spellcasting/increase-spell-proficiency@2
+  inputs:
+    rank: trained
+- key: archetype-cantrip-slots
+  effect: spellcasting/grant-slot
+  inputs:
+    source: animist-archetype-spells
+    spellRank: 0
+    count: 2
+- key: bonded-apparition
+  choice:
+    name: $.animist.bonded-apparition
+    label: Bonded Apparition
+    type: core/feature-id
+    records: {filter: {pathPrefix: '@class.animist.apparitions'}}
+- key: bond
+  effect: core/add-feature@2
+  inputs:
+    feature: {choice: $.animist.bonded-apparition}
+- key: attune-bond
+  choice:
+    name: $.animist.attune-bond
+    until: daily-preparations
+    label: Attune to Your Bonded Apparition
+    type: core/string
+    cases:
+    - {value: attune}
+    - {label: Do Not Attune, value: decline}

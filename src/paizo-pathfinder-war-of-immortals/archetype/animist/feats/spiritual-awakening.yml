@@ -1,0 +1,30 @@
+---
+name: spiritual awakening
+level: 4
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Animist Dedication
+  has: '@archetype.animist.feats.animist-dedication'
+description: You gain a 1st- or 2nd-level animist feat.
+mechanicsScope: builder
+foundryID: 7sJ7DzulbMjGWABJ
+rules:
+- key: choice-feats-spiritual-awakening-feat
+  choice:
+    name: $.feats.spiritual-awakening.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: animist}
+        - {maxLevel: 2}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.spiritual-awakening.feat}

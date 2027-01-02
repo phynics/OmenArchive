@@ -1,0 +1,35 @@
+---
+name: master animist spellcasting
+level: 18
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Expert Animist Spellcasting
+  has: '@archetype.animist.feats.expert-animist-spellcasting'
+- text: legendary in Religion
+  hasSkillProficiency: {skill: religion, rank: legendary}
+description: You gain the master spellcasting benefits as a prepared divine caster.
+mechanicsScope: builder
+foundryID: WXEOriht1LBz55R0
+rules:
+- key: archetype-spellcasting-master
+  effect: spellcasting/increase-spell-proficiency@2
+  level: 18
+  inputs:
+    rank: master
+- key: slot-18-7
+  effect: spellcasting/grant-slot
+  level: 18
+  inputs:
+    source: animist-archetype-spells
+    spellRank: 7
+    count: 1
+- key: slot-20-8
+  effect: spellcasting/grant-slot
+  level: 20
+  inputs:
+    source: animist-archetype-spells
+    spellRank: 8
+    count: 1

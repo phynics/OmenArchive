@@ -1,0 +1,36 @@
+---
+name: animist's power
+level: 6
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Spiritual Awakening
+  has: '@archetype.animist.feats.spiritual-awakening'
+repeatPolicy: {}
+description: You gain one animist feat. For the purpose of meeting its prerequisites,
+  your animist level is equal to half your character level. You can't use this feat
+  to gain animist feats with the wandering trait.
+specialText: You can select this feat more than once. Each time you select it, you
+  gain another animist feat.
+mechanicsScope: builder
+foundryID: 1OK4gFxX0eyzuHvC
+rules:
+- key: choice-feats-animists-power-feat
+  choice:
+    name: $.feats.animists-power.feat
+    label: Class Feat
+    type: core/feat-id
+    records:
+      filter:
+        all:
+        - {type: feat}
+        - {feat.type: class}
+        - {trait: animist}
+        - {not: {trait: wandering}}
+        - {maxLevel: (divide $.level 2)}
+- key: chosen-feat
+  effect: core/add-feat@3
+  inputs:
+    feat: {choice: $.feats.animists-power.feat}

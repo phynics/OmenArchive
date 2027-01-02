@@ -1,0 +1,143 @@
+---
+name: seer
+level: 1
+traits:
+- animist
+description: 'You are particularly sensitive to the presence and influence of spirits
+  and undead. You can detect lingering spirits, offering you some defense against
+  them.
+
+  **Invocation of Sight \(1st\):** You shift your eyes easily to the spirit world,
+  intuiting the needs of apparitions and other spiritual entities based on how they
+  appear to you. You gain the [Apparition Sense](omen://feat/apparition-sense) feat.
+  You also gain a +1 status bonus to saving throws and AC against the effects of haunts
+  and the abilities of spirits and incorporeal undead.
+
+  **Invocation of Protection \(9th\):** Your status as an intermediary across planar
+  boundaries grants you further defenses against spiritual ailments. You gain spirit
+  resistance and void resistance equal to half your level, and your status bonus to
+  saving throws and AC against the effects of haunts and the abilities of spirits
+  and incorporeal undead increases to +2.
+
+  **Invocation of Resilience \(17th\):** You are a bulwark against the terrible spirits
+  that lurk in the dark. Your apparition sight becomes a precise sense and your status
+  bonus to saving throws and AC against the effects of haunts and the abilities of
+  spirits and incorporeal undead increases to +3.'
+mechanicsScope: builder
+foundryID: NRQOorKeZ310FXuk
+rules:
+- key: grant-apparition-sense
+  effect: core/add-feat@3
+  inputs:
+    feat: '@feat.apparition-sense'
+- key: resistance-spirit
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: spirit
+    value: (floor (divide $.level 2))
+- key: resistance-void
+  effect: core/add-resistance@4
+  level: 9
+  inputs:
+    type: void
+    value: (floor (divide $.level 2))
+- key: armor-class-1
+  effect: core/add-modifier@2
+  inputs:
+    target: armor-class
+    amount: 1
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: armor-class-9
+  effect: core/add-modifier@2
+  level: 9
+  inputs:
+    target: armor-class
+    amount: 2
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: armor-class-17
+  effect: core/add-modifier@2
+  level: 17
+  inputs:
+    target: armor-class
+    amount: 3
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: will-1
+  effect: core/add-modifier@2
+  inputs:
+    target: will
+    amount: 1
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: will-9
+  effect: core/add-modifier@2
+  level: 9
+  inputs:
+    target: will
+    amount: 2
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: will-17
+  effect: core/add-modifier@2
+  level: 17
+  inputs:
+    target: will
+    amount: 3
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: reflex-1
+  effect: core/add-modifier@2
+  inputs:
+    target: reflex
+    amount: 1
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: reflex-9
+  effect: core/add-modifier@2
+  level: 9
+  inputs:
+    target: reflex
+    amount: 2
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: reflex-17
+  effect: core/add-modifier@2
+  level: 17
+  inputs:
+    target: reflex
+    amount: 3
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: fortitude-1
+  effect: core/add-modifier@2
+  inputs:
+    target: fortitude
+    amount: 1
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: fortitude-9
+  effect: core/add-modifier@2
+  level: 9
+  inputs:
+    target: fortitude
+    amount: 2
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: fortitude-17
+  effect: core/add-modifier@2
+  level: 17
+  inputs:
+    target: fortitude
+    amount: 3
+    type: status
+    when: against haunt effects and the abilities of spirits and incorporeal undead
+- key: apparition-sight-precise
+  effect: core/add-sense@3
+  level: 17
+  inputs:
+    sense: apparition-sight
+    acuity: precise
+    range: 30

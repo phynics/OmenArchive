@@ -1,0 +1,268 @@
+---
+name: witness to ancient battles
+level: 1
+traits:
+- animist
+description: "Witnesses to ancient battles may be the lingering remnants of soldiers
+  who never returned from their last deployment or the restless souls of warriors
+  whose final contest left them unfulfilled. Or the apparitions may be valkyries and
+  other beings from beyond, naturally drawn to sites of death and battle, or even
+  the unquiet entity formed from a battlefield that saw so much death and blood it
+  gained a spiritual essence of its own. Witnesses to ancient battles are often somber
+  and grim.\n**Apparition Skills** Battlegrounds Lore, Heraldry Lore\n**Apparition
+  Spells**\n\t•\t**Cantrip** [Shield](omen://spell/shield?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Sure Strike](omen://spell/sure-strike?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Enlarge](omen://spell/enlarge?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Ghostly Weapon](omen://spell/ghostly-weapon?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Weapon Storm](omen://spell/weapon-storm?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Invoke Spirits](omen://spell/invoke-spirits?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Phantasmal Calamity](omen://spell/phantasmal-calamity?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [True Target](omen://spell/true-target?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Canticle of Everlasting Grief](omen://spell/canticle-of-everlasting-grief?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Weapon of Judgment](omen://spell/weapon-of-judgment?source=paizo-pathfinder-player-core-2)\n**Vessel
+  Spell** [Embodiment of Battle](omen://spell/embodiment-of-battle)\n**Avatar** General
+  of Endless Battle Speed 70 feet, immune to [Immobilized](omen://condition/immobilized?source=paizo-pathfinder-player-core)\n**Melee**
+  [one-action] final strike \\(agile, fatal d12, reach 15 feet\\), Damage 6d8 + 6
+  slashing"
+facts: {vessel-spell: '@spell.embodiment-of-battle'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar.
+foundryID: k9P2mXRjyy5X24rH
+rules:
+- key: battlegrounds-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: battlegrounds}
+    rank: trained
+- key: battlegrounds-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: battlegrounds}
+    rank: expert
+- key: battlegrounds-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: battlegrounds}
+    rank: master
+- key: heraldry-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: heraldry}
+    rank: trained
+- key: heraldry-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: heraldry}
+    rank: expert
+- key: heraldry-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: heraldry}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.shield?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.sure-strike?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.sure-strike?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.enlarge?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.enlarge?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.ghostly-weapon?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.ghostly-weapon?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.weapon-storm?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.weapon-storm?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.invoke-spirits?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.invoke-spirits?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.phantasmal-calamity?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.true-target?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.true-target?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.canticle-of-everlasting-grief?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.canticle-of-everlasting-grief?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.weapon-of-judgment?source=paizo-pathfinder-player-core-2']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.weapon-of-judgment?source=paizo-pathfinder-player-core-2'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.shield?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.enlarge?source=paizo-pathfinder-player-core',
+      '@spell.ghostly-weapon?source=paizo-pathfinder-player-core', '@spell.weapon-storm?source=paizo-pathfinder-player-core',
+      '@spell.invoke-spirits?source=paizo-pathfinder-player-core', '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core',
+      '@spell.true-target?source=paizo-pathfinder-player-core', '@spell.canticle-of-everlasting-grief?source=paizo-pathfinder-player-core']

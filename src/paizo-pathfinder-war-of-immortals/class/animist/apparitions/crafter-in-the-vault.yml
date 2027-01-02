@@ -1,0 +1,218 @@
+---
+name: crafter in the vault
+level: 1
+traits:
+- animist
+description: "Crafters in the vault are found in dungeons, forges, or other places
+  where creation and injury occur concurrently. They enjoy partnering with animists
+  who compliment them on their creations, but often become jealous when anyone else
+  intrudes on their expertise, including casting any of the spells that appear on
+  their apparition list.\n**Apparition Skills** Architecture Lore, Engineering Lore\n**Apparition
+  Spells**\n\t•\t**Cantrip** [Sigil](omen://spell/sigil?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Mending](omen://spell/mending?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Knock](omen://spell/knock?source=paizo-pathfinder-player-core)\n\t•\t**3rd** [Ghostly
+  Weapon](omen://spell/ghostly-weapon?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Creation](omen://spell/creation?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Impaling Spike](omen://spell/impaling-spike?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  Wall of Metal\n\t•\t**7th** Beheading Buzz Saw\n\t•\t**8th** Ferrous Form\n\t•\t**9th**
+  [Resplendent Mansion](omen://spell/resplendent-mansion?source=paizo-pathfinder-player-core-2)\n**Vessel
+  Spell** [Traveling Workshop](omen://spell/traveling-workshop)\n**Avatar** Incarnate
+  Dungeon Speed 50 feet, either burrow Speed 50 feet or fly Speed 50 feet\n**Melee**
+  [one-action] dungeon trap \\(reach 10 feet, versatile B or P\\), Damage 6d6 + 6
+  slashing plus Grab\n**Ranged** [one-action] deadly darts \\(range 120 feet, versatile
+  poison\\), Damage 6d6 + 6 piercing"
+facts: {vessel-spell: '@spell.traveling-workshop'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar. The
+  archive lacks Wall of Metal, Beheading Buzz Saw, Ferrous Form. Add those spells
+  to your repertoire by hand.
+foundryID: csrF8UOWPl1rr6st
+rules:
+- key: architecture-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: architecture}
+    rank: trained
+- key: architecture-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: architecture}
+    rank: expert
+- key: architecture-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: architecture}
+    rank: master
+- key: engineering-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: engineering}
+    rank: trained
+- key: engineering-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: engineering}
+    rank: expert
+- key: engineering-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: engineering}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.sigil?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.mending?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.mending?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.knock?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.knock?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.ghostly-weapon?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.ghostly-weapon?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.creation?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.creation?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.impaling-spike?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.impaling-spike?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.resplendent-mansion?source=paizo-pathfinder-player-core-2'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.sigil?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.mending?source=paizo-pathfinder-player-core', '@spell.knock?source=paizo-pathfinder-player-core',
+      '@spell.ghostly-weapon?source=paizo-pathfinder-player-core', '@spell.creation?source=paizo-pathfinder-player-core',
+      '@spell.impaling-spike?source=paizo-pathfinder-player-core']

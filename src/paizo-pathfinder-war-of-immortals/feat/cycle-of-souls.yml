@@ -1,0 +1,27 @@
+---
+name: cycle of souls
+level: 18
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+prerequisites:
+- text: liturgist practice
+  hasChoice:
+    name: $.animist.practice
+    equals: {type: core/feature-id, value: '@class.animist.practices.liturgist'}
+- text: at least one animist stance
+  anyOf:
+  - has: '@feat.channelers-stance'
+  - has: '@feat.forests-heart'
+  - has: '@feat.jesters-gambol'
+  - has: '@feat.spiritual-spellshape-stance'
+action:
+  count: free_action
+  trigger: Your turn starts.
+description: Your spiritual allies guide your movements, allowing you to prepare for
+  the trials before you at a speed faster than thought. You Step, then enter an animist
+  stance you know.
+mechanicsScope: encounter
+foundryID: rHOBdIFvsLWoZFbS

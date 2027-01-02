@@ -1,0 +1,31 @@
+---
+name: blazing spirit
+level: 6
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+- divine
+- fire
+- wandering
+action:
+  count: reaction
+  frequency: once per 10 minutes
+  requirements: Your attuned apparition grants Battlegrounds Lore or Volcano Lore
+    as an apparition skill.
+  trigger: A creature damages you with a melee attack.
+description: Your apparition grants fiery defenses. You gain resistance equal to your
+  level against the triggering damage, and the triggering creature takes 1d6 fire
+  and 1 persistent fire damage. This damage increases to 2d6 fire damage and 2 persistent
+  fire damage at 12th level, and 3d6 fire damage and 3 persistent fire damage at 18th
+  level.
+mechanicsScope: builder
+foundryID: kRERboV7vHN6EiTt
+rules:
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: $.level
+    when: Blazing Spirit

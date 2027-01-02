@@ -1,0 +1,47 @@
+---
+name: spirit walk
+level: 8
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+- aura
+- exploration
+prerequisites:
+- text: Apparition Sense
+  has: '@feat.apparition-sense'
+description: Your allied apparitions ward you against the predations of their restless
+  peers. You and allies in a 30-foot emanation gain a +2 status bonus to [Recall Knowledge](omen://action/recall-knowledge?source=paizo-pathfinder-player-core)
+  checks about spirits, haunts, and undead. While you're [Searching](omen://action/search?source=paizo-pathfinder-player-core)
+  or [Detecting Magic](omen://action/detect-magic?source=paizo-pathfinder-player-core)
+  in exploration mode, this bonus also applies to AC and saves against reactions any
+  of you trigger from haunts and spirits. During your first turn in an encounter,
+  you and allies in the aura have resistance equal to half your level against damage
+  dealt by haunts or spirits.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Apply these benefits to allies in the aura.
+foundryID: CmGe2c5fecj837P9
+rules:
+- key: knowledge
+  effect: core/add-modifier@2
+  inputs:
+    target: skills
+    amount: 2
+    type: status
+    when: to Recall Knowledge about spirits, haunts, and undead
+- key: protection
+  effect: core/add-modifier@2
+  inputs:
+    target: [armor-class, saving-throws]
+    amount: 2
+    type: status
+    when: against reactions from haunts and spirits while Searching or Detecting Magic
+      during exploration
+- key: resistance-all-damage
+  effect: core/add-resistance@4
+  inputs:
+    type: all-damage
+    value: (floor (divide $.level 2))
+    when: against haunts and spirits during your first turn in an encounter

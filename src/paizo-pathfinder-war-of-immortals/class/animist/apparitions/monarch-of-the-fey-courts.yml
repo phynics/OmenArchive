@@ -1,0 +1,266 @@
+---
+name: monarch of the fey courts
+level: 1
+traits:
+- animist
+description: "Monarchs of the fey courts make their homes near places with strong
+  ties to the First World, or in places where nymphs once held sway. They are drawn
+  to animists who blend an appreciation for art and nature's beauty with a ruler's
+  ambition. Monarchs of fey courts are vain, capricious, and do not easily forgive
+  slights or poor manners.\n**Apparition Skills** Art Lore, Fey Lore\n**Apparition
+  Spells**\n\t•\t**Cantrip** [Tangle Vine](omen://spell/tangle-vine?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Charm](omen://spell/charm?source=paizo-pathfinder-player-core)\n\t•\t**2nd** [Create
+  Food](omen://spell/create-food?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Enthrall](omen://spell/enthrall?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Suggestion](omen://spell/suggestion?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Hallucination](omen://spell/hallucination?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Dominate](omen://spell/dominate?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Mask of Terror](omen://spell/mask-of-terror?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Uncontrollable Dance](omen://spell/uncontrollable-dance?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Unfathomable Song](omen://spell/unfathomable-song?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [Nymph's Grace](omen://spell/nymphs-grace)\n**Avatar** Queen of the Winter
+  Court Speed 50 feet, fly Speed 50 feet, swim Speed 50 feet\n**Melee** [one-action]
+  queen's caress \\(reach 15 feet, agile\\), Damage 6d10 + 6 mental\n**Ranged** [one-action]
+  monarch's spite \\(mental, range 120 feet, versatile cold\\), Damage 6d6 + 6 mental"
+facts: {vessel-spell: '@spell.nymphs-grace'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar.
+foundryID: 95maDg6AsCTLPAmS
+rules:
+- key: art-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: art}
+    rank: trained
+- key: art-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: art}
+    rank: expert
+- key: art-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: art}
+    rank: master
+- key: fey-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fey}
+    rank: trained
+- key: fey-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fey}
+    rank: expert
+- key: fey-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fey}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.tangle-vine?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.charm?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.charm?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.create-food?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.create-food?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.enthrall?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.enthrall?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.suggestion?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.suggestion?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.hallucination?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.hallucination?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.dominate?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.dominate?source=paizo-pathfinder-player-core'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.mask-of-terror?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.mask-of-terror?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.uncontrollable-dance?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.uncontrollable-dance?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.unfathomable-song?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.unfathomable-song?source=paizo-pathfinder-player-core'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.tangle-vine?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.charm?source=paizo-pathfinder-player-core', '@spell.create-food?source=paizo-pathfinder-player-core',
+      '@spell.enthrall?source=paizo-pathfinder-player-core', '@spell.suggestion?source=paizo-pathfinder-player-core',
+      '@spell.hallucination?source=paizo-pathfinder-player-core', '@spell.dominate?source=paizo-pathfinder-player-core',
+      '@spell.mask-of-terror?source=paizo-pathfinder-player-core', '@spell.uncontrollable-dance?source=paizo-pathfinder-player-core']

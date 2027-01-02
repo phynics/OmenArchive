@@ -1,0 +1,269 @@
+---
+name: echo of lost moments
+level: 1
+traits:
+- animist
+description: "Echoes of lost moments are apparitions born from memories that everyone
+  has forgotten, often arising from fragmented pieces of magic and memory left behind
+  by time-altering magic. They may even occur in response to significant temporal
+  tampering, cleaning up fragments of time damaged by irresponsible magic. These apparitions
+  are drawn to animists who are orderly and responsible, and they can give such hosts
+  access to spells that alter a target's timeline or removes them from the current
+  timeline, reveal visions of past or future events, or even accelerate magical effects
+  to a point in time where they have already ended.\n**Apparition Skills** Fortune-Telling
+  Lore, Genealogy Lore\n**Apparition Spells**\n\t•\t**Cantrip** [Figment](omen://spell/figment?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Déjà Vu](omen://spell/d%C3%A9j%C3%A0-vu?source=paizo-pathfinder-player-core-2)\n\t•\t**2nd**
+  [Dispel Magic](omen://spell/dispel-magic?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Curse of Lost Time](omen://spell/curse-of-lost-time?source=paizo-pathfinder-player-core-2)\n\t•\t**4th**
+  [Vision of Death](omen://spell/vision-of-death?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Illusory Scene](omen://spell/illusory-scene?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Phantasmal Calamity](omen://spell/phantasmal-calamity?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Retrocognition](omen://spell/retrocognition?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Quandary](omen://spell/quandary?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Foresight](omen://spell/foresight?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [Store Time](omen://spell/store-time)\n**Avatar** Devourer of Lost Time
+  Speed 30 feet, fly Speed 50 feet\n**Melee** [one-action] devour potential \\(reach
+  15 feet, void\\), Damage 6d10 + 6 void\n**Ranged** [one-action] scream of loss \\(range
+  120 feet, void\\), Damage 6d6 + 6 void"
+facts: {vessel-spell: '@spell.store-time'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar.
+foundryID: UbOFa3BBHO8HwLJR
+rules:
+- key: fortune-telling-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: trained
+- key: fortune-telling-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: expert
+- key: fortune-telling-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: master
+- key: genealogy-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: genealogy}
+    rank: trained
+- key: genealogy-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: genealogy}
+    rank: expert
+- key: genealogy-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: genealogy}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.figment?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.déjà-vu?source=paizo-pathfinder-player-core-2']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.déjà-vu?source=paizo-pathfinder-player-core-2'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.dispel-magic?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.dispel-magic?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.curse-of-lost-time?source=paizo-pathfinder-player-core-2']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.curse-of-lost-time?source=paizo-pathfinder-player-core-2'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.vision-of-death?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.vision-of-death?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.illusory-scene?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.illusory-scene?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.phantasmal-calamity?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.retrocognition?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.retrocognition?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.quandary?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.quandary?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.foresight?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.foresight?source=paizo-pathfinder-player-core'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.figment?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.déjà-vu?source=paizo-pathfinder-player-core-2', '@spell.dispel-magic?source=paizo-pathfinder-player-core',
+      '@spell.curse-of-lost-time?source=paizo-pathfinder-player-core-2', '@spell.vision-of-death?source=paizo-pathfinder-player-core',
+      '@spell.illusory-scene?source=paizo-pathfinder-player-core', '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core',
+      '@spell.retrocognition?source=paizo-pathfinder-player-core', '@spell.quandary?source=paizo-pathfinder-player-core']

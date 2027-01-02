@@ -1,0 +1,41 @@
+---
+name: medium's awareness
+level: 6
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+- divine
+- wandering
+description: Your apparitions watch over you. You gain a +2 status bonus to Perception
+  checks made to [Seek](omen://action/seek?source=paizo-pathfinder-player-core) and
+  when using Perception for your initiative roll. At 12th level, this status bonus
+  increases to +3, and at 20th level, to +4.
+mechanicsScope: builder
+foundryID: laAcB3bauWQxxdAo
+rules:
+- key: perception-6
+  effect: core/add-modifier@2
+  level: 6
+  inputs:
+    target: perception
+    amount: 2
+    type: status
+    when: to Seek or to roll initiative using Perception
+- key: perception-12
+  effect: core/add-modifier@2
+  level: 12
+  inputs:
+    target: perception
+    amount: 3
+    type: status
+    when: to Seek or to roll initiative using Perception
+- key: perception-20
+  effect: core/add-modifier@2
+  level: 20
+  inputs:
+    target: perception
+    amount: 4
+    type: status
+    when: to Seek or to roll initiative using Perception

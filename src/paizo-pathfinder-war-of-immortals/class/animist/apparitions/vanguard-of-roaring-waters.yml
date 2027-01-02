@@ -1,0 +1,205 @@
+---
+name: vanguard of roaring waters
+level: 1
+traits:
+- animist
+description: "Vanguards of roaring waters are found where rivers carve their way through
+  mountains, creating fearsome rapids. They can also be found near bays where rivers
+  meet the sea and create turbulent breakers and unpredictable undertows, coastal
+  reefs that tear the bottoms from unwary ships and isolate islands, or anywhere else
+  where water becomes violent and difficult to navigate safely. Vanguards of roaring
+  waters encourage chaos and are easily bored.\n**Apparition Skills** Mountain Lore,
+  River Lore\n**Apparition Spells**\n\t•\t**Cantrip** Rousing Splash\n\t•\t**1st**
+  [Hydraulic Push](omen://spell/hydraulic-push?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Mist](omen://spell/mist?source=paizo-pathfinder-player-core)\n\t•\t**3rd** [Crashing
+  Wave](omen://spell/crashing-wave?source=paizo-pathfinder-player-core-2)\n\t•\t**4th**
+  [Hydraulic Torrent](omen://spell/hydraulic-torrent?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Control Water](omen://spell/control-water?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  Personal Ocean\n\t•\t**7th** Dancing Fountain\n\t•\t**8th** Whirlpool\n\t•\t**9th**
+  [Wrathful Storm](omen://spell/wrathful-storm?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [River Carving Mountains](omen://spell/river-carving-mountains)\n**Avatar**
+  River that Splits the World Speed 50 feet, swim Speed 70 feet\n**Melee** [one-action]
+  parting mountains \\(reach 15 feet, versatile S, water\\), Damage 6d10 + 6 bludgeoning\n**Ranged**
+  [one-action] crash into the sea \\(range 120 feet, versatile P, water\\), Damage
+  6d6 + 6 bludgeoning"
+facts: {vessel-spell: '@spell.river-carving-mountains'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar. The
+  archive lacks Rousing Splash, Personal Ocean, Dancing Fountain, Whirlpool. Add those
+  spells to your repertoire by hand.
+foundryID: M3q0KIyuMvSgUZH7
+rules:
+- key: mountain-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: trained
+- key: mountain-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: expert
+- key: mountain-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: mountain}
+    rank: master
+- key: river-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: river}
+    rank: trained
+- key: river-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: river}
+    rank: expert
+- key: river-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: river}
+    rank: master
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.hydraulic-push?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.hydraulic-push?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.mist?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.mist?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.crashing-wave?source=paizo-pathfinder-player-core-2']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.crashing-wave?source=paizo-pathfinder-player-core-2'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.hydraulic-torrent?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.hydraulic-torrent?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.control-water?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.control-water?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wrathful-storm?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wrathful-storm?source=paizo-pathfinder-player-core'
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.hydraulic-push?source=paizo-pathfinder-player-core', '@spell.mist?source=paizo-pathfinder-player-core',
+      '@spell.crashing-wave?source=paizo-pathfinder-player-core-2', '@spell.hydraulic-torrent?source=paizo-pathfinder-player-core',
+      '@spell.control-water?source=paizo-pathfinder-player-core']

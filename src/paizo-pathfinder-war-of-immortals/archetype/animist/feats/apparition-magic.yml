@@ -1,0 +1,233 @@
+---
+name: apparition magic
+level: 8
+rarity: common
+type: archetype
+traits:
+- archetype
+prerequisites:
+- text: Basic Animist Spellcasting
+  has: '@archetype.animist.feats.basic-animist-spellcasting'
+description: You can cast more divine spells each day. You gain 1 additional spell
+  slot from animist archetype feats for each spell rank other than your two highest
+  animist spell slots. These additional slots can only be used to prepare spells from
+  your apparition's apparition spells.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: The slots take only your bonded apparition’s spells. If a spell
+  is missing from the archive, prepare it by hand.
+foundryID: rmmqfzs9XYR9XDok
+rules:
+- key: first-slot-crafter-in-the-vault
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.crafter-in-the-vault'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.mending?source=paizo-pathfinder-player-core', '@spell.knock?source=paizo-pathfinder-player-core',
+      '@spell.ghostly-weapon?source=paizo-pathfinder-player-core', '@spell.creation?source=paizo-pathfinder-player-core',
+      '@spell.impaling-spike?source=paizo-pathfinder-player-core']
+- key: first-slot-custodian-of-groves-and-gardens
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.custodian-of-groves-and-gardens'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.protector-tree?source=paizo-pathfinder-player-core-2', '@spell.safe-passage?source=paizo-pathfinder-player-core',
+      '@spell.peaceful-bubble?source=paizo-pathfinder-player-core', '@spell.truespeech?source=paizo-pathfinder-player-core',
+      '@spell.field-of-life?source=paizo-pathfinder-player-core']
+- key: first-slot-echo-of-lost-moments
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.echo-of-lost-moments'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.déjà-vu?source=paizo-pathfinder-player-core-2', '@spell.dispel-magic?source=paizo-pathfinder-player-core',
+      '@spell.curse-of-lost-time?source=paizo-pathfinder-player-core-2', '@spell.vision-of-death?source=paizo-pathfinder-player-core',
+      '@spell.illusory-scene?source=paizo-pathfinder-player-core', '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core']
+- key: first-slot-impostor-in-hidden-places
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.impostor-in-hidden-places'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.ill-omen?source=paizo-pathfinder-player-core', '@spell.invisibility?source=paizo-pathfinder-player-core',
+      '@spell.veil-of-privacy?source=paizo-pathfinder-player-core', '@spell.liminal-doorway?source=paizo-pathfinder-player-core',
+      '@spell.strange-geometry?source=paizo-pathfinder-player-core-2', '@spell.mislead?source=paizo-pathfinder-player-core']
+- key: first-slot-lurker-in-devouring-dark
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.lurker-in-devouring-dark'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.grim-tendrils?source=paizo-pathfinder-player-core', '@spell.acid-grip?source=paizo-pathfinder-player-core',
+      '@spell.aqueous-orb?source=paizo-pathfinder-player-core', '@spell.wall-of-ice?source=paizo-pathfinder-player-core']
+- key: first-slot-monarch-of-the-fey-courts
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.monarch-of-the-fey-courts'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.charm?source=paizo-pathfinder-player-core', '@spell.create-food?source=paizo-pathfinder-player-core',
+      '@spell.enthrall?source=paizo-pathfinder-player-core', '@spell.suggestion?source=paizo-pathfinder-player-core',
+      '@spell.hallucination?source=paizo-pathfinder-player-core', '@spell.dominate?source=paizo-pathfinder-player-core']
+- key: first-slot-reveler-in-lost-glee
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.reveler-in-lost-glee'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.dizzying-colors?source=paizo-pathfinder-player-core', '@spell.laughing-fit?source=paizo-pathfinder-player-core',
+      '@spell.hypnotize?source=paizo-pathfinder-player-core', '@spell.confusion?source=paizo-pathfinder-player-core',
+      '@spell.illusory-scene?source=paizo-pathfinder-player-core', '@spell.vibrant-pattern?source=paizo-pathfinder-player-core']
+- key: first-slot-stalker-in-darkened-boughs
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.stalker-in-darkened-boughs'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.runic-body?source=paizo-pathfinder-player-core', '@spell.vomit-swarm?source=paizo-pathfinder-player-core-2',
+      '@spell.wall-of-thorns?source=paizo-pathfinder-player-core', '@spell.bestial-curse?source=paizo-pathfinder-player-core-2',
+      '@spell.moon-frenzy?source=paizo-pathfinder-player-core', '@spell.tangling-creepers?source=paizo-pathfinder-player-core']
+- key: first-slot-steward-of-stone-and-fire
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.steward-of-stone-and-fire'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.fireball?source=paizo-pathfinder-player-core', '@spell.wall-of-fire?source=paizo-pathfinder-player-core',
+      '@spell.wall-of-stone?source=paizo-pathfinder-player-core', '@spell.petrify?source=paizo-pathfinder-player-core']
+- key: first-slot-vanguard-of-roaring-waters
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.vanguard-of-roaring-waters'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.hydraulic-push?source=paizo-pathfinder-player-core', '@spell.mist?source=paizo-pathfinder-player-core',
+      '@spell.crashing-wave?source=paizo-pathfinder-player-core-2', '@spell.hydraulic-torrent?source=paizo-pathfinder-player-core',
+      '@spell.control-water?source=paizo-pathfinder-player-core']
+- key: first-slot-witness-to-ancient-battles
+  effect: spellcasting/grant-slot
+  level: 8
+  prerequisites:
+  - hasChoice:
+      name: $.animist.bonded-apparition
+      equals: {type: core/feature-id, value: '@class.animist.apparitions.witness-to-ancient-battles'}
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 1
+    count: 1
+    only: ['@spell.sure-strike?source=paizo-pathfinder-player-core', '@spell.enlarge?source=paizo-pathfinder-player-core',
+      '@spell.ghostly-weapon?source=paizo-pathfinder-player-core', '@spell.weapon-storm?source=paizo-pathfinder-player-core',
+      '@spell.invoke-spirits?source=paizo-pathfinder-player-core', '@spell.phantasmal-calamity?source=paizo-pathfinder-player-core']
+- key: breadth-slot-12-2
+  effect: spellcasting/grant-slot
+  level: 12
+  prerequisites:
+  - has: '@archetype.animist.feats.expert-animist-spellcasting'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 2
+    count: 1
+- key: breadth-slot-14-3
+  effect: spellcasting/grant-slot
+  level: 14
+  prerequisites:
+  - has: '@archetype.animist.feats.expert-animist-spellcasting'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 3
+    count: 1
+- key: breadth-slot-16-4
+  effect: spellcasting/grant-slot
+  level: 16
+  prerequisites:
+  - has: '@archetype.animist.feats.expert-animist-spellcasting'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 4
+    count: 1
+- key: breadth-slot-18-5
+  effect: spellcasting/grant-slot
+  level: 18
+  prerequisites:
+  - has: '@archetype.animist.feats.master-animist-spellcasting'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 5
+    count: 1
+- key: breadth-slot-20-6
+  effect: spellcasting/grant-slot
+  level: 20
+  prerequisites:
+  - has: '@archetype.animist.feats.master-animist-spellcasting'
+  inputs:
+    source: animist-archetype-spells
+    group: apparition
+    spellRank: 6
+    count: 1

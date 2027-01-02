@@ -1,0 +1,28 @@
+---
+name: fly on shadowed wings
+level: 10
+rarity: common
+type: class
+traits:
+- animist
+- apparition
+action:
+  count: two_actions
+  frequency: once per hour
+description: Your apparition embraces you, feeding on your magic to become a pair
+  of protective wings. Choose one of your attuned apparitions; for 10 minutes, you
+  gain a fly Speed equal to your land Speed and resistance to precision damage equal
+  to your level, but your chosen apparition is dispersed for the duration, automatically
+  re-attuning to you after 10 minutes.
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use your land Speed as your fly Speed for 10 minutes. Set aside
+  the dispersed apparition’s gifts for that time.
+foundryID: ekPCBxVAOugxpvUY
+rules:
+- key: resistance-precision
+  effect: core/add-resistance@4
+  inputs:
+    type: precision
+    value: $.level
+    when: for the 10 minutes your apparition is dispersed to give you wings

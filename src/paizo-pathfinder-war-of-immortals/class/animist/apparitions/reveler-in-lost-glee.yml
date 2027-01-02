@@ -1,0 +1,266 @@
+---
+name: reveler in lost glee
+level: 1
+traits:
+- animist
+description: "Revelers in lost glee are twisted apparitions that arise in desolate
+  and abandoned places where people once found great joy. They take immense mirth
+  in causing harm or discomfort to others and do not enjoy being attuned to animists
+  who fail to laugh at their antics.\n**Apparition Skills** Circus Lore, Fortune-Telling
+  Lore\n**Apparition Spells**\n\t•\t**Cantrip** [Prestidigitation](omen://spell/prestidigitation?source=paizo-pathfinder-player-core)\n\t•\t**1st**
+  [Dizzying Colors](omen://spell/dizzying-colors?source=paizo-pathfinder-player-core)\n\t•\t**2nd**
+  [Laughing Fit](omen://spell/laughing-fit?source=paizo-pathfinder-player-core)\n\t•\t**3rd**
+  [Hypnotize](omen://spell/hypnotize?source=paizo-pathfinder-player-core)\n\t•\t**4th**
+  [Confusion](omen://spell/confusion?source=paizo-pathfinder-player-core)\n\t•\t**5th**
+  [Illusory Scene](omen://spell/illusory-scene?source=paizo-pathfinder-player-core)\n\t•\t**6th**
+  [Vibrant Pattern](omen://spell/vibrant-pattern?source=paizo-pathfinder-player-core)\n\t•\t**7th**
+  [Warp Mind](omen://spell/warp-mind?source=paizo-pathfinder-player-core)\n\t•\t**8th**
+  [Quandary](omen://spell/quandary?source=paizo-pathfinder-player-core)\n\t•\t**9th**
+  [Wails of the Damned](omen://spell/wails-of-the-damned?source=paizo-pathfinder-player-core)\n**Vessel
+  Spell** [Trickster's Mirrors](omen://spell/tricksters-mirrors)\n**Avatar** Ringmaster
+  of the Dark Celebration Speed 50 feet, ignore difficult terrain and greater difficult
+  terrain\n**Melee** [one-action] ringmaster's whip \\(reach 15 feet, trip\\), Damage
+  6d10 + 6 slashing\n**Ranged** [one-action] feast of the lost \\(acid, range 120
+  feet, versatile void\\), Damage 6d6 + 6 acid"
+facts: {vessel-spell: '@spell.tricksters-mirrors'}
+mechanicsScope: mixed
+unsupportedCategory: benefit
+unsupportedReason: Use the avatar form in the description when you cast Avatar.
+foundryID: 9PYHXFMmbHyp4aTL
+rules:
+- key: circus-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: circus}
+    rank: trained
+- key: circus-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: circus}
+    rank: expert
+- key: circus-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: circus}
+    rank: master
+- key: fortune-telling-lore-trained
+  effect: core/add-skill-increase@3
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: trained
+- key: fortune-telling-lore-expert
+  effect: core/add-skill-increase@3
+  level: 8
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: expert
+- key: fortune-telling-lore-master
+  effect: core/add-skill-increase@3
+  level: 16
+  prerequisites:
+  - anyOf:
+    - hasClassWithName: animist
+    - hasChoice:
+        name: $.animist.attune-bond
+        equals: {type: core/string, value: attune}
+  inputs:
+    skill: {lore: fortune-telling}
+    rank: master
+- key: apparition-spell-0
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.prestidigitation?source=paizo-pathfinder-player-core']
+- key: apparition-spell-1
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.dizzying-colors?source=paizo-pathfinder-player-core']
+- key: signature-1
+  effect: spellcasting/mark-signature-spell@2
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.dizzying-colors?source=paizo-pathfinder-player-core'
+- key: apparition-spell-2
+  effect: spellcasting/add-known-spell
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.laughing-fit?source=paizo-pathfinder-player-core']
+- key: signature-2
+  effect: spellcasting/mark-signature-spell@2
+  level: 3
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.laughing-fit?source=paizo-pathfinder-player-core'
+- key: apparition-spell-3
+  effect: spellcasting/add-known-spell
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.hypnotize?source=paizo-pathfinder-player-core']
+- key: signature-3
+  effect: spellcasting/mark-signature-spell@2
+  level: 5
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.hypnotize?source=paizo-pathfinder-player-core'
+- key: apparition-spell-4
+  effect: spellcasting/add-known-spell
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.confusion?source=paizo-pathfinder-player-core']
+- key: signature-4
+  effect: spellcasting/mark-signature-spell@2
+  level: 7
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.confusion?source=paizo-pathfinder-player-core'
+- key: apparition-spell-5
+  effect: spellcasting/add-known-spell
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.illusory-scene?source=paizo-pathfinder-player-core']
+- key: signature-5
+  effect: spellcasting/mark-signature-spell@2
+  level: 9
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.illusory-scene?source=paizo-pathfinder-player-core'
+- key: apparition-spell-6
+  effect: spellcasting/add-known-spell
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.vibrant-pattern?source=paizo-pathfinder-player-core']
+- key: signature-6
+  effect: spellcasting/mark-signature-spell@2
+  level: 11
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.vibrant-pattern?source=paizo-pathfinder-player-core'
+- key: apparition-spell-7
+  effect: spellcasting/add-known-spell
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.warp-mind?source=paizo-pathfinder-player-core']
+- key: signature-7
+  effect: spellcasting/mark-signature-spell@2
+  level: 13
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.warp-mind?source=paizo-pathfinder-player-core'
+- key: apparition-spell-8
+  effect: spellcasting/add-known-spell
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.quandary?source=paizo-pathfinder-player-core']
+- key: signature-8
+  effect: spellcasting/mark-signature-spell@2
+  level: 15
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.quandary?source=paizo-pathfinder-player-core'
+- key: apparition-spell-9
+  effect: spellcasting/add-known-spell
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spells: ['@spell.wails-of-the-damned?source=paizo-pathfinder-player-core']
+- key: signature-9
+  effect: spellcasting/mark-signature-spell@2
+  level: 17
+  prerequisites:
+  - hasClassWithName: animist
+  inputs:
+    source: apparition-attunement
+    spell: '@spell.wails-of-the-damned?source=paizo-pathfinder-player-core'
+- key: bonded-cantrip
+  effect: spellcasting/add-known-spell
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.prestidigitation?source=paizo-pathfinder-player-core']
+- key: bonded-spells
+  effect: spellcasting/add-spell-list
+  prerequisites:
+  - has: '@archetype.animist.feats.animist-dedication'
+  inputs:
+    source: animist-archetype-spells
+    spells: ['@spell.dizzying-colors?source=paizo-pathfinder-player-core', '@spell.laughing-fit?source=paizo-pathfinder-player-core',
+      '@spell.hypnotize?source=paizo-pathfinder-player-core', '@spell.confusion?source=paizo-pathfinder-player-core',
+      '@spell.illusory-scene?source=paizo-pathfinder-player-core', '@spell.vibrant-pattern?source=paizo-pathfinder-player-core',
+      '@spell.warp-mind?source=paizo-pathfinder-player-core', '@spell.quandary?source=paizo-pathfinder-player-core']
