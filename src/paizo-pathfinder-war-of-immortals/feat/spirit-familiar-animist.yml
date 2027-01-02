@@ -14,6 +14,16 @@ description: When you attune to your apparitions during your daily preparations,
 mechanicsScope: builder
 foundryID: 8VvRnIQI2x9bmlmQ
 rules:
+- key: companion-kinds
+  effect: core/declare-list@2
+  inputs:
+    list: $.companions.kinds
+    valueType: core/string
+- key: gives-a-familiar
+  effect: core/add-to-list
+  inputs:
+    list: $.companions.kinds
+    value: {type: core/string, literal: familiar}
 - key: pet-feat
   effect: core/add-feat@3
   inputs:
